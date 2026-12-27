@@ -1,6 +1,5 @@
 LittlerootTown_BrendansHouse_2F_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_OnTransition
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_BrendansHouse_2F_OnWarp
+	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_EvermereTransition
 	.byte 0
 
 LittlerootTown_BrendansHouse_2F_OnTransition:
@@ -72,7 +71,7 @@ LittlerootTown_BrendansHouse_2F_EventScript_MeetBrendan::
 	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
-	setvar VAR_LITTLEROOT_TOWN_STATE, 1
+	setvar VAR_LITTLEROOT_TOWN_STATE, 0
 	savebgm MUS_DUMMY
 	fadedefaultbgm
 	releaseall
@@ -242,7 +241,8 @@ LittlerootTown_BrendansHouse_2F_EventScript_PC::
 
 LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC::
 	setvar VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE
-	special DoPCTurnOnEffect
+	setmetatile 5, 3, 832, TRUE
+	special DrawWholeMapView
 	playse SE_PC_ON
 	msgbox gText_PlayerHouseBootPC, MSGBOX_DEFAULT
 	special BedroomPC
@@ -252,7 +252,8 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC::
 LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC::
 	setvar VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE
 	playse SE_PC_OFF
-	special DoPCTurnOffEffect
+	setmetatile 5, 3, 821, TRUE
+	special DrawWholeMapView
 	releaseall
 	end
 
@@ -299,3 +300,13 @@ PlayersHouse_2F_Text_ItsAGameCube:
 	.string "It's a Nintendo GameCube.\p"
 	.string "A Game Boy Advance is connected to\n"
 	.string "serve as the Controller.$"
+
+LittlerootTown_BrendansHouse_2F_EvermereTransition:
+    checkplayergender
+    goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EvermereOwn
+    clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
+    setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
+    end
+LittlerootTown_BrendansHouse_2F_EvermereOwn:
+    setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
+    end

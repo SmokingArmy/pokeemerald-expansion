@@ -33,6 +33,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/opponents.h"
+#include "constants/rgb.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
@@ -191,6 +192,8 @@ static const u8 sText_TerrainReturnedToNormal[] = _("The terrain returned to nor
 
 const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 {
+    [STRINGID_RIFT_SPACE_START] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} opened Rift Space!"),
+    [STRINGID_RIFT_SPACE_END] = COMPOUND_STRING("Rift Space stabilized."),
     [STRINGID_TRAINER1LOSETEXT]                     = COMPOUND_STRING("{B_TRAINER1_LOSE_TEXT}"),
     [STRINGID_PKMNGAINEDEXP]                        = COMPOUND_STRING("{B_BUFF1} gained{B_BUFF2} {B_BUFF3} Exp. Points!\p"),
     [STRINGID_PKMNGREWTOLV]                         = COMPOUND_STRING("{B_BUFF1} grew to Lv. {B_BUFF2}!{WAIT_SE}\p"),
@@ -1006,6 +1009,7 @@ const u16 gSwitchInAbilityStringIds[] =
     [B_MSG_SWITCHIN_CURIOUS_MEDICINE] = STRINGID_CURIOUSMEDICINEENTERS,
     [B_MSG_SWITCHIN_PASTEL_VEIL] = STRINGID_PKMNHEALEDPOISON,
     [B_MSG_SWITCHIN_NEUTRALIZING_GAS] = STRINGID_NEUTRALIZINGGASENTERS,
+    [B_MSG_SWITCHIN_MULTIVERSAL_CORE] = STRINGID_RIFT_SPACE_START,
 };
 
 const u16 gNoEscapeStringIds[] =
@@ -3928,10 +3932,16 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     }
 }
 
+// Keep the original PP threshold logic; only battle-local display colors change.
+// Summary retains gPPTextPalette and its original palette slot ordering.
+static const u16 sNexusBattlePPColors[8] = {
+    RGB(31, 27, 9), RGB(0, 1, 3), RGB(31, 20, 9), RGB(0, 1, 3), RGB(31, 13, 16), RGB(0, 1, 3), 0x77FF, 0x0820
+};
+
 void SetPPNumbersPaletteInMoveSelection(enum BattlerId battler)
 {
     struct ChooseMoveStruct *chooseMoveStruct = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
-    const u16 *palPtr = gPPTextPalette;
+    const u16 *palPtr = sNexusBattlePPColors;
     u8 var;
 
     if (!gBattleStruct->zmove.viewing)

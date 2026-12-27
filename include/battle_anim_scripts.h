@@ -1025,4 +1025,9 @@ extern const u8 gBattleAnimSpecial_MonToSubstitute[];
 extern const u8 gBattleAnimSpecial_CriticalCaptureBallThrow[];
 extern const u8 gBattleAnimGeneral_ProtectedItself[];
 
+extern const u8 gBattleAnimMove_RiftPulse[];
+extern const u8 gBattleAnimMove_EclipseNova[];
+extern const u8 gBattleAnimMove_CosmicVeil[];
+extern const u8 gBattleAnimMove_WorldlineBreak[];
+
 #endif // GUARD_BATTLE_ANIM_SCRIPTS_H

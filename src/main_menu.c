@@ -6,6 +6,7 @@
 #include "constants/trainers.h"
 #include "data.h"
 #include "decompress.h"
+#include "dma3.h"
 #include "event_data.h"
 #include "field_effect.h"
 #include "gpu_regs.h"
@@ -14,6 +15,7 @@
 #include "link.h"
 #include "main.h"
 #include "main_menu.h"
+#include "multiverse_ui_world.h"
 #include "menu.h"
 #include "list_menu.h"
 #include "mystery_event_menu.h"
@@ -187,11 +189,17 @@ static void ClearMainMenuWindowTilemap(const struct WindowTemplate *);
 static void Task_DisplayMainMenu(u8);
 static void Task_WaitForBatteryDryErrorWindow(u8);
 static void MainMenu_FormatSavegameText(void);
-static void HighlightSelectedMainMenuItem(enum PartyMenuType, u8, s16);
+static void HighlightSelectedMainMenuItem(s16, u8, s16);
 static void Task_HandleMainMenuInput(u8);
 static void Task_HandleMainMenuAPressed(u8);
 static void Task_HandleMainMenuBPressed(u8);
 static void Task_NewGameBirchSpeech_Init(u8);
+static void CB2_MultiverseCharacterSetup(void);
+static void CB2_MultiversePrologue(void);
+static bool8 sMultiverseFirstSetup;
+extern void MultiverseIntro_StartPrologue(void (*exitCallback)(void));
+static const u8 sMultiverseChooseGender[] = _("Who are you in this world?");
+static const u8 sMultiverseChooseName[] = _("What is your name?");
 static void Task_DisplayMainMenuInvalidActionError(u8);
 static void AddBirchSpeechObjects(u8);
 static void Task_NewGameBirchSpeech_WaitToShowBirch(u8);
@@ -263,7 +271,7 @@ static const u8 gText_BatteryRunDry[] = _("The internal battery has run dry.\nTh
 
 static const u8 gText_MainMenuNewGame[] = _("NEW GAME");
 static const u8 gText_MainMenuContinue[] = _("CONTINUE");
-static const u8 gText_MainMenuOption[] = _("OPTION");
+static const u8 gText_MainMenuOption[] = _("OPTIONS");
 static const u8 gText_MainMenuMysteryGift[] = _("MYSTERY GIFT");
 static const u8 gText_MainMenuMysteryGift2[] = _("MYSTERY GIFT");
 static const u8 gText_MainMenuMysteryEvents[] = _("MYSTERY EVENTS");
@@ -277,8 +285,8 @@ static const u8 gText_ContinueMenuPokedex[] = _("POKéDEX");
 static const u8 gText_ContinueMenuBadges[] = _("BADGES");
 
 #define MENU_LEFT 2
-#define MENU_TOP_WIN0 1
-#define MENU_TOP_WIN1 5
+#define MENU_TOP_WIN0 2
+#define MENU_TOP_WIN1 6
 #define MENU_TOP_WIN2 1
 #define MENU_TOP_WIN3 9
 #define MENU_TOP_WIN4 13
@@ -312,7 +320,7 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
         .bg = 0,
         .tilemapLeft = MENU_LEFT,
         .tilemapTop = MENU_TOP_WIN0,
-        .width = MENU_WIDTH,
+        .width = 16,
         .height = MENU_HEIGHT_WIN0,
         .paletteNum = 15,
         .baseBlock = 1
@@ -322,7 +330,7 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
         .bg = 0,
         .tilemapLeft = MENU_LEFT,
         .tilemapTop = MENU_TOP_WIN1,
-        .width = MENU_WIDTH,
+        .width = 16,
         .height = MENU_HEIGHT_WIN1,
         .paletteNum = 15,
         .baseBlock = 0x35
@@ -343,7 +351,7 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
         .bg = 0,
         .tilemapLeft = MENU_LEFT,
         .tilemapTop = MENU_TOP_WIN3,
-        .width = MENU_WIDTH,
+        .width = 16,
         .height = MENU_HEIGHT_WIN3,
         .paletteNum = 15,
         .baseBlock = 0x9D
@@ -353,7 +361,7 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
         .bg = 0,
         .tilemapLeft = MENU_LEFT,
         .tilemapTop = MENU_TOP_WIN4,
-        .width = MENU_WIDTH,
+        .width = 16,
         .height = MENU_HEIGHT_WIN4,
         .paletteNum = 15,
         .baseBlock = 0xD1
@@ -363,7 +371,7 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
         .bg = 0,
         .tilemapLeft = MENU_LEFT,
         .tilemapTop = MENU_TOP_WIN5,
-        .width = MENU_WIDTH,
+        .width = 16,
         .height = MENU_HEIGHT_WIN5,
         .paletteNum = 15,
         .baseBlock = 0x105
@@ -373,7 +381,7 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
         .bg = 0,
         .tilemapLeft = MENU_LEFT,
         .tilemapTop = MENU_TOP_WIN6,
-        .width = MENU_WIDTH,
+        .width = 16,
         .height = MENU_HEIGHT_WIN6,
         .paletteNum = 15,
         .baseBlock = 0x139
@@ -427,7 +435,12 @@ static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.
 static const u16 sMainMenuTextPal[] = INCGFX_U16("graphics/interface/main_menu_text.pal", ".gbapal");
 
 static const u8 sTextColor_Headers[] = {TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3};
-static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_3};
+static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3};
+static const u8 sTextColor_MenuValue[] = {TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_4, TEXT_DYNAMIC_COLOR_3};
+static const u16 sMenuContrastColors[] = {RGB(1, 3, 7), 0x77FF, 0x0820, 0x375F};
+static const u16 sMenuErrorColors[] = {RGB(1, 3, 7), 0x77FF, 0x0820};
+static bool8 sMenuRevealed;
+static void Task_MainMenuReveal(u8 taskId);
 
 static const struct BgTemplate sMainMenuBgTemplates[] = {
     {
@@ -447,7 +460,9 @@ static const struct BgTemplate sMainMenuBgTemplates[] = {
         .paletteMode = 0,
         .priority = 3,
         .baseTile = 0
-    }
+    },
+    { .bg = 2, .charBaseIndex = 0, .mapBaseIndex = 29, .screenSize = 0, .paletteMode = 0, .priority = 2, .baseTile = 0 },
+    { .bg = 3, .charBaseIndex = 3, .mapBaseIndex = 28, .screenSize = 0, .paletteMode = 0, .priority = 1, .baseTile = 0 }
 };
 
 static const struct BgTemplate sBirchBgTemplate = {
@@ -600,10 +615,6 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     ResetTasks();
     ResetSpriteData();
     FreeAllSpritePalettes();
-    if (returningFromOptionsMenu)
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK); // fade to black
-    else
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_WHITEALPHA); // fade to white
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sMainMenuBgTemplates, ARRAY_COUNT(sMainMenuBgTemplates));
     ChangeBgX(0, 0, BG_COORD_SET);
@@ -612,12 +623,40 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     ChangeBgY(1, 0, BG_COORD_SET);
     InitWindows(sWindowTemplates_MainMenu);
     DeactivateAllTextPrinters();
-    LoadMainMenuWindowFrameTiles(0, MAIN_MENU_BORDER_TILE);
+    MultiverseUI_LoadFrame(0, MAIN_MENU_BORDER_TILE, 2);
+    {
+        static const u32 cursor[8] = {0x00000000, 0x00007700, 0x00077700, 0x00777700, 0x00777700, 0x00077700, 0x00007700, 0x00000000};
+        LoadBgTiles(0, cursor, sizeof(cursor), MAIN_MENU_BORDER_TILE + 19);
+    }
+    // Bank 7 is reserved for the selected frame; copy all 16 base entries.
+    LoadPalette(gPlttBufferUnfaded + BG_PLTT_ID(2), BG_PLTT_ID(7), PLTT_SIZE_4BPP);
+    {
+        u16 dim[16];
+        u8 i;
+        for (i = 0; i < 16; i++)
+        {
+            u16 c = gPlttBufferUnfaded[BG_PLTT_ID(2) + i];
+            dim[i] = RGB((c & 31) / 3, ((c >> 5) & 31) / 3, ((c >> 10) & 31) / 2);
+        }
+        LoadPalette(dim, BG_PLTT_ID(2), sizeof(dim));
+    }
+    ChangeBgX(2, 0, BG_COORD_SET);
+    ChangeBgY(2, 0, BG_COORD_SET);
+    MultiverseUI_LoadWorld(0);
+    MultiverseUI_InitGlass();
+    // No fade until all text/frame/glass uploads are complete.
+    (void)returningFromOptionsMenu;
+    sMenuRevealed = FALSE;
+    LoadPalette(sMenuContrastColors, BG_PLTT_ID(15) + 10, sizeof(sMenuContrastColors));
+    LoadPalette(sMenuErrorColors, BG_PLTT_ID(15) + 1, sizeof(sMenuErrorColors));
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    gPlttBufferFaded[0] = RGB_BLACK;
+
 
     SetGpuReg(REG_OFFSET_WIN0H, 0);
     SetGpuReg(REG_OFFSET_WIN0V, 0);
-    SetGpuReg(REG_OFFSET_WININ, 0);
-    SetGpuReg(REG_OFFSET_WINOUT, 0);
+    SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_BG3 | WININ_WIN0_OBJ | WININ_WIN0_CLR);
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
     SetGpuReg(REG_OFFSET_BLDY, 0);
@@ -625,12 +664,42 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     EnableInterrupts(1);
     SetVBlankCallback(VBlankCB_MainMenu);
     SetMainCallback2(CB2_MainMenu);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
-    ShowBg(0);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_1D_MAP);
+    HideBg(0);
     HideBg(1);
+    HideBg(2);
+    HideBg(3);
     CreateTask(Task_MainMenuCheckSaveFile, 0);
 
     return 0;
+}
+
+// Main menu and error prompts share one synchronized reveal. The backdrop
+// remains black while the native windows and their selected frame are drawn.
+static bool8 MainMenu_TryReveal(void)
+{
+    if (!sMenuRevealed)
+    {
+        if (IsDma3ManagerBusyWithBgCopy())
+            return FALSE;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        ShowBg(0);
+        ShowBg(2);
+        ShowBg(3);
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
+        sMenuRevealed = TRUE;
+        return FALSE;
+    }
+    return !gPaletteFade.active;
+}
+
+static void MainMenu_HideForRebuild(void)
+{
+    HideBg(0);
+    HideBg(2);
+    HideBg(3);
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
+    sMenuRevealed = FALSE;
 }
 
 #define tMenuType data[0]
@@ -650,11 +719,11 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
     {
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 7);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_BG3 | WININ_WIN0_OBJ | WININ_WIN0_CLR);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG3 | BLDCNT_TGT2_BG2);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(13, 3));
+        SetGpuReg(REG_OFFSET_BLDY, 0);
 
         if (IsWirelessAdapterConnected())
             tWirelessAdapterConnected = TRUE;
@@ -713,11 +782,14 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
 
 static void Task_WaitForSaveFileErrorWindow(u8 taskId)
 {
+    if (!MainMenu_TryReveal())
+        return;
     RunTextPrinters();
     if (!IsTextPrinterActiveOnWindow(7) && (JOY_NEW(A_BUTTON)))
     {
         ClearWindowTilemap(7);
         ClearMainMenuWindowTilemap(&sWindowTemplates_MainMenu[7]);
+        MainMenu_HideForRebuild();
         gTasks[taskId].func = Task_MainMenuCheckBattery;
     }
 }
@@ -728,11 +800,11 @@ static void Task_MainMenuCheckBattery(u8 taskId)
     {
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 7);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_BG3 | WININ_WIN0_OBJ | WININ_WIN0_CLR);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG3 | BLDCNT_TGT2_BG2);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(13, 3));
+        SetGpuReg(REG_OFFSET_BLDY, 0);
 
         if (!(RtcGetErrorStatus() & RTC_ERR_FLAG_MASK))
         {
@@ -748,11 +820,14 @@ static void Task_MainMenuCheckBattery(u8 taskId)
 
 static void Task_WaitForBatteryDryErrorWindow(u8 taskId)
 {
+    if (!MainMenu_TryReveal())
+        return;
     RunTextPrinters();
     if (!IsTextPrinterActiveOnWindow(7) && (JOY_NEW(A_BUTTON)))
     {
         ClearWindowTilemap(7);
         ClearMainMenuWindowTilemap(&sWindowTemplates_MainMenu[7]);
+        MainMenu_HideForRebuild();
         gTasks[taskId].func = Task_DisplayMainMenu;
     }
 }
@@ -760,42 +835,16 @@ static void Task_WaitForBatteryDryErrorWindow(u8 taskId)
 static void Task_DisplayMainMenu(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u16 palette;
 
     if (!gPaletteFade.active)
     {
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_DARKEN | BLDCNT_TGT1_BG0);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 7);
-
-        palette = RGB_BLACK;
-        LoadPalette(&palette, BG_PLTT_ID(15) + 14, PLTT_SIZEOF(1));
-
-        palette = RGB_WHITE;
-        LoadPalette(&palette, BG_PLTT_ID(15) + 10, PLTT_SIZEOF(1));
-
-        palette = RGB(12, 12, 12);
-        LoadPalette(&palette, BG_PLTT_ID(15) + 11, PLTT_SIZEOF(1));
-
-        palette = RGB(26, 26, 25);
-        LoadPalette(&palette, BG_PLTT_ID(15) + 12, PLTT_SIZEOF(1));
-
-        // Note: If there is no save file, the save block is zeroed out,
-        // so the default gender is MALE.
-        if (gSaveBlock2Ptr->playerGender == MALE)
-        {
-            palette = RGB(4, 16, 31);
-            LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
-        }
-        else
-        {
-            palette = RGB(31, 3, 21);
-            LoadPalette(&palette, BG_PLTT_ID(15) + 1, PLTT_SIZEOF(1));
-        }
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_BG3 | WININ_WIN0_OBJ | WININ_WIN0_CLR);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG3 | BLDCNT_TGT2_BG2);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(13, 3));
+        SetGpuReg(REG_OFFSET_BLDY, 0);
 
         switch (gTasks[taskId].tMenuType)
         {
@@ -807,7 +856,9 @@ static void Task_DisplayMainMenu(u8 taskId)
             AddTextPrinterParameterized3(1, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, gText_MainMenuOption);
             PutWindowTilemap(0);
             PutWindowTilemap(1);
+            MultiverseUI_ApplyHud(0, 10, 6);
             CopyWindowToVram(0, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(1, 10, 6);
             CopyWindowToVram(1, COPYWIN_GFX);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[0], MAIN_MENU_BORDER_TILE);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[1], MAIN_MENU_BORDER_TILE);
@@ -823,8 +874,11 @@ static void Task_DisplayMainMenu(u8 taskId)
             PutWindowTilemap(2);
             PutWindowTilemap(3);
             PutWindowTilemap(4);
+            MultiverseUI_ApplyHud(2, 10, 6);
             CopyWindowToVram(2, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(3, 10, 6);
             CopyWindowToVram(3, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(4, 10, 6);
             CopyWindowToVram(4, COPYWIN_GFX);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[2], MAIN_MENU_BORDER_TILE);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[3], MAIN_MENU_BORDER_TILE);
@@ -844,9 +898,13 @@ static void Task_DisplayMainMenu(u8 taskId)
             PutWindowTilemap(3);
             PutWindowTilemap(4);
             PutWindowTilemap(5);
+            MultiverseUI_ApplyHud(2, 10, 6);
             CopyWindowToVram(2, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(3, 10, 6);
             CopyWindowToVram(3, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(4, 10, 6);
             CopyWindowToVram(4, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(5, 10, 6);
             CopyWindowToVram(5, COPYWIN_GFX);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[2], MAIN_MENU_BORDER_TILE);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[3], MAIN_MENU_BORDER_TILE);
@@ -870,10 +928,15 @@ static void Task_DisplayMainMenu(u8 taskId)
             PutWindowTilemap(4);
             PutWindowTilemap(5);
             PutWindowTilemap(6);
+            MultiverseUI_ApplyHud(2, 10, 6);
             CopyWindowToVram(2, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(3, 10, 6);
             CopyWindowToVram(3, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(4, 10, 6);
             CopyWindowToVram(4, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(5, 10, 6);
             CopyWindowToVram(5, COPYWIN_GFX);
+            MultiverseUI_ApplyHud(6, 10, 6);
             CopyWindowToVram(6, COPYWIN_GFX);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[2], MAIN_MENU_BORDER_TILE);
             DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[3], MAIN_MENU_BORDER_TILE);
@@ -886,11 +949,13 @@ static void Task_DisplayMainMenu(u8 taskId)
             {
                 ChangeBgY(0, 0x2000, BG_COORD_ADD);
                 ChangeBgY(1, 0x2000, BG_COORD_ADD);
+                ChangeBgY(3, 0x2000, BG_COORD_ADD);
                 tIsScrolled = TRUE;
                 gTasks[tScrollArrowTaskId].tArrowTaskIsScrolled = TRUE;
             }
             break;
         }
+        MultiverseUI_CommitGlass();
         gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;
     }
 }
@@ -898,7 +963,19 @@ static void Task_DisplayMainMenu(u8 taskId)
 static void Task_HighlightSelectedMainMenuItem(u8 taskId)
 {
     HighlightSelectedMainMenuItem(gTasks[taskId].tMenuType, gTasks[taskId].tCurrItem, gTasks[taskId].tIsScrolled);
-    gTasks[taskId].func = Task_HandleMainMenuInput;
+    if (!sMenuRevealed)
+    {
+        MultiverseUI_PulseFrame(7, 0);
+        gTasks[taskId].func = Task_MainMenuReveal;
+    }
+    else
+        gTasks[taskId].func = Task_HandleMainMenuInput;
+}
+
+static void Task_MainMenuReveal(u8 taskId)
+{
+    if (MainMenu_TryReveal())
+        gTasks[taskId].func = Task_HandleMainMenuInput;
 }
 
 static bool8 HandleMainMenuInput(u8 taskId)
@@ -926,6 +1003,7 @@ static bool8 HandleMainMenuInput(u8 taskId)
         {
             ChangeBgY(0, 0x2000, BG_COORD_SUB);
             ChangeBgY(1, 0x2000, BG_COORD_SUB);
+            ChangeBgY(3, 0x2000, BG_COORD_SUB);
             gTasks[tScrollArrowTaskId].tArrowTaskIsScrolled = tIsScrolled = FALSE;
         }
         tCurrItem--;
@@ -938,6 +1016,7 @@ static bool8 HandleMainMenuInput(u8 taskId)
         {
             ChangeBgY(0, 0x2000, BG_COORD_ADD);
             ChangeBgY(1, 0x2000, BG_COORD_ADD);
+            ChangeBgY(3, 0x2000, BG_COORD_ADD);
             gTasks[tScrollArrowTaskId].tArrowTaskIsScrolled = tIsScrolled = TRUE;
         }
         tCurrItem++;
@@ -949,6 +1028,9 @@ static bool8 HandleMainMenuInput(u8 taskId)
 
 static void Task_HandleMainMenuInput(u8 taskId)
 {
+    if (gPaletteFade.active)
+        return;
+    MultiverseUI_PulseFrame(7, gMain.vblankCounter1);
     if (HandleMainMenuInput(taskId))
         gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;
 }
@@ -1073,6 +1155,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         }
         ChangeBgY(0, 0, BG_COORD_SET);
         ChangeBgY(1, 0, BG_COORD_SET);
+        ChangeBgY(3, 0, BG_COORD_SET);
         switch (action)
         {
         case ACTION_NEW_GAME:
@@ -1091,8 +1174,10 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
 
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
-            gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
-            break;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_Init; // retained legacy fallback task
+            DestroyTask(taskId);
+            SetMainCallback2(CB2_MultiversePrologue);
+            return;
         case ACTION_CONTINUE:
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
@@ -1119,8 +1204,8 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         case ACTION_INVALID:
             gTasks[taskId].tCurrItem = 0;
             gTasks[taskId].func = Task_DisplayMainMenuInvalidActionError;
-            gPlttBufferUnfaded[BG_PLTT_ID(15) + 1] = RGB_WHITE;
-            gPlttBufferFaded[BG_PLTT_ID(15) + 1] = RGB_WHITE;
+            gPlttBufferUnfaded[BG_PLTT_ID(15) + 1] = RGB(1, 3, 7);
+            gPlttBufferFaded[BG_PLTT_ID(15) + 1] = RGB(1, 3, 7);
             SetGpuReg(REG_OFFSET_BG2HOFS, 0);
             SetGpuReg(REG_OFFSET_BG2VOFS, 0);
             SetGpuReg(REG_OFFSET_BG1HOFS, 0);
@@ -1156,6 +1241,7 @@ static void Task_DisplayMainMenuInvalidActionError(u8 taskId)
     switch (gTasks[taskId].tCurrItem)
     {
     case 0:
+        HideBg(3);
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
         switch (gTasks[taskId].tMenuType)
         {
@@ -1199,89 +1285,30 @@ static void Task_DisplayMainMenuInvalidActionError(u8 taskId)
 
 #undef tArrowTaskIsScrolled
 
-static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 selectedMenuItem, s16 isScrolled)
+static void HighlightSelectedMainMenuItem(s16 menuType, u8 selectedMenuItem, s16 isScrolled)
 {
-    SetGpuReg(REG_OFFSET_WIN0H, MENU_WIN_HCOORDS);
-
-    switch (menuType)
+    u8 first = menuType == HAS_NO_SAVED_GAME ? 0 : 2;
+    u8 count = menuType == HAS_NO_SAVED_GAME ? 2 : menuType == HAS_SAVED_GAME ? 3 : menuType == HAS_MYSTERY_GIFT ? 4 : 5;
+    u8 i;
+    (void)isScrolled; // BG0 scrolling moves the selected frame together with its text.
+    SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG2 | WININ_WIN0_BG3 | WININ_WIN0_OBJ | WININ_WIN0_CLR);
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_BG3 | BLDCNT_TGT2_BG2);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(13, 3));
+    SetGpuReg(REG_OFFSET_WIN0H, 0);
+    SetGpuReg(REG_OFFSET_WIN0V, 0);
+    for (i = 0; i < count; i++)
     {
-    case HAS_NO_SAVED_GAME:
-    default:
-        switch (selectedMenuItem)
-        {
-        case 0:
-        default:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(0));
-            break;
-        case 1:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(1));
-            break;
-        }
-        break;
-    case HAS_SAVED_GAME:
-        switch (selectedMenuItem)
-        {
-        case 0:
-        default:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
-            break;
-        case 1:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
-            break;
-        case 2:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
-            break;
-        }
-        break;
-    case HAS_MYSTERY_GIFT:
-        switch (selectedMenuItem)
-        {
-        case 0:
-        default:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
-            break;
-        case 1:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
-            break;
-        case 2:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
-            break;
-        case 3:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5));
-            break;
-        }
-        break;
-    case HAS_MYSTERY_EVENTS:
-        switch (selectedMenuItem)
-        {
-        case 0:
-        default:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(2));
-            break;
-        case 1:
-            if (isScrolled)
-                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3) - MENU_SCROLL_SHIFT);
-            else
-                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
-            break;
-        case 2:
-            if (isScrolled)
-                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4) - MENU_SCROLL_SHIFT);
-            else
-                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(4));
-            break;
-        case 3:
-            if (isScrolled)
-                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5) - MENU_SCROLL_SHIFT);
-            else
-                SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(5));
-            break;
-        case 4:
-            SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(6) - MENU_SCROLL_SHIFT);
-            break;
-        }
-        break;
+        const struct WindowTemplate *win = &sWindowTemplates_MainMenu[first + i];
+        MultiverseUI_DrawFrame(win->bg, MAIN_MENU_BORDER_TILE, i == selectedMenuItem ? 7 : 2,
+                              win->tilemapLeft, win->tilemapTop, win->width, win->height);
+        if (i == selectedMenuItem)
+            FillBgTilemapBufferRect(win->bg, MAIN_MENU_BORDER_TILE + 19, win->tilemapLeft - 1, win->tilemapTop, 1, 1, 7);
+        if (i == 0) // Continue / New Game header has a dedicated right-side badge.
+            MultiverseUI_DrawBadge(win->bg, MAIN_MENU_BORDER_TILE, i == selectedMenuItem ? 7 : 2,
+                                   win->tilemapLeft + win->width - 2, win->tilemapTop);
     }
+    CopyBgTilemapBufferToVram(0);
 }
 
 #define tPlayerSpriteId data[2]
@@ -1296,6 +1323,9 @@ static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 select
 
 static void Task_NewGameBirchSpeech_Init(u8 taskId)
 {
+    HideBg(2);
+    HideBg(3);
+    LoadPalette(sMainMenuTextPal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     InitBgFromTemplate(&sBirchBgTemplate);
@@ -1516,7 +1546,7 @@ static void Task_NewGameBirchSpeech_WaitForPlayerFadeIn(u8 taskId)
 static void Task_NewGameBirchSpeech_BoyOrGirl(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_BoyOrGirl);
+    StringExpandPlaceholders(gStringVar4, sMultiverseChooseGender);
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowGenderMenu;
 }
@@ -1608,7 +1638,7 @@ static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId)
 static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId)
 {
     NewGameBirchSpeech_ClearWindow(0);
-    StringExpandPlaceholders(gStringVar4, gText_Birch_WhatsYourName);
+    StringExpandPlaceholders(gStringVar4, sMultiverseChooseName);
     AddTextPrinterForMessage(TRUE);
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForWhatsYourNameToPrint;
 }
@@ -1663,10 +1693,18 @@ static void Task_NewGameBirchSpeech_ProcessNameYesNoMenu(u8 taskId)
     {
     case 0:
         PlaySE(SE_SELECT);
-        gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
-        NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
+        if (!IS_FRLG)
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_Cleanup;
+        }
+        else
+        {
+            gSprites[gTasks[taskId].tPlayerSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+            NewGameBirchSpeech_StartFadeOutTarget1InTarget2(taskId, 2);
+            NewGameBirchSpeech_StartFadePlatformIn(taskId, 1);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_SlidePlatformAway2;
+        }
         break;
     case MENU_B_PRESSED:
     case 1:
@@ -1819,6 +1857,20 @@ static void Task_NewGameBirchSpeech_Cleanup(u8 taskId)
     }
 }
 
+static void CB2_MultiversePrologue(void)
+{
+    ClearDma3Requests();
+    FreeAllWindowBuffers();
+    MultiverseIntro_StartPrologue(CB2_MultiverseCharacterSetup);
+}
+
+static void CB2_MultiverseCharacterSetup(void)
+{
+    sMultiverseFirstSetup = TRUE;
+    gSaveBlock2Ptr->playerGender = MALE;
+    CB2_NewGameBirchSpeech_ReturnFromNamingScreen();
+}
+
 static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
 {
     u8 taskId;
@@ -1880,13 +1932,14 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
     SetGpuReg(REG_OFFSET_BLDY, 0);
     ShowBg(0);
-    ShowBg(1);
+    HideBg(1);
     IntrEnable(INTR_FLAG_VBLANK);
     SetVBlankCallback(VBlankCB_MainMenu);
     SetMainCallback2(CB2_MainMenu);
     InitWindows(sNewGameBirchSpeechTextWindows);
     LoadMainMenuWindowFrameTiles(0, 0xF3);
     LoadMessageBoxGfx(0, BIRCH_DLG_BASE_TILE_NUM, BG_PLTT_ID(15));
+    MultiverseUI_LoadFrame(0, 0x110, 7);
     PutWindowTilemap(0);
     CopyWindowToVram(0, COPYWIN_FULL);
 }
@@ -1979,7 +2032,7 @@ static void NewGameBirchSpeech_StartFadeOutTarget1InTarget2(u8 taskId, u8 delay)
 {
     u8 taskId2;
 
-    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_OBJ);
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BD | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_OBJ);
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16, 0));
     SetGpuReg(REG_OFFSET_BLDY, 0);
     gTasks[taskId].tIsDoneFadingSprites = 0;
@@ -2018,7 +2071,7 @@ static void NewGameBirchSpeech_StartFadeInTarget1OutTarget2(u8 taskId, u8 delay)
 {
     u8 taskId2;
 
-    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_OBJ);
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BD | BLDCNT_EFFECT_BLEND | BLDCNT_TGT1_OBJ);
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
     SetGpuReg(REG_OFFSET_BLDY, 0);
     gTasks[taskId].tIsDoneFadingSprites = 0;
@@ -2170,7 +2223,7 @@ static void MainMenu_FormatSavegamePlayer(void)
 {
     StringExpandPlaceholders(gStringVar4, gText_ContinueMenuPlayer);
     AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 17, sTextColor_MenuInfo, TEXT_SKIP_DRAW, gStringVar4);
-    AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, gSaveBlock2Ptr->playerName, 100), 17, sTextColor_MenuInfo, TEXT_SKIP_DRAW, gSaveBlock2Ptr->playerName);
+    AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, gSaveBlock2Ptr->playerName, 100), 17, sTextColor_MenuValue, TEXT_SKIP_DRAW, gSaveBlock2Ptr->playerName);
 }
 
 static void MainMenu_FormatSavegameTime(void)
@@ -2183,7 +2236,7 @@ static void MainMenu_FormatSavegameTime(void)
     ptr = ConvertIntToDecimalStringN(str, gSaveBlock2Ptr->playTimeHours, STR_CONV_MODE_LEFT_ALIGN, 3);
     *ptr = 0xF0;
     ConvertIntToDecimalStringN(ptr + 1, gSaveBlock2Ptr->playTimeMinutes, STR_CONV_MODE_LEADING_ZEROS, 2);
-    AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, str, 0xD0), 17, sTextColor_MenuInfo, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, str, 0xD0), 17, sTextColor_MenuValue, TEXT_SKIP_DRAW, str);
 }
 
 static void MainMenu_FormatSavegamePokedex(void)
@@ -2200,7 +2253,7 @@ static void MainMenu_FormatSavegamePokedex(void)
         StringExpandPlaceholders(gStringVar4, gText_ContinueMenuPokedex);
         AddTextPrinterParameterized3(2, FONT_NORMAL, 0, 33, sTextColor_MenuInfo, TEXT_SKIP_DRAW, gStringVar4);
         ConvertIntToDecimalStringN(str, dexCount, STR_CONV_MODE_LEFT_ALIGN, 4);
-        AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, str, 100), 33, sTextColor_MenuInfo, TEXT_SKIP_DRAW, str);
+        AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, str, 100), 33, sTextColor_MenuValue, TEXT_SKIP_DRAW, str);
     }
 }
 
@@ -2218,7 +2271,7 @@ static void MainMenu_FormatSavegameBadges(void)
     StringExpandPlaceholders(gStringVar4, gText_ContinueMenuBadges);
     AddTextPrinterParameterized3(2, FONT_NORMAL, 0x6C, 33, sTextColor_MenuInfo, TEXT_SKIP_DRAW, gStringVar4);
     ConvertIntToDecimalStringN(str, badgeCount, STR_CONV_MODE_LEADING_ZEROS, 1);
-    AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, str, 0xD0), 33, sTextColor_MenuInfo, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized3(2, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, str, 0xD0), 33, sTextColor_MenuValue, TEXT_SKIP_DRAW, str);
 }
 
 static void LoadMainMenuWindowFrameTiles(u8 bgId, u16 tileOffset)
@@ -2229,6 +2282,12 @@ static void LoadMainMenuWindowFrameTiles(u8 bgId, u16 tileOffset)
 
 static void DrawMainMenuWindowBorder(const struct WindowTemplate *template, u16 baseTileNum)
 {
+    if (baseTileNum == MAIN_MENU_BORDER_TILE)
+    {
+        MultiverseUI_DrawFrame(template->bg, baseTileNum, 2, template->tilemapLeft, template->tilemapTop, template->width, template->height);
+        CopyBgTilemapBufferToVram(template->bg);
+        return;
+    }
     u16 r9 = 1 + baseTileNum;
     u16 r10 = 2 + baseTileNum;
     u16 sp18 = 3 + baseTileNum;
@@ -2250,7 +2309,7 @@ static void DrawMainMenuWindowBorder(const struct WindowTemplate *template, u16 
 
 static void ClearMainMenuWindowTilemap(const struct WindowTemplate *template)
 {
-    FillBgTilemapBufferRect(template->bg, 0, template->tilemapLeft - 1, template->tilemapTop - 1, template->tilemapLeft + template->width + 1, template->tilemapTop + template->height + 1, 2);
+    FillBgTilemapBufferRect(template->bg, 0, template->tilemapLeft - 1, template->tilemapTop - 1, template->width + 2, template->height + 2, 2);
     CopyBgTilemapBufferToVram(template->bg);
 }
 
@@ -2301,8 +2360,17 @@ static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8 taskId)
 {
     if (gTasks[taskId].tTimer-- <= 0)
     {
-        DrawDialogFrameWithCustomTile(0, TRUE, BIRCH_DLG_BASE_TILE_NUM);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
+        MultiverseUI_DrawFrame(0, 0x110, 7, 2, 15, 27, 4);
+        FillWindowPixelBuffer(0, PIXEL_FILL(1));
+        PutWindowTilemap(0);
+        CopyWindowToVram(0, COPYWIN_FULL);
+        if (sMultiverseFirstSetup)
+        {
+            sMultiverseFirstSetup = FALSE;
+            gTasks[taskId].func = Task_NewGameBirchSpeech_BoyOrGirl;
+        }
+        else
+            gTasks[taskId].func = Task_NewGameBirchSpeech_SoItsPlayerName;
     }
 }
 

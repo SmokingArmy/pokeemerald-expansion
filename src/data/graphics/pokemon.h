@@ -27684,3 +27684,20 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");
+
+    const u32 gMonFrontPic_Omnexion[] = INCGFX_U32("graphics/pokemon/omnexion/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Omnexion[] = INCGFX_U16("graphics/pokemon/omnexion/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Omnexion[] = INCGFX_U32("graphics/pokemon/omnexion/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Omnexion[] = INCGFX_U16("graphics/pokemon/omnexion/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Omnexion[] = INCGFX_U8("graphics/pokemon/omnexion/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Omnexion[] = INCGFX_U8("graphics/pokemon/omnexion/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Omnexion[] = INCGFX_U32("graphics/pokemon/omnexion/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Omnexion[] = INCGFX_U16("graphics/pokemon/omnexion/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Omnexion[] = INCGFX_U16("graphics/pokemon/omnexion/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+

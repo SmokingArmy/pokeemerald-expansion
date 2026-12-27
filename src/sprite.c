@@ -2,6 +2,7 @@
 #include "sprite.h"
 #include "main.h"
 #include "overworld.h"
+#include "event_object_movement.h"
 #include "palette.h"
 #include "string_util.h"
 #include "text.h"
@@ -50,6 +51,7 @@ struct OamDimensions32
     s32 height;
 };
 
+extern const union AnimCmd *const sAnimTable_Omnexion[];
 static void SortSprites(u32 *spritePriorities, s32 n);
 static u32 CreateSpriteAt(u32 index, const struct SpriteTemplate *template, s16 x, s16 y, u32 subpriority);
 static void ResetOamMatrices(void);
@@ -371,6 +373,58 @@ void BuildOamBuffer(void)
             | (sprite->subpriority << 22)
             | (((159 - y) & 0x1FF) << 13)
             | (index << 0);
+
+        // Approved Omnexion-only north visual registration. Keep the native
+        // sorting key, player map coordinates, collision and follower anchor.
+        if (index == gPlayerAvatar.spriteId && sprite->coordOffsetEnabled
+         && !(sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+         && gPlayerAvatar.objectEventId < OBJECT_EVENTS_COUNT)
+        {
+            const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+            if (player->active && player->facingDirection == DIR_NORTH && !player->fixedPriority)
+            {
+                const struct ObjectEvent *follower = GetFollowerObject();
+                if (follower != NULL && !follower->invisible && !follower->fixedPriority
+                 && follower->spriteId < MAX_SPRITES && follower->facingDirection == DIR_NORTH
+                 && follower->currentCoords.x == player->currentCoords.x
+                 && follower->currentCoords.y == player->currentCoords.y + 1
+                 && follower->currentElevation == player->currentElevation
+                 && follower->currentElevation != ELEVATION_TRANSITION
+                 && follower->currentElevation != ELEVATION_MULTI_LEVEL)
+                {
+                    const struct Sprite *mon = &gSprites[follower->spriteId];
+                    if (mon->inUse && !mon->invisible && mon->coordOffsetEnabled
+                     && mon->anims == sAnimTable_Omnexion
+                     && !(mon->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+                     && mon->oam.priority == sprite->oam.priority)
+                        sprite->oam.y -= 3;
+                }
+            }
+            else if (player->active && !player->fixedPriority
+                  && (player->facingDirection == DIR_WEST || player->facingDirection == DIR_EAST))
+            {
+                // Omnexion-only side clearance: render the protagonist 8 pixels
+                // away from the follower. Do not change map or collision coordinates.
+                const struct ObjectEvent *follower = GetFollowerObject();
+                if (follower != NULL && !follower->invisible && !follower->fixedPriority
+                 && follower->spriteId < MAX_SPRITES
+                 && follower->facingDirection == player->facingDirection
+                 && follower->currentCoords.y == player->currentCoords.y
+                 && follower->currentCoords.x == player->currentCoords.x
+                     + (player->facingDirection == DIR_WEST ? 1 : -1)
+                 && follower->currentElevation == player->currentElevation
+                 && follower->currentElevation != ELEVATION_TRANSITION
+                 && follower->currentElevation != ELEVATION_MULTI_LEVEL)
+                {
+                    const struct Sprite *mon = &gSprites[follower->spriteId];
+                    if (mon->inUse && !mon->invisible && mon->coordOffsetEnabled
+                     && mon->anims == sAnimTable_Omnexion
+                     && !(mon->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
+                     && mon->oam.priority == sprite->oam.priority)
+                        sprite->oam.x += (player->facingDirection == DIR_WEST ? -8 : 8);
+                }
+            }
+        }
     }
 
     SortSprites(spritePriorities, toSort);
@@ -894,8 +948,48 @@ void DestroySpriteAndFreeResources(struct Sprite *sprite)
     DestroySprite(sprite);
 }
 
+// One tagged 64x64 OBJ block for Omnexion. The native animation table still
+// supplies frame indices, but they must not be interpreted as VRAM offsets.
+#define OMNEXION_STREAM_TAG 0xD7F0
+#define OMNEXION_STREAM_BYTES 2048
+#define OMNEXION_STREAM_TILES (OMNEXION_STREAM_BYTES / TILE_SIZE_4BPP)
+#define OMNEXION_STREAM_FRAMES 16
+
+static bool32 IsOmnexionStreamSprite(const struct Sprite *sprite)
+{
+    return sprite->anims == sAnimTable_Omnexion;
+}
+
+static bool32 OmnexionStreamOwnsTiles(const struct Sprite *sprite)
+{
+    u16 start = GetSpriteTileStartByTag(OMNEXION_STREAM_TAG);
+    return sprite->usingSheet && start != TAG_NONE
+        && start == sprite->sheetTileStart
+        && start <= TOTAL_OBJ_TILE_COUNT - OMNEXION_STREAM_TILES;
+}
+
+static void CopyOmnexionStreamFrame(struct Sprite *sprite, s16 index)
+{
+    if (!OmnexionStreamOwnsTiles(sprite) || index < 0 || index >= OMNEXION_STREAM_FRAMES
+        || sprite->images == NULL || sprite->images[0].data == NULL
+        || sprite->images[0].size != OMNEXION_STREAM_BYTES || !sprite->images[0].relativeFrames)
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
+    sprite->oam.tileNum = sprite->sheetTileStart;
+    // Native frame-copy queue handles VBlank transfers. All 16 indexed frames
+    // remain in ROM; the copy always targets exactly the registered 64 tiles.
+    RequestSpriteFrameImageCopy(index, sprite->sheetTileStart, sprite->images);
+}
+
 void AnimateSprite(struct Sprite *sprite)
 {
+    if (IsOmnexionStreamSprite(sprite) && !OmnexionStreamOwnsTiles(sprite))
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
     sAnimFuncs[sprite->animBeginning](sprite);
 
     if (!gAffineAnimsDisabled)
@@ -929,7 +1023,11 @@ void BeginAnim(struct Sprite *sprite)
         if (!(sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK))
             SetSpriteOamFlipBits(sprite, hFlip, vFlip);
 
-        if (sprite->usingSheet)
+        if (IsOmnexionStreamSprite(sprite))
+        {
+            CopyOmnexionStreamFrame(sprite, imageValue);
+        }
+        else if (sprite->usingSheet)
         {
             //  Inject OW decompression here
             if (OW_GFX_COMPRESS && sprite->sheetSpan)
@@ -990,7 +1088,11 @@ void AnimCmd_frame(struct Sprite *sprite)
     if (!(sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK))
         SetSpriteOamFlipBits(sprite, hFlip, vFlip);
 
-    if (sprite->usingSheet)
+    if (IsOmnexionStreamSprite(sprite))
+    {
+        CopyOmnexionStreamFrame(sprite, imageValue);
+    }
+    else if (sprite->usingSheet)
     {
         if (OW_GFX_COMPRESS && sprite->sheetSpan)
         {
@@ -1033,7 +1135,11 @@ void AnimCmd_jump(struct Sprite *sprite)
     if (!(sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK))
         SetSpriteOamFlipBits(sprite, hFlip, vFlip);
 
-    if (sprite->usingSheet)
+    if (IsOmnexionStreamSprite(sprite))
+    {
+        CopyOmnexionStreamFrame(sprite, imageValue);
+    }
+    else if (sprite->usingSheet)
     {
         if (OW_GFX_COMPRESS && sprite->sheetSpan)
             imageValue = (imageValue + 1) << sprite->sheetSpan;
@@ -1422,6 +1528,16 @@ void ChangeSpriteAffineAnimIfDifferent(struct Sprite *sprite, u8 animNum)
 
 void SetSpriteSheetFrameTileNum(struct Sprite *sprite)
 {
+    if (IsOmnexionStreamSprite(sprite))
+    {
+        // Called while CreateSprite is initializing the sprite, before the
+        // object-event image pointer is installed. Frame zero is preloaded.
+        if (OmnexionStreamOwnsTiles(sprite))
+            sprite->oam.tileNum = sprite->sheetTileStart;
+        else
+            sprite->invisible = TRUE;
+        return;
+    }
     if (sprite->usingSheet)
     {
         s16 tileOffset = sprite->anims[sprite->animNum][sprite->animCmdIndex].frame.imageValue;

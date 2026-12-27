@@ -1141,6 +1141,9 @@ bool32 CanThrowBall(void)
 
 static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
 static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
+static const u8 sText_OmnexionRejectsBall[] = _("Only a Multiverse Ball\ncan contain Omnexion!\p");
+static const u8 sText_MultiverseBallWrongTarget[] = _("This Ball is meant\nfor Omnexion alone!\p");
+static const u8 sText_OmnexionTooStrong[] = _("Omnexion is too powerful!\nWeaken it further first.\p");
 static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
@@ -1238,6 +1241,23 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
             cannotUse = TRUE;
         break;
     case EFFECT_ITEM_THROW_BALL:
+        if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_GHOST | BATTLE_TYPE_CATCH_TUTORIAL))
+         && GetBallThrowableState() == BALL_THROW_ABLE)
+        {
+            u32 target = GetCatchingBattler();
+            bool32 isOmnexion = gBattleMons[target].species == SPECIES_OMNEXION;
+            if (isOmnexion && itemId != ITEM_MULTIVERSE_BALL)
+                failStr = sText_OmnexionRejectsBall;
+            else if (!isOmnexion && itemId == ITEM_MULTIVERSE_BALL)
+                failStr = sText_MultiverseBallWrongTarget;
+            else if (isOmnexion && (u32)gBattleMons[target].hp * 4 > gBattleMons[target].maxHP)
+                failStr = sText_OmnexionTooStrong;
+            if (failStr != NULL)
+            {
+                cannotUse = TRUE;
+                break;
+            }
+        }
         switch (GetBallThrowableState())
         {
         case BALL_THROW_UNABLE_TWO_MONS:

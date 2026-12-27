@@ -86,3 +86,7 @@ const u32 gBattleEnvironmentAnimTilemap_Building[] = INCGFX_U32("graphics/battle
 
 const u32 gBattleEnvironmentAnimTiles_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/anim_map.bin", ".smolTM");
+
+const u32 gBattleEnvironmentTiles_OriginDimension[] = INCGFX_U32("graphics/battle_environment/origin_dimension/tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentTilemap_OriginDimension[] = INCGFX_U32("graphics/battle_environment/origin_dimension/map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_OriginDimension[] = INCGFX_U16("graphics/battle_environment/origin_dimension/palette.pal", ".gbapal");

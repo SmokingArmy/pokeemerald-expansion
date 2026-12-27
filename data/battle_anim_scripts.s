@@ -35058,3 +35058,48 @@ gBattleAnimGeneral_ProtectedItself::
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER
 	end
+
+
+@ Multiverse custom animation entry points.
+gBattleAnimMove_RiftPulse::
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 6, RGB_BLACK
+    waitforvisualfinish
+    createvisualtask AnimTask_OmnexionEffect, 2, 0
+    waitforvisualfinish
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 18, 1
+    waitforvisualfinish
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 6, 0, RGB_BLACK
+    waitforvisualfinish
+    end
+
+gBattleAnimMove_EclipseNova::
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 6, RGB_BLACK
+    waitforvisualfinish
+    createvisualtask AnimTask_OmnexionEffect, 2, 1
+    waitforvisualfinish
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 18, 1
+    waitforvisualfinish
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 6, 0, RGB_BLACK
+    waitforvisualfinish
+    end
+
+gBattleAnimMove_CosmicVeil::
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 6, RGB_BLACK
+    waitforvisualfinish
+    createvisualtask AnimTask_OmnexionEffect, 2, 2
+    waitforvisualfinish
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 6, 0, RGB_BLACK
+    waitforvisualfinish
+    end
+
+gBattleAnimMove_WorldlineBreak::
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 11, RGB_BLACK
+    waitforvisualfinish
+    createvisualtask AnimTask_OmnexionEffect, 2, 3
+    waitforvisualfinish
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 5, 0, 18, 1
+    waitforvisualfinish
+    createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 11, 0, RGB_BLACK
+    waitforvisualfinish
+    end
+

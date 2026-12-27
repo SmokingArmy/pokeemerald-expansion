@@ -4,8 +4,11 @@ OldaleTown_Mart_MapScripts::
 OldaleTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	goto_if_eq VAR_EVERMERE_CHAPTER1, 2, EvermereChapter1_MartErrand
 	message gText_HowMayIServeYou
 	waitmessage
+	@ The Multiverse starter encounter replaces the vanilla Birch quest.
+	goto_if_set FLAG_SYS_POKEMON_GET, OldaleTown_Mart_ExpandedItems
 	goto_if_set FLAG_ADVENTURE_STARTED, OldaleTown_Mart_ExpandedItems
 	pokemart OldaleTown_Mart_Pokemart_Basic
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
@@ -38,6 +41,7 @@ OldaleTown_Mart_Pokemart_Expanded:
 OldaleTown_Mart_EventScript_Woman::
 	lock
 	faceplayer
+	goto_if_set FLAG_SYS_POKEMON_GET, OldaleTown_Mart_EventScript_PokeBallsInStock
 	goto_if_set FLAG_ADVENTURE_STARTED, OldaleTown_Mart_EventScript_PokeBallsInStock
 	msgbox OldaleTown_Mart_Text_PokeBallsAreSoldOut, MSGBOX_DEFAULT
 	release
@@ -66,3 +70,13 @@ OldaleTown_Mart_Text_RestoreHPWithPotion:
 	.string "To prevent your POKéMON from fainting,\n"
 	.string "restore its HP with a POTION.$"
 
+
+EvermereChapter1_MartErrand:
+    msgbox EvermereChapter1_TextMart, MSGBOX_DEFAULT
+    setvar VAR_EVERMERE_CHAPTER1, 3
+    release
+    end
+EvermereChapter1_TextMart:
+    .string "Oh, your MOM sent you?\p"
+    .string "I've got everything ready. Here you go!\p"
+    .string "Have a safe trip back to EVERMERE.$"

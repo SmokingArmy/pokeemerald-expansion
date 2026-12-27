@@ -1,0 +1,344 @@
+@ Temporary Hoenn roster for encounter timing and map testing only.
+EvermereStarterGrove_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EvermereStarterGrove_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, EvermereStarterGrove_OnLoad
+	.byte 0
+
+EvermereStarterGrove_OnTransition:
+	setflag FLAG_TEMP_1
+	setflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
+	call_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_DisableEncounter
+	end
+
+EvermereStarterGrove_DisableEncounter:
+	setvar VAR_TEMP_0, 1
+	return
+
+EvermereStarterGrove_OnLoad:
+    goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_LoadCleared
+    goto_if_eq VAR_TEMP_0, 1, EvermereStarterGrove_LoadActive
+EvermereStarterGrove_LoadCleared:
+    setvar VAR_TEMP_5, 0
+    call EvermereStarterGrove_ClearPortal
+    end
+EvermereStarterGrove_LoadActive:
+    @ Saved after emergence: restore the active portal, not bare grass.
+    call EvermereStarterGrove_ShowPortal
+    setvar VAR_TEMP_5, 5
+    end
+
+EvermereStarterGrove_ClearPortal:
+	setmetatile 11, 8, 0, FALSE
+	setmetatile 12, 8, 0, FALSE
+	setmetatile 11, 9, 0, FALSE
+	setmetatile 12, 9, 0, FALSE
+	return
+
+EvermereStarterGrove_Emerge::
+    lockall
+    goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_TooEarly
+    setvar VAR_TEMP_0, 1
+    setvar VAR_TEMP_5, 0
+    call EvermereStarterGrove_ShowPortal
+    special DrawWholeMapView
+    playse SE_WARP_IN
+    call EvermereStarterGrove_OpenPortal
+	clearflag FLAG_TEMP_1
+	addobject 1
+	applymovement 1, EvermereStarterGrove_Left
+	waitmovement 1
+	setobjectxyperm 1, 9, 10
+	playmoncry SPECIES_TREECKO, CRY_MODE_NORMAL
+	waitmoncry
+	delay 12
+	clearflag FLAG_TEMP_2
+	addobject 2
+	applymovement 2, EvermereStarterGrove_Right
+	waitmovement 2
+	setobjectxyperm 2, 13, 10
+	playmoncry SPECIES_TORCHIC, CRY_MODE_NORMAL
+	waitmoncry
+	delay 12
+	clearflag FLAG_TEMP_3
+	addobject 3
+	applymovement 3, EvermereStarterGrove_Down
+	waitmovement 3
+	setobjectxyperm 3, 11, 11
+	playmoncry SPECIES_MUDKIP, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox EvermereStarterGrove_TextProfessor, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EvermereStarterGrove_Left:
+	walk_left
+	walk_left
+	face_down
+	step_end
+EvermereStarterGrove_Right:
+	walk_right
+	walk_right
+	face_down
+	step_end
+EvermereStarterGrove_Down:
+	walk_down
+	face_down
+	step_end
+EvermereStarterGrove_ReturnLeft:
+	walk_right
+	walk_right
+	step_end
+EvermereStarterGrove_ReturnRight:
+	walk_left
+	walk_left
+	step_end
+EvermereStarterGrove_ReturnDown:
+	walk_up
+	step_end
+
+EvermereStarterGrove_ChooseTreecko::
+	lockall
+	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
+	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
+	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
+	msgbox EvermereStarterGrove_TextTreecko, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
+	givemon SPECIES_TREECKO, 5
+	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, EvermereStarterGrove_NoRoom
+	setvar VAR_STARTER_MON, 0
+	setvar VAR_TEMP_4, 1
+	goto EvermereStarterGrove_Complete
+
+EvermereStarterGrove_ChooseTorchic::
+	lockall
+	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
+	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
+	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
+	msgbox EvermereStarterGrove_TextTorchic, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
+	givemon SPECIES_TORCHIC, 5
+	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, EvermereStarterGrove_NoRoom
+	setvar VAR_STARTER_MON, 1
+	setvar VAR_TEMP_4, 2
+	goto EvermereStarterGrove_Complete
+
+EvermereStarterGrove_ChooseMudkip::
+	lockall
+	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
+	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
+	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
+	msgbox EvermereStarterGrove_TextMudkip, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
+	givemon SPECIES_MUDKIP, 5
+	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, EvermereStarterGrove_NoRoom
+	setvar VAR_STARTER_MON, 2
+	setvar VAR_TEMP_4, 3
+	goto EvermereStarterGrove_Complete
+
+EvermereStarterGrove_NoRoom:
+	msgbox EvermereStarterGrove_TextNoRoom, MSGBOX_DEFAULT
+	goto EvermereStarterGrove_End
+
+EvermereStarterGrove_Complete:
+	removeobject VAR_TEMP_4
+	call_if_ne VAR_TEMP_4, 1, EvermereStarterGrove_SendLeft
+	call_if_ne VAR_TEMP_4, 2, EvermereStarterGrove_SendRight
+	call_if_ne VAR_TEMP_4, 3, EvermereStarterGrove_SendDown
+	setflag FLAG_TEMP_1
+	setflag FLAG_TEMP_2
+	setflag FLAG_TEMP_3
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_RESCUED_BIRCH
+	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
+	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
+	setflag FLAG_HIDE_ROUTE_101_BIRCH
+	setvar VAR_ROUTE101_STATE, 3
+	setvar VAR_EVERMERE_CHAPTER1, 4
+	playse SE_WARP_OUT
+	call EvermereStarterGrove_ClosePortal
+	call EvermereStarterGrove_ClearPortal
+	special DrawWholeMapView
+	msgbox EvermereStarterGrove_TextComplete, MSGBOX_DEFAULT
+EvermereStarterGrove_End:
+	releaseall
+	end
+
+EvermereStarterGrove_SendLeft:
+	applymovement 1, EvermereStarterGrove_ReturnLeft
+	waitmovement 1
+	removeobject 1
+	return
+EvermereStarterGrove_SendRight:
+	applymovement 2, EvermereStarterGrove_ReturnRight
+	waitmovement 2
+	removeobject 2
+	return
+EvermereStarterGrove_SendDown:
+	applymovement 3, EvermereStarterGrove_ReturnDown
+	waitmovement 3
+	removeobject 3
+	return
+
+EvermereStarterGrove_TextProfessor:
+    .string "PROFESSOR: At last, we meet.\p"
+    .string "I'm a scientist from another\n"
+    .string "dimension.\p"
+    .string "I've been watching you and your\n"
+    .string "friend for some time.\p"
+    .string "I opened this portal to send you\n"
+    .string "a partner for the journey ahead.\p"
+    .string "Choose a POKéMON to travel with.$"
+EvermereStarterGrove_TextTreecko:
+	.string "Choose TREECKO?$"
+EvermereStarterGrove_TextTorchic:
+	.string "Choose TORCHIC?$"
+EvermereStarterGrove_TextMudkip:
+	.string "Choose MUDKIP?$"
+EvermereStarterGrove_TextComplete:
+	.string "PROFESSOR: We will speak again.\p"
+	.string "Take good care of your partner.$"
+EvermereStarterGrove_TextNoRoom:
+	.string "There is no room for a partner.$"
+
+EvermereStarterGrove_ShowPortal:
+    setmetatile 11, 8, 704, TRUE
+    setmetatile 12, 8, 705, TRUE
+    setmetatile 11, 9, 712, TRUE
+    setmetatile 12, 9, 713, TRUE
+    return
+EvermereStarterGrove_OpenPortal:
+    setvar VAR_TEMP_5, 1
+    delay 8
+    setvar VAR_TEMP_5, 2
+    delay 8
+    setvar VAR_TEMP_5, 3
+    delay 8
+    setvar VAR_TEMP_5, 4
+    delay 8
+    setvar VAR_TEMP_5, 5
+    delay 16
+    return
+EvermereStarterGrove_ClosePortal:
+    setvar VAR_TEMP_5, 4
+    delay 8
+    setvar VAR_TEMP_5, 3
+    delay 8
+    setvar VAR_TEMP_5, 2
+    delay 8
+    setvar VAR_TEMP_5, 1
+    delay 8
+    setvar VAR_TEMP_5, 0
+    delay 8
+    return
+EvermereStarterGrove_TooEarly:
+    msgbox EvermereStarterGrove_TextTooEarly, MSGBOX_DEFAULT
+    warp MAP_LITTLEROOT_TOWN, 9, 6
+    waitstate
+    releaseall
+    end
+EvermereStarterGrove_TextTooEarly:
+    .string "It's quiet here. I should head back.$"
+
+EvermereChapter1_Mom::
+    lock
+    faceplayer
+    goto_if_set FLAG_SYS_POKEMON_GET, EvermereChapter1_MomAfter
+    goto_if_unset FLAG_SET_WALL_CLOCK, EvermereChapter1_MomClock
+    goto_if_eq VAR_EVERMERE_CHAPTER1, 1, EvermereChapter1_MomRepeat
+    goto_if_eq VAR_EVERMERE_CHAPTER1, 2, EvermereChapter1_MomStoreReminder
+    goto_if_ge VAR_EVERMERE_CHAPTER1, 3, EvermereChapter1_MomReturnReminder
+    setvar VAR_LITTLEROOT_INTRO_STATE, 7
+    msgbox EvermereChapter1_TextMom, MSGBOX_DEFAULT
+    setvar VAR_EVERMERE_CHAPTER1, 1
+    release
+    end
+EvermereChapter1_MomRepeat:
+    msgbox EvermereChapter1_TextMomFriendReminder, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_MomStoreReminder:
+    msgbox EvermereChapter1_TextMomStoreReminder, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_MomReturnReminder:
+    msgbox EvermereChapter1_TextMomReturnReminder, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_MomClock:
+    msgbox EvermereChapter1_TextClock, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_MomAfter:
+    msgbox EvermereChapter1_TextMomAfter, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_NeighborMom::
+    msgbox EvermereChapter1_TextNeighborMom, MSGBOX_NPC
+    end
+EvermereChapter1_Neighbor::
+    lock
+    faceplayer
+    goto_if_lt VAR_EVERMERE_CHAPTER1, 1, EvermereChapter1_NeighborEarly
+    goto_if_ge VAR_EVERMERE_CHAPTER1, 2, EvermereChapter1_NeighborRepeat
+    msgbox EvermereChapter1_TextDream, MSGBOX_DEFAULT
+    setvar VAR_EVERMERE_CHAPTER1, 2
+    setvar VAR_LITTLEROOT_RIVAL_STATE, 3
+    setvar VAR_LITTLEROOT_TOWN_STATE, 1
+    release
+    end
+EvermereChapter1_NeighborEarly:
+    msgbox EvermereChapter1_TextNeighborEarly, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_NeighborRepeat:
+    msgbox EvermereChapter1_TextNeighborRepeat, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_TextClock:
+    .string "Honey, set the clock in your room\n"
+    .string "before you head out.$"
+EvermereChapter1_TextMom:
+    .string "MOM: Good morning, sweetie!\n"
+    .string "Did you sleep well?\p"
+    .string "Why don't you go see your friend\n"
+    .string "next door?\p"
+    .string "Oh, before I forget! I need you to\n"
+    .string "pick something up from the store.\p"
+    .string "It's in BELLIN TOWN, just north\n"
+    .string "of here, past ROUTE 101.\p"
+    .string "I've already spoken to the clerk.\n"
+    .string "Just tell them I sent you.\p"
+    .string "Come straight home when you're\n"
+    .string "finished, okay? Be careful!$"
+EvermereChapter1_TextMomFriendReminder:
+    .string "MOM: Go see your friend first, dear.\p"
+    .string "Then head to the store in OLDALE.\n"
+    .string "Don't forget!$"
+EvermereChapter1_TextMomStoreReminder:
+    .string "MOM: Don't forget the store!\p"
+    .string "The clerk in BELLIN TOWN is\n"
+    .string "expecting you.$"
+EvermereChapter1_TextMomReturnReminder:
+    .string "MOM: Thanks for going to the store,\n"
+    .string "sweetie!$"
+EvermereChapter1_TextMomAfter:
+    .string "Oh! You found a POKéMON partner!\n"
+    .string "Take good care of it, honey.$"
+EvermereChapter1_TextNeighborMom:
+    .string "Good morning! Your friend is\n"
+    .string "upstairs.$"
+EvermereChapter1_TextDream:
+    .string "I had the strangest dream last night.\p"
+    .string "There was a huge screen, and someone\n"
+    .string "was standing in the darkness.\p"
+    .string "Wait... You saw it too?\p"
+    .string "How could we have the same dream?\p"
+    .string "I wish we knew what it meant.\p"
+    .string "You've got an errand? I'll see you\n"
+    .string "when you get back.$"
+EvermereChapter1_TextNeighborEarly:
+    .string "Hey! Did you just wake up too?$"
+EvermereChapter1_TextNeighborRepeat:
+    .string "I can't stop thinking about that\n"
+    .string "dream.$"

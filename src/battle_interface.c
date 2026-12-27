@@ -4,6 +4,7 @@
 #include "pokemon.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
+#include "battle_script_commands.h"
 #include "battle_z_move.h"
 #include "graphics.h"
 #include "sprite.h"
@@ -2988,6 +2989,14 @@ bool32 CanThrowLastUsedBall(void)
     if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER))
         return FALSE;
     if (!CheckBagHasItem(gBallToDisplay, 1))
+        return FALSE;
+    if (gBattleMons[GetCatchingBattler()].species == SPECIES_OMNEXION)
+    {
+        if (gBallToDisplay != ITEM_MULTIVERSE_BALL
+         || (u32)gBattleMons[GetCatchingBattler()].hp * 4 > gBattleMons[GetCatchingBattler()].maxHP)
+            return FALSE;
+    }
+    else if (gBallToDisplay == ITEM_MULTIVERSE_BALL)
         return FALSE;
     if (IsVictoryCatch())
         return FALSE;

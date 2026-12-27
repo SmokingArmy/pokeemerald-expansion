@@ -1,5 +1,68 @@
+// Multiverse locked protagonist test assets (separate from legacy graphics).
+static const struct SpriteFrameImage sPicTable_MultiverseBrendanNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseBrendanNormal, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseBrendanMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseBrendanMachBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseBrendanSurfing[] = {
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseBrendanFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseBrendanFieldMove, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseBrendanFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseBrendanFishing, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseMayNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseMayNormal, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseMayMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseMayMachBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseMaySurfing[] = {
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MultiverseMaySurfing, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseMayFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseMayFieldMove, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseMayFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseMayFishing, 4, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_BrendanNormal[] = {
-    overworld_ascending_frames(gObjectEventPic_BrendanNormalRunning, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_BrendanNormalRunning, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_BrendanMachBike[] = {
@@ -411,7 +474,7 @@ static const struct SpriteFrameImage sPicTable_Artist[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_MayNormal[] = {
-    overworld_ascending_frames(gObjectEventPic_MayNormalRunning, 2, 4),
+    overworld_ascending_frames(gObjectEventPic_MayNormalRunning, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_MayMachBike[] = {

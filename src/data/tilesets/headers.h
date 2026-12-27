@@ -30,6 +30,134 @@ const struct Tileset *const gTilesetPointer_SecretBaseRedCave = &gTileset_Secret
 
 #if !IS_FRLG
 
+// Bellin replacement
+const struct Tileset gTileset_BellinOutdoors =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BellinOutdoors,
+    .palettes = gTilesetPalettes_BellinOutdoors,
+    .metatiles = gMetatiles_BellinOutdoors,
+    .metatileAttributes = gMetatileAttributes_BellinOutdoors,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BellinTown =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BellinTown,
+    .palettes = gTilesetPalettes_BellinTown,
+    .metatiles = gMetatiles_BellinTown,
+    .metatileAttributes = gMetatileAttributes_BellinTown,
+    .callback = NULL,
+};
+
+
+// Evermere permanent tilesets
+const struct Tileset gTileset_EvermereOutdoors =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EvermereOutdoors,
+    .palettes = gTilesetPalettes_EvermereOutdoors,
+    .metatiles = gMetatiles_EvermereOutdoors,
+    .metatileAttributes = gMetatileAttributes_EvermereOutdoors,
+    .callback = InitTilesetAnim_Evermere,
+};
+
+const struct Tileset gTileset_EvermereTown =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EvermereTown,
+    .palettes = gTilesetPalettes_EvermereTown,
+    .metatiles = gMetatiles_EvermereTown,
+    .metatileAttributes = gMetatileAttributes_EvermereTown,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EvermereInterior =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EvermereInterior,
+    .palettes = gTilesetPalettes_EvermereInterior,
+    .metatiles = gMetatiles_EvermereInterior,
+    .metatileAttributes = gMetatileAttributes_EvermereInterior,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EvermereBedroomMale =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EvermereBedroomMale,
+    .palettes = gTilesetPalettes_EvermereBedroomMale,
+    .metatiles = gMetatiles_EvermereBedroomMale,
+    .metatileAttributes = gMetatileAttributes_EvermereBedroomMale,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EvermereInteriorFemale =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EvermereInteriorFemale,
+    .palettes = gTilesetPalettes_EvermereInteriorFemale,
+    .metatiles = gMetatiles_EvermereInteriorFemale,
+    .metatileAttributes = gMetatileAttributes_EvermereInteriorFemale,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EvermereBedroomFemale =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EvermereBedroomFemale,
+    .palettes = gTilesetPalettes_EvermereBedroomFemale,
+    .metatiles = gMetatiles_EvermereBedroomFemale,
+    .metatileAttributes = gMetatileAttributes_EvermereBedroomFemale,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EvermereHouse =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EvermereHouse,
+    .palettes = gTilesetPalettes_EvermereHouse,
+    .metatiles = gMetatiles_EvermereHouse,
+    .metatileAttributes = gMetatileAttributes_EvermereHouse,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_MultiverseGeneral =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_MultiverseGeneral,
+    .palettes = gTilesetPalettes_MultiverseGeneral,
+    .metatiles = gMetatiles_MultiverseGeneral,
+    .metatileAttributes = gMetatileAttributes_MultiverseGeneral,
+    .callback = InitTilesetAnim_MultiverseGeneral,
+};
+
+const struct Tileset gTileset_MultiverseGeneralCompanion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MultiverseGeneralCompanion,
+    .palettes = gTilesetPalettes_MultiverseGeneralCompanion,
+    .metatiles = gMetatiles_MultiverseGeneralCompanion,
+    .metatileAttributes = gMetatileAttributes_MultiverseGeneralCompanion,
+    .callback = NULL,
+};
+
+
+
+
 const struct Tileset gTileset_General =
 {
     .isCompressed = TRUE,

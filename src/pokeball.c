@@ -77,6 +77,7 @@ static enum PokeBall GetBattlerPokeballItemId(enum BattlerId battler);
 #define GFX_TAG_PARK_BALL    55025
 #define GFX_TAG_BEAST_BALL   55026
 #define GFX_TAG_CHERISH_BALL 55027
+#define GFX_TAG_MULTIVERSE_BALL 55028
 
 static const struct OamData sBallOamData =
 {
@@ -372,6 +373,12 @@ const struct PokeBallSprite gPokeBalls[POKEBALL_COUNT] =
     {
         POKE_BALL_SPRITE(GFX_TAG_BEAST_BALL, gBallGfx_Beast, gBallPal_Beast),
         .itemId = ITEM_BEAST_BALL,
+    },
+
+    [BALL_MULTIVERSE] =
+    {
+        POKE_BALL_SPRITE(GFX_TAG_MULTIVERSE_BALL, gBallGfx_Multiverse, gBallPal_Multiverse),
+        .itemId = ITEM_MULTIVERSE_BALL,
     },
 
     [BALL_CHERISH] =

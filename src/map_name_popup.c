@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle_pyramid.h"
 #include "bg.h"
+#include "dma3.h"
 #include "event_data.h"
 #include "field_weather.h"
 #include "gpu_regs.h"
@@ -457,12 +458,21 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         }
         break;
     case STATE_ERASE:
-        ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), TRUE);
-        if (OW_POPUP_GENERATION == GEN_5)
-            ClearStdWindowAndFrame(GetSecondaryPopUpWindowId(), TRUE);
+        if (GetMapNamePopUpWindowId() != WINDOW_NONE)
+        {
+            ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), FALSE);
+            CopyWindowToVram(GetMapNamePopUpWindowId(), COPYWIN_MAP);
+        }
+        if (OW_POPUP_GENERATION == GEN_5 && GetSecondaryPopUpWindowId() != WINDOW_NONE)
+        {
+            ClearStdWindowAndFrame(GetSecondaryPopUpWindowId(), FALSE);
+            CopyWindowToVram(GetSecondaryPopUpWindowId(), COPYWIN_MAP);
+        }
         task->tState = STATE_END;
         break;
     case STATE_END:
+        if (CheckForSpaceForDma3Request(-1) == -1)
+            return;
         HideMapNamePopUpWindow();
         return;
     }
@@ -474,11 +484,12 @@ void HideMapNamePopUpWindow(void)
 {
     if (FuncIsActiveTask(Task_MapNamePopUpWindow))
     {
-    #ifdef UBFIX
+        // A popup can be canceled while its initial print delay is active.
+        // Never address WINDOW_NONE, or queue graphics from a freed window.
         if (GetMapNamePopUpWindowId() != WINDOW_NONE)
-    #endif // UBFIX
         {
-            ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), TRUE);
+            ClearStdWindowAndFrame(GetMapNamePopUpWindowId(), FALSE);
+            CopyWindowToVram(GetMapNamePopUpWindowId(), COPYWIN_MAP);
             RemoveMapNamePopUpWindow();
         }
 
@@ -486,7 +497,8 @@ void HideMapNamePopUpWindow(void)
         {
             if (GetSecondaryPopUpWindowId() != WINDOW_NONE)
             {
-                ClearStdWindowAndFrame(GetSecondaryPopUpWindowId(), TRUE);
+                ClearStdWindowAndFrame(GetSecondaryPopUpWindowId(), FALSE);
+                CopyWindowToVram(GetSecondaryPopUpWindowId(), COPYWIN_MAP);
                 RemoveSecondaryPopUpWindow();
             }
 

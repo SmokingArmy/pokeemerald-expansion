@@ -1,4 +1,5 @@
 #include "global.h"
+#include "multiverse_menu_assets.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -728,6 +729,12 @@ static const struct WindowTemplate sPageMovesTemplate[] = // This is used for bo
         .paletteNum = 6,
         .baseBlock = 617,
     },
+};
+// Native summary PP indices 1..8 retain the original threshold order.
+static const u16 sNexusSummaryPPColors[15] = {
+    RGB(31,27,9), 0x0820, RGB(31,20,9), 0x0820,
+    RGB(31,13,16), 0x0820, 0x77FF, 0x0820,
+    0, 0, 0, 0, 0, 0, 0
 };
 static const u8 sTextColors[][3] =
 {
@@ -1464,7 +1471,8 @@ static bool8 DecompressGraphics(void)
         break;
     case 6:
         LoadPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 8 * PLTT_SIZE_4BPP);
-        LoadPalette(&gPPTextPalette, BG_PLTT_ID(8) + 1, PLTT_SIZEOF(16 - 1));
+        LoadPalette(gNexusNativeWindowPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+        LoadPalette(sNexusSummaryPPColors, BG_PLTT_ID(8) + 1, sizeof(sNexusSummaryPPColors));
         sMonSummaryScreen->switchCounter++;
         break;
     case 7:
@@ -2531,72 +2539,18 @@ static void ExitMovePositionSwitchMode(u8 taskId, bool8 swapMoves)
 
 static void SwapMonMoves(struct Pokemon *mon, u8 moveIndex1, u8 moveIndex2)
 {
-    struct PokeSummary *summary = &sMonSummaryScreen->summary;
-
-    enum Move move1 = summary->moves[moveIndex1];
-    enum Move move2 = summary->moves[moveIndex2];
-    u8 move1pp = summary->pp[moveIndex1];
-    u8 move2pp = summary->pp[moveIndex2];
-    u8 ppBonuses = summary->ppBonuses;
-
-    // Calculate PP bonuses
-    u8 ppUpMask1 = gPPUpGetMask[moveIndex1];
-    u8 ppBonusMove1 = (ppBonuses & ppUpMask1) >> (moveIndex1 * 2);
-    u8 ppUpMask2 = gPPUpGetMask[moveIndex2];
-    u8 ppBonusMove2 = (ppBonuses & ppUpMask2) >> (moveIndex2 * 2);
-    ppBonuses &= ~ppUpMask1;
-    ppBonuses &= ~ppUpMask2;
-    ppBonuses |= (ppBonusMove1 << (moveIndex2 * 2)) + (ppBonusMove2 << (moveIndex1 * 2));
-
-    // Swap the moves
-    SetMonData(mon, MON_DATA_MOVE1 + moveIndex1, &move2);
-    SetMonData(mon, MON_DATA_MOVE1 + moveIndex2, &move1);
-    SetMonData(mon, MON_DATA_PP1 + moveIndex1, &move2pp);
-    SetMonData(mon, MON_DATA_PP1 + moveIndex2, &move1pp);
-    SetMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
-
-    summary->moves[moveIndex1] = move2;
-    summary->moves[moveIndex2] = move1;
-
-    summary->pp[moveIndex1] = move2pp;
-    summary->pp[moveIndex2] = move1pp;
-
-    summary->ppBonuses = ppBonuses;
+    SwapBoxMonMoves(&mon->box, moveIndex1, moveIndex2);
 }
 
 static void SwapBoxMonMoves(struct BoxPokemon *mon, u8 moveIndex1, u8 moveIndex2)
 {
     struct PokeSummary *summary = &sMonSummaryScreen->summary;
-
-    enum Move move1 = summary->moves[moveIndex1];
-    enum Move move2 = summary->moves[moveIndex2];
-    u8 move1pp = summary->pp[moveIndex1];
-    u8 move2pp = summary->pp[moveIndex2];
-    u8 ppBonuses = summary->ppBonuses;
-
-    // Calculate PP bonuses
-    u8 ppUpMask1 = gPPUpGetMask[moveIndex1];
-    u8 ppBonusMove1 = (ppBonuses & ppUpMask1) >> (moveIndex1 * 2);
-    u8 ppUpMask2 = gPPUpGetMask[moveIndex2];
-    u8 ppBonusMove2 = (ppBonuses & ppUpMask2) >> (moveIndex2 * 2);
-    ppBonuses &= ~ppUpMask1;
-    ppBonuses &= ~ppUpMask2;
-    ppBonuses |= (ppBonusMove1 << (moveIndex2 * 2)) + (ppBonusMove2 << (moveIndex1 * 2));
-
-    // Swap the moves
-    SetBoxMonData(mon, MON_DATA_MOVE1 + moveIndex1, &move2);
-    SetBoxMonData(mon, MON_DATA_MOVE1 + moveIndex2, &move1);
-    SetBoxMonData(mon, MON_DATA_PP1 + moveIndex1, &move2pp);
-    SetBoxMonData(mon, MON_DATA_PP1 + moveIndex2, &move1pp);
-    SetBoxMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
-
-    summary->moves[moveIndex1] = move2;
-    summary->moves[moveIndex2] = move1;
-
-    summary->pp[moveIndex1] = move2pp;
-    summary->pp[moveIndex2] = move1pp;
-
-    summary->ppBonuses = ppBonuses;
+    SwapBoxMonMoveSlots(mon, moveIndex1, moveIndex2);
+    summary->moves[moveIndex1] = GetBoxMonData(mon, MON_DATA_MOVE1 + moveIndex1);
+    summary->moves[moveIndex2] = GetBoxMonData(mon, MON_DATA_MOVE1 + moveIndex2);
+    summary->pp[moveIndex1] = GetBoxMonData(mon, MON_DATA_PP1 + moveIndex1);
+    summary->pp[moveIndex2] = GetBoxMonData(mon, MON_DATA_PP1 + moveIndex2);
+    summary->ppBonuses = GetBoxMonData(mon, MON_DATA_PP_BONUSES);
 }
 
 static void Task_SetHandleReplaceMoveInput(u8 taskId)

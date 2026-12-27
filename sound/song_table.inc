@@ -616,6 +616,13 @@ gSongTable::
 	song ph_nurse_blend, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
+	song se_omnexion_arrival, MUSIC_PLAYER_SE1, 1
+	song se_omnexion_rift_pulse, MUSIC_PLAYER_SE1, 1
+	song se_omnexion_eclipse_nova, MUSIC_PLAYER_SE1, 1
+	song se_omnexion_cosmic_veil, MUSIC_PLAYER_SE1, 1
+	song se_omnexion_worldline_break, MUSIC_PLAYER_SE1, 1
+	song se_omnexion_ball_seal, MUSIC_PLAYER_SE1, 1
+	song mus_omnexion_origin, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

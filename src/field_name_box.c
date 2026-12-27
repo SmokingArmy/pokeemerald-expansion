@@ -11,6 +11,7 @@
 #include "graphics.h"
 #include "script.h"
 #include "field_name_box.h"
+#include "nexus_dialogue.h"
 #include "event_data.h"
 #include "match_call.h"
 #include "malloc.h"
@@ -60,12 +61,14 @@ void PrepareNamebox(u32 tileNum)
     }
 
     bool32 matchCall = IsMatchCallTaskActive();
+    bool32 nexus = NexusDialogue_Named() && !matchCall;
+    if (nexus) winWidth = OW_NAME_BOX_DEFAULT_WIDTH;
 
     struct WindowTemplate template =
     {
         .bg = 0,
-        .tilemapLeft = 2,
-        .tilemapTop = 13,
+        .tilemapLeft = nexus ? 5 : 2,
+        .tilemapTop = nexus ? 12 : 13,
         .width = winWidth,
         .height = OW_NAME_BOX_DEFAULT_HEIGHT,
         .paletteNum = matchCall ? 14 : DLG_WINDOW_PALETTE_NUM,
@@ -73,10 +76,13 @@ void PrepareNamebox(u32 tileNum)
     };
 
     sNameboxWindowId = AddWindow(&template);
+    if (sNameboxWindowId == WINDOW_NONE) { Free(strbuf); return; }
     FillNamebox();
 
     u8 colors[3] = {TEXT_COLOR_TRANSPARENT, OW_NAME_BOX_FOREGROUND_COLOR, OW_NAME_BOX_SHADOW_COLOR};
     int strX = GetStringCenterAlignXOffset(fontId, strbuf, (winWidth * 8));
+    if (nexus) { colors[1] = 1; colors[2] = 2; }
+    else if (!matchCall) { colors[1] = TEXT_COLOR_DARK_GRAY; colors[2] = TEXT_COLOR_LIGHT_GRAY; }
     if (matchCall)
     {
         colors[1] = 1;
@@ -131,6 +137,7 @@ static const u32 *GetNameboxGraphics(void)
 
 void FillNamebox(void)
 {
+    if (NexusDialogue_Named()) { FillWindowPixelBuffer(sNameboxWindowId, PIXEL_FILL(0)); return; }
     u32 winSize = GetNameboxWidth();
     const u32 *gfx = GetNameboxGraphics();
 
@@ -145,6 +152,12 @@ void FillNamebox(void)
 
 void DrawNamebox(u32 windowId, u32 tileNum, bool32 copyToVram)
 {
+    if (NexusDialogue_Named())
+    {
+        PutWindowTilemap(windowId);
+        if (copyToVram) CopyWindowToVram(windowId, COPYWIN_FULL);
+        return;
+    }
     // manual instead of using CallWindowFunction for extra tileNum param
     struct WindowTemplate *w = &gWindows[windowId].window;
     u32 size = TILE_OFFSET_4BPP(NAME_BOX_BASE_TILES_TOTAL);
@@ -158,7 +171,8 @@ void DrawNamebox(u32 windowId, u32 tileNum, bool32 copyToVram)
 
 void ClearNamebox(u32 windowId, bool32 copyToVram)
 {
-    CallWindowFunction(windowId, WindowFunc_ClearNamebox);
+    if (GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP) != 12)
+        CallWindowFunction(windowId, WindowFunc_ClearNamebox);
     ClearWindowTilemap(windowId);
     if (copyToVram == TRUE)
         CopyWindowToVram(windowId, COPYWIN_FULL);
@@ -210,7 +224,8 @@ void TrySpawnAndShowNamebox(const u8 *speaker, u32 tileNum)
     }
 
     PrepareNamebox(tileNum);
-    DrawNamebox(sNameboxWindowId, tileNum - NAME_BOX_BASE_TILES_TOTAL, TRUE);
+    if (sNameboxWindowId != WINDOW_NONE)
+        DrawNamebox(sNameboxWindowId, tileNum - NAME_BOX_BASE_TILES_TOTAL, TRUE);
 }
 
 bool32 IsSpeakerBuffered(const u8 *str)

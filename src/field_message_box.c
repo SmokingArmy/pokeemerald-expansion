@@ -8,6 +8,9 @@
 #include "text_window.h"
 #include "script.h"
 #include "field_name_box.h"
+#include "nexus_dialogue.h"
+#include "constants/characters.h"
+#include "event_data.h"
 
 static EWRAM_DATA u8 sFieldMessageBoxMode = 0;
 EWRAM_DATA u8 gWalkAwayFromSignpostTimer = 0;
@@ -17,6 +20,7 @@ static void StartDrawFieldMessage(void);
 
 void InitFieldMessageBox(void)
 {
+    NexusDialogue_End();
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
     gTextFlags.canABSpeedUpPrint = FALSE;
     gTextFlags.useAlternateDownArrow = FALSE;
@@ -37,6 +41,7 @@ static void Task_DrawFieldMessage(u8 taskId)
             LoadSignPostWindowFrameGfx();
         else
             LoadMessageBoxAndBorderGfx();
+        NexusDialogue_LoadTextPalette();
         task->tState++;
         break;
     case 1:
@@ -93,6 +98,7 @@ bool8 ShowPokenavFieldMessage(const u8 *str)
 {
     if (sFieldMessageBoxMode != FIELD_MESSAGE_BOX_HIDDEN)
         return FALSE;
+    NexusDialogue_End();
     StringExpandPlaceholders(gStringVar4, str);
     CreateTask(Task_HidePokenavMessageWhenDone, 0);
     StartMatchCallFromScript(str);
@@ -130,6 +136,14 @@ bool8 ShowFieldMessageFromBuffer(void)
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkippingDelayWithButtonPress)
 {
     StringExpandPlaceholders(gStringVar4, str);
+    // A mid-message speaker change still uses the legacy dynamic namebox for this pilot.
+    bool32 named = IsSpeakerBuffered(gStringVar4) && !FlagGet(OW_FLAG_SUPPRESS_NAME_BOX);
+    bool32 dynamic = FALSE;
+    for (const u8 *p = gStringVar4; *p != EOS; p++)
+        if (p != gStringVar4 && *p == EXT_CTRL_CODE_BEGIN && p[1] == EXT_CTRL_CODE_SPEAKER)
+            dynamic = TRUE;
+    if (dynamic) NexusDialogue_End();
+    else NexusDialogue_Begin(named);
     TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
     AddTextPrinterForMessage(allowSkippingDelayWithButtonPress);
     CreateTask_DrawFieldMessage();
@@ -137,6 +151,7 @@ static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkip
 
 static void StartDrawFieldMessage(void)
 {
+    NexusDialogue_End();
     AddTextPrinterForMessage(TRUE);
     CreateTask_DrawFieldMessage();
 }
@@ -144,8 +159,8 @@ static void StartDrawFieldMessage(void)
 void HideFieldMessageBox(void)
 {
     DestroyTask_DrawFieldMessage();
-    ClearDialogWindowAndFrame(0, TRUE);
     DestroyNamebox();
+    ClearDialogWindowAndFrame(0, TRUE);
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
 }
 
@@ -170,6 +185,7 @@ static void UNUSED ReplaceFieldMessageWithFrame(void)
 
 void StopFieldMessage(void)
 {
+    NexusDialogue_End();
     DestroyTask_DrawFieldMessage();
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
 }

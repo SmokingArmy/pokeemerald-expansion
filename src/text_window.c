@@ -7,28 +7,14 @@
 #include "graphics.h"
 #include "menu.h"
 
-static const u16 sStdTextWindow_Gfx[]  = INCGFX_U16("graphics/text_window/std.png", ".4bpp");
+static const u8 sNexusMessageGfx[] = INCGFX_U8("graphics/text_window/nexus_message.png", ".4bpp");
+static const u8 sNexusSignGfx[] = INCGFX_U8("graphics/text_window/nexus_sign.png", ".4bpp");
+static const u16 sNexusMessagePal[] = INCGFX_U16("graphics/text_window/nexus_message.png", ".gbapal");
+static const u16 sNexusStdPal[] = INCGFX_U16("graphics/text_window/nexus_std.png", ".gbapal");
+
+static const u16 sStdTextWindow_Gfx[]  = INCGFX_U16("graphics/text_window/nexus_std.png", ".4bpp");
 
 const u8 gTextWindowFrame1_Gfx[] = INCGFX_U8("graphics/text_window/1.png", ".4bpp");
-static const u8 sTextWindowFrame2_Gfx[] = INCGFX_U8("graphics/text_window/2.png", ".4bpp");
-static const u8 sTextWindowFrame3_Gfx[] = INCGFX_U8("graphics/text_window/3.png", ".4bpp");
-static const u8 sTextWindowFrame4_Gfx[] = INCGFX_U8("graphics/text_window/4.png", ".4bpp");
-static const u8 sTextWindowFrame5_Gfx[] = INCGFX_U8("graphics/text_window/5.png", ".4bpp");
-static const u8 sTextWindowFrame6_Gfx[] = INCGFX_U8("graphics/text_window/6.png", ".4bpp");
-static const u8 sTextWindowFrame7_Gfx[] = INCGFX_U8("graphics/text_window/7.png", ".4bpp");
-static const u8 sTextWindowFrame8_Gfx[] = INCGFX_U8("graphics/text_window/8.png", ".4bpp");
-static const u8 sTextWindowFrame9_Gfx[] = INCGFX_U8("graphics/text_window/9.png", ".4bpp");
-static const u8 sTextWindowFrame10_Gfx[] = INCGFX_U8("graphics/text_window/10.png", ".4bpp");
-static const u8 sTextWindowFrame11_Gfx[] = INCGFX_U8("graphics/text_window/11.png", ".4bpp");
-static const u8 sTextWindowFrame12_Gfx[] = INCGFX_U8("graphics/text_window/12.png", ".4bpp");
-static const u8 sTextWindowFrame13_Gfx[] = INCGFX_U8("graphics/text_window/13.png", ".4bpp");
-static const u8 sTextWindowFrame14_Gfx[] = INCGFX_U8("graphics/text_window/14.png", ".4bpp");
-static const u8 sTextWindowFrame15_Gfx[] = INCGFX_U8("graphics/text_window/15.png", ".4bpp");
-static const u8 sTextWindowFrame16_Gfx[] = INCGFX_U8("graphics/text_window/16.png", ".4bpp");
-static const u8 sTextWindowFrame17_Gfx[] = INCGFX_U8("graphics/text_window/17.png", ".4bpp");
-static const u8 sTextWindowFrame18_Gfx[] = INCGFX_U8("graphics/text_window/18.png", ".4bpp");
-static const u8 sTextWindowFrame19_Gfx[] = INCGFX_U8("graphics/text_window/19.png", ".4bpp");
-static const u8 sTextWindowFrame20_Gfx[] = INCGFX_U8("graphics/text_window/20.png", ".4bpp");
 
 const u16 gTextWindowFrame1_Pal[] = INCGFX_U16("graphics/text_window/1.png", ".gbapal");
 static const u16 sTextWindowFrame2_Pal[] = INCGFX_U16("graphics/text_window/2.png", ".gbapal");
@@ -60,32 +46,32 @@ static const u16 sTextWindowPalettes[][16] =
     INCGFX_U16("graphics/text_window/text_pal4.pal", ".gbapal")
 };
 
+// All 20 Nexus frame skins share exact indexed geometry; keep their distinct palettes.
 static const struct TilesPal sWindowFrames[WINDOW_FRAMES_COUNT] =
 {
     {gTextWindowFrame1_Gfx, gTextWindowFrame1_Pal},
-    {sTextWindowFrame2_Gfx, sTextWindowFrame2_Pal},
-    {sTextWindowFrame3_Gfx, sTextWindowFrame3_Pal},
-    {sTextWindowFrame4_Gfx, sTextWindowFrame4_Pal},
-    {sTextWindowFrame5_Gfx, sTextWindowFrame5_Pal},
-    {sTextWindowFrame6_Gfx, sTextWindowFrame6_Pal},
-    {sTextWindowFrame7_Gfx, sTextWindowFrame7_Pal},
-    {sTextWindowFrame8_Gfx, sTextWindowFrame8_Pal},
-    {sTextWindowFrame9_Gfx, sTextWindowFrame9_Pal},
-    {sTextWindowFrame10_Gfx, sTextWindowFrame10_Pal},
-    {sTextWindowFrame11_Gfx, sTextWindowFrame11_Pal},
-    {sTextWindowFrame12_Gfx, sTextWindowFrame12_Pal},
-    {sTextWindowFrame13_Gfx, sTextWindowFrame13_Pal},
-    {sTextWindowFrame14_Gfx, sTextWindowFrame14_Pal},
-    {sTextWindowFrame15_Gfx, sTextWindowFrame15_Pal},
-    {sTextWindowFrame16_Gfx, sTextWindowFrame16_Pal},
-    {sTextWindowFrame17_Gfx, sTextWindowFrame17_Pal},
-    {sTextWindowFrame18_Gfx, sTextWindowFrame18_Pal},
-    {sTextWindowFrame19_Gfx, sTextWindowFrame19_Pal},
-    {sTextWindowFrame20_Gfx, sTextWindowFrame20_Pal}
+    {gTextWindowFrame1_Gfx, sTextWindowFrame2_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame3_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame4_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame5_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame6_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame7_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame8_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame9_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame10_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame11_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame12_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame13_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame14_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame15_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame16_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame17_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame18_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame19_Pal},
+    {gTextWindowFrame1_Gfx, sTextWindowFrame20_Pal}
 };
 
-static const u16 sTextWindowDexNavFrame[] = INCGFX_U16("graphics/text_window/dexnav_pal.pal", ".gbapal");
-static const struct TilesPal sDexNavWindowFrame = {gTextWindowFrame1_Gfx, sTextWindowDexNavFrame};
+static const struct TilesPal sDexNavWindowFrame = {gTextWindowFrame1_Gfx, gTextWindowFrame1_Pal};
 
 // code
 const struct TilesPal *GetWindowFrameTilesPal(u8 id)
@@ -98,20 +84,20 @@ const struct TilesPal *GetWindowFrameTilesPal(u8 id)
 
 void LoadMessageBoxGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
-    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gMessageBox_Gfx, 0x1C0, destOffset);
-    LoadPalette(GetOverworldTextboxPalettePtr(), palOffset, PLTT_SIZE_4BPP);
+    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), sNexusMessageGfx, 0x1C0, destOffset);
+    LoadPalette(sNexusMessagePal, palOffset, PLTT_SIZE_4BPP);
 }
 
 void LoadStdWindowGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
     LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), sStdTextWindow_Gfx, 0x120, destOffset);
-    LoadPalette(GetTextWindowPalette(3), palOffset, PLTT_SIZE_4BPP);
+    LoadPalette(sNexusStdPal, palOffset, PLTT_SIZE_4BPP);
 }
 
 void LoadSignBoxGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
-    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gSignpostWindow_Gfx, 0x1C0, destOffset);
-    LoadPalette(GetTextWindowPalette(1), palOffset, PLTT_SIZE_4BPP);
+    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), sNexusSignGfx, 0xA0, destOffset);
+    LoadPalette(sNexusMessagePal, palOffset, PLTT_SIZE_4BPP);
 }
 
 void LoadUserWindowBorderGfx_(u8 windowId, u16 destOffset, u8 palOffset)
@@ -121,8 +107,9 @@ void LoadUserWindowBorderGfx_(u8 windowId, u16 destOffset, u8 palOffset)
 
 void LoadWindowGfx(u8 windowId, u8 frameId, u16 destOffset, u8 palOffset)
 {
-    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), sWindowFrames[frameId].tiles, 0x120, destOffset);
-    LoadPalette(sWindowFrames[frameId].pal, palOffset, PLTT_SIZE_4BPP);
+    const struct TilesPal *frame = GetWindowFrameTilesPal(frameId);
+    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), frame->tiles, 0x120, destOffset);
+    LoadPalette(frame->pal, palOffset, PLTT_SIZE_4BPP);
 }
 
 void LoadUserWindowBorderGfx(u8 windowId, u16 destOffset, u8 palOffset)
@@ -210,8 +197,9 @@ const u16 *GetOverworldTextboxPalettePtr(void)
 // Effectively LoadUserWindowBorderGfx but specifying the bg directly instead of a window from that bg
 void LoadUserWindowBorderGfxOnBg(u8 bg, u16 destOffset, u8 palOffset)
 {
-    LoadBgTiles(bg, sWindowFrames[gSaveBlock2Ptr->optionsWindowFrameType].tiles, 0x120, destOffset);
-    LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, palOffset, PLTT_SIZE_4BPP);
+    const struct TilesPal *frame = GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType);
+    LoadBgTiles(bg, frame->tiles, 0x120, destOffset);
+    LoadPalette(frame->pal, palOffset, PLTT_SIZE_4BPP);
 }
 
 void LoadDexNavWindowGfx(u8 windowId, u16 destOffset, u8 palOffset)

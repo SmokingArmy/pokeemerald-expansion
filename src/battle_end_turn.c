@@ -1266,6 +1266,17 @@ static bool32 HandleEndTurnTerrain(enum BattlerId battler)
     return FALSE;
 }
 
+static bool32 HandleEndTurnRiftSpace(enum BattlerId battler)
+{
+    gBattleStruct->eventState.endTurn++;
+    if (gFieldTimers.riftSpaceTimer > 0 && --gFieldTimers.riftSpaceTimer == 0)
+    {
+        BattleScriptCall(BattleScript_RiftSpaceEnds);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 HandleEndTurnThirdEventBlock(enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1598,6 +1609,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_WONDER_ROOM] = HandleEndTurnWonderRoom,
     [ENDTURN_MAGIC_ROOM] = HandleEndTurnMagicRoom,
     [ENDTURN_TERRAIN] = HandleEndTurnTerrain,
+    [ENDTURN_RIFT_SPACE] = HandleEndTurnRiftSpace,
     [ENDTURN_THIRD_EVENT_BLOCK] = HandleEndTurnThirdEventBlock,
     [ENDTURN_OPPORTUNIST] = HandleEndTurnOpportunist,
     [ENDTURN_MIRROR_HERB] = HandleEndTurnMirrorHerb,

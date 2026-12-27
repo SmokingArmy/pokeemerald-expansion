@@ -592,6 +592,9 @@ void BattleSetup_StartLegendaryBattle(void)
 
     switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
     {
+    case SPECIES_OMNEXION:
+        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_OMNEXION_ORIGIN);
+        break;
     case SPECIES_GROUDON:
     case SPECIES_GROUDON_PRIMAL:
         CreateBattleStartTask(B_TRANSITION_GROUDON, MUS_VS_KYOGRE_GROUDON);

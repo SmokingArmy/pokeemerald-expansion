@@ -903,6 +903,10 @@ enum __attribute__((packed)) Move
     MOVE_PSYCHIC_NOISE = 845,
     MOVE_UPPER_HAND = 846,
     MOVE_MALIGNANT_CHAIN = 847,
+    MOVE_RIFT_PULSE = 848,
+    MOVE_ECLIPSE_NOVA,
+    MOVE_COSMIC_VEIL,
+    MOVE_WORLDLINE_BREAK,
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

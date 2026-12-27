@@ -81,5 +81,7 @@ const u16 gBallPal_Beast[] = INCGFX_U16("graphics/balls/beast.png", ".gbapal");
 
 const u32 gBallGfx_Cherish[] = INCGFX_U32("graphics/balls/cherish.png", ".4bpp.smol");
 const u16 gBallPal_Cherish[] = INCGFX_U16("graphics/balls/cherish.png", ".gbapal");
+const u32 gBallGfx_Multiverse[] = INCGFX_U32("graphics/balls/multiverse.png", ".4bpp.smol");
+const u16 gBallPal_Multiverse[] = INCGFX_U16("graphics/balls/multiverse.png", ".gbapal");
 
 const u32 gOpenPokeballGfx[] = INCGFX_U32("graphics/balls/open.png", ".4bpp.smol");

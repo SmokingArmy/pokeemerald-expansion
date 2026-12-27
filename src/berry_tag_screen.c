@@ -93,6 +93,8 @@ static const struct BgTemplate sBackgroundTemplates[] =
   }
 };
 
+static const u16 sNexusBerryTagBgPalette[] = INCGFX_U16("graphics/bag/nexus_berry_tag_bg.pal", ".gbapal");
+
 static const u16 sFontPalette[] = INCGFX_U16("graphics/bag/berry_tag_screen.pal", ".gbapal");
 
 static const u8 sTextColors[2][3] =
@@ -358,7 +360,7 @@ static bool8 LoadBerryTagGfx(void)
         sBerryTag->gfxState++;
         break;
     case 4:
-        LoadPalette(gBerryCheck_Pal, BG_PLTT_ID(0), 6 * PLTT_SIZE_4BPP);
+        LoadPalette(sNexusBerryTagBgPalette, BG_PLTT_ID(0), 6 * PLTT_SIZE_4BPP);
         sBerryTag->gfxState++;
         break;
     case 5:

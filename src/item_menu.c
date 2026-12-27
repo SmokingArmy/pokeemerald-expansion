@@ -1,5 +1,6 @@
 #include "global.h"
 #include "item_menu.h"
+#include "multiverse_menu_assets.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_pyramid.h"
@@ -417,10 +418,10 @@ enum {
 static const u8 sFontColorTable[][3] = {
                             // bgColor, textColor, shadowColor
     [COLORID_NORMAL]      = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_LIGHT_GRAY},
-    [COLORID_POCKET_NAME] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_RED},
-    [COLORID_GRAY_CURSOR] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_GREEN},
+    [COLORID_POCKET_NAME] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE,      TEXT_COLOR_LIGHT_GRAY},
+    [COLORID_GRAY_CURSOR] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_LIGHT_GRAY},
     [COLORID_UNUSED]      = {TEXT_COLOR_DARK_GRAY,   TEXT_COLOR_WHITE,      TEXT_COLOR_LIGHT_GRAY},
-    [COLORID_TMHM_INFO]   = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_5,  TEXT_DYNAMIC_COLOR_1}
+    [COLORID_TMHM_INFO]   = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_6,  TEXT_DYNAMIC_COLOR_5}
 };
 
 static const struct WindowTemplate sDefaultBagWindows[] =
@@ -578,6 +579,11 @@ static const struct WindowTemplate sContextMenuWindowTemplates[] =
 
 EWRAM_DATA struct BagMenu *gBagMenu = 0;
 EWRAM_DATA struct BagPosition gBagPosition = {0};
+EWRAM_DATA static u16 sNexusItemTool = ITEM_NONE;
+void NexusBagRequestItemTool(enum Item item)
+{
+    sNexusItemTool = item > ITEM_NONE && item < ITEMS_COUNT ? item : ITEM_NONE;
+}
 static EWRAM_DATA struct ListBuffer1 *sListBuffer1 = 0;
 static EWRAM_DATA struct ListBuffer2 *sListBuffer2 = 0;
 EWRAM_DATA enum Item gSpecialVar_ItemId = 0;
@@ -657,10 +663,13 @@ void QuizLadyOpenBagMenu(void)
 
 void GoToBagMenu(u8 location, u8 pocket, MainCallback exitCallback)
 {
+    if (location != ITEMMENULOCATION_FIELD)
+        sNexusItemTool = ITEM_NONE;
     gBagMenu = AllocZeroed(sizeof(*gBagMenu));
     if (gBagMenu == NULL)
     {
         // Alloc failed, exit
+        sNexusItemTool = ITEM_NONE;
         SetMainCallback2(exitCallback);
     }
     else
@@ -1154,23 +1163,28 @@ static void Task_CloseBagMenu(u8 taskId)
     }
 }
 
+void NormalizeBagPocket(enum Pocket pocketId)
+{
+    if (pocketId >= POCKETS_COUNT)
+        return;
+    if (pocketId == POCKET_TM_HM || pocketId == POCKET_BERRIES)
+        SortItemsInBag(&gBagPockets[pocketId], SORT_BY_INDEX);
+    else
+        CompactItemsInBagPocket(pocketId);
+}
+
+void ToggleRegisteredBagItem(enum Item item)
+{
+    gSaveBlock1Ptr->registeredItem = (gSaveBlock1Ptr->registeredItem == item ? ITEM_NONE : item);
+}
+
 void UpdatePocketItemList(enum Pocket pocketId)
 {
     if (pocketId >= POCKETS_COUNT)
         return; // shouldn't even get here
 
     struct BagPocket *pocket = &gBagPockets[pocketId];
-    switch (pocketId)
-    {
-    case POCKET_TM_HM:
-    case POCKET_BERRIES:
-        SortItemsInBag(pocket, SORT_BY_INDEX);
-        break;
-    default:
-        CompactItemsInBagPocket(pocketId);
-        break;
-    }
-
+    NormalizeBagPocket(pocketId);
     gBagMenu->numItemStacks[pocketId] = 0;
 
     for (u32 i = 0; i < pocket->capacity && BagPocket_GetSlotData(pocket, i).itemId; i++)
@@ -1271,6 +1285,45 @@ static void Task_BagMenu_HandleInput(u8 taskId)
 
     if (MenuHelpers_ShouldWaitForLinkRecv() != TRUE && !gPaletteFade.active)
     {
+        if (sNexusItemTool != ITEM_NONE)
+        {
+            // Consume once. Never dispatch a stale or different inventory entry.
+            enum Item requested = sNexusItemTool;
+            u16 pos;
+            sNexusItemTool = ITEM_NONE;
+            ListMenuGetScrollAndRow(tListTaskId, scrollPos, cursorPos);
+            pos = *scrollPos + *cursorPos;
+            if (gBagPosition.location == ITEMMENULOCATION_FIELD
+                && pos + 1 < gBagMenu->numItemStacks[gBagPosition.pocket]
+                && GetItemPocket(requested) == gBagPosition.pocket)
+            {
+                struct ItemSlot itemSlot = GetBagItemIdAndQuantity(gBagPosition.pocket, pos);
+                if (itemSlot.itemId == requested && itemSlot.quantity)
+                {
+                    u8 action;
+                    PlaySE(SE_SELECT);
+                    BagDestroyPocketScrollArrowPair();
+                    BagMenu_PrintCursor(tListTaskId, COLORID_GRAY_CURSOR);
+                    tListPosition = pos;
+                    tQuantity = itemSlot.quantity;
+                    gSpecialVar_ItemId = requested;
+                    Task_ItemContext_Normal(taskId);
+                    // Use exactly the action permitted by the native context.
+                    // This retains all checks, berry handling and item-specific scripts.
+                    for (action = 0; action < gBagMenu->contextMenuNumItems; action++)
+                    {
+                        u8 id = gBagMenu->contextMenuItemsPtr[action];
+                        if ((id == ACTION_USE || id == ACTION_CHECK || id == ACTION_WALK)
+                            && GetItemFieldFunc(requested))
+                        {
+                            sItemMenuActions[id].func.void_u8(taskId);
+                            break;
+                        }
+                    }
+                    return;
+                }
+            }
+        }
         switch (GetSwitchBagPocketDirection())
         {
         case SWITCH_POCKET_LEFT:
@@ -2026,10 +2079,7 @@ static void ItemMenu_Register(u8 taskId)
     u16 *scrollPos = &gBagPosition.scrollPosition[gBagPosition.pocket];
     u16 *cursorPos = &gBagPosition.cursorPosition[gBagPosition.pocket];
 
-    if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
-        gSaveBlock1Ptr->registeredItem = ITEM_NONE;
-    else
-        gSaveBlock1Ptr->registeredItem = gSpecialVar_ItemId;
+    ToggleRegisteredBagItem(gSpecialVar_ItemId);
     DestroyListMenuTask(tListTaskId, scrollPos, cursorPos);
     LoadBagItemListBuffers(gBagPosition.pocket);
     tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, *scrollPos, *cursorPos);
@@ -2591,7 +2641,7 @@ static void LoadBagMenuTextWindows(void)
     LoadUserWindowBorderGfx(0, 1, BG_PLTT_ID(14));
     LoadMessageBoxGfx(0, 10, BG_PLTT_ID(13));
     ListMenuLoadStdPalAt(BG_PLTT_ID(12), 1);
-    LoadPalette(&gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadPalette(gNexusNativeWindowPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     for (i = 0; i <= WIN_POCKET_NAME; i++)
     {
         FillWindowPixelBuffer(i, PIXEL_FILL(0));

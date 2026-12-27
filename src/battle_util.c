@@ -652,7 +652,8 @@ bool32 TryRunFromBattle(enum BattlerId battler)
     u8 speedVar;
 
     // If this flag is set, running will never be successful under any circumstances.
-    if (FlagGet(WE_FLAG_NO_RUNNING))
+    if (FlagGet(WE_FLAG_NO_RUNNING)
+     || ((gBattleTypeFlags & BATTLE_TYPE_LEGENDARY) && gBattleMons[GetOppositeBattler(battler)].species == SPECIES_OMNEXION))
         return effect;
 
     if (gBattleMons[battler].item == ITEM_ENIGMA_BERRY_E_READER)
@@ -3296,6 +3297,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     BattleScriptCall(BattleScript_AbilityStatChange);
                     effect++;
                 }
+            }
+            break;
+        case ABILITY_MULTIVERSAL_CORE:
+            if (shouldAbilityTrigger)
+            {
+                gFieldTimers.riftSpaceTimer = 5;
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_MULTIVERSAL_CORE;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
             }
             break;
         case ABILITY_PRESSURE:
@@ -6668,6 +6678,9 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     default:
         break;
     }
+
+    if (gFieldTimers.riftSpaceTimer && (moveType == TYPE_DARK || moveType == TYPE_PSYCHIC))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
 
     // field abilities
     enum BattlerId fieldAbilityBattler = MAX_BATTLERS_COUNT;

@@ -2104,6 +2104,7 @@ const u16 gMonIconPalettes[][16] =
     INCGFX_U16("graphics/pokemon/icon_palettes/pal3.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon/icon_palettes/pal4.pal", ".gbapal"),
     INCGFX_U16("graphics/pokemon/icon_palettes/pal5.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokemon/icon_palettes/pal6.pal", ".gbapal"),
 };
 
 const u16 gTitleScreenBgPalettes[]         = INCBIN_U16("graphics/title_screen/pokemon_logo.gbapal",
@@ -2115,6 +2116,15 @@ const u32 gTitleScreenEmeraldVersionGfx[]  = INCGFX_U32("graphics/title_screen/e
 const u16 gTitleScreenPressStartPal[]      = INCGFX_U16("graphics/title_screen/press_start.png", ".gbapal");
 const u32 gTitleScreenPressStartGfx[]      = INCGFX_U32("graphics/title_screen/press_start.png", ".4bpp.smol", "-mwidth 4 -mheight 1 -num_tiles 48 -Wnum_tiles");
 const u32 gTitleScreenPokemonLogoTilemap[] = INCGFX_U32("graphics/title_screen/pokemon_logo.bin", ".smolTM");
+// Pokémon Multiverse title screen test assets (raw GBA data).
+const u32 gTitleScreenMultiverseBgTiles[] = INCBIN_U32("graphics/title_screen/multiverse_bg.4bpp");
+const u16 gTitleScreenMultiverseBgTilemap[] = INCBIN_U16("graphics/title_screen/multiverse_bg_32x32.bin");
+const u16 gTitleScreenMultiverseBgPal[] = INCBIN_U16("graphics/title_screen/multiverse_bg.gbapal");
+const u32 gTitleScreenDigitalCoreGfx[] = INCBIN_U32("graphics/title_screen/digital_core.4bpp");
+const u16 gTitleScreenDigitalCorePal[] = INCBIN_U16("graphics/title_screen/digital_core.gbapal");
+const u32 gTitleScreenMatrixRainGfx[] = INCBIN_U32("graphics/title_screen/matrix_glyph.4bpp");
+const u16 gTitleScreenMatrixRainPal[] = INCBIN_U16("graphics/title_screen/matrix_rain.gbapal");
+
 
 const u16 gFrontierPassBg_Pal[][16]                      = INCGFX_U16("graphics/frontier_pass/bg.png", ".gbapal"); // 8 x 16
 const u32 gFrontierPassBg_Gfx[]                          = INCGFX_U32("graphics/frontier_pass/bg.png", ".4bpp.smol");

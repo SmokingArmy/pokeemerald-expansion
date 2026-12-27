@@ -1,4 +1,5 @@
 #include "global.h"
+#include "multiverse_menu_assets.h"
 #include "main.h"
 #include "text.h"
 #include "menu.h"
@@ -21,6 +22,7 @@
 #include "fldeff.h"
 #include "regions.h"
 #include "region_map.h"
+#include "multiverse_hud.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
@@ -1368,6 +1370,32 @@ static void InitMapBasedOnPlayerLocation(void)
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
 }
 
+// Snapshot the same coordinate calculation used by the full-screen region map.
+// Never initialize the region map renderer or modify its active state.
+bool8 MultiverseHud_GetMapPosition(u8 *region, u8 *x, u8 *y)
+{
+    static EWRAM_DATA struct RegionMap snapshot = {0};
+    struct RegionMap *previous=sRegionMap;
+    mapsec_u16_t section=gMapHeader.regionMapSectionId;
+    *region=GetRegionMapType(section);
+    *x=*y=0;
+    if (section>=MAPSEC_NONE || gMapHeader.mapLayout==NULL
+        || gRegionMapEntries[section].width==0 || gRegionMapEntries[section].height==0
+        || IsEventIslandMapSecId(section))
+        return FALSE;
+    snapshot.cursorPosX=0;
+    snapshot.cursorPosY=0;
+    sRegionMap=&snapshot;
+    InitMapBasedOnPlayerLocation();
+    sRegionMap=previous;
+    if (snapshot.cursorPosX<MAPCURSOR_X_MIN || snapshot.cursorPosX>MAPCURSOR_X_MAX
+        || snapshot.cursorPosY<MAPCURSOR_Y_MIN || snapshot.cursorPosY>MAPCURSOR_Y_MAX)
+        return FALSE;
+    *x=snapshot.cursorPosX-MAPCURSOR_X_MIN;
+    *y=snapshot.cursorPosY-MAPCURSOR_Y_MIN;
+    return TRUE;
+}
+
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
 {
     u16 y;
@@ -1510,6 +1538,38 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
 mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y)
 {
     return GetMapSecIdAt(x, y);
+}
+
+// Read-only independent region lookup. Never change gMapHeader or native map state.
+mapsec_u16_t MultiverseHud_GetMapSection(u8 region,u8 x,u8 y)
+{
+    if(x>=MAP_WIDTH || y>=MAP_HEIGHT)return MAPSEC_NONE;
+    switch(region)
+    {
+    case REGION_MAP_HOENN:return sRegionMap_MapSectionLayout[y][x];
+    case REGION_MAP_KANTO:return sRegionMapSections_Kanto[y][x];
+    case REGION_MAP_SEVII123:return sRegionMapSections_Sevii123[y][x];
+    case REGION_MAP_SEVII45:return sRegionMapSections_Sevii45[y][x];
+    case REGION_MAP_SEVII67:return sRegionMapSections_Sevii67[y][x];
+    default:return MAPSEC_NONE;
+    }
+}
+bool8 MultiverseHud_CanBrowseRegion(u8 region)
+{
+    u8 x,y;
+    if(region>REGION_MAP_SEVII67)return FALSE;
+    if(region==GetRegionMapType(gMapHeader.regionMapSectionId))return TRUE;
+    // No future region spoilers: require a native visited-city flag in that region.
+    for(y=0;y<MAP_HEIGHT;y++)for(x=0;x<MAP_WIDTH;x++)
+    {
+        mapsec_u16_t section=MultiverseHud_GetMapSection(region,x,y);
+        if(section<MAPSEC_NONE && GetMapsecType(section)==MAPSECTYPE_CITY_CANFLY)return TRUE;
+    }
+    return FALSE;
+}
+bool8 MultiverseHud_MapSectionVisible(mapsec_u16_t section)
+{
+    return section<MAPSEC_NONE && GetMapsecType(section)!=MAPSECTYPE_NONE;
 }
 
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId)
@@ -1983,6 +2043,7 @@ void CB2_OpenFlyMap(void)
         break;
     case 3:
         LoadUserWindowBorderGfx(0, 0x65, BG_PLTT_ID(13));
+        LoadPalette(gNexusNativeWindowPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         ClearScheduledBgCopiesToVram();
         gMain.state++;
         break;

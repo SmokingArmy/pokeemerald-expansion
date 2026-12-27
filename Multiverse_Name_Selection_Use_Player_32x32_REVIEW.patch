@@ -1,0 +1,11 @@
+--- a/src/naming_screen.c
++++ b/src/naming_screen.c
+@@ -1404,7 +1404,7 @@
+     u16 rivalGfxId;
+     u8 spriteId;
+ 
+-    rivalGfxId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
++    rivalGfxId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
+     spriteId = CreateObjectGraphicsSprite(rivalGfxId, SpriteCallbackDummy, 56, 37, 0);
+     gSprites[spriteId].oam.priority = 3;
+     StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_SOUTH);

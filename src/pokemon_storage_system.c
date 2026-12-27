@@ -242,6 +242,7 @@ enum {
     PALTAG_MON_ICON_3, // Used implicitly in CreateMonIconSprite
     PALTAG_MON_ICON_4, // Used implicitly in CreateMonIconSprite
     PALTAG_MON_ICON_5, // Used implicitly in CreateMonIconSprite
+    PALTAG_MON_ICON_6,
     PALTAG_DISPLAY_MON,
     PALTAG_MISC_1,
     PALTAG_MARKING_COMBO,
@@ -448,6 +449,7 @@ struct PokemonStorageSystemData
     enum Species boxSpecies[IN_BOX_COUNT];
     u32 boxPersonalities[IN_BOX_COUNT];
     bool8 boxIsEgg[IN_BOX_COUNT];
+    bool8 boxIsShiny[IN_BOX_COUNT];
     u8 incomingBoxId;
     u8 shiftTimer;
     u8 numPartyToCompact;
@@ -930,7 +932,7 @@ static const union AffineAnimCmd *const sAffineAnims_ChooseBoxMenu[] =
     sAffineAnim_ChooseBoxMenu
 };
 
-static const u8 sChooseBoxMenu_TextColors[] = {TEXT_COLOR_RED, TEXT_DYNAMIC_COLOR_6, TEXT_DYNAMIC_COLOR_5};
+static const u8 sChooseBoxMenu_TextColors[] = {4, 5, 7}; // popup-local navy, ivory, deep shadow
 static const u8 sText_OutOf30[] = _("/30");
 
 static const u16 sChooseBoxMenu_Pal[]        = INCGFX_U16("graphics/pokemon_storage/box_selection_popup.pal", ".gbapal");
@@ -4465,6 +4467,7 @@ static void CreateMovingMonIcon(void)
     bool32 isEgg = GetMonData(&sStorage->movingMon, MON_DATA_IS_EGG);
 
     sStorage->movingMonSprite = CreateMonIconSprite(species, personality, 0, 0, priority, 7, isEgg);
+    ApplyOmnexionShinyIconPalette(sStorage->movingMonSprite, species, IsMonShiny(&sStorage->movingMon), isEgg);
     sStorage->movingMonSprite->callback = SpriteCB_HeldMon;
 }
 
@@ -4500,6 +4503,7 @@ static void InitBoxMonSprites(u8 boxId)
             {
                 personality = GetBoxMonDataAt(boxId, boxPosition, MON_DATA_PERSONALITY);
                 sStorage->boxMonsSprites[count] = CreateMonIconSprite(species, personality, 8 * (3 * j) + 100, 8 * (3 * i) + 44, 2, 19 - j, isEgg);
+                ApplyOmnexionShinyIconPalette(sStorage->boxMonsSprites[count], species, GetBoxMonDataAt(boxId, boxPosition, MON_DATA_IS_SHINY), isEgg);
 
                 if (ShouldBoxmonSpriteBeTransparent(boxId, boxPosition))
                     sStorage->boxMonsSprites[boxPosition]->oam.objMode = ST_OAM_OBJ_BLEND;
@@ -4526,6 +4530,7 @@ static void CreateBoxMonIconAtPos(u8 boxPosition)
         u32 personality = GetCurrentBoxMonData(boxPosition, MON_DATA_PERSONALITY);
 
         sStorage->boxMonsSprites[boxPosition] = CreateMonIconSprite(species, personality, x, y, 2, 19 - (boxPosition % IN_BOX_COLUMNS), isEgg);
+        ApplyOmnexionShinyIconPalette(sStorage->boxMonsSprites[boxPosition], species, GetCurrentBoxMonData(boxPosition, MON_DATA_IS_SHINY), isEgg);
         if (ShouldBoxmonSpriteBeTransparent(StorageGetCurrentBox(), boxPosition))
             sStorage->boxMonsSprites[boxPosition]->oam.objMode = ST_OAM_OBJ_BLEND;
     }
@@ -4624,6 +4629,7 @@ static u8 CreateBoxMonIconsInColumn(u8 column, u16 distance, s16 speed)
                                                                         sStorage->boxPersonalities[boxPosition],
                                                                         x, y, 2, subpriority,
                                                                         sStorage->boxIsEgg[boxPosition]);
+            ApplyOmnexionShinyIconPalette(sStorage->boxMonsSprites[boxPosition], sStorage->boxSpecies[boxPosition], sStorage->boxIsShiny[boxPosition], sStorage->boxIsEgg[boxPosition]);
             if (sStorage->boxMonsSprites[boxPosition] != NULL)
             {
                 sStorage->boxMonsSprites[boxPosition]->sDistance = distance;
@@ -4726,6 +4732,7 @@ static void GetIncomingBoxMonData(u8 boxId)
         {
             sStorage->boxSpecies[boxPosition] = GetBoxMonDataAt(boxId, boxPosition, MON_DATA_SPECIES);
             sStorage->boxIsEgg[boxPosition] = GetBoxMonDataAt(boxId, boxPosition, MON_DATA_IS_EGG);
+            sStorage->boxIsShiny[boxPosition] = GetBoxMonDataAt(boxId, boxPosition, MON_DATA_IS_SHINY);
             if (sStorage->boxSpecies[boxPosition] != SPECIES_NONE)
                 sStorage->boxPersonalities[boxPosition] = GetBoxMonDataAt(boxId, boxPosition, MON_DATA_PERSONALITY);
             boxPosition++;
@@ -4764,6 +4771,7 @@ static void  CreatePartyMonSprite(u8 partyPosition, bool8 visible)
         sStorage->partySprites[partyPosition] = CreateMonIconSprite(species, personality, 152,  8 * (3 * (partyPosition - 1)) + 16, 1, 12, isEgg);
 
     struct Sprite *partySprite = sStorage->partySprites[partyPosition];
+    ApplyOmnexionShinyIconPalette(partySprite, species, IsMonShiny(partyPokemon), isEgg);
 
     if (!visible)
     {
@@ -4792,6 +4800,7 @@ static void CreatePartyMonsSprites(bool8 visible)
     u32 personality = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_PERSONALITY);
 
     sStorage->partySprites[0] = CreateMonIconSprite(species, personality, 104, 64, 1, 12, isEgg);
+    ApplyOmnexionShinyIconPalette(sStorage->partySprites[0], species, IsMonShiny(&gParties[B_TRAINER_PLAYER][0]), isEgg);
     count = 1;
     for (i = 1; i < PARTY_SIZE; i++)
     {
@@ -4801,6 +4810,7 @@ static void CreatePartyMonsSprites(bool8 visible)
         {
             personality = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_PERSONALITY);
             sStorage->partySprites[i] = CreateMonIconSprite(species, personality, 152,  8 * (3 * (i - 1)) + 16, 1, 12, isEgg);
+            ApplyOmnexionShinyIconPalette(sStorage->partySprites[i], species, IsMonShiny(&gParties[B_TRAINER_PLAYER][i]), isEgg);
             count++;
         }
         else

@@ -398,7 +398,7 @@ static void VBlankCB_NamingScreen(void);
 static void NamingScreen_ShowBgs(void);
 static bool8 IsWideLetter(u8);
 
-static const u8 sText_MoveOkBack[] = _("{DPAD_NONE}MOVE  {A_BUTTON}OK  {B_BUTTON}BACK");
+static const u8 sText_MoveOkBack[] = _("{DPAD_NONE} MOVE   {A_BUTTON} OK   {B_BUTTON} BACK");
 
 void DoNamingScreen(u8 templateNum, u8 *destBuffer, u16 monSpeciesOrPlayerGender, u16 monGender, u32 monPersonality, MainCallback returnCallback)
 {
@@ -1401,11 +1401,16 @@ static void NamingScreen_NoIcon(void)
 
 static void NamingScreen_CreatePlayerIcon(void)
 {
-    u16 rivalGfxId;
+    u16 playerGfxId;
     u8 spriteId;
 
-    rivalGfxId = GetRivalAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
-    spriteId = CreateObjectGraphicsSprite(rivalGfxId, SpriteCallbackDummy, 56, 37, 0);
+    // Use the actual player graphics (32x32), not the legacy rival OAM.
+    playerGfxId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, (enum Gender)sNamingScreen->monSpecies);
+    spriteId = CreateObjectGraphicsSprite(playerGfxId, SpriteCallbackDummy, 56, 37, 0);
+    if (spriteId == MAX_SPRITES)
+        return;
+    // The naming UI must use the raw player palette, not overworld time/weather tint.
+    PatchObjectPalette(GetObjectEventGraphicsInfo(playerGfxId)->paletteTag, gSprites[spriteId].oam.paletteNum);
     gSprites[spriteId].oam.priority = 3;
     StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_SOUTH);
 }
@@ -1952,7 +1957,7 @@ static void LoadPalettes(void)
 {
     LoadPalette(gNamingScreenMenu_Pal, BG_PLTT_ID(0), sizeof(gNamingScreenMenu_Pal));
     LoadPalette(sKeyboard_Pal, BG_PLTT_ID(10), sizeof(sKeyboard_Pal));
-    LoadPalette(GetTextWindowPalette(2), BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+    LoadPalette(sKeyboard_Pal, BG_PLTT_ID(11), sizeof(sKeyboard_Pal));
 }
 
 static void DrawBgTilemap(u8 bg, const void *src)
@@ -1991,9 +1996,9 @@ static void DrawTextEntry(void)
 
 ALIGNED(4) static const u8 sTextColorStruct[3][4] =
 {
-    {TEXT_DYNAMIC_COLOR_4, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY},
-    {TEXT_DYNAMIC_COLOR_5, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY},
-    {TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY}
+    {TEXT_DYNAMIC_COLOR_4, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY},
+    {TEXT_DYNAMIC_COLOR_5, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY},
+    {TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY}
 };
 
 static const u8 sFillValues[KBPAGE_COUNT] =
@@ -2060,7 +2065,7 @@ static void DrawKeyboardPageOnDeck(void)
 
 static void PrintControls(void)
 {
-    const u8 color[3] = { TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY };
+    const u8 color[3] = { TEXT_DYNAMIC_COLOR_6, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
 
     FillWindowPixelBuffer(sNamingScreen->windows[WIN_BANNER], PIXEL_FILL(15));
     AddTextPrinterParameterized3(sNamingScreen->windows[WIN_BANNER], FONT_SMALL, 2, 1, color, 0, sText_MoveOkBack);
@@ -2636,9 +2641,10 @@ static const struct SpriteSheet sSpriteSheets[] =
     {}
 };
 
+static const u16 sNamingOriginalMenuObjPal[16] = { RGB(13,19,26), RGB(31,31,30), RGB(8,18,24), RGB(9,28,31), RGB(4,11,16), RGB(3,18,27), RGB(9,28,31), RGB(2,5,8), RGB(2,4,7), RGB(1,3,5), RGB(0,0,0), RGB(0,0,0), RGB(4,11,16), RGB(3,18,27), RGB(9,28,31), RGB(2,5,8) };
 static const struct SpritePalette sSpritePalettes[] =
 {
-    {gNamingScreenMenu_Pal[0], PALTAG_MENU},
+    {sNamingOriginalMenuObjPal, PALTAG_MENU},
     {gNamingScreenMenu_Pal[1], PALTAG_PAGE_SWAP_UPPER},
     {gNamingScreenMenu_Pal[2], PALTAG_PAGE_SWAP_LOWER},
     {gNamingScreenMenu_Pal[3], PALTAG_PAGE_SWAP_OTHERS},

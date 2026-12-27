@@ -902,6 +902,8 @@ static u8 GetBattleEnvironmentOverride(void)
     {
         return gBattleEnvironment;
     }
+    else if (gBattleEnvironment == BATTLE_ENVIRONMENT_ORIGIN_DIMENSION)
+        return BATTLE_ENVIRONMENT_ORIGIN_DIMENSION;
     else if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         return BATTLE_ENVIRONMENT_FRONTIER;
     else if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
@@ -968,11 +970,16 @@ void InitBattleBgsVideo(void)
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON | DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
 
+// Dedicated battle command colors; Battle Dome retains its independent palette.
+static const u16 sNexusBattleCommandPalette[16] = {
+    RGB(0, 0, 0), RGB(31, 13, 16), RGB(12, 2, 5), RGB(31, 25, 17), RGB(10, 5, 3), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 1, 3), RGB(31, 31, 28), RGB(31, 31, 28), RGB(1, 3, 5), RGB(0, 1, 3)
+};
+
 void LoadBattleMenuWindowGfx(void)
 {
     LoadUserWindowBorderGfx(2, 0x12, BG_PLTT_ID(1));
     LoadUserWindowBorderGfx(2, 0x22, BG_PLTT_ID(1));
-    LoadPalette(gBattleWindowTextPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
+    LoadPalette(sNexusBattleCommandPalette, BG_PLTT_ID(5), PLTT_SIZE_4BPP);
 
     if ((gBattleTypeFlags & (BATTLE_TYPE_ARENA | BATTLE_TYPE_POKEDUDE))
     || (IS_FRLG && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)))

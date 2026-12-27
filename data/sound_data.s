@@ -15,3 +15,5 @@
 	.include "sound/direct_sound_data.inc"
 
 	.align 2
+
+	.include "sound/omnexion_songs.inc"

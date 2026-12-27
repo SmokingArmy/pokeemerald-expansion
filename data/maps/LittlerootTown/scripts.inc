@@ -1,7 +1,6 @@
 LittlerootTown_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_OnTransition
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_OnFrame
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_OnWarp
+	map_script MAP_SCRIPT_ON_TRANSITION, EvermereTown_Transition
+	map_script MAP_SCRIPT_ON_LOAD, EvermereTown_Load
 	.byte 0
 
 	@ State descriptions for VAR_LITTLEROOT_TOWN_STATE
@@ -252,12 +251,20 @@ LittlerootTown_EventScript_Boy::
 LittlerootTown_EventScript_Twin::
 	lock
 	faceplayer
-	goto_if_set FLAG_ADVENTURE_STARTED, LittlerootTown_EventScript_GoodLuck
-	goto_if_set FLAG_RESCUED_BIRCH, LittlerootTown_EventScript_YouSavedBirch
-	goto_if_ne VAR_LITTLEROOT_TOWN_STATE, 0, LittlerootTown_EventScript_GoSaveBirch
-	msgbox LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut, MSGBOX_DEFAULT
+	goto_if_set FLAG_SYS_POKEMON_GET, LittlerootTown_EventScript_GoodLuck
+	goto_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereTown_TwinForest
+	msgbox EvermereTown_TextTwin, MSGBOX_DEFAULT
 	release
 	end
+
+EvermereTown_TwinForest:
+	msgbox EvermereTown_TextTwinForest, MSGBOX_DEFAULT
+	release
+	end
+EvermereTown_TextTwin:
+	.string "The road north leads to BELLIN TOWN.$"
+EvermereTown_TextTwinForest:
+	.string "Did you hear something in the woods?$"
 
 LittlerootTown_EventScript_GoSaveBirch::
 	special GetPlayerBigGuyGirlString
@@ -396,11 +403,7 @@ LittlerootTown_EventScript_BirchsLabSign::
 	end
 
 LittlerootTown_EventScript_BrendansHouseSign::
-	lockall
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_PlayersHouseSignMale
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_BirchsHouseSignFemale
-	releaseall
+	msgbox LittlerootTown_Text_PlayersHouse, MSGBOX_SIGN
 	end
 
 LittlerootTown_EventScript_PlayersHouseSignMale::
@@ -412,11 +415,7 @@ LittlerootTown_EventScript_BirchsHouseSignFemale::
 	return
 
 LittlerootTown_EventScript_MaysHouseSign::
-	lockall
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_BirchsHouseSignMale
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_PlayersHouseSignFemale
-	releaseall
+	msgbox LittlerootTown_Text_ProfBirchsHouse, MSGBOX_SIGN
 	end
 
 LittlerootTown_EventScript_BirchsHouseSignMale::
@@ -991,7 +990,7 @@ LittlerootTown_Text_GoodLuckCatchingPokemon:
 	.string "Good luck!$"
 
 LittlerootTown_Text_TownSign:
-	.string "LITTLEROOT TOWN\n"
+	.string "EVERMERE TOWN\n"
 	.string "“A town that can't be shaded any hue.”$"
 
 LittlerootTown_Text_ProfBirchsLab:
@@ -1001,7 +1000,7 @@ LittlerootTown_Text_PlayersHouse:
 	.string "{PLAYER}'s HOUSE$"
 
 LittlerootTown_Text_ProfBirchsHouse:
-	.string "PROF. BIRCH'S HOUSE$"
+	.string "YOUR NEIGHBOR'S HOUSE$"
 
 LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "PROF. BIRCH: Well, well, {PLAYER}{KUN}!\n"
@@ -1014,3 +1013,102 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+
+EvermereTown_Transition:
+    setflag FLAG_VISITED_LITTLEROOT_TOWN
+    call Common_EventScript_SetupRivalGfxId
+    end
+EvermereTown_Load:
+    @ Stage 2 permits the Mart errand; stage 3 permits the southbound return.
+    goto_if_lt VAR_EVERMERE_CHAPTER1, 2, EvermereTown_BlockBridgeTiles
+    setmetatile 28, 4, 450, FALSE
+    setmetatile 29, 4, 117, FALSE
+    setmetatile 30, 4, 118, FALSE
+    @ After the Mart errand, the player must investigate the grove before reaching home.
+    goto_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BlockHomeBridge
+    end
+EvermereTown_BlockHomeBridge:
+    setmetatile 28, 13, 612, TRUE
+    setmetatile 29, 13, 605, TRUE
+    setmetatile 30, 13, 614, TRUE
+    end
+EvermereTown_BlockBridgeTiles:
+    setmetatile 28, 4, 450, TRUE
+    setmetatile 29, 4, 117, TRUE
+    setmetatile 30, 4, 118, TRUE
+    end
+EvermereTown_BridgePrompt::
+    goto_if_ge VAR_EVERMERE_CHAPTER1, 4, EvermereTown_BridgeEnd
+    goto_if_eq VAR_EVERMERE_CHAPTER1, 2, EvermereTown_BridgeEnd
+    @ Southbound players returning from Bellin must never be pushed north or trapped.
+    specialvar VAR_RESULT, GetPlayerFacingDirection
+    goto_if_eq VAR_RESULT, DIR_SOUTH, EvermereTown_BridgeEnd
+    lockall
+    goto_if_lt VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEarly
+    goto_if_eq VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_BridgeRepeat
+    playse SE_PIN
+    msgbox EvermereTown_TextBridge, MSGBOX_DEFAULT
+    setvar VAR_EVERMERE_BRIDGE_WARNED, 1
+    goto EvermereTown_BridgeStepBack
+EvermereTown_BridgeEarly:
+    msgbox EvermereTown_TextBridgeEarly, MSGBOX_DEFAULT
+    goto EvermereTown_BridgeStepBack
+EvermereTown_BridgeRepeat:
+    msgbox EvermereTown_TextBridgeRepeat, MSGBOX_DEFAULT
+EvermereTown_BridgeStepBack:
+    closemessage
+    applymovement LOCALID_PLAYER, EvermereTown_Movement_NorthBridgeStepBack
+    waitmovement LOCALID_PLAYER
+    releaseall
+EvermereTown_HomeBridgePrompt::
+    goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEnd
+    lockall
+    goto_if_eq VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_HomeBridgeRepeat
+    playse SE_PIN
+    msgbox EvermereTown_TextBridge, MSGBOX_DEFAULT
+    setvar VAR_EVERMERE_BRIDGE_WARNED, 1
+    goto EvermereTown_HomeBridgeStepBack
+EvermereTown_HomeBridgeRepeat:
+    msgbox EvermereTown_TextBridgeRepeat, MSGBOX_DEFAULT
+EvermereTown_HomeBridgeStepBack:
+    closemessage
+    applymovement LOCALID_PLAYER, EvermereTown_Movement_BridgeStepBack
+    waitmovement LOCALID_PLAYER
+    releaseall
+    end
+EvermereTown_BridgeEnd:
+    end
+EvermereTown_Movement_NorthBridgeStepBack:
+    walk_down
+    step_end
+EvermereTown_Movement_BridgeStepBack:
+    walk_up
+    step_end
+EvermereTown_TextBridgeEarly:
+    .string "I should finish what I need to do here first.$"
+EvermereTown_TextBridge:
+    .string "Wait, hold up! What was that?\p"
+    .string "Something is coming from the\n"
+    .string "forest... I should check it out.$"
+EvermereTown_TextBridgeRepeat:
+    .string "I should investigate that sound\n"
+    .string "in the forest first.$"
+
+@ The adjacent route uses a different primary tileset. A full warp reloads both banks.
+EvermereTown_ToRoute101::
+    lockall
+    warp MAP_ROUTE101, 10, 18
+    waitstate
+    releaseall
+    end
+
+EvermereTown_SouthClosed::
+    lockall
+    msgbox EvermereTown_TextSouthClosed, MSGBOX_DEFAULT
+    closemessage
+    applymovement LOCALID_PLAYER, EvermereTown_Movement_BridgeStepBack
+    waitmovement LOCALID_PLAYER
+    releaseall
+    end
+EvermereTown_TextSouthClosed:
+    .string "I shouldn't go that way yet.$"

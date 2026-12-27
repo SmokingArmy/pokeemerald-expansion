@@ -493,6 +493,19 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_CherishBall,
     },
 
+    [ITEM_MULTIVERSE_BALL] =
+    {
+        .name = ITEM_NAME("Multiverse Ball"),
+        .price = 0,
+        .description = COMPOUND_STRING("A dimensional Ball\n" "crafted to contain\n" "Omnexion alone."),
+        .pocket = POCKET_POKE_BALLS,
+        .type = ITEM_USE_BAG_MENU,
+        .battleUsage = EFFECT_ITEM_THROW_BALL,
+        .secondaryId = BALL_MULTIVERSE,
+        .iconPic = gItemIcon_MultiverseBall,
+        .iconPalette = gItemIconPalette_MultiverseBall,
+    },
+
 // Medicine
 
     [ITEM_POTION] =

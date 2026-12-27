@@ -6,6 +6,46 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 
 #if !IS_FRLG
 
+// Bellin replacement
+const u16 gMetatiles_BellinOutdoors[] = INCBIN_U16("data/tilesets/primary/bellin_outdoors/metatiles.bin");
+const u16 gMetatileAttributes_BellinOutdoors[] = INCBIN_U16("data/tilesets/primary/bellin_outdoors/metatile_attributes.bin");
+
+const u16 gMetatiles_BellinTown[] = INCBIN_U16("data/tilesets/secondary/bellin_town/metatiles.bin");
+const u16 gMetatileAttributes_BellinTown[] = INCBIN_U16("data/tilesets/secondary/bellin_town/metatile_attributes.bin");
+
+
+// Evermere permanent tilesets
+const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
+const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
+
+const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
+const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
+
+const u16 gMetatiles_EvermereInterior[] = INCBIN_U16("data/tilesets/primary/evermere_interior/metatiles.bin");
+const u16 gMetatileAttributes_EvermereInterior[] = INCBIN_U16("data/tilesets/primary/evermere_interior/metatile_attributes.bin");
+
+const u16 gMetatiles_EvermereBedroomMale[] = INCBIN_U16("data/tilesets/secondary/evermere_bedroom_male/metatiles.bin");
+const u16 gMetatileAttributes_EvermereBedroomMale[] = INCBIN_U16("data/tilesets/secondary/evermere_bedroom_male/metatile_attributes.bin");
+
+const u16 gMetatiles_EvermereInteriorFemale[] = INCBIN_U16("data/tilesets/primary/evermere_interior_female/metatiles.bin");
+const u16 gMetatileAttributes_EvermereInteriorFemale[] = INCBIN_U16("data/tilesets/primary/evermere_interior_female/metatile_attributes.bin");
+
+const u16 gMetatiles_EvermereBedroomFemale[] = INCBIN_U16("data/tilesets/secondary/evermere_bedroom_female/metatiles.bin");
+const u16 gMetatileAttributes_EvermereBedroomFemale[] = INCBIN_U16("data/tilesets/secondary/evermere_bedroom_female/metatile_attributes.bin");
+
+const u16 gMetatiles_EvermereHouse[] = INCBIN_U16("data/tilesets/secondary/evermere_house/metatiles.bin");
+const u16 gMetatileAttributes_EvermereHouse[] = INCBIN_U16("data/tilesets/secondary/evermere_house/metatile_attributes.bin");
+
+
+const u16 gMetatiles_MultiverseGeneral[] = INCBIN_U16("data/tilesets/primary/multiverse_general/metatiles.bin");
+const u16 gMetatileAttributes_MultiverseGeneral[] = INCBIN_U16("data/tilesets/primary/multiverse_general/metatile_attributes.bin");
+
+const u16 gMetatiles_MultiverseGeneralCompanion[] = INCBIN_U16("data/tilesets/secondary/multiverse_general_companion/metatiles.bin");
+const u16 gMetatileAttributes_MultiverseGeneralCompanion[] = INCBIN_U16("data/tilesets/secondary/multiverse_general_companion/metatile_attributes.bin");
+
+
+
+
 const u16 gMetatiles_General[] = INCBIN_U16("data/tilesets/primary/general/metatiles.bin");
 const u16 gMetatileAttributes_General[] = INCBIN_U16("data/tilesets/primary/general/metatile_attributes.bin");
 

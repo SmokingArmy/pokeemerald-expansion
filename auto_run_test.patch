@@ -1,0 +1,13 @@
+--- a/src/field_player_avatar.c
++++ b/src/field_player_avatar.c
+@@ -909,8 +909,10 @@
+     }
+ 
+     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
++#if 0 // Change to 1 to require B and Running Shoes again
+      && (heldKeys & B_BUTTON)
+      && FlagGet(FLAG_SYS_B_DASH)
++#endif
+      && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0
+      && !FollowerNPCComingThroughDoor()
+      && (I_ORAS_DOWSING_FLAG == 0 || (I_ORAS_DOWSING_FLAG != 0 && !FlagGet(I_ORAS_DOWSING_FLAG))))

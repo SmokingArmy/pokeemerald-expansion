@@ -4,8 +4,15 @@ Route101_MapScripts::
 	.byte 0
 
 Route101_OnTransition:
-	call ProfBirch_EventScript_UpdateLocation
-	end
+    call EvermereRoute101_PreStarter
+    end
+EvermereRoute101_PreStarter:
+    setvar VAR_ROUTE101_STATE, 3
+    setflag FLAG_HIDE_ROUTE_101_BIRCH
+    setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
+    setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
+    setflag FLAG_HIDE_ROUTE_101_ZIGZAGOON
+    return
 
 Route101_OnFrame:
 	map_script_2 VAR_ROUTE101_STATE, 0, Route101_EventScript_HideMapNamePopup
@@ -283,7 +290,7 @@ Route101_Text_YouSavedMe:
 Route101_Text_TakeTiredPokemonToPokeCenter:
 	.string "If POKéMON get tired, take them to\n"
 	.string "a POKéMON CENTER.\p"
-	.string "There's a POKéMON CENTER in OLDALE\n"
+	.string "There's a POKéMON CENTER in BELLIN\n"
 	.string "TOWN right close by.$"
 
 Route101_Text_WildPokemonInTallGrass:
@@ -294,5 +301,20 @@ Route101_Text_WildPokemonInTallGrass:
 
 Route101_Text_RouteSign:
 	.string "ROUTE 101\n"
-	.string "{UP_ARROW} OLDALE TOWN$"
+	.string "{UP_ARROW} BELLIN TOWN$"
 
+
+@ Full map reload when entering Evermere (different primary tileset).
+EvermereRoute101_ToTown::
+    lockall
+    warp MAP_LITTLEROOT_TOWN, 29, 1
+    waitstate
+    releaseall
+    end
+
+MultiverseRoute101_ToOldale::
+    lockall
+    warp MAP_OLDALE_TOWN, 23, 35
+    waitstate
+    releaseall
+    end

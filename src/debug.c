@@ -793,7 +793,7 @@ static const struct WindowTemplate sDebugMenuWindowTemplateMain =
     .tilemapTop = 1,
     .width = DEBUG_MENU_WIDTH_MAIN,
     .height = 2 * DEBUG_MENU_HEIGHT_MAIN,
-    .paletteNum = 15,
+    .paletteNum = STD_WINDOW_PALETTE_NUM,
     .baseBlock = 1,
 };
 
@@ -804,7 +804,7 @@ static const struct WindowTemplate sDebugMenuWindowTemplateExtra =
     .tilemapTop = 1,
     .width = DEBUG_MENU_WIDTH_EXTRA,
     .height = 2 * DEBUG_MENU_HEIGHT_EXTRA,
-    .paletteNum = 15,
+    .paletteNum = STD_WINDOW_PALETTE_NUM,
     .baseBlock = 1,
 };
 
@@ -815,7 +815,7 @@ static const struct WindowTemplate sDebugMenuWindowTemplateWeather =
     .tilemapTop = 1,
     .width = DEBUG_MENU_WIDTH_WEATHER,
     .height = 2 * DEBUG_MENU_HEIGHT_WEATHER,
-    .paletteNum = 15,
+    .paletteNum = STD_WINDOW_PALETTE_NUM,
     .baseBlock = 1,
 };
 
@@ -826,7 +826,7 @@ static const struct WindowTemplate sDebugMenuWindowTemplateSound =
     .tilemapTop = 1,
     .width = DEBUG_MENU_WIDTH_SOUND,
     .height = DEBUG_MENU_HEIGHT_SOUND,
-    .paletteNum = 15,
+    .paletteNum = STD_WINDOW_PALETTE_NUM,
     .baseBlock = 1,
 };
 
@@ -837,7 +837,7 @@ static const struct WindowTemplate sDebugMenuWindowTemplateFullScreen =
     .tilemapTop = 1,
     .width = 28,
     .height = 18,
-    .paletteNum = 15,
+    .paletteNum = STD_WINDOW_PALETTE_NUM,
     .baseBlock = 1,
 };
 

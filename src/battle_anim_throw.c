@@ -159,6 +159,7 @@ static const struct CaptureStar sCaptureStars[] =
 #define TAG_PARTICLES_PARK_BALL    65055
 #define TAG_PARTICLES_BEAST_BALL   65056
 #define TAG_PARTICLES_CHERISH_BALL 65057
+#define TAG_PARTICLES_MULTIVERSE_BALL 65058
 
 static const union AnimCmd sAnim_RegularBall[] =
 {
@@ -449,6 +450,14 @@ static const struct PokeBallParticles sBallParticles[POKEBALL_COUNT] =
         .openFadeColor = RGB(31, 31, 15),
         .animNums = 5,
         .particleAnimationFunc = UltraBallOpenParticleAnimation,
+    },
+
+    [BALL_MULTIVERSE] =
+    {
+        POKE_BALL_ANIMATION(TAG_PARTICLES_MULTIVERSE_BALL, gBattleAnimSpriteGfx_Particles2, gBattleAnimSpritePal_Particles2),
+        .openFadeColor = RGB(18, 6, 31),
+        .animNums = 0,
+        .particleAnimationFunc = MasterBallOpenParticleAnimation,
     },
 
     [BALL_CHERISH] =
@@ -1249,7 +1258,7 @@ static void SpriteCB_Ball_Capture_Step(struct Sprite *sprite)
     sprite->sTimer++;
     if (sprite->sTimer == 40)
     {
-        PlaySE(SE_RG_BALL_CLICK);
+        PlaySE(gLastThrownBall == ITEM_MULTIVERSE_BALL ? SE_OMNEXION_BALL_SEAL : SE_RG_BALL_CLICK);
         BlendPalettes(0x10000 << sprite->oam.paletteNum, 6, RGB_BLACK);
         MakeCaptureStars(sprite);
     }
@@ -1257,14 +1266,14 @@ static void SpriteCB_Ball_Capture_Step(struct Sprite *sprite)
     {
         BeginNormalPaletteFade(0x10000 << sprite->oam.paletteNum, 2, 6, 0, RGB_BLACK);
     }
-    else if (sprite->sTimer == 95)
+    else if (sprite->sTimer == (gLastThrownBall == ITEM_MULTIVERSE_BALL ? 210 : 95))
     {
         gDoingBattleAnim = FALSE;
         UpdateOamPriorityInAllHealthboxes(1, FALSE);
         m4aMPlayAllStop();
         PlaySE(MUS_RG_CAUGHT_INTRO);
     }
-    else if (sprite->sTimer == 315)
+    else if (sprite->sTimer == (gLastThrownBall == ITEM_MULTIVERSE_BALL ? 430 : 315))
     {
         FreeOamMatrix(gSprites[gBattlerSpriteIds[*battler]].oam.matrixNum);
         DestroySprite(&gSprites[gBattlerSpriteIds[*battler]]);

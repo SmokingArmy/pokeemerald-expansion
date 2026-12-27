@@ -389,6 +389,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide2,
     },
 
+    [BATTLE_ENVIRONMENT_ORIGIN_DIMENSION] =
+    {
+        .name = _("Origin Dimension"),
+        .naturePower = MOVE_PSYCHIC,
+        .secretPowerAnimation = gBattleAnimMove_ShadowBall,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_PSYCHIC,
+        .camouflageBlend = RGB(18, 6, 31),
+        .entry = ENVIRONMENT_ENTRY(Rayquaza),
+        .background = ENVIRONMENT_BACKGROUND(OriginDimension),
+        .palette = gBattleEnvironmentPalette_OriginDimension,
+        .battleIntroSlide = PLAIN_BATTLE_INTRO_SLIDE,
+    },
+
     [BATTLE_ENVIRONMENT_RAYQUAZA] =
     {
         .name = _("Rayquaza"),

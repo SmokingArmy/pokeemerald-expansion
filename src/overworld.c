@@ -18,6 +18,7 @@
 #include "field_effect.h"
 #include "field_effect_helpers.h"
 #include "field_message_box.h"
+#include "nexus_dialogue.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_special_scene.h"
@@ -1632,6 +1633,7 @@ static void InitOverworldBgs_NoResetHeap(void)
 
 void CleanupOverworldWindowsAndTilemaps(void)
 {
+    NexusDialogue_End();
     ClearMirageTowerPulseBlendEffect();
     FreeAllOverworldWindowBuffers();
     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg3);
@@ -1665,7 +1667,10 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
         if (ProcessPlayerFieldInput(&inputStruct) == 1)
         {
             LockPlayerFieldControls();
-            HideMapNamePopUpWindow();
+            // Nexus closes the popup in its asynchronous opening task after
+            // pending DMA has completed. Other native actions keep their old path.
+            if (!IsNexusStartMenuOpening())
+                HideMapNamePopUpWindow();
         }
         else
         {
@@ -1850,6 +1855,7 @@ static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
     RunTasks();
+    NexusDialogue_Update();
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();
@@ -1875,6 +1881,7 @@ static void OverworldBasic(void)
         }
     }
     UpdateOverworldWildEncounter();
+    NexusRenderFrameReady();
 }
 
 // This CB2 is used when starting
@@ -1928,6 +1935,9 @@ static bool8 RunFieldCallback(void)
     return TRUE;
 }
 
+static void CB2_MultiverseBedroom(void);
+extern void MultiverseIntro_Start(void (*exitCallback)(void));
+
 void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
@@ -1938,10 +1948,15 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    if (!IS_FRLG)
+        MultiverseIntro_Start(CB2_MultiverseBedroom);
     else
-        gFieldCallback = ExecuteTruckSequence;
+        CB2_MultiverseBedroom();
+}
+
+static void CB2_MultiverseBedroom(void)
+{
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
@@ -2139,6 +2154,15 @@ void CB2_ContinueSavedGame(void)
         InitBattlePyramidMap(TRUE);
     else if (trainerHillMapId != 0)
         InitTrainerHillMap();
+#if !IS_FRLG
+    // These rebuilt outdoor layouts have no persistent tile edits beyond their
+    // on-load scripts. Do not overlay a saved camera window from an older map
+    // revision onto their current collision and metatile data.
+    else if (gMapHeader.mapLayoutId == LAYOUT_LITTLEROOT_TOWN
+          || gMapHeader.mapLayoutId == LAYOUT_ROUTE101
+          || gMapHeader.mapLayoutId == LAYOUT_OLDALE_TOWN)
+        InitMap();
+#endif
     else
         InitMapFromSavedGame();
 
@@ -2200,6 +2224,7 @@ static void VBlankCB_Field(void)
     FieldUpdateBgTilemapScroll();
     TransferPlttBuffer();
     TransferTilesetAnimsBuffer();
+    NexusRenderVBlank();
 }
 
 static void InitCurrentFlashLevelScanlineEffect(void)
@@ -2585,6 +2610,7 @@ static void InitOverworldGraphicsRegistersCreditsFrlg(void)
 
 static void ResumeMap(bool32 a1)
 {
+    NexusDialogue_End();
     ResetTasks();
     ResetSpriteData();
     ResetPaletteFade();

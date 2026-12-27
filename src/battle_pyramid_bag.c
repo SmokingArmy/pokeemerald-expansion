@@ -1,4 +1,5 @@
 #include "global.h"
+#include "multiverse_menu_assets.h"
 #include "battle.h"
 #include "battle_controllers.h"
 #include "battle_pyramid_bag.h"
@@ -201,7 +202,7 @@ enum {
 static const u8 sTextColors[][3] =
 {
     [COLORID_DARK_GRAY]  = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY,  TEXT_COLOR_LIGHT_GRAY},
-    [COLORID_LIGHT_GRAY] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE},
+    [COLORID_LIGHT_GRAY] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_GRAY},
     [COLORID_WHITE_BG]   = {TEXT_COLOR_WHITE,       TEXT_COLOR_DARK_GRAY,  TEXT_COLOR_LIGHT_GRAY}, // Unused
 };
 
@@ -1461,9 +1462,9 @@ static void InitPyramidBagWindows(void)
     DeactivateAllTextPrinters();
     LoadUserWindowBorderGfx(0, 0x1, BG_PLTT_ID(14));
     LoadMessageBoxGfx(0, 0xA, BG_PLTT_ID(13));
-    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadPalette(gNexusNativeWindowPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
 
-    for (i = 0; i < ARRAY_COUNT(sWindowTemplates); i++)
+    for (i = 0; i < ARRAY_COUNT(sWindowTemplates) - 1; i++)
         FillWindowPixelBuffer(i, PIXEL_FILL(0));
 
     PutWindowTilemap(WIN_LIST);

@@ -29,6 +29,7 @@ const struct SpritePalette gMonIconPaletteTable[] =
     { gMonIconPalettes[3], POKE_ICON_BASE_PAL_TAG + 3 },
     { gMonIconPalettes[4], POKE_ICON_BASE_PAL_TAG + 4 },
     { gMonIconPalettes[5], POKE_ICON_BASE_PAL_TAG + 5 },
+    { gMonIconPalettes[6], POKE_ICON_BASE_PAL_TAG + 6 },
 };
 
 static const struct OamData sMonIconOamData =
@@ -302,11 +303,14 @@ void LoadMonIconPalettePersonality(enum Species species, u32 personality)
         LoadSpritePalette(&gMonIconPaletteTable[palIndex]);
 }
 
+#define OMNEXION_SHINY_ICON_TAG 56020
+
 void FreeMonIconPalettes(void)
 {
     u8 i;
     for (i = 0; i < ARRAY_COUNT(gMonIconPaletteTable); i++)
         FreeSpritePaletteByTag(gMonIconPaletteTable[i].tag);
+    FreeSpritePaletteByTag(OMNEXION_SHINY_ICON_TAG);
 }
 
 // unused
@@ -480,4 +484,17 @@ void SetPartyHPBarSprite(struct Sprite *sprite, u8 animNum)
     sprite->animNum = animNum;
     sprite->animDelayCounter = 0;
     sprite->animCmdIndex = 0;
+}
+
+// The approved normal and shiny icon sheets have identical tile indices.
+static const u16 sOmnexionShinyIconPal[] = INCGFX_U16("graphics/pokemon/icon_palettes/omnexion_shiny.pal", ".gbapal");
+static const struct SpritePalette sOmnexionShinyIconPalette = { sOmnexionShinyIconPal, OMNEXION_SHINY_ICON_TAG };
+void ApplyOmnexionShinyIconPalette(struct Sprite *sprite, enum Species species, bool32 isShiny, bool32 isEgg)
+{
+    u32 index;
+    if (sprite == NULL || !sprite->inUse || species != SPECIES_OMNEXION || !isShiny || isEgg)
+        return;
+    index = LoadSpritePalette(&sOmnexionShinyIconPalette);
+    if (index != 0xFF)
+        sprite->oam.paletteNum = index;
 }

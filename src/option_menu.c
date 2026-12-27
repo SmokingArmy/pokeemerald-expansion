@@ -1,5 +1,6 @@
 #include "global.h"
 #include "option_menu.h"
+#include "multiverse_ui_world.h"
 #include "bg.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
@@ -72,7 +73,7 @@ static void DrawBgWindowFrames(void);
 
 EWRAM_DATA static bool8 sArrowPressed = FALSE;
 
-static const u8 gText_Option[]             = _("OPTION");
+static const u8 gText_Option[]             = _("OPTIONS");
 static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
 static const u8 gText_TextSpeedMid[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MID");
 static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST");
@@ -88,7 +89,11 @@ static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
 static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
 
-static const u16 sOptionMenuText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
+static const u16 sOptionMenuText_Pal[] = {
+    RGB(0,0,0), RGB(1,3,7), 0x77FF, 0x0820,
+    0x375F, 0x0820, RGB(24,27,29), 0x0820,
+    RGB(4,14,25), RGB(19,26,31), RGB(0,21,29), RGB(20,31,31), RGB(2,6,10), RGB(2,11,17), RGB(3,15,21), 0
+};
 // note: this is only used in the Japanese release
 static const u8 sEqualSignGfx[] = INCGFX_U8("graphics/interface/option_menu_equals_sign.png", ".4bpp");
 
@@ -145,10 +150,46 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
         .paletteMode = 0,
         .priority = 1,
         .baseTile = 0
-    }
+    },
+    { .bg = 2, .charBaseIndex = 2, .mapBaseIndex = 29, .screenSize = 0, .paletteMode = 0, .priority = 3, .baseTile = 0 },
+    { .bg = 3, .charBaseIndex = 0, .mapBaseIndex = 28, .screenSize = 0, .paletteMode = 0, .priority = 2, .baseTile = 0 }
 };
 
-static const u16 sOptionMenuBg_Pal[] = {RGB(17, 18, 31)};
+static const u16 sOptionMenuBg_Pal[] = {RGB_BLACK};
+
+// Shared native gameplay-option model. Nexus presentation code must not
+// directly duplicate the save-block fields, ranges or audio side effects.
+const u8 gGameOptionCounts[GAME_OPT_COUNT] = {3, 2, 2, 2, 3, WINDOW_FRAMES_COUNT};
+void GameOptions_Read(u8 values[GAME_OPT_COUNT])
+{
+    values[GAME_OPT_TEXT] = gSaveBlock2Ptr->optionsTextSpeed <= OPTIONS_TEXT_SPEED_INSTANT ? gSaveBlock2Ptr->optionsTextSpeed : OPTIONS_TEXT_SPEED_MID;
+    values[GAME_OPT_SCENE] = gSaveBlock2Ptr->optionsBattleSceneOff;
+    values[GAME_OPT_STYLE] = gSaveBlock2Ptr->optionsBattleStyle;
+    values[GAME_OPT_SOUND] = gSaveBlock2Ptr->optionsSound;
+    values[GAME_OPT_BUTTON] = gSaveBlock2Ptr->optionsButtonMode < 3 ? gSaveBlock2Ptr->optionsButtonMode : OPTIONS_BUTTON_MODE_NORMAL;
+    values[GAME_OPT_FRAME] = gSaveBlock2Ptr->optionsWindowFrameType < WINDOW_FRAMES_COUNT ? gSaveBlock2Ptr->optionsWindowFrameType : 0;
+}
+u8 GameOptions_Cycle(u8 value, u8 count, bool8 left)
+{
+    if (!count) return 0;
+    if (value >= count) return left ? count - 1 : 0;
+    if (left) return value ? value - 1 : count - 1;
+    return value + 1 < count ? value + 1 : 0;
+}
+bool8 GameOptions_Apply(const u8 values[GAME_OPT_COUNT])
+{
+    u8 i;
+    for (i = 0; i < GAME_OPT_COUNT; i++)
+        if (values[i] >= gGameOptionCounts[i] && !(i == GAME_OPT_TEXT && values[i] == OPTIONS_TEXT_SPEED_INSTANT)) return FALSE;
+    gSaveBlock2Ptr->optionsTextSpeed = values[GAME_OPT_TEXT];
+    gSaveBlock2Ptr->optionsBattleSceneOff = values[GAME_OPT_SCENE];
+    gSaveBlock2Ptr->optionsBattleStyle = values[GAME_OPT_STYLE];
+    gSaveBlock2Ptr->optionsSound = values[GAME_OPT_SOUND];
+    gSaveBlock2Ptr->optionsButtonMode = values[GAME_OPT_BUTTON];
+    gSaveBlock2Ptr->optionsWindowFrameType = values[GAME_OPT_FRAME];
+    SetPokemonCryStereo(values[GAME_OPT_SOUND]);
+    return TRUE;
+}
 
 static void MainCB2(void)
 {
@@ -193,14 +234,18 @@ void CB2_InitOptionMenu(void)
         DeactivateAllTextPrinters();
         SetGpuReg(REG_OFFSET_WIN0H, 0);
         SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_CLR);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_DARKEN);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 4);
-        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
-        ShowBg(0);
-        ShowBg(1);
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_BG2 | WININ_WIN0_BG3 | WININ_WIN0_CLR);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG3 | BLDCNT_TGT2_BG2 | BLDCNT_EFFECT_BLEND);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(13, 3));
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_OBJ_1D_MAP);
+        MultiverseUI_LoadWorld(2);
+        MultiverseUI_InitGlass();
+        HideBg(0);
+        HideBg(1);
+        HideBg(2);
+        HideBg(3);
         gMain.state++;
         break;
     case 2:
@@ -221,6 +266,7 @@ void CB2_InitOptionMenu(void)
         break;
     case 5:
         LoadPalette(sOptionMenuText_Pal, BG_PLTT_ID(1), sizeof(sOptionMenuText_Pal));
+        MultiverseUI_LoadFrame(1, 0x1AB, 2);
         gMain.state++;
         break;
     case 6:
@@ -244,12 +290,16 @@ void CB2_InitOptionMenu(void)
         u8 taskId = CreateTask(Task_OptionMenuFadeIn, 0);
 
         gTasks[taskId].tMenuSelection = 0;
-        gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
-        gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
-        gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
-        gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
-        gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
-        gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
+        {
+            u8 values[GAME_OPT_COUNT];
+            GameOptions_Read(values);
+            gTasks[taskId].tTextSpeed = values[GAME_OPT_TEXT];
+            gTasks[taskId].tBattleSceneOff = values[GAME_OPT_SCENE];
+            gTasks[taskId].tBattleStyle = values[GAME_OPT_STYLE];
+            gTasks[taskId].tSound = values[GAME_OPT_SOUND];
+            gTasks[taskId].tButtonMode = values[GAME_OPT_BUTTON];
+            gTasks[taskId].tWindowFrameType = values[GAME_OPT_FRAME];
+        }
 
         TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
         BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
@@ -259,12 +309,22 @@ void CB2_InitOptionMenu(void)
         FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
         HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
 
+        MultiverseUI_ApplyHud(WIN_OPTIONS, 1, 12);
+        MultiverseUI_CommitGlass();
+
         CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
         gMain.state++;
         break;
     }
     case 11:
+        if (IsDma3ManagerBusyWithBgCopy())
+            break;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        ShowBg(0);
+        ShowBg(1);
+        ShowBg(2);
+        ShowBg(3);
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
         SetVBlankCallback(VBlankCB);
         SetMainCallback2(MainCB2);
         return;
@@ -279,6 +339,14 @@ static void Task_OptionMenuFadeIn(u8 taskId)
 
 static void Task_OptionMenuProcessInput(u8 taskId)
 {
+    u8 phase = (gMain.vblankCounter1 >> 1) & 63;
+    u16 color;
+    if (phase > 31)
+        phase = 63 - phase;
+    color = (phase >> 2) | ((24 + (phase >> 2)) << 5) | (31 << 10);
+    if (!gPaletteFade.active)
+        LoadPalette(&color, BG_PLTT_ID(1) + 10, PLTT_SIZEOF(1));
+
     if (JOY_NEW(A_BUTTON))
     {
         if (gTasks[taskId].tMenuSelection == MENUITEM_CANCEL)
@@ -359,6 +427,7 @@ static void Task_OptionMenuProcessInput(u8 taskId)
         if (sArrowPressed)
         {
             sArrowPressed = FALSE;
+            MultiverseUI_ApplyHud(WIN_OPTIONS, 1, 12);
             CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
         }
     }
@@ -366,12 +435,19 @@ static void Task_OptionMenuProcessInput(u8 taskId)
 
 static void Task_OptionMenuSave(u8 taskId)
 {
-    gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
-    gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
-    gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
-    gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
-    gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
-    gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
+    const u8 values[GAME_OPT_COUNT] = {
+        [GAME_OPT_TEXT] = gTasks[taskId].tTextSpeed,
+        [GAME_OPT_SCENE] = gTasks[taskId].tBattleSceneOff,
+        [GAME_OPT_STYLE] = gTasks[taskId].tBattleStyle,
+        [GAME_OPT_SOUND] = gTasks[taskId].tSound,
+        [GAME_OPT_BUTTON] = gTasks[taskId].tButtonMode,
+        [GAME_OPT_FRAME] = gTasks[taskId].tWindowFrameType,
+    };
+    if (!GameOptions_Apply(values))
+    {
+        gTasks[taskId].func = Task_OptionMenuProcessInput;
+        return;
+    }
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -389,8 +465,20 @@ static void Task_OptionMenuFadeOut(u8 taskId)
 
 static void HighlightOptionMenuItem(u8 index)
 {
-    SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(16, DISPLAY_WIDTH - 16));
-    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * 16 + 40, index * 16 + 56));
+    u8 y = index * 16;
+    u8 i;
+    SetGpuReg(REG_OFFSET_WIN0H, 0);
+    SetGpuReg(REG_OFFSET_WIN0V, 0);
+    // The left 7 pixels are reserved: all labels start at x=8.
+    for (i = 0; i < MENUITEM_COUNT; i++)
+        FillWindowPixelRect(WIN_OPTIONS, 1, 0, i * 16, 7, 16);
+    for (i = 0; i < 5; i++)
+    {
+        FillWindowPixelRect(WIN_OPTIONS, 10, 1 + i, y + 5 + i, 1, 1);
+        FillWindowPixelRect(WIN_OPTIONS, 11, 1 + i, y + 13 - i, 1, 1);
+    }
+    MultiverseUI_ApplyHud(WIN_OPTIONS, 1, 12);
+    CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
 }
 
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
@@ -415,19 +503,13 @@ static u8 TextSpeed_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection <= 1)
-            selection++;
-        else
-            selection = 0;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_TEXT], FALSE);
 
         sArrowPressed = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection != 0)
-            selection--;
-        else
-            selection = 2;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_TEXT], TRUE);
 
         sArrowPressed = TRUE;
     }
@@ -461,7 +543,7 @@ static u8 BattleScene_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
     {
-        selection ^= 1;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_SCENE], FALSE);
         sArrowPressed = TRUE;
     }
 
@@ -484,7 +566,7 @@ static u8 BattleStyle_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
     {
-        selection ^= 1;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_STYLE], FALSE);
         sArrowPressed = TRUE;
     }
 
@@ -507,7 +589,7 @@ static u8 Sound_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
     {
-        selection ^= 1;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_SOUND], FALSE);
         SetPokemonCryStereo(selection);
         sArrowPressed = TRUE;
     }
@@ -531,10 +613,7 @@ static u8 FrameType_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection < WINDOW_FRAMES_COUNT - 1)
-            selection++;
-        else
-            selection = 0;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_FRAME], FALSE);
 
         LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
         LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
@@ -542,10 +621,7 @@ static u8 FrameType_ProcessInput(u8 selection)
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection != 0)
-            selection--;
-        else
-            selection = WINDOW_FRAMES_COUNT - 1;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_FRAME], TRUE);
 
         LoadBgTiles(1, GetWindowFrameTilesPal(selection)->tiles, 0x120, 0x1A2);
         LoadPalette(GetWindowFrameTilesPal(selection)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
@@ -589,19 +665,13 @@ static u8 ButtonMode_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_RIGHT))
     {
-        if (selection <= 1)
-            selection++;
-        else
-            selection = 0;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_BUTTON], FALSE);
 
         sArrowPressed = TRUE;
     }
     if (JOY_NEW(DPAD_LEFT))
     {
-        if (selection != 0)
-            selection--;
-        else
-            selection = 2;
+        selection = GameOptions_Cycle(selection, gGameOptionCounts[GAME_OPT_BUTTON], TRUE);
 
         sArrowPressed = TRUE;
     }
@@ -635,6 +705,7 @@ static void DrawHeaderText(void)
 {
     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
     AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
+    MultiverseUI_ApplyHud(WIN_HEADER, 1, 12);
     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
 }
 
@@ -645,40 +716,32 @@ static void DrawOptionMenuTexts(void)
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
     for (i = 0; i < MENUITEM_COUNT; i++)
         AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (i * 16) + 1, TEXT_SKIP_DRAW, NULL);
+    MultiverseUI_ApplyHud(WIN_OPTIONS, 1, 12);
     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
 }
 
-#define TILE_TOP_CORNER_L 0x1A2
-#define TILE_TOP_EDGE     0x1A3
-#define TILE_TOP_CORNER_R 0x1A4
-#define TILE_LEFT_EDGE    0x1A5
-#define TILE_RIGHT_EDGE   0x1A7
-#define TILE_BOT_CORNER_L 0x1A8
-#define TILE_BOT_EDGE     0x1A9
-#define TILE_BOT_CORNER_R 0x1AA
+#define TILE_TOP_CORNER_L 0x1AB
+#define TILE_TOP_EDGE     0x1AC
+#define TILE_TOP_CORNER_R 0x1AD
+#define TILE_LEFT_EDGE    0x1AE
+#define TILE_RIGHT_EDGE   0x1B0
+#define TILE_BOT_CORNER_L 0x1B1
+#define TILE_BOT_EDGE     0x1B2
+#define TILE_BOT_CORNER_R 0x1B3
 
 static void DrawBgWindowFrames(void)
 {
-    //                     bg, tile,              x, y, width, height, palNum
-    // Draw title window frame
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_L,  1,  0,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_EDGE,      2,  0, 27,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_R, 28,  0,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_LEFT_EDGE,     1,  1,  1,  2,  7);
-    FillBgTilemapBufferRect(1, TILE_RIGHT_EDGE,   28,  1,  1,  2,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_L,  1,  3,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_EDGE,      2,  3, 27,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_R, 28,  3,  1,  1,  7);
+    MultiverseUI_DrawFrame(1, TILE_TOP_CORNER_L, 2, 2, 1, 26, 2);
+    MultiverseUI_DrawFrame(1, TILE_TOP_CORNER_L, 2, 2, 5, 26, 14);
 
-    // Draw options list window frame
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_L,  1,  4,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_EDGE,      2,  4, 26,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_TOP_CORNER_R, 28,  4,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_LEFT_EDGE,     1,  5,  1, 18,  7);
-    FillBgTilemapBufferRect(1, TILE_RIGHT_EDGE,   28,  5,  1, 18,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_L,  1, 19,  1,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_EDGE,      2, 19, 26,  1,  7);
-    FillBgTilemapBufferRect(1, TILE_BOT_CORNER_R, 28, 19,  1,  1,  7);
+    MultiverseUI_DrawBadge(1, TILE_TOP_CORNER_L, 2, 21, 1);
 
+    // Preview the selected in-game frame without replacing the Options shell.
+    FillBgTilemapBufferRect(1, 0x1A2, 24, 1, 1, 1, 7);
+    FillBgTilemapBufferRect(1, 0x1A3, 25, 1, 1, 1, 7);
+    FillBgTilemapBufferRect(1, 0x1A4, 26, 1, 1, 1, 7);
+    FillBgTilemapBufferRect(1, 0x1A8, 24, 2, 1, 1, 7);
+    FillBgTilemapBufferRect(1, 0x1A9, 25, 2, 1, 1, 7);
+    FillBgTilemapBufferRect(1, 0x1AA, 26, 2, 1, 1, 7);
     CopyBgTilemapBufferToVram(1);
 }

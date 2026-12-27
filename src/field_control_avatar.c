@@ -1084,6 +1084,29 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
         warpEvent = &gMapHeader.events->warps[warpEventId];
     }
 
+    // Evermere: the staircase house (town warp 1) always belongs to the player.
+    // Keep the original gender-specific interior IDs and swap the two routes for May.
+    if (gSaveBlock2Ptr->playerGender == FEMALE)
+    {
+        u16 currentMap = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+        u16 destMap = (warpEvent->mapGroup << 8) | warpEvent->mapNum;
+        if (currentMap == MAP_LITTLEROOT_TOWN && (warpEventId == 0 || warpEventId == 1))
+        {
+            u16 otherHouse = (warpEventId == 1) ? MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F : MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F;
+            SetWarpDestinationToMapWarp(MAP_GROUP(otherHouse), MAP_NUM(otherHouse), warpEvent->warpId);
+            UpdateEscapeWarp(position->x, position->y);
+            return;
+        }
+        if (destMap == MAP_LITTLEROOT_TOWN
+            && (currentMap == MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F || currentMap == MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F)
+            && (warpEvent->warpId == 0 || warpEvent->warpId == 1))
+        {
+            SetWarpDestinationToMapWarp(MAP_GROUP(MAP_LITTLEROOT_TOWN), MAP_NUM(MAP_LITTLEROOT_TOWN), 1 - warpEvent->warpId);
+            UpdateEscapeWarp(position->x, position->y);
+            return;
+        }
+    }
+
     if (warpEvent->mapNum == MAP_NUM(MAP_DYNAMIC))
     {
         SetWarpDestinationToDynamicWarp(warpEvent->warpId);

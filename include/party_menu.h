@@ -124,6 +124,18 @@ void BufferBattlePartyCurrentOrder(void);
 void BufferBattlePartyCurrentOrderBySide(enum BattlerId battler, u8 flankId);
 void SwitchPartyOrderLinkMulti(enum BattlerId battler, u8 slot, u8 slot2);
 void SwitchPartyMonSlots(u8 slot, u8 slot2);
+void SwapPartyPokemon(struct Pokemon *mon1, struct Pokemon *mon2);
+// Presentation-independent held-item transfers; callers own form-change visuals.
+enum TryTakeMonItemResult
+{
+    TAKE_NO_ITEM,
+    TAKE_NO_BAG_SPACE,
+    TAKE_OK,
+};
+enum TryTakeMonItemResult TryTakeHeldItemToBag(struct Pokemon *mon);
+bool8 TryGiveBagItemToEmptyMon(struct Pokemon *mon, enum Item item);
+bool8 TryExchangeBagHeldItem(struct Pokemon *mon, enum Item item, enum Item old);
+
 u8 GetPartyIdFromBattlePartyId(u8 battlePartyId);
 void ShowPartyMenuToShowcaseMultiBattleParty(void);
 void ChooseMonForDaycare(void);

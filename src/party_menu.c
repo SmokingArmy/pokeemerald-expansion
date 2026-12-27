@@ -1,4 +1,5 @@
 #include "global.h"
+#include "multiverse_menu_assets.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -19,6 +20,7 @@
 #include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_move.h"
+#include "nexus_field_moves.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_specials.h"
@@ -47,6 +49,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "secret_base.h"
 #include "player_pc.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -1425,15 +1428,11 @@ bool8 IsMultiBattle(void)
         return FALSE;
 }
 
-static void SwapPartyPokemon(struct Pokemon *mon1, struct Pokemon *mon2)
+void SwapPartyPokemon(struct Pokemon *mon1, struct Pokemon *mon2)
 {
-    struct Pokemon *temp = Alloc(sizeof(struct Pokemon));
-
-    *temp = *mon1;
+    struct Pokemon temp = *mon1;
     *mon1 = *mon2;
-    *mon2 = *temp;
-
-    Free(temp);
+    *mon2 = temp;
 }
 
 static void Task_ClosePartyMenu(u8 taskId)
@@ -2119,27 +2118,81 @@ static void GiveItemToMon(struct Pokemon *mon, enum Item item)
     TryItemHoldFormChange(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], gPartyMenu.slotId, B_TRAINER_PLAYER);
 }
 
-enum TryTakeMonItemResult
+// These operations deliberately have no window, task, sprite or form-change
+// dependencies. Native Party and Nexus both call the same data transaction.
+enum TryTakeMonItemResult TryTakeHeldItemToBag(struct Pokemon *mon)
 {
-    TAKE_NO_ITEM,
-    TAKE_NO_BAG_SPACE,
-    TAKE_OK,
-};
+    enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
+    u16 none = ITEM_NONE;
+    if (item == ITEM_NONE)
+        return TAKE_NO_ITEM;
+    if (!AddBagItem(item, 1))
+        return TAKE_NO_BAG_SPACE;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &none);
+    return TAKE_OK;
+}
+
+bool8 TryGiveBagItemToEmptyMon(struct Pokemon *mon, enum Item item)
+{
+    u16 held = item;
+    if (item <= ITEM_NONE || item >= ITEMS_COUNT || ItemIsMail(item)
+        || GetMonData(mon, MON_DATA_HELD_ITEM) != ITEM_NONE || !RemoveBagItem(item, 1))
+        return FALSE;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &held);
+    return TRUE;
+}
+
+// Safe ordinary-bag exchange. Snapshot the source pocket so a failed add
+// preserves stack order and counts, not just the total quantity. Mail and
+// special bags are kept on the native context-specific paths.
+bool8 TryExchangeBagHeldItem(struct Pokemon *mon, enum Item item, enum Item old)
+{
+    struct BagPocket *pocket;
+    struct ItemSlot *snapshot;
+    u16 i, held = item;
+    bool8 ok;
+    if (item <= ITEM_NONE || item >= ITEMS_COUNT || old <= ITEM_NONE || old >= ITEMS_COUNT
+        || item == old || ItemIsMail(item) || ItemIsMail(old)
+        || GetItemImportance(item) || GetItemImportance(old) || CurMapIsSecretBase()
+        || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE
+        || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG)
+        || GetItemPocket(item) >= POCKETS_COUNT || GetItemPocket(old) >= POCKETS_COUNT
+        || GetMonData(mon, MON_DATA_HELD_ITEM) != old || !CheckBagHasItem(item, 1))
+        return FALSE;
+    pocket = &gBagPockets[GetItemPocket(item)];
+    if (!pocket->capacity || !pocket->itemSlots)
+        return FALSE;
+    snapshot = AllocUnchecked(sizeof(*snapshot) * pocket->capacity);
+    if (!snapshot)
+        return FALSE;
+    for (i = 0; i < pocket->capacity; i++)
+        snapshot[i] = BagPocket_GetSlotData(pocket, i);
+    ok = RemoveBagItem(item, 1) && AddBagItem(old, 1);
+    if (!ok)
+        for (i = 0; i < pocket->capacity; i++)
+            BagPocket_SetSlotData(pocket, i, snapshot[i]);
+    Free(snapshot);
+    if (!ok)
+        return FALSE;
+    SetMonData(mon, MON_DATA_HELD_ITEM, &held);
+    return TRUE;
+}
+
+static bool8 CanUseSharedHeldItemExchange(enum Item item, enum Item old)
+{
+    return item > ITEM_NONE && item < ITEMS_COUNT && old > ITEM_NONE && old < ITEMS_COUNT
+        && item != old && !ItemIsMail(item) && !ItemIsMail(old)
+        && !GetItemImportance(item) && !GetItemImportance(old) && !CurMapIsSecretBase()
+        && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE
+        && !FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG);
+}
 
 static enum TryTakeMonItemResult TryTakeMonItem(struct Pokemon *mon)
 {
-    enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
-
-    if (item == ITEM_NONE)
-        return TAKE_NO_ITEM;
-
-    if (!AddBagItem(item, 1))
-        return TAKE_NO_BAG_SPACE;
-
-    item = ITEM_NONE;
-    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-    TryItemHoldFormChange(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], gPartyMenu.slotId, B_TRAINER_PLAYER);
-    return TAKE_OK;
+    enum TryTakeMonItemResult result = TryTakeHeldItemToBag(mon);
+    if (result == TAKE_OK)
+        TryItemHoldFormChange(mon, gPartyMenu.slotId, B_TRAINER_PLAYER);
+    return result;
 }
 
 static void BufferBagFullCantTakeItemMessage(void)
@@ -2390,8 +2443,8 @@ static void LoadPartyMenuWindows(void)
     for (i = 0; i < PARTY_SIZE; i++)
         FillWindowPixelBuffer(i, PIXEL_FILL(0));
     LoadUserWindowBorderGfx(0, 0x4F, BG_PLTT_ID(13));
-    LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(14), PLTT_SIZE_4BPP);
-    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadPalette(gNexusNativeWindowPalette, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+    LoadPalette(gNexusNativeWindowPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
 }
 
 static void CreateCancelConfirmWindows(bool8 chooseHalf)
@@ -3397,17 +3450,12 @@ static void SwitchPartyMon(void)
 {
     struct PartyMenuBox *menuBoxes[2];
     struct Pokemon *mon1, *mon2;
-    struct Pokemon *monBuffer;
 
     menuBoxes[0] = &sPartyMenuBoxes[gPartyMenu.slotId];
     menuBoxes[1] = &sPartyMenuBoxes[gPartyMenu.slotId2];
     mon1 = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     mon2 = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId2];
-    monBuffer = Alloc(sizeof(struct Pokemon));
-    *monBuffer = *mon1;
-    *mon1 = *mon2;
-    *mon2 = *monBuffer;
-    Free(monBuffer);
+    SwapPartyPokemon(mon1, mon2);
     SwitchMenuBoxSprites(&menuBoxes[0]->pokeballSpriteId, &menuBoxes[1]->pokeballSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->itemSpriteId, &menuBoxes[1]->itemSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->monSpriteId, &menuBoxes[1]->monSpriteId);
@@ -3514,10 +3562,19 @@ static void Task_GiveHoldItem(u8 taskId)
 
     if (!gPaletteFade.active)
     {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
         item = gSpecialVar_ItemId;
-        DisplayGaveHeldItemMessage(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], item, FALSE, 0);
-        GiveItemToMon(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], item);
-        RemoveBagItem(item, 1);
+        if (TryGiveBagItemToEmptyMon(mon, item))
+        {
+            DisplayGaveHeldItemMessage(mon, item, FALSE, 0);
+            TryItemHoldFormChange(mon, gPartyMenu.slotId, B_TRAINER_PLAYER);
+        }
+        else
+        {
+            CopyItemName(item, gStringVar1);
+            StringExpandPlaceholders(gStringVar4, gText_Var1CantBeHeld);
+            DisplayPartyMenuMessage(gStringVar4, FALSE);
+        }
         gTasks[taskId].func = Task_UpdateHeldItemSprite;
     }
 }
@@ -3545,6 +3602,23 @@ static void Task_HandleSwitchItemsYesNoInput(u8 taskId)
     switch (Menu_ProcessInputNoWrapClearOnChoose())
     {
     case 0: // Yes, switch items
+        if (CanUseSharedHeldItemExchange(gSpecialVar_ItemId, sPartyMenuItemId))
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+            if (TryExchangeBagHeldItem(mon, gSpecialVar_ItemId, sPartyMenuItemId))
+            {
+                TryItemHoldFormChange(mon, gPartyMenu.slotId, B_TRAINER_PLAYER);
+                DisplaySwitchedHeldItemMessage(gSpecialVar_ItemId, sPartyMenuItemId, TRUE);
+                gTasks[taskId].func = Task_UpdateHeldItemSprite;
+            }
+            else
+            {
+                BufferBagFullCantTakeItemMessage();
+                DisplayPartyMenuMessage(gStringVar4, FALSE);
+                gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+            }
+            break;
+        }
         RemoveBagItem(gSpecialVar_ItemId, 1);
 
         // No room to return held item to bag
@@ -4085,9 +4159,8 @@ static void Task_HandleSpinTradeYesNoInput(u8 taskId)
     }
 }
 
-static void CursorCb_FieldMove(u8 taskId)
+static void RunFieldMove(u8 taskId, enum FieldMove fieldMove)
 {
-    u8 fieldMove = sPartyMenuInternal->actions[Menu_GetCursorPos()] - MENU_FIELD_MOVES;
     const struct MapHeader *mapHeader;
 
     PlaySE(SE_SELECT);
@@ -4157,6 +4230,44 @@ static void CursorCb_FieldMove(u8 taskId)
         }
         gTasks[taskId].func = Task_CancelAfterAorBPress;
     }
+}
+
+static void CursorCb_FieldMove(u8 taskId)
+{
+    RunFieldMove(taskId, sPartyMenuInternal->actions[Menu_GetCursorPos()] - MENU_FIELD_MOVES);
+}
+
+// One-shot Nexus bridge. Keep the native screen fully initialized before invoking
+// the existing handler (it owns windows, Fly/warp callbacks and healing targets).
+EWRAM_DATA static u8 sNexusNativeFieldSlot=0;
+EWRAM_DATA static enum FieldMove sNexusNativeFieldMove=0;
+EWRAM_DATA static u32 sNexusNativeFieldPersonality=0,sNexusNativeFieldOt=0;
+static void Task_NexusNativeFieldMove(u8 taskId)
+{
+    struct Pokemon *mon;
+    if(gPaletteFade.active || MenuHelpers_ShouldWaitForLinkRecv()) return;
+    // Consume the one-shot task before any success/error branch can return.
+    gTasks[taskId].func=Task_HandleChooseMonInput;
+    if(gPartyMenu.menuType!=PARTY_MENU_TYPE_FIELD || gMain.inBattle
+       || MenuHelpers_IsLinkActive() || InUnionRoom() || InMultiPartnerRoom() || InBattlePike()
+       || sNexusNativeFieldSlot>=PARTY_SIZE || gPartyMenu.slotId!=sNexusNativeFieldSlot) return;
+    mon=&gParties[B_TRAINER_PLAYER][sNexusNativeFieldSlot];
+    if(GetMonData(mon,MON_DATA_PERSONALITY)!=sNexusNativeFieldPersonality
+       || GetMonData(mon,MON_DATA_OT_ID)!=sNexusNativeFieldOt
+       || !NexusFieldMoveAllowed(mon,sNexusNativeFieldMove))
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    RunFieldMove(taskId,sNexusNativeFieldMove);
+}
+void NexusPartyStartFieldMove(u8 slot, enum FieldMove field, u32 personality, u32 otId)
+{
+    sNexusNativeFieldSlot=slot;sNexusNativeFieldMove=field;
+    sNexusNativeFieldPersonality=personality;sNexusNativeFieldOt=otId;
+    gPartyMenu.slotId=slot<PARTY_SIZE?slot:0;
+    InitPartyMenu(PARTY_MENU_TYPE_FIELD,PARTY_LAYOUT_SINGLE,PARTY_ACTION_CHOOSE_MON,TRUE,
+        PARTY_MSG_CHOOSE_MON,Task_NexusNativeFieldMove,CB2_ReturnToFieldWithOpenMenu);
 }
 
 static void DisplayFieldMoveExitAreaMessage(u8 taskId)
@@ -7132,10 +7243,19 @@ static void GiveItemToSelectedMon(u8 taskId)
 
     if (!gPaletteFade.active)
     {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
         item = gPartyMenu.bagItem;
-        DisplayGaveHeldItemMessage(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], item, FALSE, 1);
-        GiveItemToMon(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], item);
-        RemoveBagItem(item, 1);
+        if (TryGiveBagItemToEmptyMon(mon, item))
+        {
+            DisplayGaveHeldItemMessage(mon, item, FALSE, 1);
+            TryItemHoldFormChange(mon, gPartyMenu.slotId, B_TRAINER_PLAYER);
+        }
+        else
+        {
+            CopyItemName(item, gStringVar1);
+            StringExpandPlaceholders(gStringVar4, gText_Var1CantBeHeld);
+            DisplayPartyMenuMessage(gStringVar4, FALSE);
+        }
         gTasks[taskId].func = Task_UpdateHeldItemSpriteAndClosePartyMenu;
     }
 }
@@ -7217,6 +7337,22 @@ static void Task_HandleSwitchItemsFromBagYesNoInput(u8 taskId)
     {
     case 0: // Yes, switch items
         item = gPartyMenu.bagItem;
+        if (gPartyMenu.action == PARTY_ACTION_GIVE_ITEM && CanUseSharedHeldItemExchange(item, sPartyMenuItemId))
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+            if (TryExchangeBagHeldItem(mon, item, sPartyMenuItemId))
+            {
+                TryItemHoldFormChange(mon, gPartyMenu.slotId, B_TRAINER_PLAYER);
+                DisplaySwitchedHeldItemMessage(item, sPartyMenuItemId, TRUE);
+            }
+            else
+            {
+                BufferBagFullCantTakeItemMessage();
+                DisplayPartyMenuMessage(gStringVar4, FALSE);
+            }
+            gTasks[taskId].func = Task_UpdateHeldItemSpriteAndClosePartyMenu;
+            break;
+        }
         RemoveBagItem(item, 1);
         if (AddBagItem(sPartyMenuItemId, 1) == FALSE)
         {

@@ -3,6 +3,8 @@
 
 #include "constants/move_relearner.h"
 
+u32 CollectBoxMonLevelUpMoves(struct BoxPokemon *mon, u16 *moves, u32 capacity);
+void SortMovesAlphabetically(u16 *moves, u32 numMoves);
 void TeachMoveRelearnerMove(void);
 void MoveRelearnerShowHideHearts(s32 move);
 void MoveRelearnerShowHideCategoryIcon(s32);

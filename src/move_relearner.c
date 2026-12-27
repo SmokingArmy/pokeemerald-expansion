@@ -42,6 +42,8 @@ enum {
     JAM_HEART_FULL,
 };
 
+#include "../graphics/multiverse/shared/relearner_bg.inc"
+
 #define TAG_MODE_ARROWS 5325
 #define TAG_LIST_ARROWS 5425
 #define GFXTAG_UI       5525
@@ -242,6 +244,15 @@ static const struct BgTemplate sMoveRelearnerMenuBackgroundTemplates[] =
         .priority = 1,
         .baseTile = 0,
     },
+    { // Dedicated static chrome: outside the native window character blocks.
+        .bg = 2,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 28,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 3,
+        .baseTile = 0,
+    },
 };
 
 static void StoreMoveText(void);
@@ -272,7 +283,7 @@ static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves);
 static void Task_MoveRelearner_HandleInput(u8 taskId);
 static void Task_MoveRelearner_LearnMove(u8 taskId);
 static void Task_MoveRelearner_Quit(u8 taskId);
-static void SortMovesAlphabetically(u16 *moves, u32 numMoves);
+void SortMovesAlphabetically(u16 *moves, u32 numMoves);
 static void QuickSortMoves(u16 *moves, s32 left, s32 right);
 
 static const struct RelearnType sRelearnTypes[MOVE_RELEARNER_COUNT] =
@@ -353,6 +364,8 @@ static void CB2_InitLearnMove_Basic(void)
         gMain.state++;
         break;
     case 2:
+        if (IsDma3ManagerBusyWithBgCopy())
+            break;
         LoadSpriteSheet(&sMoveRelearnerSpriteSheet);
         LoadSpritePalette(&sMoveRelearnerPalette);
         CreateUISprites();
@@ -453,6 +466,13 @@ static void InitMoveRelearnerBackgroundLayers(void)
                                   DISPCNT_OBJ_ON);
     ShowBg(0);
     ShowBg(1);
+    // Both DMA sources are immutable ROM data. The original two layers retain priority.
+    if (LoadBgTiles(2, sNexusRelearnBgTiles, sizeof(sNexusRelearnBgTiles), 0) != 0xFFFF
+     && LoadBgTilemap(2, sNexusRelearnBgMap, sizeof(sNexusRelearnBgMap), 0) != 0xFFFF)
+    {
+        LoadPalette(sNexusRelearnBgPal, BG_PLTT_ID(12), sizeof(sNexusRelearnBgPal));
+        ShowBg(2);
+    }
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
 }
 
@@ -896,7 +916,7 @@ static void QuickSortMoves(u16 *moves, s32 left, s32 right)
     QuickSortMoves(moves, i, right);
 }
 
-static void SortMovesAlphabetically(u16 *moves, u32 numMoves)
+void SortMovesAlphabetically(u16 *moves, u32 numMoves)
 {
     if (numMoves > 1)
         QuickSortMoves(moves, 0, numMoves - 1);
@@ -913,34 +933,35 @@ static bool32 IsTmAvailable(enum Item item)
 
 static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves)
 {
+    return CollectBoxMonLevelUpMoves(mon, moves, MAX_RELEARNER_MOVES);
+}
+
+u32 CollectBoxMonLevelUpMoves(struct BoxPokemon *mon, u16 *moves, u32 capacity)
+{
     enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
-    u32 level = (P_ENABLE_ALL_LEVEL_UP_MOVES ? MAX_LEVEL : GetLevelFromBoxMonExp(mon));
+    u32 level = P_ENABLE_ALL_LEVEL_UP_MOVES ? MAX_LEVEL : GetLevelFromBoxMonExp(mon);
     u32 numMoves = 0;
-    do
+    for (u32 depth = 0; species != SPECIES_NONE && depth < 32; depth++)
     {
         const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
-
+        if (learnset == NULL)
+            break;
         for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
         {
+            enum Move move = learnset[i].move;
             if (learnset[i].level > level)
                 break;
-
-            if (BoxMonKnowsMove(mon, learnset[i].move))
+            if (move == MOVE_NONE || move >= MOVES_COUNT || BoxMonKnowsMove(mon, move))
                 continue;
-
-            bool32 alreadyInList = FALSE;
-            for (u32 j = 0; j < numMoves; j++)
-            {
-                if (learnset[i].move == moves[j])
-                    alreadyInList = TRUE;
-            }
-            if (!alreadyInList)
-                moves[numMoves++] = learnset[i].move;
+            u32 j;
+            for (j = 0; j < numMoves; j++)
+                if (moves[j] == move)
+                    break;
+            if (j == numMoves && numMoves < capacity)
+                moves[numMoves++] = move;
         }
-
-        species = (P_PRE_EVO_MOVES ? GetSpeciesPreEvolution(species) : SPECIES_NONE);
-    } while (species != SPECIES_NONE);
-
+        species = P_PRE_EVO_MOVES ? GetSpeciesPreEvolution(species) : SPECIES_NONE;
+    }
     return numMoves;
 }
 

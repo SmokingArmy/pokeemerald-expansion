@@ -668,6 +668,9 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     enum TimeOfDay timeOfDay;
     struct Roamer *roamer;
 
+    if (gMapHeader.mapLayoutId == LAYOUT_ROUTE101 && !FlagGet(FLAG_SYS_POKEMON_GET))
+        return FALSE;
+
     if (sWildEncountersDisabled == TRUE)
         return FALSE;
 

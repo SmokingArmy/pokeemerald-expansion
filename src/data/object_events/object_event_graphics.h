@@ -1,3 +1,25 @@
+// Multiverse locked protagonist test assets (separate from legacy graphics).
+const u32 gObjectEventPic_MultiverseBrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_male_normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseBrendanNormal[] = INCGFX_U16("graphics/object_events/palettes/multiverse_male_normal.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseBrendanMachBike[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_male_machbike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseBrendanMachBike[] = INCGFX_U16("graphics/object_events/palettes/multiverse_male_machbike.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseBrendanSurfing[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_male_surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseBrendanSurfing[] = INCGFX_U16("graphics/object_events/palettes/multiverse_male_surfing.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseBrendanFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_male_fieldmove.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseBrendanFieldMove[] = INCGFX_U16("graphics/object_events/palettes/multiverse_male_fieldmove.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseBrendanFishing[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_male_fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseBrendanFishing[] = INCGFX_U16("graphics/object_events/palettes/multiverse_male_fishing.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseMayNormal[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_female_normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseMayNormal[] = INCGFX_U16("graphics/object_events/palettes/multiverse_female_normal.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseMayMachBike[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_female_machbike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseMayMachBike[] = INCGFX_U16("graphics/object_events/palettes/multiverse_female_machbike.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseMaySurfing[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_female_surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseMaySurfing[] = INCGFX_U16("graphics/object_events/palettes/multiverse_female_surfing.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseMayFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_female_fieldmove.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseMayFieldMove[] = INCGFX_U16("graphics/object_events/palettes/multiverse_female_fieldmove.pal", ".gbapal");
+const u32 gObjectEventPic_MultiverseMayFishing[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_female_fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_MultiverseMayFishing[] = INCGFX_U16("graphics/object_events/palettes/multiverse_female_fishing.pal", ".gbapal");
+
 const u32 gObjectEventPic_BrendanNormalRunning[] = INCBIN_U32("graphics/object_events/pics/people/brendan/walking.4bpp", "graphics/object_events/pics/people/brendan/running.4bpp");
 const u16 gObjectEventPal_Brendan[] = INCGFX_U16("graphics/object_events/palettes/brendan.pal", ".gbapal");
 const u32 gObjectEventPic_RubySapphireBrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/ruby_sapphire_brendan/walking.png", ".4bpp", "-mwidth 2 -mheight 4");

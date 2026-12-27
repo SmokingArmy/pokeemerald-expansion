@@ -1,4 +1,5 @@
 #include "global.h"
+#include "gba/isagbprint.h"
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -495,6 +496,8 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 
+static const u16 sVanillaReactionPalette[] = INCGFX_U16("graphics/field_effects/pics/emotion_vanilla.pal", ".gbapal");
+
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
@@ -583,6 +586,17 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPaletteLight2,             OBJ_EVENT_PAL_TAG_LIGHT_2},
     {gObjectEventPaletteEmotes,             OBJ_EVENT_PAL_TAG_EMOTES},
     {gObjectEventPaletteNeonLight,          OBJ_EVENT_PAL_TAG_NEON_LIGHT},
+    {gObjectEventPal_MultiverseBrendanNormal, OBJ_EVENT_PAL_TAG_MV_MALE_NORMAL},
+    {gObjectEventPal_MultiverseBrendanMachBike, OBJ_EVENT_PAL_TAG_MV_MALE_MACHBIKE},
+    {gObjectEventPal_MultiverseBrendanSurfing, OBJ_EVENT_PAL_TAG_MV_MALE_SURFING},
+    {gObjectEventPal_MultiverseBrendanFieldMove, OBJ_EVENT_PAL_TAG_MV_MALE_FIELDMOVE},
+    {gObjectEventPal_MultiverseBrendanFishing, OBJ_EVENT_PAL_TAG_MV_MALE_FISHING},
+    {gObjectEventPal_MultiverseMayNormal, OBJ_EVENT_PAL_TAG_MV_FEMALE_NORMAL},
+    {gObjectEventPal_MultiverseMayMachBike, OBJ_EVENT_PAL_TAG_MV_FEMALE_MACHBIKE},
+    {gObjectEventPal_MultiverseMaySurfing, OBJ_EVENT_PAL_TAG_MV_FEMALE_SURFING},
+    {gObjectEventPal_MultiverseMayFieldMove, OBJ_EVENT_PAL_TAG_MV_FEMALE_FIELDMOVE},
+    {gObjectEventPal_MultiverseMayFishing, OBJ_EVENT_PAL_TAG_MV_FEMALE_FISHING},
+    {sVanillaReactionPalette,               OBJ_EVENT_PAL_TAG_VANILLA_REACTION},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
@@ -1707,12 +1721,14 @@ static void RemoveObjectEventInternal(struct ObjectEvent *objectEvent)
     else
     {
         u32 paletteNum = gSprites[objectEvent->spriteId].oam.paletteNum;
-        u16 tileStart;
-        if (OW_GFX_COMPRESS)
+        u16 tileStart = 0;
+        bool32 taggedOmnexion = gSprites[objectEvent->spriteId].usingSheet
+            && gSprites[objectEvent->spriteId].anims == sAnimTable_Omnexion;
+        if (OW_GFX_COMPRESS || taggedOmnexion)
             tileStart = gSprites[objectEvent->spriteId].sheetTileStart;
         DestroySprite(&gSprites[objectEvent->spriteId]);
         FieldEffectFreePaletteIfUnused(paletteNum);
-        if (OW_GFX_COMPRESS && tileStart)
+        if ((OW_GFX_COMPRESS && tileStart) || taggedOmnexion)
             FieldEffectFreeTilesIfUnused(tileStart);
     }
 }
@@ -1747,9 +1763,51 @@ static s16 ReallocSpriteTiles(struct Sprite *sprite, u32 byteSize)
     return i;
 }
 
+// Omnexion uses the expansion's tagged OBJ allocation, but streams one 64x64
+// frame into that allocation. Never interpret a failed sheet allocation as tile 0.
+#define OMNEXION_STREAM_TAG 0xD7F0
+#define OMNEXION_STREAM_BYTES 2048
+#define OMNEXION_STREAM_TILES (OMNEXION_STREAM_BYTES / TILE_SIZE_4BPP)
+
+static bool32 IsOmnexionStreamInfo(const struct ObjectEventGraphicsInfo *info)
+{
+    return info->anims == sAnimTable_Omnexion;
+}
+
+static u16 LoadOmnexionStream(const struct ObjectEventGraphicsInfo *info, struct Sprite *sprite)
+{
+    u16 start = GetSpriteTileStartByTag(OMNEXION_STREAM_TAG);
+    if (start == TAG_NONE)
+    {
+        const struct SpriteSheet sheet = {
+            .data = info->images[0].data,
+            .size = OMNEXION_STREAM_BYTES,
+            .tag = OMNEXION_STREAM_TAG,
+        };
+        if (IndexOfSpriteTileTag(TAG_NONE) == 0xFF || !CanAllocSpriteTiles(OMNEXION_STREAM_TILES))
+            return TAG_NONE;
+        LoadSpriteSheet(&sheet);
+        // LoadSpriteSheet returns 0 on failure (also a valid allocation start).
+        // The tag registry, rather than the return value, is authoritative.
+        start = GetSpriteTileStartByTag(OMNEXION_STREAM_TAG);
+    }
+    if (start == TAG_NONE || start > TOTAL_OBJ_TILE_COUNT - OMNEXION_STREAM_TILES)
+        return TAG_NONE;
+    if (sprite)
+    {
+        sprite->sheetTileStart = start;
+        sprite->oam.tileNum = start;
+        sprite->sheetSpan = 0;
+        sprite->usingSheet = TRUE;
+    }
+    return OMNEXION_STREAM_TAG;
+}
+
 u16 LoadSheetGraphicsInfo(const struct ObjectEventGraphicsInfo *info, u16 uuid, struct Sprite *sprite)
 {
     u16 tag = info->tileTag;
+    if (IsOmnexionStreamInfo(info))
+        return LoadOmnexionStream(info, sprite);
     if (tag != TAG_NONE || info->compressed)
     {
         // sheet-based gfx
@@ -1847,8 +1905,13 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     if (objectEvent->movementType == MOVEMENT_TYPE_INVISIBLE)
         objectEvent->invisible = TRUE;
 
-    if (OW_GFX_COMPRESS)
+    if (OW_GFX_COMPRESS || IsOmnexionStreamInfo(graphicsInfo))
         spriteTemplate->tileTag = LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, NULL);
+    if (IsOmnexionStreamInfo(graphicsInfo) && spriteTemplate->tileTag == TAG_NONE)
+    {
+        objectEvent->active = FALSE;
+        return OBJECT_EVENTS_COUNT;
+    }
 
     if (objectEvent->graphicsId & OBJ_EVENT_MON && objectEvent->graphicsId & OBJ_EVENT_MON_SHINY)
         objectEvent->shiny = TRUE;
@@ -1856,6 +1919,8 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     spriteId = CreateSpriteUnchecked(spriteTemplate, 0, 0, 0);
     if (spriteId == MAX_SPRITES)
     {
+        if (IsOmnexionStreamInfo(graphicsInfo))
+            FieldEffectFreeTilesIfUnused(GetSpriteTileStartByTag(OMNEXION_STREAM_TAG));
         gObjectEvents[objectEventId].active = FALSE;
         return OBJECT_EVENTS_COUNT;
     }
@@ -1864,7 +1929,7 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     // Use palette from species palette table
     if (spriteTemplate->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
         sprite->oam.paletteNum = LoadDynamicFollowerPalette(OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
-    if (OW_GFX_COMPRESS && sprite->usingSheet)
+    if (OW_GFX_COMPRESS && sprite->usingSheet && !IsOmnexionStreamInfo(graphicsInfo))
         sprite->sheetSpan = GetSpanPerImage(sprite->oam.shape, sprite->oam.size);
     GetMapCoordsFromSpritePos(objectEvent->currentCoords.x + cameraX, objectEvent->currentCoords.y + cameraY, &sprite->x, &sprite->y);
     sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
@@ -2343,26 +2408,36 @@ void UpdateFollowingPokemon(void)
 {
     struct ObjectEvent *objEvent = GetFollowerObject();
     struct Sprite *sprite;
-    enum Species species;
-    bool32 shiny;
-    bool32 female;
+    enum Species species = SPECIES_NONE;
+    bool32 shiny = FALSE;
+    bool32 female = FALSE;
     // Don't spawn follower if:
     // 1. GetFollowerInfo returns FALSE
     // 2. Map is indoors and gfx is larger than 32x32
     // 3. flag is set
     // 4. a follower NPC is present
     if (OW_POKEMON_OBJECT_EVENTS == FALSE
-     || OW_FOLLOWERS_ENABLED == FALSE
      || FlagGet(B_FLAG_FOLLOWERS_DISABLED)
      || !GetFollowerInfo(&species, &shiny, &female)
+     || (!OW_FOLLOWERS_ENABLED && species != SPECIES_OMNEXION)
      || SpeciesToGraphicsInfo(species, shiny, female) == NULL
      || (gMapHeader.mapType == MAP_TYPE_INDOOR && SpeciesToGraphicsInfo(species, shiny, female)->oam->size > ST_OAM_SIZE_2)
      || FlagGet(FLAG_TEMP_HIDE_FOLLOWER)
      || PlayerHasFollowerNPC()
      )
     {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES) == SPECIES_OMNEXION)
+            DebugPrintf("OMN native blocked: species=%d map=%d hide=%d npc=%d", species, gMapHeader.mapType, FlagGet(FLAG_TEMP_HIDE_FOLLOWER), PlayerHasFollowerNPC());
         RemoveFollowingPokemon();
         return;
+    }
+
+    // OMNEXION_VNEXT: avoid compressed-sheet to raw-frame allocation transitions.
+    if (objEvent != NULL && (species == SPECIES_OMNEXION || OW_SPECIES(objEvent) == SPECIES_OMNEXION)
+        && (species != OW_SPECIES(objEvent) || shiny != OW_SHINY(objEvent) || female != OW_FEMALE(objEvent)))
+    {
+        RemoveFollowingPokemon();
+        objEvent = NULL;
     }
 
     if (objEvent == NULL)
@@ -2383,9 +2458,18 @@ void UpdateFollowingPokemon(void)
             //.trainerRange_berryTreeId = (form & 0x1F) | (shiny << 5),   // ???? what?
         };
         if ((objId = SpawnSpecialObjectEvent(&template)) >= OBJECT_EVENTS_COUNT)
+        {
+            if (species == SPECIES_OMNEXION)
+                DebugPrintf("OMN native spawn failed: 64 tiles available=%d", CanAllocSpriteTiles(OMNEXION_STREAM_TILES));
             return;
+        }
         objEvent = &gObjectEvents[objId];
         objEvent->invisible = TRUE;
+        if (species == SPECIES_OMNEXION)
+        {
+            DebugPrintf("OMN native spawn: sprite=%d sheet=%d start=%d span=%d", objEvent->spriteId, gSprites[objEvent->spriteId].usingSheet, gSprites[objEvent->spriteId].sheetTileStart, gSprites[objEvent->spriteId].sheetSpan);
+            DebugPrintf("OMN native sheet tag start=%d palette=%d", GetSpriteTileStartByTag(OMNEXION_STREAM_TAG), gSprites[objEvent->spriteId].oam.paletteNum);
+        }
     }
     sprite = &gSprites[objEvent->spriteId];
     // Follower appearance changed; move to player and set invisible
@@ -3000,8 +3084,13 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
     spriteFrameImage.size = graphicsInfo->size;
     spriteTemplate.images = &spriteFrameImage;
 
-    if (OW_GFX_COMPRESS)
+    if (OW_GFX_COMPRESS || IsOmnexionStreamInfo(graphicsInfo))
         spriteTemplate.tileTag = LoadSheetGraphicsInfo(graphicsInfo, objectEvent->graphicsId, NULL);
+    if (IsOmnexionStreamInfo(graphicsInfo) && spriteTemplate.tileTag == TAG_NONE)
+    {
+        objectEvent->active = FALSE;
+        return;
+    }
 
     if (spriteTemplate.paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
     {
@@ -3018,7 +3107,7 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
     {
         sprite = &gSprites[i];
         // Use palette from species palette table
-        if (OW_GFX_COMPRESS && sprite->usingSheet)
+        if (OW_GFX_COMPRESS && sprite->usingSheet && !IsOmnexionStreamInfo(graphicsInfo))
             sprite->sheetSpan = GetSpanPerImage(sprite->oam.shape, sprite->oam.size);
         GetMapCoordsFromSpritePos(x + objectEvent->currentCoords.x, y + objectEvent->currentCoords.y, &sprite->x, &sprite->y);
         sprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
@@ -3043,6 +3132,11 @@ static void SpawnObjectEventOnReturnToField(u8 objectEventId, s16 x, s16 y)
         ResetObjectEventFldEffData(objectEvent);
         SetObjectSubpriorityByElevation(objectEvent->previousElevation, sprite, 1);
         RestoreSavedOWEBehaviorState(objectEvent, sprite);
+    }
+    else if (IsOmnexionStreamInfo(graphicsInfo))
+    {
+        FieldEffectFreeTilesIfUnused(GetSpriteTileStartByTag(OMNEXION_STREAM_TAG));
+        objectEvent->active = FALSE;
     }
 }
 
@@ -5778,6 +5872,16 @@ static bool32 UpdateMonMoveInPlace(struct ObjectEvent *objectEvent, struct Sprit
 
 bool8 FollowablePlayerMovement_Idle(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction playerDirection, bool8 tileCallback(u8))
 {
+    // Omnexion rests in its directional standing frame when the player stops.
+    // Keep the standard follower step and sheet-loading paths unchanged.
+    if (OW_SPECIES(objectEvent) == SPECIES_OMNEXION)
+    {
+        sprite->y2 = 0;
+        StartSpriteAnimIfDifferent(sprite, GetFaceDirectionAnimNum(objectEvent->facingDirection));
+        sprite->animPaused = FALSE;
+        UpdateFollowerTransformEffect(objectEvent, sprite);
+        return FALSE;
+    }
     if (UpdateMonMoveInPlace(objectEvent, sprite))
     {
         sprite->sTypeFuncId = 1;
@@ -5787,9 +5891,106 @@ bool8 FollowablePlayerMovement_Idle(struct ObjectEvent *objectEvent, struct Spri
     return FALSE;
 }
 
+// OMNEXION_TRAIL: one tiny galaxy glint per actual walking step.
+// Uses the current follower's normal/shiny palette; no new palette slot,
+// global particle buffer, or duplicate full-size graphics.
+static void UpdateOmnexionTrail(struct Sprite *sprite)
+{
+    const struct ObjectEvent *follower = GetFollowerObject();
+    if (follower == NULL || follower->invisible || follower->spriteId >= MAX_SPRITES
+     || gSprites[follower->spriteId].invisible
+     || gPlayerAvatar.objectEventId >= OBJECT_EVENTS_COUNT
+     || !gObjectEvents[gPlayerAvatar.objectEventId].active
+     || !IsFollowerVisible()
+     || follower->spriteId != sprite->data[1]
+     || follower->mapNum != sprite->data[2] || follower->mapGroup != sprite->data[3]
+     || !gSprites[follower->spriteId].inUse
+     || gSprites[follower->spriteId].anims != sAnimTable_Omnexion
+     || gSprites[follower->spriteId].oam.paletteNum != sprite->oam.paletteNum
+     || sprite->animEnded || ++sprite->data[0] >= 12)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->x2 = sprite->data[4] * (sprite->data[0] / 4);
+    sprite->y2 = -(sprite->data[0] / 4);
+}
+
+static const u8 sOmnexionTrailTiles[6][32] ALIGNED(4) = {
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0x00, 0x00, 0x00, 0x7A, 0x0A, 0x00, 0x00, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x7C, 0x0C, 0x00, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x00, 0x00, 0x00, 0x7F, 0x0F, 0x00, 0x00, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+    {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+};
+static const struct SpriteFrameImage sOmnexionTrailImages[] = {
+    {.data = sOmnexionTrailTiles[0], .size = 32},
+    {.data = sOmnexionTrailTiles[1], .size = 32},
+    {.data = sOmnexionTrailTiles[2], .size = 32},
+    {.data = sOmnexionTrailTiles[3], .size = 32},
+    {.data = sOmnexionTrailTiles[4], .size = 32},
+    {.data = sOmnexionTrailTiles[5], .size = 32},
+};
+static const union AnimCmd sOmnexionTrailPurple[] = {ANIMCMD_FRAME(0, 5), ANIMCMD_FRAME(1, 6), ANIMCMD_END};
+static const union AnimCmd sOmnexionTrailPink[] = {ANIMCMD_FRAME(2, 5), ANIMCMD_FRAME(3, 6), ANIMCMD_END};
+static const union AnimCmd sOmnexionTrailBlue[] = {ANIMCMD_FRAME(4, 5), ANIMCMD_FRAME(5, 6), ANIMCMD_END};
+static const union AnimCmd *const sOmnexionTrailAnims[] = {
+    sOmnexionTrailPurple, sOmnexionTrailPink, sOmnexionTrailBlue,
+};
+static const struct OamData sOmnexionTrailOam = {0}; // 8x8, 4bpp
+static const struct SpriteTemplate sOmnexionTrailTemplate = {
+    .tileTag = TAG_NONE,
+    .paletteTag = TAG_NONE,
+    .oam = &sOmnexionTrailOam,
+    .anims = sOmnexionTrailAnims,
+    .images = sOmnexionTrailImages,
+    .callback = UpdateOmnexionTrail,
+};
+
+static void TryOmnexionTrail(struct ObjectEvent *objectEvent, struct Sprite *owner, enum Direction direction, enum Direction oldFacing)
+{
+    // Anchor to the actual registered 64x64 frame, before movement.
+    s16 x = owner->x + owner->x2 + owner->centerToCornerVecX;
+    s16 y = owner->y + owner->y2 + owner->centerToCornerVecY;
+    u32 i, count = 0, id;
+    u32 color;
+    struct Sprite *particle;
+    if (objectEvent->localId != OBJ_EVENT_ID_FOLLOWER || owner->anims != sAnimTable_Omnexion
+     || objectEvent->invisible || owner->invisible || !owner->coordOffsetEnabled
+     || ArePlayerFieldControlsLocked() || (owner->oam.affineMode & ST_OAM_AFFINE_ON_MASK))
+        return;
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == UpdateOmnexionTrail && ++count >= 2)
+            return;
+    // Emit from the old rendered pose before its next step begins.
+    switch (oldFacing)
+    {
+    // Native frame pixel anchors: beside the orbital rims, not on the player.
+    case DIR_NORTH: x += 51; y += 55; break;
+    case DIR_WEST:  x += 56; y += 29; break;
+    case DIR_EAST:  x += 8;  y += 30; break;
+    default:        x += 54; y += 38; break;
+    }
+    color = ((u16)objectEvent->currentCoords.x + (u16)objectEvent->currentCoords.y) % 3;
+    id = CreateSpriteAtEndUnchecked(&sOmnexionTrailTemplate, x, y, min(255, (u32)owner->subpriority + 1));
+    if (id == MAX_SPRITES)
+        return; // optional effect must never interfere with movement
+    particle = &gSprites[id];
+    particle->coordOffsetEnabled = TRUE;
+    particle->oam.priority = owner->oam.priority;
+    particle->oam.paletteNum = owner->oam.paletteNum;
+    particle->data[1] = objectEvent->spriteId;
+    particle->data[2] = objectEvent->mapNum;
+    particle->data[3] = objectEvent->mapGroup;
+    particle->data[4] = direction == DIR_WEST ? 1 : direction == DIR_EAST ? -1 : 0;
+    StartSpriteAnim(particle, color);
+}
+
 bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Sprite *sprite, enum Direction playerDirection, bool8 tileCallback(u8))
 {
     enum Direction direction;
+    enum Direction oldFacing = objectEvent->facingDirection;
     s16 x;
     s16 y;
     s16 targetX;
@@ -5863,10 +6064,12 @@ bool8 FollowablePlayerMovement_Step(struct ObjectEvent *objectEvent, struct Spri
     }
     else if (gSprites[gPlayerAvatar.spriteId].data[4] == MOVE_SPEED_FAST_1)
     {
+        TryOmnexionTrail(objectEvent, sprite, direction, oldFacing);
         objectEvent->movementActionId = GetWalkFastMovementAction(direction);
     }
     else
     {
+        TryOmnexionTrail(objectEvent, sprite, direction, oldFacing);
         objectEvent->movementActionId = GetWalkNormalMovementAction(direction);
         if (OW_FOLLOWERS_BOBBING == TRUE)
             sprite->y2 = -1;
@@ -6821,6 +7024,21 @@ void UpdateObjectEventCurrentMovement(struct ObjectEvent *objectEvent, struct Sp
     UpdateObjectEventSpriteAnimPause(objectEvent, sprite);
     UpdateObjectEventVisibility(objectEvent, sprite);
     ObjectEventUpdateSubpriority(objectEvent, sprite);
+
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER && sprite->anims == sAnimTable_Omnexion)
+    {
+        u16 start = GetSpriteTileStartByTag(OMNEXION_STREAM_TAG);
+        if (!sprite->usingSheet || start == TAG_NONE || start != sprite->sheetTileStart)
+        {
+            if (LoadOmnexionStream(GetObjectEventGraphicsInfo(objectEvent->graphicsId), sprite) == TAG_NONE)
+            {
+                sprite->invisible = TRUE;
+                return;
+            }
+            // Restart the current native animation so the new slot receives its frame.
+            StartSpriteAnim(sprite, sprite->animNum);
+        }
+    }
 }
 
 #define dirn_to_anim(name, table)\
@@ -7711,6 +7929,15 @@ bool8 MovementAction_ExitPokeball_Step0(struct ObjectEvent *objectEvent, struct 
     else
         direction = objectEvent->facingDirection;
     u16 graphicsId = objectEvent->graphicsId;
+    // OMNEXION_VISIBILITY_HOTFIX: keep the raw 64-tile allocation alive.
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER && OW_SPECIES(objectEvent) == SPECIES_OMNEXION)
+    {
+        objectEvent->invisible = FALSE;
+        sprite->y2 = 0;
+        StartSpriteAnimInDirection(objectEvent, sprite, direction, GetFaceDirectionAnimNum(direction));
+        sprite->animPaused = FALSE;
+        return TRUE;
+    }
     objectEvent->invisible = FALSE;
     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
     {
@@ -7816,6 +8043,17 @@ bool8 MovementAction_ExitPokeball_Step1(struct ObjectEvent *objectEvent, struct 
 
 bool8 MovementAction_EnterPokeball_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
+    // OMNEXION_VISIBILITY_HOTFIX: hide without swapping to smaller ball graphics.
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER && OW_SPECIES(objectEvent) == SPECIES_OMNEXION)
+    {
+        EndFollowerTransformEffect(objectEvent, sprite);
+        objectEvent->invisible = TRUE;
+        sprite->sTypeFuncId = 0;
+        sprite->sSpeedFlip = 0;
+        sprite->y2 = 0;
+        sprite->animPaused = TRUE;
+        return TRUE;
+    }
     enum Direction direction = objectEvent->facingDirection;
     StartSpriteAnimInDirection(objectEvent, sprite, direction, GetMoveDirectionFasterAnimNum(direction));
     sprite->sDuration = 16;

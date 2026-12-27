@@ -5,8 +5,7 @@ OldaleTown_MapScripts::
 OldaleTown_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	setflag FLAG_VISITED_OLDALE_TOWN
-	call_if_unset FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_BlockWestEntrance
-	call_if_unset FLAG_RECEIVED_POTION_OLDALE, OldaleTown_EventScript_MoveMartEmployee
+	setflag FLAG_HIDE_OLDALE_TOWN_RIVAL
 	call_if_set FLAG_ADVENTURE_STARTED, OldaleTown_EventScript_SetOldaleState
 	end
 
@@ -34,6 +33,10 @@ OldaleTown_EventScript_Girl::
 	end
 
 OldaleTown_EventScript_MartEmployee::
+    msgbox MultiverseOldale_TextMart, MSGBOX_NPC
+    end
+
+OldaleTown_LegacyMartEmployee:
 	lock
 	faceplayer
 	goto_if_set FLAG_RECEIVED_POTION_OLDALE, OldaleTown_EventScript_ExplainPotion
@@ -392,6 +395,28 @@ OldaleTown_Text_BrendanLetsGoBack:
 	.string "{PLAYER}, you should hustle back, too.$"
 
 OldaleTown_Text_TownSign:
-	.string "OLDALE TOWN\n"
-	.string "“Where things start off scarce.”$"
+	.string "BELLIN TOWN\n"
+	.string "“A quiet stop on the road ahead.”$"
 
+
+MultiverseOldale_ToRoute101::
+    lockall
+    warp MAP_ROUTE101, 22, 1
+    waitstate
+    releaseall
+    end
+MultiverseOldale_NorthClosed::
+    lockall
+    msgbox MultiverseOldale_TextClosed, MSGBOX_DEFAULT
+    closemessage
+    applymovement LOCALID_PLAYER, MultiverseOldale_StepBack
+    waitmovement LOCALID_PLAYER
+    releaseall
+    end
+MultiverseOldale_StepBack:
+    walk_down
+    step_end
+MultiverseOldale_TextClosed:
+    .string "The road ahead is not open yet.$"
+MultiverseOldale_TextMart:
+    .string "Welcome! The POKé MART is\nnear the west side of town.$"

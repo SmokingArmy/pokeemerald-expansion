@@ -705,7 +705,7 @@ static void InheritPokeball(struct Pokemon *egg, struct DayCare *daycare)
                 inheritBall = GetBoxMonData(&daycare->mons[i].mon, MON_DATA_POKEBALL);
         }
     }
-    if (inheritBall == BALL_MASTER || inheritBall == BALL_CHERISH || inheritBall == BALL_STRANGE)
+    if (inheritBall == BALL_MULTIVERSE || inheritBall == BALL_MASTER || inheritBall == BALL_CHERISH || inheritBall == BALL_STRANGE)
         inheritBall = BALL_POKE;
     SetMonData(egg, MON_DATA_POKEBALL, &inheritBall);
 }

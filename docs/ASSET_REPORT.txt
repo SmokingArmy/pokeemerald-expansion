@@ -1,0 +1,16 @@
+Multiverse title-screen animation assets
+
+matrix_rain.png
+- 8x32 indexed sprite, intended for the existing 4bpp sprite graphics pipeline.
+- Six low-density columns are spawned near the left/right edges and fall at staggered rates.
+
+portal_sparkle.png
+- 8x8 indexed 4bpp sprite with transparent index 0 and violet/cyan/white glint colors.
+- Four sparkle sprites blink with staggered phases and drift by one pixel, accenting the portal/crystal perimeter.
+
+Background scene
+- Existing Mode 1 BG0 scene uses the supplied portal art converted to the current title-screen tile/tilemap paths.
+- BG0 receives a subtle hardware brightness pulse and one-pixel vertical breathing offset during the idle title phase.
+- This pulse affects the BG0 scene as a whole; the creature silhouette is not yet an independently moving cutout.
+
+All new sprite graphics use INCGFX declarations and the existing graphics build pipeline. No new renderer or display mode is introduced.

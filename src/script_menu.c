@@ -171,7 +171,7 @@ static void MultichoiceDynamicEventShowSprite_OnInit(struct DynamicListMenuEvent
 {
     struct WindowTemplate *template = &gWindows[eventArgs->windowId].window;
     u32 baseBlock = template->baseBlock + template->width * template->height;
-    struct WindowTemplate auxTemplate = CreateWindowTemplate(0, template->tilemapLeft + template->width + 2, template->tilemapTop, 4, 4, 15, baseBlock);
+    struct WindowTemplate auxTemplate = CreateWindowTemplate(0, template->tilemapLeft + template->width + 2, template->tilemapTop, 4, 4, STD_WINDOW_PALETTE_NUM, baseBlock);
     u32 auxWindowId = AddWindow(&auxTemplate);
     SetStandardWindowBorderStyle(auxWindowId, FALSE);
     FillWindowPixelBuffer(auxWindowId, 0x11);
@@ -1039,7 +1039,7 @@ static bool8 IsPicboxClosed(void)
 
 u8 CreateWindowFromRect(u8 x, u8 y, u8 width, u8 height)
 {
-    struct WindowTemplate template = CreateWindowTemplate(0, x + 1, y + 1, width, height, 15, 100);
+    struct WindowTemplate template = CreateWindowTemplate(0, x + 1, y + 1, width, height, STD_WINDOW_PALETTE_NUM, 100);
     u8 windowId = AddWindow(&template);
     PutWindowTilemap(windowId);
     return windowId;

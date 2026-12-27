@@ -9,12 +9,22 @@ OldaleTown_PokemonCenter_1F_OnTransition:
 	end
 
 OldaleTown_PokemonCenter_1F_EventScript_Nurse::
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, BellinCenter_NoParty
 	setvar VAR_0x800B, LOCALID_OLDALE_NURSE
 	call Common_EventScript_PkmnCenterNurse
 	waitmessage
 	waitbuttonpress
 	release
 	end
+
+BellinCenter_NoParty:
+	msgbox BellinCenter_TextNoParty, MSGBOX_NPC
+	end
+
+BellinCenter_TextNoParty:
+	.string "Welcome! Come see me when you have\n"
+	.string "a POKéMON that needs some rest.$"
 
 OldaleTown_PokemonCenter_1F_EventScript_Gentleman::
 	msgbox OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC, MSGBOX_NPC

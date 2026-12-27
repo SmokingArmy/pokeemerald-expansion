@@ -489,6 +489,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/pokemon/wild_encounter_ow_behavior.h"
 #include "data/object_events/object_event_pic_tables_followers.h"
 
+#include "data/pokemon/omnexion_learnsets.h"
 #include "data/pokemon/species_info.h"
 
 #define PP_UP_SHIFTS(val)           val,        (val) << 2,        (val) << 4,        (val) << 6
@@ -1534,6 +1535,38 @@ u16 GiveMoveToBattleMon(struct BattlePokemon *mon, enum Move move)
     }
 
     return MON_HAS_MAX_MOVES;
+}
+
+// Shared move operations for native and Nexus summary screens.
+void SwapBoxMonMoveSlots(struct BoxPokemon *mon, u8 a, u8 b)
+{
+    if (a >= MAX_MON_MOVES || b >= MAX_MON_MOVES || a == b)
+        return;
+    enum Move ma = GetBoxMonData(mon, MON_DATA_MOVE1 + a);
+    enum Move mb = GetBoxMonData(mon, MON_DATA_MOVE1 + b);
+    u8 pa = GetBoxMonData(mon, MON_DATA_PP1 + a);
+    u8 pb = GetBoxMonData(mon, MON_DATA_PP1 + b);
+    u8 bonuses = GetBoxMonData(mon, MON_DATA_PP_BONUSES);
+    u8 ba = (bonuses >> (2*a)) & 3;
+    u8 bb = (bonuses >> (2*b)) & 3;
+    bonuses = (bonuses & ~((3 << (2*a)) | (3 << (2*b)))) | (ba << (2*b)) | (bb << (2*a));
+    SetBoxMonData(mon, MON_DATA_MOVE1 + a, &mb);
+    SetBoxMonData(mon, MON_DATA_MOVE1 + b, &ma);
+    SetBoxMonData(mon, MON_DATA_PP1 + a, &pb);
+    SetBoxMonData(mon, MON_DATA_PP1 + b, &pa);
+    SetBoxMonData(mon, MON_DATA_PP_BONUSES, &bonuses);
+}
+
+void ReplaceBoxMonMove(struct BoxPokemon *mon, u8 slot, enum Move move, bool32 recoverPP)
+{
+    if (slot >= MAX_MON_MOVES)
+        return;
+    RemoveBoxMonPPBonus(mon, slot);
+    u32 originalPP = GetBoxMonData(mon, MON_DATA_PP1 + slot);
+    u32 pp = GetMovePP(move);
+    SetBoxMonData(mon, MON_DATA_MOVE1 + slot, &move);
+    if (recoverPP || pp < originalPP)
+        SetBoxMonData(mon, MON_DATA_PP1 + slot, &pp);
 }
 
 void SetMonMoveSlot(struct Pokemon *mon, enum Move move, u8 slot)
@@ -5093,6 +5126,8 @@ u16 GetBattleBGM(void)
     {
         switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
         {
+        case SPECIES_OMNEXION:
+            return MUS_OMNEXION_ORIGIN;
         case SPECIES_RAYQUAZA:
             return MUS_VS_RAYQUAZA;
         case SPECIES_KYOGRE:

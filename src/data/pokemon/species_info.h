@@ -160,6 +160,67 @@ const struct SpeciesInfo gSpeciesInfo[] =
     #include "species_info/gen_8_families.h"
     #include "species_info/gen_9_families.h"
 
+    [SPECIES_OMNEXION] =
+    {
+        .baseHP = 106,
+        .baseAttack = 90,
+        .baseDefense = 95,
+        .baseSpeed = 135,
+        .baseSpAttack = 155,
+        .baseSpDefense = 119,
+        .types = MON_TYPES(TYPE_DARK, TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = 340,
+        .evYield_SpAttack = 3,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_MULTIVERSAL_CORE, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Omnexion"),
+        .cryId = CRY_OMNEXION,
+        .natDexNum = NATIONAL_DEX_OMNEXION,
+        .categoryName = _("Multiverse"),
+        .height = 22,
+        .weight = 3050,
+        .description = COMPOUND_STRING(
+            "It transcends time, space and reality.\n"
+            "It travels between worlds to guard\n"
+            "the balance of the Multiverse."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 300,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_Omnexion,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 24), ANIMCMD_FRAME(0, 1),),
+        .frontAnimId = ANIM_SHRINK_GROW_VIBRATE_SLOW,
+        .backPic = gMonBackPic_Omnexion,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        .palette = gMonPalette_Omnexion,
+        .shinyPalette = gMonShinyPalette_Omnexion,
+        .iconSprite = gMonIcon_Omnexion,
+        .iconPalIndex = 6,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Omnexion)
+#undef COMP
+#define COMP FALSE
+        OVERWORLD(sPicTable_Omnexion, SIZE_64x64, SHADOW_SIZE_M, TRACKS_FOOT,
+            sAnimTable_Omnexion, gOverworldPalette_Omnexion, gShinyOverworldPalette_Omnexion)
+#undef COMP
+#define COMP OW_GFX_COMPRESS
+        .isRestrictedLegendary = TRUE,
+        .isFrontierBanned = TRUE,
+        .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .levelUpLearnset = sOmnexionLevelUpLearnset,
+        .teachableLearnset = sOmnexionTeachableLearnset,
+    },
+
     [SPECIES_EGG] =
     {
         .frontPic = gMonFrontPic_Egg,

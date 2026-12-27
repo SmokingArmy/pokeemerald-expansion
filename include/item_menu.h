@@ -68,6 +68,7 @@ struct BagPosition
 };
 
 extern struct BagPosition gBagPosition;
+void NexusBagRequestItemTool(enum Item item);
 
 struct BagMenu
 {
@@ -117,6 +118,8 @@ void CB2_ChooseBerry(void);
 void CB2_ChooseMulch(void);
 void Task_FadeAndCloseBagMenu(u8 taskId);
 void BagMenu_YesNo(u8 taskId, u8 windowType, const struct YesNoFuncTable *funcTable);
+void NormalizeBagPocket(enum Pocket pocketId);
+void ToggleRegisteredBagItem(enum Item item);
 void UpdatePocketItemList(enum Pocket pocketId);
 void DisplayItemMessage(u8 taskId, u8 fontId, const u8 *str, TaskFunc callback);
 void DisplayItemMessageOnField(u8 taskId, const u8 *string, TaskFunc callback);

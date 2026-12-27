@@ -6454,3 +6454,8 @@ BattleScript_BelchFails::
 	printstring STRINGID_BELCHCANTSELECT
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
+
+BattleScript_RiftSpaceEnds::
+    printstring STRINGID_RIFT_SPACE_END
+    waitmessage B_WAIT_TIME_LONG
+    return

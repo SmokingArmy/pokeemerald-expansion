@@ -6,6 +6,10 @@ extern bool8 (*gMenuCallback)(void);
 void ShowReturnToFieldStartMenu(void);
 void Task_ShowStartMenu(u8 taskId);
 void ShowStartMenu(void);
+bool8 IsNexusStartMenuOpening(void);
+// Nexus field renderer: native main-loop and VBlank presentation hooks.
+void NexusRenderFrameReady(void);
+void NexusRenderVBlank(void);
 void ShowBattlePyramidStartMenu(void);
 void SaveGame(void);
 void CB2_SetUpSaveAfterLinkBattle(void);

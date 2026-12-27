@@ -90,6 +90,11 @@ def prepare_output(all_learnables: dict[str, set[str]], tms: list[str], tutors: 
             new += (species_data)
             continue
         species = species_data["name"]
+        # Omnexion uses the authored array in data/pokemon/omnexion_learnsets.h,
+        # included by pokemon.c. Do not generate a duplicate or query the
+        # official-species learnables database for this custom Pokemon.
+        if species == "Omnexion":
+            continue
         teaching_type = species_data["teaching_type"]
         new += f"static const u16 s{species}TeachableLearnset[] = "
         new += "{\n"

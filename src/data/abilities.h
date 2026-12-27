@@ -2556,4 +2556,10 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+    [ABILITY_MULTIVERSAL_CORE] =
+    {
+        .name = _("Multiversal Core"),
+        .description = COMPOUND_STRING("Creates Rift Space for 5 turns."),
+        .aiRating = 8,
+    },
 };

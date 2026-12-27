@@ -97,6 +97,7 @@ static void CB2_AskRecordBattle(void);
 static void AskRecordBattle(void);
 static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite);
 static void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite);
+static void SpriteCB_OmnexionEntrance(struct Sprite *sprite);
 static void SpriteCB_WildMonAnimate(struct Sprite *sprite);
 static void SpriteCB_AnimFaintOpponent(struct Sprite *sprite);
 static void SpriteCB_BlinkVisible(struct Sprite *sprite);
@@ -564,6 +565,9 @@ static void CB2_InitBattleInternal(void)
         gBattleEnvironment = BattleSetup_GetEnvironmentId();
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         gBattleEnvironment = BATTLE_ENVIRONMENT_BUILDING;
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER))
+     && GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES) == SPECIES_OMNEXION)
+        gBattleEnvironment = BATTLE_ENVIRONMENT_ORIGIN_DIMENSION;
     if (TestRunner_Battle_GetForcedEnvironment())
         gBattleEnvironment = TestRunner_Battle_GetForcedEnvironment() - 1;
 
@@ -2372,6 +2376,15 @@ u32 GetBattleWindowTemplatePixelWidth(u32 windowsType, u32 tableId)
 
 void SpriteCB_WildMon(struct Sprite *sprite)
 {
+    if (sprite->sSpeciesId == SPECIES_OMNEXION && !gTestRunnerHeadless && !B_FAST_INTRO_NO_SLIDE && !WILD_DOUBLE_BATTLE)
+    {
+        sprite->callback = SpriteCB_OmnexionEntrance;
+        sprite->invisible = TRUE;
+        sprite->data[3] = 0;
+        sprite->data[4] = MAX_SPRITES;
+        StartSpriteAnimIfDifferent(sprite, 0);
+        return;
+    }
     sprite->callback = SpriteCB_MoveWildMonToRight;
     StartSpriteAnimIfDifferent(sprite, 0);
     if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
@@ -2380,6 +2393,71 @@ void SpriteCB_WildMon(struct Sprite *sprite)
             BeginNormalPaletteFade((0x10000 << sprite->sBattler) | (0x10000 << GetPartnerBattler(sprite->sBattler)), 0, 10, 10, RGB(8, 8, 8));
         else
             BeginNormalPaletteFade((0x10000 << sprite->sBattler), 0, 10, 10, RGB(8, 8, 8));
+    }
+}
+
+extern const u8 gOmnexionSharedEclipseNovaGfx[];
+static const u16 sOmnexionEntrancePal[] = INCGFX_U16("graphics/battle_anims/omnexion/eclipse_nova.png", ".gbapal");
+#define OMNEXION_PORTAL_TAG 55181
+static const struct SpritePalette sOmnexionEntrancePalette = { sOmnexionEntrancePal, OMNEXION_PORTAL_TAG };
+static const struct SpriteFrameImage sOmnexionEntranceImage[] = { { gOmnexionSharedEclipseNovaGfx, 2048 } };
+static const struct SpriteTemplate sOmnexionEntranceTemplate =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = OMNEXION_PORTAL_TAG,
+    .oam = &gOamData_AffineOff_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = sOmnexionEntranceImage,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static void SpriteCB_OmnexionEntrance(struct Sprite *sprite)
+{
+    u32 time, id;
+    if (gIntroSlideFlags & 1)
+        return;
+    sprite->x2 = 0;
+    time = ++sprite->data[3];
+    if (time == 1)
+    {
+        PlaySE(SE_OMNEXION_ARRIVAL);
+        if (LoadSpritePalette(&sOmnexionEntrancePalette) != 0xFF)
+        {
+            id = CreateSprite(&sOmnexionEntranceTemplate, sprite->x, sprite->y, sprite->subpriority);
+            sprite->data[4] = id;
+            if (id < MAX_SPRITES)
+            {
+                gSprites[id].animPaused = TRUE;
+                gSprites[id].oam.priority = 0;
+                RequestSpriteCopy(gOmnexionSharedEclipseNovaGfx, (u8 *)(OBJ_VRAM0 + gSprites[id].oam.tileNum * 32), 2048);
+            }
+        }
+        BlendPalette(OBJ_PLTT_ID(sprite->oam.paletteNum), 16, 16, RGB_BLACK);
+    }
+    id = sprite->data[4];
+    if (time > 1 && id < MAX_SPRITES && time % 36 == 0)
+    {
+        u32 frame = min(7, time / 36);
+        RequestSpriteCopy(gOmnexionSharedEclipseNovaGfx + frame * 2048, (u8 *)(OBJ_VRAM0 + gSprites[id].oam.tileNum * 32), 2048);
+    }
+    if (time == 100)
+        sprite->invisible = FALSE;
+    if (time >= 100 && time <= 228)
+        BlendPalette(OBJ_PLTT_ID(sprite->oam.paletteNum), 16, 16 - (time - 100) / 8, RGB_BLACK);
+    if (time == 244 && id < MAX_SPRITES)
+    {
+        DestroySprite(&gSprites[id]);
+        sprite->data[4] = MAX_SPRITES;
+    }
+    if (time >= 331)
+    {
+        FreeSpritePaletteByTag(OMNEXION_PORTAL_TAG);
+        BlendPalette(OBJ_PLTT_ID(sprite->oam.paletteNum), 16, 0, RGB_BLACK);
+        sprite->invisible = FALSE;
+        StartHealthboxSlideIn(sprite->sBattler);
+        SetHealthboxSpriteVisible(gHealthboxSpriteIds[sprite->sBattler]);
+        sprite->callback = SpriteCB_WildMonAnimate;
     }
 }
 

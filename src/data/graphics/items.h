@@ -88,6 +88,8 @@ const u16 gItemIconPalette_BeastBall[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_CherishBall[] = INCGFX_U32("graphics/items/icons/cherish_ball.png", ".4bpp.smol");
 const u16 gItemIconPalette_CherishBall[] = INCGFX_U16("graphics/items/icon_palettes/cherish_ball.pal", ".gbapal");
+const u32 gItemIcon_MultiverseBall[] = INCGFX_U32("graphics/items/icons/multiverse_ball.png", ".4bpp.smol");
+const u16 gItemIconPalette_MultiverseBall[] = INCGFX_U16("graphics/items/icon_palettes/multiverse_ball.pal", ".gbapal");
 
 // Medicine
 

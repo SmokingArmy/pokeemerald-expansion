@@ -103,10 +103,10 @@
     {
       "id": "LAYOUT_LITTLEROOT_TOWN",
       "name": "LittlerootTown_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "width": 59,
+      "height": 55,
+      "primary_tileset": "gTileset_EvermereOutdoors",
+      "secondary_tileset": "gTileset_EvermereTown",
       "border_filepath": "data/layouts/LittlerootTown/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown/map.bin",
       "layout_version": "emerald"
@@ -114,10 +114,10 @@
     {
       "id": "LAYOUT_OLDALE_TOWN",
       "name": "OldaleTown_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "width": 50,
+      "height": 37,
+      "primary_tileset": "gTileset_BellinOutdoors",
+      "secondary_tileset": "gTileset_BellinTown",
       "border_filepath": "data/layouts/OldaleTown/border.bin",
       "blockdata_filepath": "data/layouts/OldaleTown/map.bin",
       "layout_version": "emerald"
@@ -180,10 +180,10 @@
     {
       "id": "LAYOUT_ROUTE101",
       "name": "Route101_Layout",
-      "width": 20,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "width": 43,
+      "height": 49,
+      "primary_tileset": "gTileset_EvermereOutdoors",
+      "secondary_tileset": "gTileset_EvermereTown",
       "border_filepath": "data/layouts/Route101/border.bin",
       "blockdata_filepath": "data/layouts/Route101/map.bin",
       "layout_version": "emerald"
@@ -588,9 +588,9 @@
       "id": "LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F",
       "name": "LittlerootTown_BrendansHouse_1F_Layout",
       "width": 11,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "height": 11,
+      "primary_tileset": "gTileset_EvermereInterior",
+      "secondary_tileset": "gTileset_EvermereHouse",
       "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/map.bin",
       "layout_version": "emerald"
@@ -598,10 +598,10 @@
     {
       "id": "LAYOUT_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F",
       "name": "LittlerootTown_BrendansHouse_2F_Layout",
-      "width": 9,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "width": 10,
+      "height": 10,
+      "primary_tileset": "gTileset_EvermereInterior",
+      "secondary_tileset": "gTileset_EvermereBedroomMale",
       "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_2F/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown_BrendansHouse_2F/map.bin",
       "layout_version": "emerald"
@@ -610,9 +610,9 @@
       "id": "LAYOUT_LITTLEROOT_TOWN_MAYS_HOUSE_1F",
       "name": "LittlerootTown_MaysHouse_1F_Layout",
       "width": 11,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "height": 11,
+      "primary_tileset": "gTileset_EvermereInterior",
+      "secondary_tileset": "gTileset_EvermereHouse",
       "border_filepath": "data/layouts/LittlerootTown_MaysHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown_MaysHouse_1F/map.bin",
       "layout_version": "emerald"
@@ -620,10 +620,10 @@
     {
       "id": "LAYOUT_LITTLEROOT_TOWN_MAYS_HOUSE_2F",
       "name": "LittlerootTown_MaysHouse_2F_Layout",
-      "width": 9,
-      "height": 8,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "width": 10,
+      "height": 10,
+      "primary_tileset": "gTileset_EvermereInteriorFemale",
+      "secondary_tileset": "gTileset_EvermereBedroomFemale",
       "border_filepath": "data/layouts/LittlerootTown_MaysHouse_2F/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown_MaysHouse_2F/map.bin",
       "layout_version": "emerald"
@@ -9323,6 +9323,17 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_EVERMERE_STARTER_GROVE",
+      "name": "EvermereStarterGrove_Layout",
+      "width": 24,
+      "height": 21,
+      "primary_tileset": "gTileset_EvermereOutdoors",
+      "secondary_tileset": "gTileset_EvermereTown",
+      "border_filepath": "data/layouts/EvermereStarterGrove/border.bin",
+      "blockdata_filepath": "data/layouts/EvermereStarterGrove/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

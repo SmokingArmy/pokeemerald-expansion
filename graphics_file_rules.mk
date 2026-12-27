@@ -311,3 +311,32 @@ $(PKNAVOPTIONSGFXDIR)/options.4bpp: $(PKNAVOPTIONSGFXDIR)/hoenn_map.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/tough.4bpp \
                                     $(PKNAVOPTIONSGFXDIR)/cancel.4bpp
 	@cat $^ >$@
+
+
+# Multiverse title screen: preserve exact authored native graphics across make clean.
+# Source payloads use .bin so the root Makefile clean rule cannot remove them.
+# These explicit rules override the generic PNG/PAL conversion rules.
+graphics/title_screen/digital_core.4bpp: graphics/title_screen_multiverse/source_assets/digital_core.4bpp.bin
+	cp "$<" "$@"
+
+graphics/title_screen/digital_core.gbapal: graphics/title_screen_multiverse/source_assets/digital_core.gbapal.bin
+	cp "$<" "$@"
+
+graphics/title_screen/matrix_glyph.4bpp: graphics/title_screen_multiverse/source_assets/matrix_glyph.4bpp.bin
+	cp "$<" "$@"
+
+graphics/title_screen/matrix_rain.gbapal: graphics/title_screen_multiverse/source_assets/matrix_rain.gbapal.bin
+	cp "$<" "$@"
+
+graphics/title_screen/multiverse_bg.4bpp: graphics/title_screen_multiverse/source_assets/multiverse_bg.4bpp.bin
+	cp "$<" "$@"
+
+graphics/title_screen/multiverse_bg.gbapal: graphics/title_screen_multiverse/source_assets/multiverse_bg.gbapal.bin
+	cp "$<" "$@"
+
+graphics/title_screen_multiverse/obj_tiles.4bpp: graphics/title_screen_multiverse/source_assets/obj_tiles.4bpp.bin
+	cp "$<" "$@"
+
+graphics/title_screen_multiverse/obj_palette.gbapal: graphics/title_screen_multiverse/source_assets/obj_palette.gbapal.bin
+	cp "$<" "$@"
+

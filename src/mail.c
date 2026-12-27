@@ -1,5 +1,6 @@
 #include "global.h"
 #include "mail.h"
+#include "multiverse_menu_assets.h"
 #include "constants/items.h"
 #include "overworld.h"
 #include "task.h"
@@ -129,8 +130,8 @@ static const u8 sTextColors[] = {
 // Background is alternating bars of a dark/light color.
 // Either blue or red depending on player's gender
 static const u16 sBgColors[GENDER_COUNT][2] = {
-    [MALE]   = { RGB(13, 22, 26), RGB(5, 13, 20) },
-    [FEMALE] = { RGB(28, 15, 17), RGB(20, 6, 14) }
+    [MALE]   = { RGB(2, 5, 9), RGB(1, 3, 6) },
+    [FEMALE] = { RGB(2, 5, 9), RGB(1, 3, 6) }
 };
 
 static const struct MailGraphics sMailGraphics[] = {
@@ -139,96 +140,96 @@ static const struct MailGraphics sMailGraphics[] = {
         .tiles = gMailTiles_Orange,
         .tileMap = gMailTilemap_Orange,
         .unused = 0x2C0,
-        .textColor = RGB(10, 10, 10),
-        .textShadow = RGB(25, 25, 25),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_HARBOR_MAIL)] = {
         .palette = gMailPalette_Harbor,
         .tiles = gMailTiles_Harbor,
         .tileMap = gMailTilemap_Harbor,
         .unused = 0x2E0,
-        .textColor = RGB_WHITE,
-        .textShadow = RGB(17, 17, 17),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_GLITTER_MAIL)] = {
         .palette = gMailPalette_Glitter,
         .tiles = gMailTiles_Glitter,
         .tileMap = gMailTilemap_Glitter,
         .unused = 0x400,
-        .textColor = RGB(10, 10, 10),
-        .textShadow = RGB(25, 25, 25),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_MECH_MAIL)] = {
         .palette = gMailPalette_Mech,
         .tiles = gMailTiles_Mech,
         .tileMap = gMailTilemap_Mech,
         .unused = 0x1E0,
-        .textColor = RGB_WHITE,
-        .textShadow = RGB(17, 17, 17),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_WOOD_MAIL)] = {
         .palette = gMailPalette_Wood,
         .tiles = gMailTiles_Wood,
         .tileMap = gMailTilemap_Wood,
         .unused = 0x2E0,
-        .textColor = RGB_WHITE,
-        .textShadow = RGB(17, 17, 17),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_WAVE_MAIL)] = {
         .palette = gMailPalette_Wave,
         .tiles = gMailTiles_Wave,
         .tileMap = gMailTilemap_Wave,
         .unused = 0x300,
-        .textColor = RGB(10, 10, 10),
-        .textShadow = RGB(25, 25, 25),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_BEAD_MAIL)] = {
         .palette = gMailPalette_Bead,
         .tiles = gMailTiles_Bead,
         .tileMap = gMailTilemap_Bead,
         .unused = 0x140,
-        .textColor = RGB_WHITE,
-        .textShadow = RGB(17, 17, 17),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_SHADOW_MAIL)] = {
         .palette = gMailPalette_Shadow,
         .tiles = gMailTiles_Shadow,
         .tileMap = gMailTilemap_Shadow,
         .unused = 0x300,
-        .textColor = RGB_WHITE,
-        .textShadow = RGB(17, 17, 17),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_TROPIC_MAIL)] = {
         .palette = gMailPalette_Tropic,
         .tiles = gMailTiles_Tropic,
         .tileMap = gMailTilemap_Tropic,
         .unused = 0x220,
-        .textColor = RGB(10, 10, 10),
-        .textShadow = RGB(25, 25, 25),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_DREAM_MAIL)] = {
         .palette = gMailPalette_Dream,
         .tiles = gMailTiles_Dream,
         .tileMap = gMailTilemap_Dream,
         .unused = 0x340,
-        .textColor = RGB(10, 10, 10),
-        .textShadow = RGB(25, 25, 25),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_FAB_MAIL)] = {
         .palette = gMailPalette_Fab,
         .tiles = gMailTiles_Fab,
         .tileMap = gMailTilemap_Fab,
         .unused = 0x2a0,
-        .textColor = RGB(10, 10, 10),
-        .textShadow = RGB(25, 25, 25),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     },
     [ITEM_TO_MAIL(ITEM_RETRO_MAIL)] = {
         .palette = gMailPalette_Retro,
         .tiles = gMailTiles_Retro,
         .tileMap = gMailTilemap_Retro,
         .unused = 0x520,
-        .textColor = RGB(10, 10, 10),
-        .textShadow = RGB(25, 25, 25),
+        .textColor = RGB(31, 31, 29),
+        .textShadow = RGB(1, 2, 4),
     }
 };
 
@@ -546,6 +547,7 @@ static bool8 MailReadBuildGraphics(void)
     case 7:
         InitWindows(sWindowTemplates);
         DeactivateAllTextPrinters();
+        LoadStdWindowGfx(0, 391, BG_PLTT_ID(14));
         break;
     case 8:
         DecompressAndCopyTileDataToVram(1, sMailGraphics[sMailRead->mailType].tiles, 0, 0, 0);
@@ -556,6 +558,7 @@ static bool8 MailReadBuildGraphics(void)
         break;
     case 10:
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
+        DrawTextBorderOuter(0, 391, 14);
         FillBgTilemapBufferRect_Palette0(2, 1, 0, 0, DISPLAY_TILE_WIDTH, DISPLAY_TILE_HEIGHT);
         CopyToBgTilemapBuffer(1, sMailGraphics[sMailRead->mailType].tileMap, 0, 0);
         break;
@@ -565,6 +568,7 @@ static bool8 MailReadBuildGraphics(void)
         CopyBgTilemapBufferToVram(2);
         break;
     case 12:
+        LoadPalette(gNexusNativeWindowPalette, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
         LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         gPlttBufferUnfaded[BG_PLTT_ID(15) + 10] = sMailGraphics[sMailRead->mailType].textColor;
         gPlttBufferFaded[BG_PLTT_ID(15) + 10] = sMailGraphics[sMailRead->mailType].textColor;
@@ -678,9 +682,7 @@ static void PrintMailText(void)
 
     y = 0;
     PutWindowTilemap(0);
-    PutWindowTilemap(1);
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
-    FillWindowPixelBuffer(1, PIXEL_FILL(0));
     for (i = 0; i < sMailRead->layout->numLines; i ++)
     {
         if (sMailRead->message[i][0] == EOS || sMailRead->message[i][0] == CHAR_SPACE)
@@ -695,7 +697,6 @@ static void PrintMailText(void)
     box_y = sMailRead->layout->signatureYPos + 88;
     AddTextPrinterParameterized3(0, FONT_NORMAL, box_x, box_y, sTextColors, 0, signature);
     CopyWindowToVram(0, COPYWIN_FULL);
-    CopyWindowToVram(1, COPYWIN_FULL);
 }
 
 static void VBlankCB_MailRead(void)

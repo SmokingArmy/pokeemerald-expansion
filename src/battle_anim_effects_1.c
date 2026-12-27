@@ -7442,3 +7442,124 @@ static void AnimAcrobaticsSlashes(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
     sprite->callback = RunStoredCallbackWhenAnimEnds;
 }
+
+// Omnexion: one effect sheet at a time, with bounded OBJ VRAM and cleanup.
+#define OMNEXION_EFFECT_TAG 55180
+#define OMNEXION_EFFECT_FRAMES 8
+static const u8 sOmnexionEffect0[] = INCGFX_U8("graphics/battle_anims/omnexion/rift_pulse.png", ".4bpp");
+const u8 gOmnexionSharedEclipseNovaGfx[] = INCGFX_U8("graphics/battle_anims/omnexion/eclipse_nova.png", ".4bpp");
+static const u8 sOmnexionEffect2[] = INCGFX_U8("graphics/battle_anims/omnexion/cosmic_veil.png", ".4bpp");
+static const u8 sOmnexionEffect3[] = INCGFX_U8("graphics/battle_anims/omnexion/worldline_break.png", ".4bpp");
+static const u16 sOmnexionEffectPal[] = INCGFX_U16("graphics/battle_anims/omnexion/rift_pulse.png", ".gbapal");
+static const struct SpritePalette sOmnexionEffectPalette = { sOmnexionEffectPal, OMNEXION_EFFECT_TAG };
+static const u8 *const sOmnexionEffectSheets[] = { sOmnexionEffect0, gOmnexionSharedEclipseNovaGfx, sOmnexionEffect2, sOmnexionEffect3 };
+static const u16 sOmnexionEffectSounds[] = { SE_OMNEXION_RIFT_PULSE, SE_OMNEXION_ECLIPSE_NOVA, SE_OMNEXION_COSMIC_VEIL, SE_OMNEXION_WORLDLINE_BREAK };
+static const u16 sOmnexionEffectDurations[] = { 145, 229, 211, 307 };
+static const struct SpriteTemplate sOmnexionEffectTemplate =
+{
+    .tileTag = OMNEXION_EFFECT_TAG,
+    .paletteTag = OMNEXION_EFFECT_TAG,
+    .oam = &gOamData_AffineOff_ObjNormal_64x64,
+    .anims = gDummySpriteAnimTable,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static void AnimTask_OmnexionEffectStep(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    u32 kind = task->data[0], time = ++task->data[1], duration = sOmnexionEffectDurations[kind];
+    u32 i, frame = min(7, time * 8 / duration);
+    if (time < duration && frame != task->data[5])
+    {
+        RequestSpriteCopy(sOmnexionEffectSheets[kind] + frame * 2048,
+            (void *)(OBJ_VRAM0 + GetSpriteTileStartByTag(OMNEXION_EFFECT_TAG) * 32), 2048);
+        task->data[5] = frame;
+    }
+    s32 ax = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    s32 ay = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+    s32 tx = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    s32 ty = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    for (i = 0; i < 3; i++)
+    {
+        u32 id = task->data[2 + i];
+        if (id >= MAX_SPRITES)
+            continue;
+        if (time >= duration)
+        {
+            DestroySprite(&gSprites[id]);
+            continue;
+        }
+        gSprites[id].oam.tileNum = GetSpriteTileStartByTag(OMNEXION_EFFECT_TAG);
+        if (kind == 0)
+        {
+            // Charge, traverse, impact. Clamp travel to avoid overshoot.
+            s32 travel = max(0, min((s32)duration / 3, (s32)time - (s32)duration / 3));
+            gSprites[id].x = ax + (tx - ax) * travel / ((s32)duration / 3);
+            gSprites[id].y = ay + (ty - ay) * travel / ((s32)duration / 3);
+        }
+        else if (kind == 2)
+        {
+            gSprites[id].x = ax;
+            gSprites[id].y = ay;
+        }
+        else if (kind == 3)
+        {
+            gSprites[id].x = i == 0 ? tx : (i == 1 ? 60 : 180);
+            gSprites[id].y = i == 0 ? ty : 48 + 12 * i;
+        }
+        else
+        {
+            gSprites[id].x = tx;
+            gSprites[id].y = ty;
+        }
+    }
+    if (time >= duration)
+    {
+        FreeSpriteTilesByTag(OMNEXION_EFFECT_TAG);
+        FreeSpritePaletteByTag(OMNEXION_EFFECT_TAG);
+        DestroyAnimVisualTask(taskId);
+    }
+}
+
+void AnimTask_OmnexionEffect(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    u32 kind = gBattleAnimArgs[0], i, count;
+    struct SpriteSheet sheet;
+    if (kind >= ARRAY_COUNT(sOmnexionEffectSheets))
+    {
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+    task->data[0] = kind;
+    task->data[1] = 0;
+    for (i = 0; i < 3; i++)
+        task->data[2 + i] = MAX_SPRITES;
+    sheet.data = sOmnexionEffectSheets[kind];
+    sheet.size = 2048;
+    task->data[5] = 0;
+    sheet.tag = OMNEXION_EFFECT_TAG;
+    // Stream one 64x64 frame per update; all sprites share 64 OBJ tiles.
+    PlaySE(sOmnexionEffectSounds[kind]);
+    LoadSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(OMNEXION_EFFECT_TAG) == 0xFFFF || LoadSpritePalette(&sOmnexionEffectPalette) == 0xFF)
+    {
+        FreeSpriteTilesByTag(OMNEXION_EFFECT_TAG);
+        FreeSpritePaletteByTag(OMNEXION_EFFECT_TAG);
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+    count = kind == 3 ? 3 : 1;
+    for (i = 0; i < count; i++)
+    {
+        u32 id = CreateSprite(&sOmnexionEffectTemplate, GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2), GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET), 0);
+        task->data[2 + i] = id;
+        if (id < MAX_SPRITES)
+        {
+            gSprites[id].animPaused = TRUE;
+            gSprites[id].oam.priority = 0;
+        }
+    }
+    task->func = AnimTask_OmnexionEffectStep;
+}

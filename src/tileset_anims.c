@@ -6,6 +6,15 @@
 #include "task.h"
 #include "battle_transition.h"
 #include "fieldmap.h"
+#include "tilesets.h"
+
+#include "event_data.h"
+#include "constants/vars.h"
+#include "constants/maps.h"
+#include "constants/layouts.h"
+#if !IS_FRLG
+#include "evermere_portal_frames.inc"
+#endif
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -614,6 +623,79 @@ static void _InitSecondaryTilesetAnimation(void)
     if (gMapHeader.mapLayout->secondaryTileset && gMapHeader.mapLayout->secondaryTileset->callback)
         gMapHeader.mapLayout->secondaryTileset->callback();
 }
+
+/* Isolated Multiverse General runtime test. Set MULTIVERSE_GENERAL_PREVIEW_ANIMS=0 to disable. */
+#if !IS_FRLG
+#ifndef MULTIVERSE_GENERAL_PREVIEW_ANIMS
+#define MULTIVERSE_GENERAL_PREVIEW_ANIMS 1
+#endif
+#if MULTIVERSE_GENERAL_PREVIEW_ANIMS
+extern void MGResetPreview(void);
+extern int MGTickPreview(unsigned freeTransfers, void (*emit)(const u16 *, unsigned, unsigned));
+static void MGEmitToEmerald(const u16 *src, unsigned tile, unsigned bytes)
+{
+    AppendTilesetAnimToBuffer(src, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(tile)), (u16)bytes);
+}
+static void TilesetAnim_MultiverseGeneralPreview(u16 timer)
+{
+    (void)timer;
+    if (gMapHeader.mapLayout->primaryTileset != &gTileset_MultiverseGeneral
+        || gMapHeader.mapLayout->secondaryTileset != &gTileset_MultiverseGeneralCompanion)
+        return;
+    MGTickPreview(ARRAY_COUNT(sTilesetDMA3TransferBuffer) - sTilesetDMA3TransferBufferSize, MGEmitToEmerald);
+}
+#endif
+void InitTilesetAnim_MultiverseGeneral(void)
+{
+#if MULTIVERSE_GENERAL_PREVIEW_ANIMS
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_MultiverseGeneral
+        && gMapHeader.mapLayout->secondaryTileset == &gTileset_MultiverseGeneralCompanion)
+    {
+        MGResetPreview();
+        sPrimaryTilesetAnimCounter = 0;
+        sPrimaryTilesetAnimCounterMax = 256;
+        sPrimaryTilesetAnimCallback = TilesetAnim_MultiverseGeneralPreview;
+    }
+#endif
+}
+#endif
+
+#if !IS_FRLG
+// Shared portal artwork in slots 745-760. The current map selects its animation phase.
+extern const struct Tileset gTileset_EvermereOutdoors;
+extern const struct Tileset gTileset_EvermereTown;
+#ifndef EVERMERE_PORTAL_ANIMATION
+#define EVERMERE_PORTAL_ANIMATION 1
+#endif
+// VBlank DMA queue: one 512-byte transfer per update; no writes to other tile ranges.
+static void TilesetAnim_Evermere(u16 timer)
+{
+    u16 frame = 5 + ((timer / 8) % 8);
+    // Only write the reserved secondary graphics when BOTH banks are resident.
+    // Route101 has no portal; leave its graphics entirely static.
+    if (!EVERMERE_PORTAL_ANIMATION
+     || gMapHeader.mapLayout == NULL
+     || gMapHeader.mapLayout->primaryTileset != &gTileset_EvermereOutdoors
+     || gMapHeader.mapLayout->secondaryTileset != &gTileset_EvermereTown
+     || (gMapHeader.mapLayoutId != LAYOUT_LITTLEROOT_TOWN
+      && gMapHeader.mapLayoutId != LAYOUT_EVERMERE_STARTER_GROVE))
+        return;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_EVERMERE_STARTER_GROVE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_EVERMERE_STARTER_GROVE))
+    {
+        u16 phase = VarGet(VAR_TEMP_5);
+        if (phase < 5)
+            frame = phase;
+    }
+    AppendTilesetAnimToBuffer(sEvermerePortalFrames[frame], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(745)), 16 * TILE_SIZE_4BPP);
+}
+void InitTilesetAnim_Evermere(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 64;
+    sPrimaryTilesetAnimCallback = TilesetAnim_Evermere;
+}
+#endif
 
 void InitTilesetAnim_General(void)
 {

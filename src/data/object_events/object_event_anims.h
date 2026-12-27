@@ -1271,6 +1271,58 @@ const union AnimCmd *const sAnimTable_Following[] = {
     [ANIM_EXIT_POKEBALL_FAST_EAST] = sAnim_ExitPokeballFastEast,
 };
 
+// OMNEXION_VNEXT: raw 64x64 frame streaming, independent directional walking poses.
+static const union AnimCmd sAnim_OmnexionFaceSouth[] = { ANIMCMD_FRAME(0, 20), ANIMCMD_FRAME(12, 16), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionWalkSouth[] = { ANIMCMD_FRAME(1, 6), ANIMCMD_FRAME(0, 6), ANIMCMD_FRAME(2, 6), ANIMCMD_FRAME(0, 6), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionFastSouth[] = { ANIMCMD_FRAME(1, 4), ANIMCMD_FRAME(0, 4), ANIMCMD_FRAME(2, 4), ANIMCMD_FRAME(0, 4), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionEnterSouth[] = { ANIMCMD_FRAME(0, 8), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 3), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitSouth[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 3), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 8), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitFastSouth[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 1), ANIMCMD_FRAME(0, 2), ANIMCMD_FRAME(0, 1), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionFaceNorth[] = { ANIMCMD_FRAME(3, 20), ANIMCMD_FRAME(13, 16), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionWalkNorth[] = { ANIMCMD_FRAME(4, 6), ANIMCMD_FRAME(3, 6), ANIMCMD_FRAME(5, 6), ANIMCMD_FRAME(3, 6), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionFastNorth[] = { ANIMCMD_FRAME(4, 4), ANIMCMD_FRAME(3, 4), ANIMCMD_FRAME(5, 4), ANIMCMD_FRAME(3, 4), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionEnterNorth[] = { ANIMCMD_FRAME(3, 8), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 3), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitNorth[] = { ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 3), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 8), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitFastNorth[] = { ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 1), ANIMCMD_FRAME(3, 2), ANIMCMD_FRAME(3, 1), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionFaceWest[] = { ANIMCMD_FRAME(6, 20), ANIMCMD_FRAME(14, 16), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionWalkWest[] = { ANIMCMD_FRAME(7, 6), ANIMCMD_FRAME(6, 6), ANIMCMD_FRAME(8, 6), ANIMCMD_FRAME(6, 6), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionFastWest[] = { ANIMCMD_FRAME(7, 4), ANIMCMD_FRAME(6, 4), ANIMCMD_FRAME(8, 4), ANIMCMD_FRAME(6, 4), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionEnterWest[] = { ANIMCMD_FRAME(6, 8), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 3), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitWest[] = { ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 3), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 8), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitFastWest[] = { ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 1), ANIMCMD_FRAME(6, 2), ANIMCMD_FRAME(6, 1), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionFaceEast[] = { ANIMCMD_FRAME(9, 20), ANIMCMD_FRAME(15, 16), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionWalkEast[] = { ANIMCMD_FRAME(10, 6), ANIMCMD_FRAME(9, 6), ANIMCMD_FRAME(11, 6), ANIMCMD_FRAME(9, 6), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionFastEast[] = { ANIMCMD_FRAME(10, 4), ANIMCMD_FRAME(9, 4), ANIMCMD_FRAME(11, 4), ANIMCMD_FRAME(9, 4), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionEnterEast[] = { ANIMCMD_FRAME(9, 8), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 3), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitEast[] = { ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 3), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 8), ANIMCMD_JUMP(0), };
+static const union AnimCmd sAnim_OmnexionExitFastEast[] = { ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 1), ANIMCMD_FRAME(9, 2), ANIMCMD_FRAME(9, 1), ANIMCMD_JUMP(0), };
+const union AnimCmd *const sAnimTable_Omnexion[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_OmnexionFaceSouth,
+    [ANIM_STD_GO_SOUTH] = sAnim_OmnexionWalkSouth,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_OmnexionFastSouth,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_OmnexionEnterSouth,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_OmnexionExitSouth,
+    [ANIM_EXIT_POKEBALL_FAST_SOUTH] = sAnim_OmnexionExitFastSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_OmnexionFaceNorth,
+    [ANIM_STD_GO_NORTH] = sAnim_OmnexionWalkNorth,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_OmnexionFastNorth,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_OmnexionEnterNorth,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_OmnexionExitNorth,
+    [ANIM_EXIT_POKEBALL_FAST_NORTH] = sAnim_OmnexionExitFastNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_OmnexionFaceWest,
+    [ANIM_STD_GO_WEST] = sAnim_OmnexionWalkWest,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_OmnexionFastWest,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_OmnexionEnterWest,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_OmnexionExitWest,
+    [ANIM_EXIT_POKEBALL_FAST_WEST] = sAnim_OmnexionExitFastWest,
+    [ANIM_STD_FACE_EAST] = sAnim_OmnexionFaceEast,
+    [ANIM_STD_GO_EAST] = sAnim_OmnexionWalkEast,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_OmnexionFastEast,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_OmnexionEnterEast,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_OmnexionExitEast,
+    [ANIM_EXIT_POKEBALL_FAST_EAST] = sAnim_OmnexionExitFastEast,
+};
+
 // Like the above, but has separate frames for facing right
 const union AnimCmd *const sAnimTable_Following_Asym[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_FaceSouth,
@@ -1615,6 +1667,10 @@ static const struct StepAnimTable sStepAnimTables[] = {
     },
     {
         .anims = sAnimTable_Following,
+        .animPos = {1, 3, 0, 2},
+    },
+    {
+        .anims = sAnimTable_Omnexion,
         .animPos = {1, 3, 0, 2},
     },
     {

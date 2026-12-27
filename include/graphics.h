@@ -63,6 +63,8 @@ extern const u32 gBallGfx_Beast[];
 extern const u16 gBallPal_Beast[];
 extern const u32 gBallGfx_Cherish[];
 extern const u16 gBallPal_Cherish[];
+extern const u32 gBallGfx_Multiverse[];
+extern const u16 gBallPal_Multiverse[];
 extern const u32 gOpenPokeballGfx[];
 
 // Pokémon gfx
@@ -269,6 +271,9 @@ extern const u32 gBattleEnvironmentTilemap_Rayquaza[];
 extern const u32 gBattleEnvironmentAnimTiles_Rayquaza[];
 extern const u32 gBattleEnvironmentAnimTilemap_Rayquaza[];
 extern const u16 gBattleEnvironmentPalette_Rayquaza[];
+extern const u32 gBattleEnvironmentTiles_OriginDimension[];
+extern const u32 gBattleEnvironmentTilemap_OriginDimension[];
+extern const u16 gBattleEnvironmentPalette_OriginDimension[];
 extern const u16 gBattleEnvironmentPalette_Kyogre[];
 extern const u16 gBattleEnvironmentPalette_Groudon[];
 extern const u16 gBattleEnvironmentPalette_BuildingGym[];
@@ -372,6 +377,8 @@ extern const u32 gItemIcon_UltraBall[];
 extern const u16 gItemIconPalette_UltraBall[];
 extern const u32 gItemIcon_MasterBall[];
 extern const u16 gItemIconPalette_MasterBall[];
+extern const u32 gItemIcon_MultiverseBall[];
+extern const u16 gItemIconPalette_MultiverseBall[];
 extern const u32 gItemIcon_PremierBall[];
 extern const u16 gItemIconPalette_PremierBall[];
 extern const u32 gItemIcon_HealBall[];
@@ -2091,6 +2098,14 @@ extern const u32 gTitleScreenCloudsTilemap[];
 extern const u16 gTitleScreenBgPalettes[];
 extern const u16 gTitleScreenPressStartPal[];
 extern const u16 gTitleScreenEmeraldVersionPal[];
+extern const u32 gTitleScreenMultiverseBgTiles[];
+extern const u16 gTitleScreenMultiverseBgTilemap[];
+extern const u16 gTitleScreenMultiverseBgPal[];
+extern const u32 gTitleScreenDigitalCoreGfx[];
+extern const u16 gTitleScreenDigitalCorePal[];
+extern const u32 gTitleScreenMatrixRainGfx[];
+extern const u16 gTitleScreenMatrixRainPal[];
+
 
 // Battle Dome
 extern const u32 gDomeTourneyInfoCard_Gfx[];

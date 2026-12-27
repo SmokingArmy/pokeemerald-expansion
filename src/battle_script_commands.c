@@ -8123,6 +8123,24 @@ static void SetBallThrowShakes(void)
     gBattleSpritesDataPtr->animationData->isCriticalCapture = FALSE;
     gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
 
+    // This gate precedes every guaranteed-capture path, including Master Ball.
+    // Until the Nexus boss phases are implemented, <=25% HP is the capture gate.
+    if (gBattleMons[gBattlerTarget].species == SPECIES_OMNEXION || ballId == BALL_MULTIVERSE)
+    {
+        if (gBattleMons[gBattlerTarget].species == SPECIES_OMNEXION
+         && ballId == BALL_MULTIVERSE
+         && (u32)gBattleMons[gBattlerTarget].hp * 4 <= gBattleMons[gBattlerTarget].maxHP)
+        {
+            FinalizeCapture();
+            return;
+        }
+        gBattleCommunication[MULTISTRING_CHOOSER] = 0;
+        BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, 0);
+        MarkBattlerForControllerExec(gBattlerAttacker);
+        gBattlescriptCurrInstr = BattleScript_ShakeBallThrow;
+        return;
+    }
+
     // Master Ball check occurs before critical capture check
     if (odds == CAPTURE_GUARANTEED || IsVictoryCatchGuaranteed())
     {
