@@ -585,7 +585,7 @@ EWRAM_DATA static ALIGNED(4) union
 EWRAM_DATA static u8 sMvHudSprites[8] = {0};
 EWRAM_DATA static u8 sMvHudTileCount = 0;
 static const struct OamData sMvHudOam = {.shape = 0, .size = 2, .priority = 0};
-static struct SpriteTemplate sMvHudTemplates[8];
+EWRAM_DATA static struct SpriteTemplate sMvHudTemplates[8] = {0}; // not IWRAM: that is also the stack
 // Party array indices 0-2 are left, 3-5 are right; never compact by species.
 static const u8 sMvHudX[PARTY_SIZE] = {16, 34, 52, 188, 206, 224};
 #define MV_HUD_TAG(i) (0xD780 + (i))
@@ -705,7 +705,7 @@ EWRAM_DATA static u8 sMvIconSprites[MV_ICON_COUNT] = {0};
 EWRAM_DATA static u8 sMvIconBorrowed[MV_ICON_COUNT] = {0};
 EWRAM_DATA static u16 sMvIconSavedPal[MV_ICON_COUNT][16] = {0};
 EWRAM_DATA static u16 sMvIconSavedFaded[MV_ICON_COUNT][16] = {0};
-static struct SpriteTemplate sMvIconTemplates[MV_ICON_COUNT];
+EWRAM_DATA static struct SpriteTemplate sMvIconTemplates[MV_ICON_COUNT] = {0}; // not IWRAM: that is also the stack
 // Field reserves 13 OBJ palettes. Temporarily borrow only reserved slots not
 // referenced by ANY allocated sprite, leaving ordinary allocator slots for HUD.
 static bool8 MvIconPaletteUsed(u8 pal, u8 except)
@@ -876,7 +876,7 @@ EWRAM_DATA static bool8 sNxOpaqueFallback=FALSE;
 EWRAM_DATA static u16 sMvSavedDispCnt = 0, sMvSavedWinOut = 0, sMvSavedBlend = 0, sMvSavedAlpha = 0;
 static const struct OamData sMvGlassOam32 = {.shape=0,.size=2,.objMode=ST_OAM_OBJ_WINDOW,.priority=0};
 static const struct OamData sMvGlassOam64 = {.shape=1,.size=3,.objMode=ST_OAM_OBJ_WINDOW,.priority=0};
-static struct SpriteTemplate sMvGlassTemplates[MV_GLASS_COUNT];
+EWRAM_DATA static struct SpriteTemplate sMvGlassTemplates[MV_GLASS_COUNT] = {0}; // not IWRAM: that is also the stack
 
 static void MvGlassPrepare(void)
 {

@@ -677,6 +677,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_UnboundNpc11AB, OBJ_EVENT_PAL_TAG_UNBOUND_11AB},
     {gObjectEventPal_UnboundNpc11AC, OBJ_EVENT_PAL_TAG_UNBOUND_11AC},
     {gObjectEventPal_UnboundNpc11AD, OBJ_EVENT_PAL_TAG_UNBOUND_11AD},
+    {gObjectEventPal_NexusCapeMale,         OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE},
+    {gObjectEventPal_NexusCapeFemale,       OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE},
     {sVanillaReactionPalette,               OBJ_EVENT_PAL_TAG_VANILLA_REACTION},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
@@ -3371,8 +3373,25 @@ static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite 
     }
 }
 
+static const struct ObjectEventGraphicsInfo *const sOutfitGraphicsInfoPointers[NUM_OBJ_EVENT_GFX_OUTFITS] =
+{
+    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_NORMAL - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleNormal,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_MACH_BIKE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleMachBike,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_SURFING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleSurfing,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_FIELD_MOVE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleFieldMove,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleFishing,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_NORMAL - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleNormal,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_MACH_BIKE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleMachBike,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_SURFING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleSurfing,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleFieldMove,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleFishing,
+};
+
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 {
+    if (graphicsId >= OBJ_EVENT_GFX_OUTFITS_START && graphicsId < OBJ_EVENT_GFX_OUTFITS_START + NUM_OBJ_EVENT_GFX_OUTFITS)
+        return sOutfitGraphicsInfoPointers[graphicsId - OBJ_EVENT_GFX_OUTFITS_START];
+
     if (graphicsId >= OBJ_EVENT_GFX_VARS && graphicsId <= OBJ_EVENT_GFX_VAR_F)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
 

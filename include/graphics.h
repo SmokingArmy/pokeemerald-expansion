@@ -1596,6 +1596,8 @@ extern const u16 gItemIconPalette_BerryPouch[];
 extern const u32 gItemIcon_PokemonBoxLink[];
 extern const u16 gItemIconPalette_PokemonBoxLink[];
 extern const u32 gItemIcon_CoinCase[];
+extern const u32 gItemIcon_OutfitBox[];
+extern const u16 gItemIconPalette_OutfitBox[];
 extern const u16 gItemIconPalette_CoinCase[];
 extern const u32 gItemIcon_PowderJar[];
 extern const u16 gItemIconPalette_PowderJar[];

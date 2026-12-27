@@ -14205,6 +14205,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokemonBoxLink,
     },
 
+    [ITEM_OUTFIT_BOX] =
+    {
+        .name = ITEM_NAME("Outfit Box"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A box that holds\n"
+            "outfits. Use it to\n"
+            "change your look."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_OutfitBox,
+        .iconPic = gItemIcon_OutfitBox,
+        .iconPalette = gItemIconPalette_OutfitBox,
+    },
+
     [ITEM_COIN_CASE] =
     {
         .name = ITEM_NAME("Coin Case"),

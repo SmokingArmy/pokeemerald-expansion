@@ -1,3 +1,11 @@
+// Alternate player outfits (see src/outfit_menu.c)
+const u32 gObjectEventPic_NexusCapeNormal[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeMachBike[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_machbike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeSurfing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_fieldmove.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFishing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_NexusCapeMale[] = INCGFX_U16("graphics/object_events/palettes/nexus_cape_male.pal", ".gbapal");
+const u16 gObjectEventPal_NexusCapeFemale[] = INCGFX_U16("graphics/object_events/palettes/nexus_cape_female.pal", ".gbapal");
 // Multiverse locked protagonist test assets (separate from legacy graphics).
 const u32 gObjectEventPic_MultiverseBrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/multiverse_male_normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_MultiverseBrendanNormal[] = INCGFX_U16("graphics/object_events/palettes/multiverse_male_normal.pal", ".gbapal");

@@ -53,6 +53,7 @@
 #include "constants/flags.h"
 #include "constants/vars.h"
 #include "constants/items.h"
+#include "outfit_menu.h"
 #include "difficulty.h"
 #include "follower_npc.h"
 
@@ -217,6 +218,7 @@ void NewGameInitData(void)
     ResetLotteryCorner();
     UpdateDailySeed();
     WarpToInitialBedroom();
+    GiveOutfitBoxIfMissing();
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     else

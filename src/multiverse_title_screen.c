@@ -34,7 +34,7 @@ static const u16 sObjPalette[32] = INCBIN_U16("graphics/title_screen_multiverse/
 static const u16 sObjTiles[7568] = INCBIN_U16("graphics/title_screen_multiverse/obj_tiles.4bpp");
 
 struct ObjAttr { u16 attr0, attr1, attr2, filler; };
-static struct ObjAttr sOam[128];
+EWRAM_DATA static struct ObjAttr sOam[128] = {0}; // not IWRAM: that is also the stack
 static volatile u16 sFrame;
 static bool8 sFading;
 static bool8 sFadeComplete;

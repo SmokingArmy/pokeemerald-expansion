@@ -34,6 +34,7 @@
 #include "constants/metatile_behaviors.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
+#include "outfit_menu.h"
 #include "constants/trainer_types.h"
 
 #define NUM_FORCED_MOVEMENTS 22
@@ -1586,7 +1587,7 @@ u16 GetRSAvatarGraphicsIdByGender(enum Gender gender)
 
 u16 GetPlayerAvatarGraphicsIdByStateId(u8 state)
 {
-    return GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gPlayerAvatar.gender);
+    return ApplyPlayerOutfit(GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gPlayerAvatar.gender));
 }
 
 enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
@@ -1608,6 +1609,11 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_GREEN_FISH:
     case OBJ_EVENT_GFX_GREEN_VS_SEEKER:
     case OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE:
+    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_NORMAL:
+    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_MACH_BIKE:
+    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_SURFING:
+    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE:
+    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING:
         return FEMALE;
     default:
         return MALE;
@@ -1669,6 +1675,7 @@ static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 {
     u8 i;
 
+    graphicsId = RemovePlayerOutfit(graphicsId);
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gender][i].graphicsId == graphicsId)
@@ -1685,7 +1692,7 @@ u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].playerFlag & flags)
-            return sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].graphicsId;
+            return ApplyPlayerOutfit(sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].graphicsId);
     }
     return 0;
 }
@@ -1706,7 +1713,7 @@ void InitPlayerAvatar(s16 x, s16 y, enum Direction direction, enum Gender gender
 
     playerObjEventTemplate.kind = OBJ_KIND_NORMAL;
     playerObjEventTemplate.localId = LOCALID_PLAYER;
-    playerObjEventTemplate.graphicsId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gender);
+    playerObjEventTemplate.graphicsId = ApplyPlayerOutfit(GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gender));
     playerObjEventTemplate.x = x - MAP_OFFSET;
     playerObjEventTemplate.y = y - MAP_OFFSET;
     playerObjEventTemplate.elevation = ELEVATION_TRANSITION;

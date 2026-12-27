@@ -1,4 +1,5 @@
 #include "global.h"
+#include "outfit_menu.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -2170,6 +2171,7 @@ void CB2_ContinueSavedGame(void)
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
+    GiveOutfitBoxIfMissing(); // saves made before the outfit system
     InitMatchCallCounters();
     if (UseContinueGameWarp() == TRUE)
     {
