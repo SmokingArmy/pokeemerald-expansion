@@ -389,6 +389,8 @@ RivalsHouse_2F_Text_BrendanWhereShouldIGoNext:
 	.string "battle if you'd like.$"
 
 LittlerootTown_MaysHouse_2F_EvermereTransition:
+	call SecretBase_EventScript_SetDecorationFlags
+@evermere: hides unused decoration objects
     checkplayergender
     goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_2F_EvermereOwn
     clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM

@@ -1028,6 +1028,11 @@ EvermereTown_Load:
     goto_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BlockHomeBridge
     end
 EvermereTown_BlockHomeBridge:
+    @ The grove portal is only visible once the errand is done and before a starter is chosen.
+    setmetatile 8, 4, 704, TRUE
+    setmetatile 9, 4, 705, TRUE
+    setmetatile 8, 5, 712, FALSE
+    setmetatile 9, 5, 713, FALSE
     setmetatile 28, 13, 612, TRUE
     setmetatile 29, 13, 605, TRUE
     setmetatile 30, 13, 614, TRUE

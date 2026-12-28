@@ -302,6 +302,8 @@ PlayersHouse_2F_Text_ItsAGameCube:
 	.string "serve as the Controller.$"
 
 LittlerootTown_BrendansHouse_2F_EvermereTransition:
+	call SecretBase_EventScript_SetDecorationFlags
+@evermere: hides unused decoration objects
     checkplayergender
     goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EvermereOwn
     clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM

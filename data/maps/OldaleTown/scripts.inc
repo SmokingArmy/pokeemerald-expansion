@@ -407,10 +407,8 @@ MultiverseOldale_ToRoute101::
     end
 MultiverseOldale_NorthClosed::
     lockall
-    msgbox MultiverseOldale_TextClosed, MSGBOX_DEFAULT
-    closemessage
-    applymovement LOCALID_PLAYER, MultiverseOldale_StepBack
-    waitmovement LOCALID_PLAYER
+    warp MAP_ROUTE102, 51, 38
+    waitstate
     releaseall
     end
 MultiverseOldale_StepBack:

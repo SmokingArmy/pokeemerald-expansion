@@ -191,10 +191,10 @@
     {
       "id": "LAYOUT_ROUTE102",
       "name": "Route102_Layout",
-      "width": 50,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "width": 77,
+      "height": 45,
+      "primary_tileset": "gTileset_EvermereOutdoors",
+      "secondary_tileset": "gTileset_EvermereTown",
       "border_filepath": "data/layouts/Route102/border.bin",
       "blockdata_filepath": "data/layouts/Route102/map.bin",
       "layout_version": "emerald"
@@ -9333,6 +9333,17 @@
       "secondary_tileset": "gTileset_EvermereTown",
       "border_filepath": "data/layouts/EvermereStarterGrove/border.bin",
       "blockdata_filepath": "data/layouts/EvermereStarterGrove/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EVERMERE_LAKESIDE",
+      "name": "EvermereLakeside_Layout",
+      "width": 42,
+      "height": 38,
+      "primary_tileset": "gTileset_EvermereOutdoors",
+      "secondary_tileset": "gTileset_EvermereTown",
+      "border_filepath": "data/layouts/EvermereLakeside/border.bin",
+      "blockdata_filepath": "data/layouts/EvermereLakeside/map.bin",
       "layout_version": "emerald"
     }
   ]

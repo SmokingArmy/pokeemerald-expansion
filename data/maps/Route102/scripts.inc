@@ -107,3 +107,17 @@ Route102_Text_RouteSignOldale:
 Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
 	.string "{LEFT_ARROW} PETALBURG CITY$"
+
+Multiverse102_ToOldale::
+	lockall
+	warp MAP_OLDALE_TOWN, 24, 2
+	waitstate
+	releaseall
+	end
+
+Multiverse102_ToPetalburg::
+	lockall
+	warp MAP_PETALBURG_CITY, 28, 17
+	waitstate
+	releaseall
+	end

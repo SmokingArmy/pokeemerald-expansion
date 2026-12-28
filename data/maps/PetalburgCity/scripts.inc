@@ -758,3 +758,10 @@ PetalburgCity_Text_ImLookingForTalentedTrainers:
 	.string "I'm roaming the land in search of\n"
 	.string "talented TRAINERS.\p"
 	.string "I'm sorry to have taken your time.$"
+
+MultiversePetalburg_ToRoute102::
+	lockall
+	warp MAP_ROUTE102, 8, 33
+	waitstate
+	releaseall
+	end

@@ -270,7 +270,13 @@ EvermereChapter1_MomClock:
     release
     end
 EvermereChapter1_MomAfter:
+    goto_if_eq VAR_EVERMERE_CHAPTER1, 4, EvermereChapter1_MomErrandDone
     msgbox EvermereChapter1_TextMomAfter, MSGBOX_DEFAULT
+    release
+    end
+EvermereChapter1_MomErrandDone:
+    msgbox EvermereChapter1_TextMomErrandDone, MSGBOX_DEFAULT
+    setvar VAR_EVERMERE_CHAPTER1, 5
     release
     end
 EvermereChapter1_NeighborMom::
@@ -313,7 +319,7 @@ EvermereChapter1_TextMom:
     .string "finished, okay? Be careful!$"
 EvermereChapter1_TextMomFriendReminder:
     .string "MOM: Go see your friend first, dear.\p"
-    .string "Then head to the store in OLDALE.\n"
+    .string "Then the store in BELLIN TOWN.\n"
     .string "Don't forget!$"
 EvermereChapter1_TextMomStoreReminder:
     .string "MOM: Don't forget the store!\p"
@@ -322,6 +328,13 @@ EvermereChapter1_TextMomStoreReminder:
 EvermereChapter1_TextMomReturnReminder:
     .string "MOM: Thanks for going to the store,\n"
     .string "sweetie!$"
+EvermereChapter1_TextMomErrandDone:
+    .string "MOM: There you are, sweetie!\p"
+    .string "You got everything from the store?\n"
+    .string "Thank you so much!\p"
+    .string "Wait… Who's this with you?\p"
+    .string "You found a POKéMON partner!\n"
+    .string "Take good care of it, honey.$"
 EvermereChapter1_TextMomAfter:
     .string "Oh! You found a POKéMON partner!\n"
     .string "Take good care of it, honey.$"
