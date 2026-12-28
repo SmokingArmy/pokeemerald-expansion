@@ -10,7 +10,6 @@ GalaxyRoute_ToLab::
 
 GalaxyRoute_Gate::
 	lockall
-	playse SE_WARP_IN
 	warpteleport MAP_NEBULANE_BASE, 10, 56
 	waitstate
 	releaseall

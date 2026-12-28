@@ -51,6 +51,7 @@ static void FillPalBufferWhite(void);
 static void Task_ExitDoor(u8);
 static bool32 WaitForWeatherFadeIn(void);
 static void Task_SpinEnterWarp(u8 taskId);
+static void Task_SpinExitWarp(u8 taskId);
 static void Task_EnableScriptAfterMusicFade(u8 taskId);
 
 static void ExitStairsMovement(s16*, s16*, s16*, s16*, s16*);
@@ -590,17 +591,14 @@ void DoLavaridgeGym1FWarp(void)
     StartLavaridgeGym1FWarp(10);
 }
 
-// DoSpinEnterWarp but with a fade out
-// Screen fades out to exit current map, player spins down from top to enter new map
-// Used by teleporting tiles, e.g. in Aqua Hideout (For the move Teleport see FldEff_TeleportWarpOut)
+// Used by teleporting tiles (portal pads, e.g. in Galaxy Route or the Aqua Hideout)
+// Player spins up off the pad, then spins down onto the matching pad (For the move Teleport see FldEff_TeleportWarpOut)
 void DoTeleportTileWarp(void)
 {
     LockPlayerFieldControls();
     TryFadeOutOldMapMusic();
-    WarpFadeOutScreen();
-    PlaySE(SE_WARP_IN);
-    CreateTask(Task_WarpAndLoadMap, 10);
     gFieldCallback = FieldCB_SpinEnterWarp;
+    CreateTask(Task_SpinExitWarp, 10);
 }
 
 void DoMossdeepGymWarp(void)

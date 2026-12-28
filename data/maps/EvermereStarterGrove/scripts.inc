@@ -29,11 +29,21 @@ EvermereStarterGrove_LoadActive:
     end
 
 EvermereStarterGrove_ClearPortal:
-	setmetatile 11, 8, 0, FALSE
-	setmetatile 12, 8, 0, FALSE
-	setmetatile 11, 9, 0, FALSE
-	setmetatile 12, 9, 0, FALSE
+	setmetatile 16, 9, 0, FALSE
+	setmetatile 17, 9, 0, FALSE
+	setmetatile 18, 9, 0, FALSE
+	setmetatile 16, 10, 0, FALSE
+	setmetatile 17, 10, 0, FALSE
+	setmetatile 18, 10, 0, FALSE
 	return
+
+EvermereStarterGrove_Leave::
+	lockall
+	playse SE_EXIT
+	warp MAP_LITTLEROOT_TOWN, 9, 6
+	waitstate
+	releaseall
+	end
 
 EvermereStarterGrove_Emerge::
     lockall
@@ -48,7 +58,7 @@ EvermereStarterGrove_Emerge::
 	addobject 1
 	applymovement 1, EvermereStarterGrove_Left
 	waitmovement 1
-	setobjectxyperm 1, 9, 10
+	setobjectxyperm 1, 15, 11
 	playmoncry SPECIES_TREECKO, CRY_MODE_NORMAL
 	waitmoncry
 	delay 12
@@ -56,7 +66,7 @@ EvermereStarterGrove_Emerge::
 	addobject 2
 	applymovement 2, EvermereStarterGrove_Right
 	waitmovement 2
-	setobjectxyperm 2, 13, 10
+	setobjectxyperm 2, 19, 11
 	playmoncry SPECIES_TORCHIC, CRY_MODE_NORMAL
 	waitmoncry
 	delay 12
@@ -64,7 +74,7 @@ EvermereStarterGrove_Emerge::
 	addobject 3
 	applymovement 3, EvermereStarterGrove_Down
 	waitmovement 3
-	setobjectxyperm 3, 11, 11
+	setobjectxyperm 3, 17, 12
 	playmoncry SPECIES_MUDKIP, CRY_MODE_NORMAL
 	waitmoncry
 	msgbox EvermereStarterGrove_TextProfessor, MSGBOX_DEFAULT
@@ -202,10 +212,12 @@ EvermereStarterGrove_TextNoRoom:
 	.string "There is no room for a partner.$"
 
 EvermereStarterGrove_ShowPortal:
-    setmetatile 11, 8, 704, TRUE
-    setmetatile 12, 8, 705, TRUE
-    setmetatile 11, 9, 712, TRUE
-    setmetatile 12, 9, 713, TRUE
+	setmetatile 16, 9, 708, TRUE
+	setmetatile 17, 9, 709, TRUE
+	setmetatile 18, 9, 710, TRUE
+	setmetatile 16, 10, 711, TRUE
+	setmetatile 17, 10, 714, TRUE
+	setmetatile 18, 10, 715, TRUE
     return
 EvermereStarterGrove_OpenPortal:
     setvar VAR_TEMP_5, 1

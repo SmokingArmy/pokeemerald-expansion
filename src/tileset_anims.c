@@ -680,8 +680,7 @@ static void TilesetAnim_Evermere(u16 timer)
      || (gMapHeader.mapLayoutId != LAYOUT_LITTLEROOT_TOWN
       && gMapHeader.mapLayoutId != LAYOUT_EVERMERE_STARTER_GROVE))
         return;
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_EVERMERE_STARTER_GROVE)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_EVERMERE_STARTER_GROVE))
+    // Both maps drive the opening and closing frames through VAR_TEMP_5.
     {
         u16 phase = VarGet(VAR_TEMP_5);
         if (phase < 5)

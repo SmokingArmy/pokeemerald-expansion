@@ -9327,8 +9327,8 @@
     {
       "id": "LAYOUT_EVERMERE_STARTER_GROVE",
       "name": "EvermereStarterGrove_Layout",
-      "width": 24,
-      "height": 21,
+      "width": 36,
+      "height": 35,
       "primary_tileset": "gTileset_EvermereOutdoors",
       "secondary_tileset": "gTileset_EvermereTown",
       "border_filepath": "data/layouts/EvermereStarterGrove/border.bin",

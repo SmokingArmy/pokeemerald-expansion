@@ -1028,15 +1028,50 @@ EvermereTown_Load:
     goto_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BlockHomeBridge
     end
 EvermereTown_BlockHomeBridge:
-    @ The grove portal is only visible once the errand is done and before a starter is chosen.
-    setmetatile 8, 4, 704, TRUE
-    setmetatile 9, 4, 705, TRUE
-    setmetatile 8, 5, 712, FALSE
-    setmetatile 9, 5, 713, FALSE
+    @ The portal opens as the player walks up; once seen, it stays open.
+    call_if_ge VAR_EVERMERE_BRIDGE_WARNED, 2, EvermereTown_PortalAlreadyOpen
     setmetatile 28, 13, 612, TRUE
     setmetatile 29, 13, 605, TRUE
     setmetatile 30, 13, 614, TRUE
     end
+EvermereTown_PortalAlreadyOpen:
+    setvar VAR_TEMP_5, 5
+    setvar VAR_TEMP_6, 1
+EvermereTown_ShowPortal:
+    setmetatile 8, 4, 708, TRUE
+    setmetatile 9, 4, 709, TRUE
+    setmetatile 10, 4, 710, TRUE
+    setmetatile 8, 5, 711, TRUE
+    setmetatile 9, 5, 714, FALSE
+    setmetatile 10, 5, 715, TRUE
+    return
+EvermereTown_PortalAppears::
+    goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEnd
+    lockall
+    setvar VAR_TEMP_6, 1
+    setvar VAR_EVERMERE_BRIDGE_WARNED, 2
+    setvar VAR_TEMP_5, 0
+    call EvermereTown_ShowPortal
+    special DrawWholeMapView
+    playse SE_WARP_IN
+    call EvermereStarterGrove_OpenPortal
+    playse SE_PIN
+    applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_Delay48
+    waitmovement 0
+    msgbox EvermereTown_TextPortal, MSGBOX_DEFAULT
+    releaseall
+    end
+EvermereTown_PortalEnter::
+    goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEnd
+    lockall
+    warpteleport MAP_EVERMERE_STARTER_GROVE, 20, 27
+    waitstate
+    releaseall
+    end
+EvermereTown_TextPortal:
+    .string "Whoa... What is this?$"
 EvermereTown_BlockBridgeTiles:
     setmetatile 28, 4, 450, TRUE
     setmetatile 29, 4, 117, TRUE
@@ -1051,7 +1086,7 @@ EvermereTown_BridgePrompt::
     goto_if_eq VAR_RESULT, DIR_SOUTH, EvermereTown_BridgeEnd
     lockall
     goto_if_lt VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEarly
-    goto_if_eq VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_BridgeRepeat
+    goto_if_ge VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_BridgeRepeat
     playse SE_PIN
     msgbox EvermereTown_TextBridge, MSGBOX_DEFAULT
     setvar VAR_EVERMERE_BRIDGE_WARNED, 1
@@ -1070,7 +1105,7 @@ EvermereTown_BridgeStepBack:
 EvermereTown_HomeBridgePrompt::
     goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEnd
     lockall
-    goto_if_eq VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_HomeBridgeRepeat
+    goto_if_ge VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_HomeBridgeRepeat
     playse SE_PIN
     msgbox EvermereTown_TextBridge, MSGBOX_DEFAULT
     setvar VAR_EVERMERE_BRIDGE_WARNED, 1
@@ -1095,8 +1130,8 @@ EvermereTown_TextBridgeEarly:
     .string "I should finish what I need to do here first.$"
 EvermereTown_TextBridge:
     .string "Huh? What was that?\p"
-    .string "It came from the woods by the hidden\n"
-    .string "path. I need to go check it out!$"
+    .string "It came from the trees out west.\n"
+    .string "I need to go check it out!$"
 EvermereTown_TextBridgeRepeat:
     .string "Not yet. I need to check out that\n"
     .string "sound in the woods first.$"
