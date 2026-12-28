@@ -907,7 +907,7 @@ LittlerootTown_Text_OurNewHomeLetsGoInside:
 	.string "MOM: {PLAYER}, we're here, honey!\p"
 	.string "It must be tiring riding with our things\n"
 	.string "in the moving truck.\p"
-	.string "Well, this is LITTLEROOT TOWN.\p"
+	.string "Well, this is EVERMERE TOWN.\p"
 	.string "How do you like it?\n"
 	.string "This is our new home!\p"
 	.string "It has a quaint feel, but it seems to be\n"
@@ -1020,7 +1020,7 @@ EvermereTown_Transition:
     end
 EvermereTown_Load:
     @ Stage 2 permits the Mart errand; stage 3 permits the southbound return.
-    goto_if_lt VAR_EVERMERE_CHAPTER1, 2, EvermereTown_BlockBridgeTiles
+    goto_if_lt VAR_EVERMERE_CHAPTER1, 1, EvermereTown_BlockBridgeTiles
     setmetatile 28, 4, 450, FALSE
     setmetatile 29, 4, 117, FALSE
     setmetatile 30, 4, 118, FALSE
@@ -1044,6 +1044,7 @@ EvermereTown_BlockBridgeTiles:
     end
 EvermereTown_BridgePrompt::
     goto_if_ge VAR_EVERMERE_CHAPTER1, 4, EvermereTown_BridgeEnd
+    goto_if_eq VAR_EVERMERE_CHAPTER1, 1, EvermereTown_BridgeEnd
     goto_if_eq VAR_EVERMERE_CHAPTER1, 2, EvermereTown_BridgeEnd
     @ Southbound players returning from Bellin must never be pushed north or trapped.
     specialvar VAR_RESULT, GetPlayerFacingDirection
@@ -1065,6 +1066,7 @@ EvermereTown_BridgeStepBack:
     applymovement LOCALID_PLAYER, EvermereTown_Movement_NorthBridgeStepBack
     waitmovement LOCALID_PLAYER
     releaseall
+    end
 EvermereTown_HomeBridgePrompt::
     goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEnd
     lockall
@@ -1092,12 +1094,12 @@ EvermereTown_Movement_BridgeStepBack:
 EvermereTown_TextBridgeEarly:
     .string "I should finish what I need to do here first.$"
 EvermereTown_TextBridge:
-    .string "Wait, hold up! What was that?\p"
-    .string "Something is coming from the\n"
-    .string "forest... I should check it out.$"
+    .string "Huh? What was that?\p"
+    .string "It came from the woods by the hidden\n"
+    .string "path. I need to go check it out!$"
 EvermereTown_TextBridgeRepeat:
-    .string "I should investigate that sound\n"
-    .string "in the forest first.$"
+    .string "Not yet. I need to check out that\n"
+    .string "sound in the woods first.$"
 
 @ The adjacent route uses a different primary tileset. A full warp reloads both banks.
 EvermereTown_ToRoute101::

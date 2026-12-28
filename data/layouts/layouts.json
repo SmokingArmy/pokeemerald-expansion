@@ -9349,12 +9349,34 @@
     {
       "id": "LAYOUT_DRESCO_CITY",
       "name": "DrescoCity_Layout",
-      "width": 48,
-      "height": 68,
+      "width": 64,
+      "height": 76,
       "primary_tileset": "gTileset_DrescoCity",
       "secondary_tileset": "gTileset_DrescoCityBlocks",
       "border_filepath": "data/layouts/DrescoCity/border.bin",
       "blockdata_filepath": "data/layouts/DrescoCity/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GALAXY_ROUTE",
+      "name": "GalaxyRoute_Layout",
+      "width": 74,
+      "height": 71,
+      "primary_tileset": "gTileset_GalaxyRoute",
+      "secondary_tileset": "gTileset_GalaxyRouteSky",
+      "border_filepath": "data/layouts/GalaxyRoute/border.bin",
+      "blockdata_filepath": "data/layouts/GalaxyRoute/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEBULANE_BASE",
+      "name": "NebulaneBase_Layout",
+      "width": 78,
+      "height": 62,
+      "primary_tileset": "gTileset_NebulaneBase",
+      "secondary_tileset": "gTileset_NebulaneBaseTown",
+      "border_filepath": "data/layouts/NebulaneBase/border.bin",
+      "blockdata_filepath": "data/layouts/NebulaneBase/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -9388,28 +9410,6 @@
       "secondary_tileset": "gTileset_DrescoHideoutLab",
       "border_filepath": "data/layouts/DrescoCity_RedDoor_Lab/border.bin",
       "blockdata_filepath": "data/layouts/DrescoCity_RedDoor_Lab/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_GALAXY_ROUTE",
-      "name": "GalaxyRoute_Layout",
-      "width": 74,
-      "height": 71,
-      "primary_tileset": "gTileset_GalaxyRoute",
-      "secondary_tileset": "gTileset_GalaxyRouteSky",
-      "border_filepath": "data/layouts/GalaxyRoute/border.bin",
-      "blockdata_filepath": "data/layouts/GalaxyRoute/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_NEBULANE_BASE",
-      "name": "NebulaneBase_Layout",
-      "width": 78,
-      "height": 62,
-      "primary_tileset": "gTileset_NebulaneBase",
-      "secondary_tileset": "gTileset_NebulaneBaseTown",
-      "border_filepath": "data/layouts/NebulaneBase/border.bin",
-      "blockdata_filepath": "data/layouts/NebulaneBase/map.bin",
       "layout_version": "emerald"
     }
   ]

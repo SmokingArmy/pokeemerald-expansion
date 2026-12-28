@@ -33,7 +33,7 @@ static EWRAM_DATA u16 sOldTextPal[16];
 static bool32 ClearWeather(void)
 {
     u8 weather = GetCurrentWeather();
-    return (weather == WEATHER_NONE || weather == WEATHER_SUNNY) && IsWeatherChangeComplete() && !GetFlashLevel() && !gPaletteFade.active;
+    return (weather == WEATHER_NONE || weather == WEATHER_SUNNY) && (IsWeatherChangeComplete() || gWeather.currWeather == gWeather.nextWeather) && !GetFlashLevel() && !gPaletteFade.active;
 }
 static bool32 CanClaim(void)
 {

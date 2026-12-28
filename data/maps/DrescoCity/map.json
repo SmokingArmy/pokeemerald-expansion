@@ -17,8 +17,8 @@
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_3",
-      "x": 5,
-      "y": 9,
+      "x": 13,
+      "y": 17,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 2,
@@ -30,8 +30,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TEALA",
-      "x": 24,
-      "y": 9,
+      "x": 32,
+      "y": 17,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 2,
@@ -43,8 +43,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_1",
-      "x": 21,
-      "y": 40,
+      "x": 29,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 2,
@@ -56,8 +56,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BOY_3",
-      "x": 24,
-      "y": 39,
+      "x": 32,
+      "y": 47,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 2,
@@ -69,8 +69,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
-      "x": 42,
-      "y": 31,
+      "x": 50,
+      "y": 39,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 2,
@@ -82,8 +82,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
-      "x": 9,
-      "y": 31,
+      "x": 17,
+      "y": 39,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 2,
@@ -95,8 +95,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
-      "x": 26,
-      "y": 20,
+      "x": 34,
+      "y": 28,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 2,
@@ -108,8 +108,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
-      "x": 19,
-      "y": 57,
+      "x": 27,
+      "y": 65,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 2,
@@ -121,8 +121,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 40,
-      "y": 53,
+      "x": 48,
+      "y": 61,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
       "movement_range_x": 2,
@@ -134,8 +134,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 30,
-      "y": 42,
+      "x": 38,
+      "y": 50,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 2,
@@ -148,8 +148,8 @@
   ],
   "warp_events": [
     {
-      "x": 44,
-      "y": 30,
+      "x": 52,
+      "y": 38,
       "elevation": 0,
       "dest_map": "MAP_DRESCO_CITY_RED_DOOR_1F",
       "dest_warp_id": "0"
@@ -158,8 +158,8 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 47,
-      "y": 54,
+      "x": 55,
+      "y": 62,
       "elevation": 0,
       "var": "VAR_TEMP_7",
       "var_value": "0",
@@ -167,13 +167,46 @@
     },
     {
       "type": "trigger",
-      "x": 47,
-      "y": 55,
+      "x": 55,
+      "y": 63,
       "elevation": 0,
       "var": "VAR_TEMP_7",
       "var_value": "0",
       "script": "DrescoCity_ToRoute102"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "NebulaneBase_Center"
+    },
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "NebulaneBase_Mart"
+    },
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 35,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "DrescoCity_GymClosed"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 35,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "DrescoCity_GymClosed"
+    }
+  ]
 }

@@ -1,5 +1,6 @@
 LittlerootTown_MaysHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_MaysHouse_1F_EvermereTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, EvermereChapter1_OnFrame
 	.byte 0
 
 LittlerootTown_MaysHouse_1F_OnLoad:

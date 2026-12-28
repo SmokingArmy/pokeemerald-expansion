@@ -240,6 +240,57 @@ EvermereStarterGrove_TooEarly:
 EvermereStarterGrove_TextTooEarly:
     .string "It's quiet here. I should head back.$"
 
+@ Runs once, the first time the player comes downstairs after setting the clock.
+EvermereChapter1_OnFrame:
+    map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, EvermereChapter1_MomCallsOver
+    .2byte 0
+
+EvermereChapter1_MomCallsOver:
+    lockall
+    delay 20
+    playse SE_PIN
+    applymovement 1, Common_Movement_ExclamationMark
+    waitmovement 0
+    applymovement 1, Common_Movement_Delay48
+    waitmovement 0
+    applymovement LOCALID_PLAYER, EvermereChapter1_PlayerComesDown
+    applymovement 1, EvermereChapter1_MomWalksOver
+    waitmovement 0
+    msgbox EvermereChapter1_TextMom, MSGBOX_DEFAULT
+    closemessage
+    setvar VAR_LITTLEROOT_INTRO_STATE, 7
+    call_if_eq VAR_EVERMERE_CHAPTER1, 0, EvermereChapter1_StartErrand
+    applymovement 1, EvermereChapter1_MomWalksBack
+    waitmovement 0
+    releaseall
+    end
+EvermereChapter1_StartErrand:
+    setvar VAR_EVERMERE_CHAPTER1, 1
+    return
+EvermereChapter1_PlayerComesDown:
+    walk_down
+    walk_down
+    walk_down
+    walk_in_place_faster_right
+    step_end
+EvermereChapter1_MomWalksOver:
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    step_end
+EvermereChapter1_MomWalksBack:
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_in_place_faster_down
+    step_end
+
 EvermereChapter1_Mom::
     lock
     faceplayer
@@ -307,10 +358,8 @@ EvermereChapter1_TextClock:
 EvermereChapter1_TextMom:
     .string "MOM: Good morning, sweetie!\n"
     .string "Did you sleep well?\p"
-    .string "Why don't you go see your friend\n"
-    .string "next door?\p"
-    .string "Oh, before I forget! I need you to\n"
-    .string "pick something up from the store.\p"
+    .string "I need you to pick something up\n"
+    .string "from the store for me.\p"
     .string "It's in BELLIN TOWN, just north\n"
     .string "of here, past ROUTE 101.\p"
     .string "I've already spoken to the clerk.\n"
@@ -318,9 +367,10 @@ EvermereChapter1_TextMom:
     .string "Come straight home when you're\n"
     .string "finished, okay? Be careful!$"
 EvermereChapter1_TextMomFriendReminder:
-    .string "MOM: Go see your friend first, dear.\p"
-    .string "Then the store in BELLIN TOWN.\n"
-    .string "Don't forget!$"
+    .string "MOM: The store is in BELLIN TOWN,\n"
+    .string "just north of here.\p"
+    .string "Your friend next door is up too,\n"
+    .string "if you want to say hi first.$"
 EvermereChapter1_TextMomStoreReminder:
     .string "MOM: Don't forget the store!\p"
     .string "The clerk in BELLIN TOWN is\n"

@@ -102,7 +102,7 @@ Route102_Text_CatchWholeBunchOfPokemon:
 
 Route102_Text_RouteSignOldale:
 	.string "ROUTE 102\n"
-	.string "{RIGHT_ARROW} OLDALE TOWN$"
+	.string "{RIGHT_ARROW} BELLIN TOWN$"
 
 Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
@@ -117,7 +117,7 @@ Multiverse102_ToOldale::
 
 Multiverse102_ToPetalburg::
 	lockall
-	warp MAP_DRESCO_CITY, 46, 54
+	warp MAP_DRESCO_CITY, 54, 62
 	waitstate
 	releaseall
 	end

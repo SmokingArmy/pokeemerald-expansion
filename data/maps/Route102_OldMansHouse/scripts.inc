@@ -23,6 +23,7 @@ OldMansHouse_Party:
 	goto OldMansHouse_Done
 
 OldMansHouse_PC:
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_BELDUM
 	call OldMansHouse_Fanfare
 	call Common_EventScript_TransferredToPC
 OldMansHouse_Done:

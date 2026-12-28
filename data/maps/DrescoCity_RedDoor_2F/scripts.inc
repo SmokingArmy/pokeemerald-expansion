@@ -51,61 +51,59 @@ RedDoor2F_Slide1:
 	setmetatile 5, 1, 105, TRUE
 	setmetatile 6, 1, 106, TRUE
 	setmetatile 7, 1, 107, TRUE
-	setmetatile 2, 2, 108, TRUE
-	setmetatile 4, 2, 109, TRUE
-	setmetatile 5, 2, 110, TRUE
-	setmetatile 6, 2, 111, TRUE
-	setmetatile 7, 2, 112, TRUE
+	setmetatile 4, 2, 108, TRUE
+	setmetatile 5, 2, 109, TRUE
+	setmetatile 6, 2, 110, TRUE
+	setmetatile 7, 2, 111, TRUE
 	return
 
 RedDoor2F_Slide2:
-	setmetatile 5, 0, 113, TRUE
-	setmetatile 6, 0, 114, TRUE
+	setmetatile 5, 0, 112, TRUE
+	setmetatile 6, 0, 113, TRUE
 	setmetatile 7, 0, 52, TRUE
 	setmetatile 8, 0, 53, TRUE
-	setmetatile 5, 1, 115, TRUE
+	setmetatile 5, 1, 114, TRUE
 	setmetatile 6, 1, 61, TRUE
 	setmetatile 7, 1, 62, TRUE
 	setmetatile 8, 1, 63, TRUE
-	setmetatile 5, 2, 116, TRUE
+	setmetatile 5, 2, 115, TRUE
 	setmetatile 6, 2, 72, TRUE
 	setmetatile 7, 2, 73, TRUE
 	setmetatile 8, 2, 74, TRUE
 	return
 
 RedDoor2F_Slide3:
-	setmetatile 5, 0, 117, TRUE
-	setmetatile 6, 0, 118, TRUE
-	setmetatile 7, 0, 119, TRUE
+	setmetatile 5, 0, 116, TRUE
+	setmetatile 6, 0, 117, TRUE
+	setmetatile 7, 0, 118, TRUE
 	setmetatile 8, 0, 103, TRUE
-	setmetatile 5, 1, 120, TRUE
-	setmetatile 6, 1, 121, TRUE
+	setmetatile 5, 1, 119, TRUE
+	setmetatile 6, 1, 120, TRUE
 	setmetatile 7, 1, 106, TRUE
 	setmetatile 8, 1, 107, TRUE
-	setmetatile 5, 2, 122, TRUE
-	setmetatile 6, 2, 110, TRUE
-	setmetatile 7, 2, 111, TRUE
-	setmetatile 8, 2, 112, TRUE
+	setmetatile 5, 2, 121, TRUE
+	setmetatile 6, 2, 109, TRUE
+	setmetatile 7, 2, 110, TRUE
+	setmetatile 8, 2, 111, TRUE
 	return
 
 RedDoor2F_SetOpen:
 	setmetatile 4, 0, 100, TRUE
-	setmetatile 5, 0, 117, TRUE
-	setmetatile 6, 0, 123, TRUE
-	setmetatile 7, 0, 124, TRUE
-	setmetatile 8, 0, 125, TRUE
-	setmetatile 9, 0, 126, TRUE
+	setmetatile 5, 0, 116, TRUE
+	setmetatile 6, 0, 122, TRUE
+	setmetatile 7, 0, 123, TRUE
+	setmetatile 8, 0, 124, TRUE
+	setmetatile 9, 0, 125, TRUE
 	setmetatile 4, 1, 104, TRUE
-	setmetatile 5, 1, 134, FALSE
-	setmetatile 6, 1, 135, FALSE
-	setmetatile 7, 1, 128, TRUE
-	setmetatile 8, 1, 129, TRUE
-	setmetatile 9, 1, 130, TRUE
-	setmetatile 2, 2, 108, FALSE
-	setmetatile 4, 2, 109, TRUE
-	setmetatile 5, 2, 122, FALSE
-	setmetatile 6, 2, 122, FALSE
-	setmetatile 7, 2, 131, TRUE
-	setmetatile 8, 2, 132, TRUE
-	setmetatile 9, 2, 133, TRUE
+	setmetatile 5, 1, 133, FALSE
+	setmetatile 6, 1, 134, FALSE
+	setmetatile 7, 1, 127, TRUE
+	setmetatile 8, 1, 128, TRUE
+	setmetatile 9, 1, 129, TRUE
+	setmetatile 4, 2, 108, TRUE
+	setmetatile 5, 2, 121, FALSE
+	setmetatile 6, 2, 121, FALSE
+	setmetatile 7, 2, 130, TRUE
+	setmetatile 8, 2, 131, TRUE
+	setmetatile 9, 2, 132, TRUE
 	return

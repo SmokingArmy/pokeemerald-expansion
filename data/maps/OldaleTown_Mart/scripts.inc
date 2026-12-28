@@ -4,6 +4,7 @@ OldaleTown_Mart_MapScripts::
 OldaleTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	goto_if_eq VAR_EVERMERE_CHAPTER1, 1, EvermereChapter1_MartErrand
 	goto_if_eq VAR_EVERMERE_CHAPTER1, 2, EvermereChapter1_MartErrand
 	message gText_HowMayIServeYou
 	waitmessage

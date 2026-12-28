@@ -66,3 +66,10 @@ DrescoCity_Npc9::
 DrescoCity_TextNpc9:
 	.string "Watch the cars! They never stop for\n"
 	.string "anybody.$"
+
+DrescoCity_GymClosed::
+	msgbox DrescoCity_TextGymClosed, MSGBOX_SIGN
+	end
+DrescoCity_TextGymClosed:
+	.string "DRESCO CITY GYM\n"
+	.string "Closed until further notice.$"

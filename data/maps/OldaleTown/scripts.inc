@@ -418,3 +418,9 @@ MultiverseOldale_TextClosed:
     .string "The road ahead is not open yet.$"
 MultiverseOldale_TextMart:
     .string "Welcome! The POKé MART is\nnear the west side of town.$"
+
+Multiverse_DoorLocked::
+	msgbox Multiverse_TextDoorLocked, MSGBOX_SIGN
+	end
+Multiverse_TextDoorLocked:
+	.string "It's locked. No one seems to be home.$"

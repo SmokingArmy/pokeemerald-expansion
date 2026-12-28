@@ -227,7 +227,7 @@ Debug_EventScript_Script_4::
 
 Debug_EventScript_Script_5::
 	closemessage
-	warp MAP_DRESCO_CITY, 44, 32
+	warp MAP_DRESCO_CITY, 52, 40
 	waitstate
 	end
 

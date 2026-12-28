@@ -98,53 +98,41 @@ RedDoorLab_TextPortal:
 	.string "Starlight pours through the portal…$"
 
 RedDoorLab_HoloOn:
-	setmetatile 7, 5, 244, TRUE
-	setmetatile 7, 6, 245, TRUE
-	setmetatile 6, 7, 246, FALSE
-	setmetatile 7, 7, 247, FALSE
-	setmetatile 8, 7, 248, FALSE
-	setmetatile 6, 11, 193, FALSE
-	setmetatile 7, 11, 193, FALSE
-	setmetatile 8, 11, 193, FALSE
+	setmetatile 7, 5, 243, TRUE
+	setmetatile 7, 6, 244, TRUE
+	setmetatile 6, 7, 245, FALSE
+	setmetatile 7, 7, 246, FALSE
+	setmetatile 8, 7, 247, FALSE
 	return
 
 RedDoorLab_HoloOff:
-	setmetatile 7, 5, 193, FALSE
-	setmetatile 7, 6, 207, FALSE
-	setmetatile 6, 7, 216, FALSE
-	setmetatile 7, 7, 217, FALSE
-	setmetatile 8, 7, 218, FALSE
-	setmetatile 6, 11, 241, FALSE
-	setmetatile 7, 11, 242, FALSE
-	setmetatile 8, 11, 243, FALSE
+	setmetatile 7, 5, 192, FALSE
+	setmetatile 7, 6, 206, FALSE
+	setmetatile 6, 7, 215, FALSE
+	setmetatile 7, 7, 216, FALSE
+	setmetatile 8, 7, 217, FALSE
 	return
 
 RedDoorLab_PortalOn:
-	setmetatile 6, 1, 249, TRUE
-	setmetatile 7, 1, 250, TRUE
-	setmetatile 8, 1, 251, TRUE
-	setmetatile 6, 2, 252, TRUE
-	setmetatile 7, 2, 253, TRUE
-	setmetatile 8, 2, 254, TRUE
-	setmetatile 6, 3, 255, TRUE
-	setmetatile 7, 3, 256, FALSE
-	setmetatile 8, 3, 257, TRUE
-	setmetatile 6, 11, 193, FALSE
-	setmetatile 7, 11, 193, FALSE
-	setmetatile 8, 11, 193, FALSE
+	setmetatile 6, 1, 248, TRUE
+	setmetatile 7, 1, 249, TRUE
+	setmetatile 8, 1, 250, TRUE
+	setmetatile 6, 2, 251, TRUE
+	setmetatile 7, 2, 252, TRUE
+	setmetatile 8, 2, 253, TRUE
+	setmetatile 6, 3, 254, TRUE
+	setmetatile 7, 3, 255, FALSE
+	setmetatile 8, 3, 256, TRUE
 	return
 
 RedDoorLab_PortalOff:
-	setmetatile 6, 1, 150, TRUE
-	setmetatile 7, 1, 151, TRUE
-	setmetatile 8, 1, 152, TRUE
-	setmetatile 6, 2, 165, TRUE
-	setmetatile 7, 2, 166, TRUE
-	setmetatile 8, 2, 167, TRUE
-	setmetatile 6, 3, 180, TRUE
-	setmetatile 7, 3, 181, FALSE
-	setmetatile 8, 3, 182, TRUE
-	setmetatile 6, 11, 241, FALSE
-	setmetatile 7, 11, 242, FALSE
-	setmetatile 8, 11, 243, FALSE
+	setmetatile 6, 1, 149, TRUE
+	setmetatile 7, 1, 150, TRUE
+	setmetatile 8, 1, 151, TRUE
+	setmetatile 6, 2, 164, TRUE
+	setmetatile 7, 2, 165, TRUE
+	setmetatile 8, 2, 166, TRUE
+	setmetatile 6, 3, 179, TRUE
+	setmetatile 7, 3, 180, FALSE
+	setmetatile 8, 3, 181, TRUE
 	return
