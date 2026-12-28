@@ -1,0 +1,161 @@
+{
+  "id": "MAP_DRESCO_CITY_RED_DOOR_LAB",
+  "name": "DrescoCity_RedDoor_Lab",
+  "layout": "LAYOUT_DRESCO_CITY_RED_DOOR_LAB",
+  "music": "MUS_ABANDONED_SHIP",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_PETALBURG_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_DRESCO_CITY_RED_DOOR_2F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_DRESCO_CITY_RED_DOOR_2F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_DRESCO_CITY_RED_DOOR_2F",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 8,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "1",
+      "script": "RedDoorLab_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 3,
+      "elevation": 0,
+      "var": "VAR_DRESCO_LAB_STATE",
+      "var_value": "2",
+      "script": "RedDoorLab_Portal"
+    }
+  ],
+  "bg_events": []
+}

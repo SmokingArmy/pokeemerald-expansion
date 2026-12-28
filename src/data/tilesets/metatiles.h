@@ -22,6 +22,10 @@ const u16 gMetatiles_DrescoCity[] = INCBIN_U16("data/tilesets/primary/dresco_cit
 const u16 gMetatileAttributes_DrescoCity[] = INCBIN_U16("data/tilesets/primary/dresco_city/metatile_attributes.bin");
 const u16 gMetatiles_DrescoCityBlocks[] = INCBIN_U16("data/tilesets/secondary/dresco_city_blocks/metatiles.bin");
 const u16 gMetatileAttributes_DrescoCityBlocks[] = INCBIN_U16("data/tilesets/secondary/dresco_city_blocks/metatile_attributes.bin");
+const u16 gMetatiles_DrescoHideout[] = INCBIN_U16("data/tilesets/primary/dresco_hideout/metatiles.bin");
+const u16 gMetatileAttributes_DrescoHideout[] = INCBIN_U16("data/tilesets/primary/dresco_hideout/metatile_attributes.bin");
+const u16 gMetatiles_DrescoHideoutLab[] = INCBIN_U16("data/tilesets/secondary/dresco_hideout_lab/metatiles.bin");
+const u16 gMetatileAttributes_DrescoHideoutLab[] = INCBIN_U16("data/tilesets/secondary/dresco_hideout_lab/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 

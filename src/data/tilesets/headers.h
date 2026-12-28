@@ -66,6 +66,28 @@ const struct Tileset gTileset_EvermereOutdoors =
     .callback = InitTilesetAnim_Evermere,
 };
 
+const struct Tileset gTileset_DrescoHideout =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_DrescoHideout,
+    .palettes = gTilesetPalettes_DrescoHideout,
+    .metatiles = gMetatiles_DrescoHideout,
+    .metatileAttributes = gMetatileAttributes_DrescoHideout,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DrescoHideoutLab =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrescoHideoutLab,
+    .palettes = gTilesetPalettes_DrescoHideoutLab,
+    .metatiles = gMetatiles_DrescoHideoutLab,
+    .metatileAttributes = gMetatileAttributes_DrescoHideoutLab,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

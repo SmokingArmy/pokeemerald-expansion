@@ -136,7 +136,10 @@
     "Underwater_Route125",
     "EvermereStarterGrove",
     "EvermereLakeside",
-    "DrescoCity"
+    "DrescoCity",
+    "DrescoCity_RedDoor_1F",
+    "DrescoCity_RedDoor_2F",
+    "DrescoCity_RedDoor_Lab"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
