@@ -3,6 +3,7 @@
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "field_weather.h"
+#include "portal_storm.h"
 #include "overworld.h"
 #include "random.h"
 #include "script.h"
@@ -1395,7 +1396,7 @@ void FogHorizontal_InitAll(void)
 void FogHorizontal_Main(void)
 {
     gWeatherPtr->fogHScrollPosX = (gSpriteCoordOffsetX - gWeatherPtr->fogHScrollOffset) & 0xFF;
-    if (++gWeatherPtr->fogHScrollCounter > 3)
+    if (++gWeatherPtr->fogHScrollCounter > (PortalStorm_Level() ? 0 : 3))
     {
         gWeatherPtr->fogHScrollCounter = 0;
         gWeatherPtr->fogHScrollOffset++;
@@ -1406,8 +1407,17 @@ void FogHorizontal_Main(void)
         CreateFogHorizontalSprites();
         if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
         {
-            Weather_SetTargetBlendCoeffs(12, 8, 3);
-            UpdateShadowColor(RGB_GRAY);
+            if (PortalStorm_Level())
+            {
+                CpuCopy16(PortalStorm_FogPalette(), &gPlttBufferUnfaded[OBJ_PLTT_ID(gWeatherPtr->contrastColorMapSpritePalIndex)], PLTT_SIZE_4BPP);
+                CpuCopy16(PortalStorm_FogPalette(), &gPlttBufferFaded[OBJ_PLTT_ID(gWeatherPtr->contrastColorMapSpritePalIndex)], PLTT_SIZE_4BPP);
+                Weather_SetTargetBlendCoeffs(6, 11, 3);
+            }
+            else
+            {
+                Weather_SetTargetBlendCoeffs(12, 8, 3);
+                UpdateShadowColor(RGB_GRAY);
+            }
         }
         else
         {

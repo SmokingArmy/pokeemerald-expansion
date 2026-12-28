@@ -1015,6 +1015,7 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 
 
 EvermereTown_Transition:
+    call_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereTown_CheckMist
     setflag FLAG_VISITED_LITTLEROOT_TOWN
     call Common_EventScript_SetupRivalGfxId
     end
@@ -1034,6 +1035,14 @@ EvermereTown_BlockHomeBridge:
     setmetatile 29, 13, 605, TRUE
     setmetatile 30, 13, 614, TRUE
     end
+EvermereTown_CheckMist:
+    @ Mist hangs over the town for as long as the portal is open.
+    goto_if_lt VAR_EVERMERE_BRIDGE_WARNED, 2, EvermereTown_NoMist
+    setweather WEATHER_FOG_HORIZONTAL
+    setvar VAR_TEMP_8, 16
+    savebgm MUS_SEALED_CHAMBER
+EvermereTown_NoMist:
+    return
 EvermereTown_PortalAlreadyOpen:
     setvar VAR_TEMP_5, 5
     setvar VAR_TEMP_6, 1
@@ -1051,10 +1060,43 @@ EvermereTown_PortalAppears::
     setvar VAR_TEMP_6, 1
     setvar VAR_EVERMERE_BRIDGE_WARNED, 2
     setvar VAR_TEMP_5, 0
+    @ The music dies and the ground rumbles.
+    fadeoutbgm 2
+    setvar VAR_0x8004, 1
+    setvar VAR_0x8005, 1
+    setvar VAR_0x8006, 10
+    setvar VAR_0x8007, 4
+    special ShakeCamera
+    waitstate
+    delay 20
+    @ The sky darkens and clouds roll in.
+    special StartPortalStorm
+    delay 8
+    setweather WEATHER_FOG_HORIZONTAL
+    doweather
+    delay 40
+    setvar VAR_0x8004, 1
+    setvar VAR_0x8005, 1
+    setvar VAR_0x8006, 16
+    setvar VAR_0x8007, 3
+    special ShakeCamera
+    waitstate
+    delay 24
+    @ A flash, and the portal tears open.
+    playse SE_M_THUNDERBOLT2
+    special PortalFlash
     call EvermereTown_ShowPortal
     special DrawWholeMapView
+    setvar VAR_0x8004, 3
+    setvar VAR_0x8005, 3
+    setvar VAR_0x8006, 24
+    setvar VAR_0x8007, 3
+    special ShakeCamera
     playse SE_WARP_IN
     call EvermereStarterGrove_OpenPortal
+    waitstate
+    playbgm MUS_SEALED_CHAMBER, TRUE
+    delay 40
     playse SE_PIN
     applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
     waitmovement 0

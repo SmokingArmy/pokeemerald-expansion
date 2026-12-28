@@ -51,6 +51,7 @@
 #include "new_game.h"
 #include "oras_dowse.h"
 #include "palette.h"
+#include "portal_storm.h"
 #include "play_time.h"
 #include "random.h"
 #include "roamer.h"
@@ -911,6 +912,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     UpdateLocationHistoryForRoamer();
     MoveAllRoamers();
     DoCurrentWeather();
+    PortalStorm_OnMapConnection();
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
 
@@ -1774,6 +1776,8 @@ void UpdateTimeOfDay(bool32 updateBlend)
         }
         gTimeOfDay = TIME_DAY;
     }
+    if (updateBlend)
+        PortalStorm_ApplyToTimeBlend();
 }
 
 #undef MORNING_HOUR_MIDDLE
@@ -1839,6 +1843,8 @@ void UpdatePalettesWithTime(u32 palettes)
         }
 
     palettes &= PALETTES_MAP | PALETTES_OBJECTS; // Don't blend UI pals
+    if (PortalStorm_Level())
+        palettes &= ~(1 << PORTAL_BG_PALETTE);
     if (!palettes)
         return;
     TimeMixPalettes(palettes, gPlttBufferUnfaded, gPlttBufferFaded, &gTimeBlend.startBlend, &gTimeBlend.endBlend, gTimeBlend.weight);

@@ -6,6 +6,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "field_weather.h"
+#include "portal_storm.h"
 #include "constants/weather.h"
 #include "menu.h"
 #include "text_window.h"
@@ -35,11 +36,16 @@ static bool32 ClearWeather(void)
     u8 weather = GetCurrentWeather();
     return (weather == WEATHER_NONE || weather == WEATHER_SUNNY) && (IsWeatherChangeComplete() || gWeather.currWeather == gWeather.nextWeather) && !GetFlashLevel() && !gPaletteFade.active;
 }
+// In the portal storm the clouds own the blend registers, so the glass is drawn solid.
+static bool32 InPortalStorm(void)
+{
+    return PortalStorm_Level() && GetCurrentWeather() == WEATHER_FOG_HORIZONTAL && !GetFlashLevel() && !gPaletteFade.active;
+}
 static bool32 CanClaim(void)
 {
     u16 cnt = GetGpuReg(REG_OFFSET_BLDCNT);
     return (gMain.callback2 == CB2_Overworld || gMain.callback2 == CB2_OverworldBasic)
-        && !gMsgIsSignPost && ClearWeather()
+        && !gMsgIsSignPost && (ClearWeather() || InPortalStorm())
         && (GetGpuReg(REG_OFFSET_DISPCNT) & (DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJ_1D_MAP)) == (DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJ_1D_MAP)
         && GetGpuReg(REG_OFFSET_WIN0H) == WIN_RANGE(0, 255)
         && GetGpuReg(REG_OFFSET_WIN0V) == WIN_RANGE(0, 255)
@@ -149,7 +155,16 @@ bool32 NexusDialogue_Begin(bool32 named)
     if (!CanClaim() || !AllocateChunks(named)) return FALSE;
     for (u32 i = 0; i < 16; i++) sOldTextPal[i] = gPlttBufferUnfaded[BG_PLTT_ID(DLG_WINDOW_PALETTE_NUM) + i];
     sActive = TRUE; sNamed = named;
-    ClaimBlend(); NexusDialogue_LoadTextPalette();
+    if (InPortalStorm())
+    {
+        for (u32 i = 0; i < sCount; i++)
+            gSprites[sIds[i]].oam.objMode = ST_OAM_OBJ_NORMAL;
+    }
+    else
+    {
+        ClaimBlend();
+    }
+    NexusDialogue_LoadTextPalette();
     return TRUE;
 }
 // Cinematic owns the display and its blend registers; do not claim field state.

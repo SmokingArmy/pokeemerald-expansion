@@ -1,4 +1,5 @@
 #include "global.h"
+#include "portal_storm.h"
 #include "graphics.h"
 #include "palette.h"
 #include "util.h"
@@ -671,6 +672,7 @@ extern const struct Tileset gTileset_EvermereTown;
 static void TilesetAnim_Evermere(u16 timer)
 {
     u16 frame = 5 + ((timer / 8) % 8);
+    PortalStorm_PulseGlow(timer);
     // Only write the reserved secondary graphics when BOTH banks are resident.
     // Route101 has no portal; leave its graphics entirely static.
     if (!EVERMERE_PORTAL_ANIMATION

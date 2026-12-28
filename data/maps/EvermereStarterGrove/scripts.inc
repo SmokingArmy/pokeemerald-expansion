@@ -8,8 +8,15 @@ EvermereStarterGrove_OnTransition:
 	setflag FLAG_TEMP_1
 	setflag FLAG_TEMP_2
 	setflag FLAG_TEMP_3
+	call_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_Mist
 	call_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_DisableEncounter
 	end
+
+EvermereStarterGrove_Mist:
+	setweather WEATHER_FOG_HORIZONTAL
+	setvar VAR_TEMP_8, 16
+	savebgm MUS_SEALED_CHAMBER
+	return
 
 EvermereStarterGrove_DisableEncounter:
 	setvar VAR_TEMP_0, 1
@@ -50,10 +57,26 @@ EvermereStarterGrove_Emerge::
     goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_TooEarly
     setvar VAR_TEMP_0, 1
     setvar VAR_TEMP_5, 0
+    fadeoutbgm 1
+    setvar VAR_0x8004, 1
+    setvar VAR_0x8005, 1
+    setvar VAR_0x8006, 12
+    setvar VAR_0x8007, 4
+    special ShakeCamera
+    waitstate
+    playse SE_M_THUNDERBOLT2
+    special PortalFlash
     call EvermereStarterGrove_ShowPortal
     special DrawWholeMapView
+    setvar VAR_0x8004, 3
+    setvar VAR_0x8005, 3
+    setvar VAR_0x8006, 24
+    setvar VAR_0x8007, 3
+    special ShakeCamera
     playse SE_WARP_IN
     call EvermereStarterGrove_OpenPortal
+    waitstate
+    playbgm MUS_SEALED_CHAMBER, TRUE
 	clearflag FLAG_TEMP_1
 	addobject 1
 	applymovement 1, EvermereStarterGrove_Left
@@ -167,8 +190,14 @@ EvermereStarterGrove_Complete:
 	setvar VAR_EVERMERE_CHAPTER1, 4
 	playse SE_WARP_OUT
 	call EvermereStarterGrove_ClosePortal
+	special EndPortalStorm
+	setweather WEATHER_SUNNY
+	doweather
+	savebgm MUS_DUMMY
+	fadedefaultbgm
 	call EvermereStarterGrove_ClearPortal
 	special DrawWholeMapView
+	delay 110
 	msgbox EvermereStarterGrove_TextComplete, MSGBOX_DEFAULT
 EvermereStarterGrove_End:
 	releaseall
