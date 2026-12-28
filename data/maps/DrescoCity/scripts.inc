@@ -1,12 +1,12 @@
 DrescoCity_MapScripts::
 	.byte 0
 
-DrescoCity_RedDoor::
-	msgbox DrescoCity_TextRedDoor, MSGBOX_SIGN
+DrescoCity_ToRoute102::
+	lockall
+	warp MAP_ROUTE102, 8, 33
+	waitstate
+	releaseall
 	end
-DrescoCity_TextRedDoor:
-	.string "A red door with an X scratched\n"
-	.string "into it. Something hums inside…$"
 DrescoCity_Npc0::
 	msgbox DrescoCity_TextNpc0, MSGBOX_NPC
 	end

@@ -117,7 +117,7 @@ Multiverse102_ToOldale::
 
 Multiverse102_ToPetalburg::
 	lockall
-	warp MAP_PETALBURG_CITY, 28, 17
+	warp MAP_DRESCO_CITY, 46, 54
 	waitstate
 	releaseall
 	end
