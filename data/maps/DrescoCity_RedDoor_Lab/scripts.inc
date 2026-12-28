@@ -73,7 +73,7 @@ RedDoorLab_Portal::
 	lockall
 	msgbox RedDoorLab_TextPortal, MSGBOX_DEFAULT
 	closemessage
-	warpteleport MAP_GALAXY_ROUTE, 33, 54
+	warpteleport MAP_GALAXY_ROUTE, 13, 60
 	waitstate
 	releaseall
 	end

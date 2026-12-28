@@ -9393,8 +9393,8 @@
     {
       "id": "LAYOUT_GALAXY_ROUTE",
       "name": "GalaxyRoute_Layout",
-      "width": 72,
-      "height": 66,
+      "width": 74,
+      "height": 71,
       "primary_tileset": "gTileset_GalaxyRoute",
       "secondary_tileset": "gTileset_GalaxyRouteSky",
       "border_filepath": "data/layouts/GalaxyRoute/border.bin",
