@@ -2128,8 +2128,6 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
-#include "constants/items.h"
-const volatile u16 gTestWarp[7] = {0xFFFF,1,2,3,4,5,6};
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2175,33 +2173,6 @@ void CB2_ContinueSavedGame(void)
     gExitStairsMovementDisabled = TRUE;
     GiveOutfitBoxIfMissing(); // saves made before the outfit system
     InitMatchCallCounters();
-    if (gTestWarp[0] != 0xFFFF)
-    {
-        gSaveBlock2Ptr->playerGender = gTestWarp[4];
-        VarSet(VAR_PLAYER_OUTFIT, gTestWarp[5]);
-        FlagSet(FLAG_SYS_B_DASH);
-        if (gTestWarp[6] == 997)
-            VarSet(VAR_DRESCO_LAB_STATE, 2);
-        if (gTestWarp[6] == 998)
-        {
-            VarSet(VAR_EVERMERE_CHAPTER1, 4);
-            FlagSet(FLAG_SYS_POKEMON_GET);
-            FlagSet(FLAG_SET_WALL_CLOCK);
-            FlagClear(FLAG_DECORATION_1);FlagClear(FLAG_DECORATION_2);FlagClear(FLAG_DECORATION_3);FlagClear(FLAG_DECORATION_7);
-            FlagClear(FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM);
-        }
-        if (gTestWarp[6] == 999)
-        {
-            VarSet(VAR_EVERMERE_CHAPTER1, 3);
-            FlagClear(FLAG_SYS_POKEMON_GET);
-            gPlayerPartyCount = 0;
-            ZeroPlayerPartyMons();
-        }
-        SetWarpDestination(gTestWarp[0], gTestWarp[1], WARP_ID_NONE, gTestWarp[2], gTestWarp[3]);
-        WarpIntoMap();
-        SetMainCallback2(CB2_LoadMap);
-        return;
-    }
     if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();

@@ -208,29 +208,40 @@ Debug_EventScript_Script_1::
 	goto EventScript_OmnexionEncounter
 
 Debug_EventScript_Script_2::
-	giveitem ITEM_MULTIVERSE_BALL, 10
-	giveitem ITEM_MASTER_BALL, 10
-	release
+	closemessage
+	warp MAP_LITTLEROOT_TOWN, 19, 33
+	waitstate
 	end
 
 Debug_EventScript_Script_3::
-	release
+	closemessage
+	warp MAP_OLDALE_TOWN, 23, 34
+	waitstate
 	end
 
 Debug_EventScript_Script_4::
-	release
+	closemessage
+	warp MAP_ROUTE102, 51, 36
+	waitstate
 	end
 
 Debug_EventScript_Script_5::
-	release
+	closemessage
+	warp MAP_DRESCO_CITY, 44, 32
+	waitstate
 	end
 
 Debug_EventScript_Script_6::
-	release
+	closemessage
+	setvar VAR_DRESCO_LAB_STATE, 2
+	warp MAP_DRESCO_CITY_RED_DOOR_LAB, 7, 6
+	waitstate
 	end
 
 Debug_EventScript_Script_7::
-	release
+	closemessage
+	warp MAP_GALAXY_ROUTE, 14, 60
+	waitstate
 	end
 
 Debug_EventScript_Script_8::
