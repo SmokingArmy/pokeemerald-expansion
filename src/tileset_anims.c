@@ -1516,7 +1516,7 @@ void InitTilesetAnim_CeladonGym(void)
 
 // Galaxy Route: twinkling stars and pulsing warp pads
 static const u8 sGalaxyRouteAnim[] = INCBIN_U8("data/tilesets/primary/galaxy_route/anim/twinkle.bin");
-static const u16 sGalaxyRouteAnimTiles[] = {259, 260, 399, 400, 413, 414};
+static const u16 sGalaxyRouteAnimTiles[] = {255, 256, 395, 396, 409, 410};
 static void TilesetAnim_GalaxyRoute(u16 timer)
 {
     u32 i, count = ARRAY_COUNT(sGalaxyRouteAnimTiles);

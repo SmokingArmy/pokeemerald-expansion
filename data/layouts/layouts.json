@@ -9347,6 +9347,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_DRESCO_CITY",
+      "name": "DrescoCity_Layout",
+      "width": 48,
+      "height": 68,
+      "primary_tileset": "gTileset_DrescoCity",
+      "secondary_tileset": "gTileset_DrescoCityBlocks",
+      "border_filepath": "data/layouts/DrescoCity/border.bin",
+      "blockdata_filepath": "data/layouts/DrescoCity/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_DRESCO_CITY_RED_DOOR_1F",
       "name": "DrescoCity_RedDoor_1F_Layout",
       "width": 10,
@@ -9377,17 +9388,6 @@
       "secondary_tileset": "gTileset_DrescoHideoutLab",
       "border_filepath": "data/layouts/DrescoCity_RedDoor_Lab/border.bin",
       "blockdata_filepath": "data/layouts/DrescoCity_RedDoor_Lab/map.bin",
-      "layout_version": "emerald"
-    },
-    {
-      "id": "LAYOUT_DRESCO_CITY",
-      "name": "DrescoCity_Layout",
-      "width": 48,
-      "height": 68,
-      "primary_tileset": "gTileset_DrescoCity",
-      "secondary_tileset": "gTileset_DrescoCityBlocks",
-      "border_filepath": "data/layouts/DrescoCity/border.bin",
-      "blockdata_filepath": "data/layouts/DrescoCity/map.bin",
       "layout_version": "emerald"
     },
     {
