@@ -9400,6 +9400,17 @@
       "border_filepath": "data/layouts/GalaxyRoute/border.bin",
       "blockdata_filepath": "data/layouts/GalaxyRoute/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEBULANE_BASE",
+      "name": "NebulaneBase_Layout",
+      "width": 78,
+      "height": 62,
+      "primary_tileset": "gTileset_NebulaneBase",
+      "secondary_tileset": "gTileset_NebulaneBaseTown",
+      "border_filepath": "data/layouts/NebulaneBase/border.bin",
+      "blockdata_filepath": "data/layouts/NebulaneBase/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

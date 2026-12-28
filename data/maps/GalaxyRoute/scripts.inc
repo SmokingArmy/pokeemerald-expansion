@@ -11,7 +11,8 @@ GalaxyRoute_ToLab::
 GalaxyRoute_Gate::
 	lockall
 	playse SE_WARP_IN
-	msgbox GalaxyRoute_TextGate, MSGBOX_DEFAULT
+	warpteleport MAP_NEBULANE_BASE, 10, 56
+	waitstate
 	releaseall
 	end
 

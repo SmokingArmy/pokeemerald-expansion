@@ -1,0 +1,258 @@
+{
+  "id": "MAP_NEBULANE_BASE",
+  "name": "NebulaneBase",
+  "layout": "LAYOUT_NEBULANE_BASE",
+  "music": "MUS_LILYCOVE",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_NEBULANE_BASE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 44,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NebulaneBase_Tech",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 18,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NebulaneBase_Woman",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 35,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NebulaneBase_Boy",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 30,
+      "y": 41,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 31,
+      "y": 41,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 40,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 41,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 54,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 55,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 65,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 66,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE",
+      "dest_warp_id": "5"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 54,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "NebulaneBase_ToRoute"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 54,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "NebulaneBase_ToRoute"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Center"
+    },
+    {
+      "type": "sign",
+      "x": 46,
+      "y": 34,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Mart"
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_HQ"
+    },
+    {
+      "type": "sign",
+      "x": 41,
+      "y": 19,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_HQ"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 58,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 65,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 43,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 20,
+      "y": 43,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 63,
+      "y": 46,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 65,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 66,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 49,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 41,
+      "y": 49,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_Locked"
+    }
+  ]
+}

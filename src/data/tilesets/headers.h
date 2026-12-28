@@ -110,6 +110,28 @@ const struct Tileset gTileset_GalaxyRouteSky =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NebulaneBase =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NebulaneBase,
+    .palettes = gTilesetPalettes_NebulaneBase,
+    .metatiles = gMetatiles_NebulaneBase,
+    .metatileAttributes = gMetatileAttributes_NebulaneBase,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NebulaneBaseTown =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NebulaneBaseTown,
+    .palettes = gTilesetPalettes_NebulaneBaseTown,
+    .metatiles = gMetatiles_NebulaneBaseTown,
+    .metatileAttributes = gMetatileAttributes_NebulaneBaseTown,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

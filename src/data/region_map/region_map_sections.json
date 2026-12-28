@@ -1638,6 +1638,10 @@
     {
       "id": "MAPSEC_GALAXY_ROUTE",
       "name": "GALAXY ROUTE"
+    },
+    {
+      "id": "MAPSEC_NEBULANE_BASE",
+      "name": "NEBULANE BASE"
     }
   ]
 }

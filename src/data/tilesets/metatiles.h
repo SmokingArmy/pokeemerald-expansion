@@ -30,6 +30,10 @@ const u16 gMetatiles_GalaxyRoute[] = INCBIN_U16("data/tilesets/primary/galaxy_ro
 const u16 gMetatileAttributes_GalaxyRoute[] = INCBIN_U16("data/tilesets/primary/galaxy_route/metatile_attributes.bin");
 const u16 gMetatiles_GalaxyRouteSky[] = INCBIN_U16("data/tilesets/secondary/galaxy_route_sky/metatiles.bin");
 const u16 gMetatileAttributes_GalaxyRouteSky[] = INCBIN_U16("data/tilesets/secondary/galaxy_route_sky/metatile_attributes.bin");
+const u16 gMetatiles_NebulaneBase[] = INCBIN_U16("data/tilesets/primary/nebulane_base/metatiles.bin");
+const u16 gMetatileAttributes_NebulaneBase[] = INCBIN_U16("data/tilesets/primary/nebulane_base/metatile_attributes.bin");
+const u16 gMetatiles_NebulaneBaseTown[] = INCBIN_U16("data/tilesets/secondary/nebulane_base_town/metatiles.bin");
+const u16 gMetatileAttributes_NebulaneBaseTown[] = INCBIN_U16("data/tilesets/secondary/nebulane_base_town/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 

@@ -245,7 +245,9 @@ Debug_EventScript_Script_7::
 	end
 
 Debug_EventScript_Script_8::
-	release
+	closemessage
+	warp MAP_NEBULANE_BASE, 10, 56
+	waitstate
 	end
 
 Debug_CheckSaveBlock::
