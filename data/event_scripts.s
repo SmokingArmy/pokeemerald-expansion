@@ -1744,3 +1744,4 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/EvermereStarterGrove/scripts.inc"
 	.include "data/maps/EvermereLakeside/scripts.inc"
+	.include "data/maps/DrescoCity/scripts.inc"

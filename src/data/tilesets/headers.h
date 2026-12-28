@@ -1669,3 +1669,25 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+const struct Tileset gTileset_DrescoCity =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_DrescoCity,
+    .palettes = gTilesetPalettes_DrescoCity,
+    .metatiles = gMetatiles_DrescoCity,
+    .metatileAttributes = gMetatileAttributes_DrescoCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DrescoCityBlocks =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrescoCityBlocks,
+    .palettes = gTilesetPalettes_DrescoCityBlocks,
+    .metatiles = gMetatiles_DrescoCityBlocks,
+    .metatileAttributes = gMetatileAttributes_DrescoCityBlocks,
+    .callback = NULL,
+};

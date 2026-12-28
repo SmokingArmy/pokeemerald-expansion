@@ -9345,6 +9345,17 @@
       "border_filepath": "data/layouts/EvermereLakeside/border.bin",
       "blockdata_filepath": "data/layouts/EvermereLakeside/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DRESCO_CITY",
+      "name": "DrescoCity_Layout",
+      "width": 48,
+      "height": 68,
+      "primary_tileset": "gTileset_DrescoCity",
+      "secondary_tileset": "gTileset_DrescoCityBlocks",
+      "border_filepath": "data/layouts/DrescoCity/border.bin",
+      "blockdata_filepath": "data/layouts/DrescoCity/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

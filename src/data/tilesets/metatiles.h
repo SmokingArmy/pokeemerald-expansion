@@ -18,6 +18,10 @@ const u16 gMetatileAttributes_BellinTown[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 
+const u16 gMetatiles_DrescoCity[] = INCBIN_U16("data/tilesets/primary/dresco_city/metatiles.bin");
+const u16 gMetatileAttributes_DrescoCity[] = INCBIN_U16("data/tilesets/primary/dresco_city/metatile_attributes.bin");
+const u16 gMetatiles_DrescoCityBlocks[] = INCBIN_U16("data/tilesets/secondary/dresco_city_blocks/metatiles.bin");
+const u16 gMetatileAttributes_DrescoCityBlocks[] = INCBIN_U16("data/tilesets/secondary/dresco_city_blocks/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 
