@@ -56,7 +56,16 @@ static const u8 sDoorAnimTiles_Lilycove[] = INCGFX_U8("graphics/door_anims/lilyc
 static const u16 sDoorNullPalette4[16] = {};
 static const u8 sDoorAnimTiles_LilycoveWooden[] = INCGFX_U8("graphics/door_anims/lilycove_wooden.png", ".4bpp");
 static const u16 sDoorNullPalette5[16] = {};
+extern const struct Tileset gTileset_EvermereTown;
+extern const struct Tileset gTileset_BellinTown;
 static const u8 sDoorAnimTiles_DrescoRed[] = INCGFX_U8("graphics/door_anims/dresco_red.png", ".4bpp");
+static const u8 sDoorAnimTiles_EvermereHome[] = INCGFX_U8("graphics/door_anims/evermere_home.png", ".4bpp");
+static const u8 sDoorAnimTiles_EvermereFriend[] = INCGFX_U8("graphics/door_anims/evermere_friend.png", ".4bpp");
+static const u8 sDoorAnimTiles_EvermereLab[] = INCGFX_U8("graphics/door_anims/evermere_lab.png", ".4bpp");
+static const u8 sDoorAnimTiles_BellinHouse1[] = INCGFX_U8("graphics/door_anims/bellin_house1.png", ".4bpp");
+static const u8 sDoorAnimTiles_BellinHouse2[] = INCGFX_U8("graphics/door_anims/bellin_house2.png", ".4bpp");
+static const u8 sDoorAnimTiles_BellinGlass[] = INCGFX_U8("graphics/door_anims/bellin_glass.png", ".4bpp");
+static const u8 sDoorAnimTiles_OldManHouse[] = INCGFX_U8("graphics/door_anims/old_man_house.png", ".4bpp");
 static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/general.png", ".4bpp");
 static const u16 sDoorNullPalette6[16] = {};
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
@@ -262,6 +271,13 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
 };
 
 static const u8 sDoorAnimPalettes_DrescoRed[] = {5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimPalettes_EvermereHome[] = {10, 10, 10, 9, 10, 10, 10, 9};
+static const u8 sDoorAnimPalettes_EvermereFriend[] = {9, 9, 10, 10, 10, 9, 8, 8};
+static const u8 sDoorAnimPalettes_EvermereLab[] = {9, 9, 6, 10, 10, 10, 8, 8};
+static const u8 sDoorAnimPalettes_BellinHouse1[] = {7, 9, 7, 7, 7, 9, 7, 7};
+static const u8 sDoorAnimPalettes_BellinHouse2[] = {3, 3, 3, 3, 3, 3, 3, 3};
+static const u8 sDoorAnimPalettes_BellinGlass[] = {9, 9, 9, 9, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_OldManHouse[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
@@ -538,6 +554,13 @@ static const u8 MGDoor_18FPal[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
     { .metatileNum = 597, .tileset = &gTileset_DrescoCity, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_DrescoRed, .palettes = sDoorAnimPalettes_DrescoRed },
+    { .metatileNum = 553, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_EvermereHome, .palettes = sDoorAnimPalettes_EvermereHome },
+    { .metatileNum = 597, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x2, .tiles = sDoorAnimTiles_EvermereFriend, .palettes = sDoorAnimPalettes_EvermereFriend },
+    { .metatileNum = 593, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x2, .tiles = sDoorAnimTiles_EvermereLab, .palettes = sDoorAnimPalettes_EvermereLab },
+    { .metatileNum = 545, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinHouse1, .palettes = sDoorAnimPalettes_BellinHouse1 },
+    { .metatileNum = 577, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinHouse2, .palettes = sDoorAnimPalettes_BellinHouse2 },
+    { .metatileNum = 609, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_SLIDING, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinGlass, .palettes = sDoorAnimPalettes_BellinGlass },
+    { .metatileNum = 703, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_OldManHouse, .palettes = sDoorAnimPalettes_OldManHouse },
 #if !IS_FRLG && MULTIVERSE_GENERAL_PREVIEW_DOORS
     { .metatileNum = 0x03D, .tileset = &gTileset_MultiverseGeneral, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = MGDoor_03D, .palettes = MGDoor_03DPal },
     { .metatileNum = 0x062, .tileset = &gTileset_MultiverseGeneral, .sound = DOOR_SOUND_SLIDING, .size = DOOR_SIZE_1x1, .tiles = MGDoor_062, .palettes = MGDoor_062Pal },
