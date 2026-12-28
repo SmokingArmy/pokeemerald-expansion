@@ -71,8 +71,10 @@ RedDoorLab_FaceUp:
 
 RedDoorLab_Portal::
 	lockall
-	playse SE_WARP_IN
 	msgbox RedDoorLab_TextPortal, MSGBOX_DEFAULT
+	closemessage
+	warpteleport MAP_GALAXY_ROUTE, 33, 54
+	waitstate
 	releaseall
 	end
 

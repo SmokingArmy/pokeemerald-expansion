@@ -26,6 +26,10 @@ const u16 gMetatiles_DrescoHideout[] = INCBIN_U16("data/tilesets/primary/dresco_
 const u16 gMetatileAttributes_DrescoHideout[] = INCBIN_U16("data/tilesets/primary/dresco_hideout/metatile_attributes.bin");
 const u16 gMetatiles_DrescoHideoutLab[] = INCBIN_U16("data/tilesets/secondary/dresco_hideout_lab/metatiles.bin");
 const u16 gMetatileAttributes_DrescoHideoutLab[] = INCBIN_U16("data/tilesets/secondary/dresco_hideout_lab/metatile_attributes.bin");
+const u16 gMetatiles_GalaxyRoute[] = INCBIN_U16("data/tilesets/primary/galaxy_route/metatiles.bin");
+const u16 gMetatileAttributes_GalaxyRoute[] = INCBIN_U16("data/tilesets/primary/galaxy_route/metatile_attributes.bin");
+const u16 gMetatiles_GalaxyRouteSky[] = INCBIN_U16("data/tilesets/secondary/galaxy_route_sky/metatiles.bin");
+const u16 gMetatileAttributes_GalaxyRouteSky[] = INCBIN_U16("data/tilesets/secondary/galaxy_route_sky/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 

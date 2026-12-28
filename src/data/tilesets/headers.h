@@ -88,6 +88,28 @@ const struct Tileset gTileset_DrescoHideoutLab =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_GalaxyRoute =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GalaxyRoute,
+    .palettes = gTilesetPalettes_GalaxyRoute,
+    .metatiles = gMetatiles_GalaxyRoute,
+    .metatileAttributes = gMetatileAttributes_GalaxyRoute,
+    .callback = InitTilesetAnim_GalaxyRoute,
+};
+
+const struct Tileset gTileset_GalaxyRouteSky =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GalaxyRouteSky,
+    .palettes = gTilesetPalettes_GalaxyRouteSky,
+    .metatiles = gMetatiles_GalaxyRouteSky,
+    .metatileAttributes = gMetatileAttributes_GalaxyRouteSky,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

@@ -1514,3 +1514,23 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
+// Galaxy Route: twinkling stars and pulsing warp pads
+static const u8 sGalaxyRouteAnim[] = INCBIN_U8("data/tilesets/primary/galaxy_route/anim/twinkle.bin");
+static const u16 sGalaxyRouteAnimTiles[] = {199, 200, 366, 367, 382, 383};
+static void TilesetAnim_GalaxyRoute(u16 timer)
+{
+    u32 i, count = ARRAY_COUNT(sGalaxyRouteAnimTiles);
+    if (timer % 24 == 0)
+    {
+        u32 frame = (timer / 24) % 4;
+        for (i = 0; i < count; i++)
+            AppendTilesetAnimToBuffer((const u16 *)&sGalaxyRouteAnim[(frame * count + i) * TILE_SIZE_4BPP], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(sGalaxyRouteAnimTiles[i])), TILE_SIZE_4BPP);
+    }
+}
+void InitTilesetAnim_GalaxyRoute(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 96;
+    sPrimaryTilesetAnimCallback = TilesetAnim_GalaxyRoute;
+}
+// end Galaxy Route

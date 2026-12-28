@@ -2180,6 +2180,8 @@ void CB2_ContinueSavedGame(void)
         gSaveBlock2Ptr->playerGender = gTestWarp[4];
         VarSet(VAR_PLAYER_OUTFIT, gTestWarp[5]);
         FlagSet(FLAG_SYS_B_DASH);
+        if (gTestWarp[6] == 997)
+            VarSet(VAR_DRESCO_LAB_STATE, 2);
         if (gTestWarp[6] == 998)
         {
             VarSet(VAR_EVERMERE_CHAPTER1, 4);
