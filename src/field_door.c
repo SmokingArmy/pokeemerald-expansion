@@ -537,7 +537,7 @@ static const u8 MGDoor_18FPal[] = {7, 7, 7, 7, 7, 7, 7, 7};
 
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
-    { .metatileNum = 594, .tileset = &gTileset_DrescoCity, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_DrescoRed, .palettes = sDoorAnimPalettes_DrescoRed },
+    { .metatileNum = 597, .tileset = &gTileset_DrescoCity, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_DrescoRed, .palettes = sDoorAnimPalettes_DrescoRed },
 #if !IS_FRLG && MULTIVERSE_GENERAL_PREVIEW_DOORS
     { .metatileNum = 0x03D, .tileset = &gTileset_MultiverseGeneral, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = MGDoor_03D, .palettes = MGDoor_03DPal },
     { .metatileNum = 0x062, .tileset = &gTileset_MultiverseGeneral, .sound = DOOR_SOUND_SLIDING, .size = DOOR_SIZE_1x1, .tiles = MGDoor_062, .palettes = MGDoor_062Pal },
