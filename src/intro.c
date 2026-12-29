@@ -1,5 +1,6 @@
 #include "global.h"
 #include "main.h"
+#include "multiverse_opening.h"
 #include "palette.h"
 #include "scanline_effect.h"
 #include "task.h"
@@ -153,6 +154,7 @@ enum {
 #define TIMER_BIG_DROP_FALLS            251
 #define TIMER_LOGO_BLEND_OUT            256
 #define TIMER_LOGO_DISAPPEAR            272
+#define TIMER_START_MULTIVERSE_OPENING  300
 #define TIMER_SMALL_DROP_1              368
 #define TIMER_SMALL_DROP_2              384
 #define TIMER_SPARKLES                  560
@@ -1217,6 +1219,15 @@ static void Task_Scene1_FadeIn(u8 taskId)
 #define tBg3PosHi data[5]
 #define tBg3PosLo data[6]
 
+static void Task_WaitForMultiverseOpening(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        DestroyTask(taskId);
+        CB2_StartMultiverseOpening();
+    }
+}
+
 static void Task_Scene1_WaterDrops(u8 taskId)
 {
     if (gIntroFrameCounter == TIMER_BIG_DROP_START)
@@ -1230,6 +1241,15 @@ static void Task_Scene1_WaterDrops(u8 taskId)
 
     if (gIntroFrameCounter == TIMER_LOGO_BLEND_OUT)
         CreateTask(Task_BlendLogoOut, 0);
+
+    // Only the Game Freak logo is left of the original movie. From here on it is ours.
+    if (gIntroFrameCounter == TIMER_START_MULTIVERSE_OPENING)
+    {
+        FadeOutBGM(1);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_WaitForMultiverseOpening;
+        return;
+    }
 
     if (gIntroFrameCounter == TIMER_SMALL_DROP_1)
         CreateWaterDrop(48, 0, 0x400, 5, 0x70, TRUE);

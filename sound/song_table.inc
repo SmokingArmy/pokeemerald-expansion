@@ -623,6 +623,7 @@ gSongTable::
 	song se_omnexion_worldline_break, MUSIC_PLAYER_SE1, 1
 	song se_omnexion_ball_seal, MUSIC_PLAYER_SE1, 1
 	song mus_omnexion_origin, MUSIC_PLAYER_BGM, 0
+	song mus_multiverse_opening, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

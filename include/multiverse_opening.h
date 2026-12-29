@@ -1,0 +1,6 @@
+#ifndef GUARD_MULTIVERSE_OPENING_H
+#define GUARD_MULTIVERSE_OPENING_H
+
+void CB2_StartMultiverseOpening(void);
+
+#endif // GUARD_MULTIVERSE_OPENING_H

@@ -282,7 +282,7 @@ void Task_HandleExpansionIntro(u8 taskId)
             }
             else
             {
-                CreateTask(Task_Scene1_Load, 0);
+                CreateTask(Task_Scene1_Load, 0); // Game Freak logo, then the Multiverse opening
                 SetMainCallback2(MainCB2_Intro);
             }
         }

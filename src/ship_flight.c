@@ -112,6 +112,9 @@ struct ShipFlight
     u8 alienSprites[ALIEN_SPRITES];
     u8 planetSprites[2];
     u8 targetSprites[4];
+    bool8 demo;         // part of the opening: flies itself, no panels, any key ends it
+    bool8 demoSkip;
+    u32 demoEnd;
     u16 tilemaps[3][0x400];
 };
 
@@ -123,9 +126,9 @@ static const u16 sWalls_Pal[] = INCGFX_U16("graphics/ship_flight/walls.pal", ".g
 static const u32 sStreaks_Gfx[] = INCBIN_U32("graphics/ship_flight/streaks_tiles.bin");
 static const u16 sStreaks_Map[] = INCBIN_U16("graphics/ship_flight/streaks_map.bin");
 static const u16 sStreaks_Pal[] = INCGFX_U16("graphics/ship_flight/streaks.pal", ".gbapal");
-static const u32 sSpace_Gfx[] = INCBIN_U32("graphics/ship_flight/space_tiles.bin");
-static const u16 sSpace_Map[] = INCBIN_U16("graphics/ship_flight/space_map.bin");
-static const u16 sSpace_Pal[] = INCGFX_U16("graphics/ship_flight/space.pal", ".gbapal");
+const u32 gShipSpace_Gfx[] = INCBIN_U32("graphics/ship_flight/space_tiles.bin");
+const u16 gShipSpace_Map[] = INCBIN_U16("graphics/ship_flight/space_map.bin");
+const u16 gShipSpace_Pal[] = INCGFX_U16("graphics/ship_flight/space.pal", ".gbapal");
 static const u32 sLeave_Gfx[] = INCBIN_U32("graphics/ship_flight/leave_tiles.bin");
 static const u16 sLeave_Map[] = INCBIN_U16("graphics/ship_flight/leave_map.bin");
 static const u16 sLeave_Pal[] = INCGFX_U16("graphics/ship_flight/leave.pal", ".gbapal");
@@ -706,11 +709,11 @@ static void UpdatePictureScene(void)
         gSprites[sFlight->fireSprites[0]].x = x - 12 + 32;
         gSprites[sFlight->fireSprites[0]].y = y - 17 + 32;
     }
-    if (sFlight->timer == 1)
+    if (sFlight->timer == 1 && !sFlight->demo)
         PlaySE(SE_SHIP);
-    if (sFlight->timer == 108)
+    if (sFlight->timer == 108 && !sFlight->demo)
         PlaySE(SE_M_HYPER_BEAM);
-    if (sFlight->timer >= 138 || JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON))
+    if (sFlight->timer >= 138 || (!sFlight->demo && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON)))
         sFlight->leaving = TRUE;
 }
 
@@ -768,6 +771,13 @@ static void InitWarpScene(void)
     PutWindowTilemap(WIN_RIGHT);
     PutWindowTilemap(WIN_BOTTOM);
     sFlight->hintShown = TRUE;
+    if (sFlight->demo)
+    {
+        // Straight into the bends, at full speed
+        sFlight->distance = 520 << 8;
+        sFlight->y = 150 << 8;
+        sFlight->speed = 0x500;
+    }
 }
 
 static void FillTunnelBend(void)
@@ -850,17 +860,46 @@ static void UpdateCourse(void)
         else if (object->kind == COURSE_ORB && dx < 30 && dy < 26)
         {
             sFlight->orbs++;
-            PlaySE(SE_PIN);
+            if (!sFlight->demo)
+                PlaySE(SE_PIN);
             SpawnSparks(sprite->x, sprite->y, 5);
             DestroySprite(sprite);
             sFlight->courseSprites[i] = SPRITE_NONE;
-            DrawOrbCount();
+            if (!sFlight->demo)
+                DrawOrbCount();
         }
-        else if (object->kind != COURSE_ORB && !sFlight->invulnerable && !sFlight->landing && dx + dy < 40 && dx < 32 && dy < 28)
+        else if (object->kind != COURSE_ORB && !sFlight->invulnerable && !sFlight->landing && !sFlight->demo && dx + dy < 40 && dx < 32 && dy < 28)
         {
             HitSomething(sprite->x < shipX ? 0x280 : -0x280);
         }
     }
+}
+
+// The opening's pilot: line up with the next orb
+static s32 DemoSteering(void)
+{
+    s32 aim = TunnelCentre((sFlight->distance >> 8) + DISPLAY_HEIGHT - (sFlight->y >> 8) + 40);
+    s32 best = -40;
+
+    for (u32 i = 0; i < COURSE_SPRITES; i++)
+    {
+        struct Sprite *sprite;
+
+        if (sFlight->courseSprites[i] == SPRITE_NONE || sCourse[sFlight->courseIds[i]].kind != COURSE_ORB)
+            continue;
+        sprite = &gSprites[sFlight->courseSprites[i]];
+        if (sprite->y < (sFlight->y >> 8) && sprite->y > best)
+        {
+            best = sprite->y;
+            aim = sprite->x;
+        }
+    }
+    aim -= (sFlight->x >> 8) + (sFlight->vx >> 6);
+    if (aim > 4)
+        return 0x2A0;
+    if (aim < -4)
+        return -0x2A0;
+    return 0;
 }
 
 static void UpdateWarpScene(void)
@@ -888,11 +927,19 @@ static void UpdateWarpScene(void)
             if (JOY_NEW(B_BUTTON))
                 PlaySE(SE_M_SKY_UPPERCUT);
         }
-        if (JOY_HELD(DPAD_LEFT))
+        if (sFlight->demo)
+        {
+            topSpeed = 0x500;
+            sFlight->boosting = TRUE;
+            targetX = DemoSteering();
+        }
+        else if (JOY_HELD(DPAD_LEFT))
             targetX = -0x2A0;
         else if (JOY_HELD(DPAD_RIGHT))
             targetX = 0x2A0;
-        if (JOY_HELD(DPAD_UP))
+        if (sFlight->demo)
+            ;
+        else if (JOY_HELD(DPAD_UP))
             targetY = -0x1C0;
         else if (JOY_HELD(DPAD_DOWN))
             targetY = 0x1C0;
@@ -914,13 +961,13 @@ static void UpdateWarpScene(void)
         if (sFlight->x < (centre - TUNNEL_HALF) << 8)
         {
             sFlight->x = (centre - TUNNEL_HALF) << 8;
-            if (!sFlight->invulnerable)
+            if (!sFlight->invulnerable && !sFlight->demo)
                 HitSomething(0x300);
         }
         else if (sFlight->x > (centre + TUNNEL_HALF) << 8)
         {
             sFlight->x = (centre + TUNNEL_HALF) << 8;
-            if (!sFlight->invulnerable)
+            if (!sFlight->invulnerable && !sFlight->demo)
                 HitSomething(-0x300);
         }
         if ((sFlight->distance >> 8) >= SHIP_WARP_LENGTH - 60)
@@ -934,7 +981,7 @@ static void UpdateWarpScene(void)
         sFlight->invulnerable--;
     if (sFlight->shake)
         sFlight->shake--;
-    if (sFlight->hintShown && sFlight->timer > 220)
+    if (sFlight->hintShown && !sFlight->demo && sFlight->timer > 220)
     {
         ClearWindowTilemap(WIN_BOTTOM);
         ScheduleBgCopyTilemapToVram(0);
@@ -942,7 +989,8 @@ static void UpdateWarpScene(void)
     }
     UpdateCourse();
     UpdateSparks();
-    DrawProgress();
+    if (!sFlight->demo)
+        DrawProgress();
     PlaceShip(sFlight->x >> 8, sFlight->y >> 8);
     FillTunnelBend();
 }
@@ -1281,7 +1329,8 @@ static void CloseFlight(void)
 
     SetVBlankCallback(NULL);
     ScanlineEffect_Stop();
-    gSpecialVar_Result = sFlight->orbs;
+    if (!sFlight->demo)
+        gSpecialVar_Result = sFlight->orbs;
     ResetSpriteData();
     FreeAllSpritePalettes();
     FreeAllWindowBuffers();
@@ -1326,6 +1375,25 @@ static void CB2_RunScene(void)
         UpdatePictureScene();
         break;
     }
+    if (sFlight->demo && sFlight->leaving && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON))
+    {
+        // Pressed during a cut: stop after this scene
+        gSpecialVar_Result = TRUE;
+        sFlight->lastScene = sFlight->scene;
+    }
+    if (sFlight->demo && !sFlight->leaving)
+    {
+        if (sFlight->demoSkip || JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON))
+        {
+            gSpecialVar_Result = TRUE;
+            sFlight->lastScene = sFlight->scene;
+            sFlight->leaving = TRUE;
+        }
+        else if (sFlight->scene == SCENE_WARP && gMain.vblankCounter1 >= sFlight->demoEnd)
+        {
+            sFlight->leaving = TRUE;
+        }
+    }
     if (wasLeaving)
     {
         sFlight->leaving = TRUE;
@@ -1333,8 +1401,8 @@ static void CB2_RunScene(void)
     else if (sFlight->leaving)
     {
         // White light between scenes, black at the very end
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sFlight->scene == sFlight->lastScene ? RGB_BLACK : RGB_WHITE);
-        if (sFlight->scene == sFlight->lastScene)
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sFlight->scene == sFlight->lastScene && !sFlight->demo ? RGB_BLACK : RGB_WHITE);
+        if (sFlight->scene == sFlight->lastScene && !sFlight->demo)
             FadeOutBGM(2);
     }
     RunTasks();
@@ -1365,6 +1433,9 @@ static void CB2_LoadScene(void)
     bool32 warp = sFlight->scene == SCENE_WARP;
     const struct Destination *world = &sDestinations[sFlight->scene <= SCENE_LEAVE ? sFlight->origin : sFlight->destination];
 
+    if (JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON))
+        sFlight->demoSkip = TRUE; // only the opening looks at this
+
     switch (gMain.state)
     {
     case 0:
@@ -1378,8 +1449,8 @@ static void CB2_LoadScene(void)
         ResetSpriteData();
         FreeAllSpritePalettes();
         // Hold the colour the last scene ended on while this one loads
-        FillPalette(sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE, 0, PLTT_SIZE);
-        CpuFill16(sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE, (void *)PLTT, PLTT_SIZE);
+        FillPalette(sFlight->scene == sFlight->firstScene && !sFlight->demo ? RGB_BLACK : RGB_WHITE, 0, PLTT_SIZE);
+        CpuFill16(sFlight->scene == sFlight->firstScene && !sFlight->demo ? RGB_BLACK : RGB_WHITE, (void *)PLTT, PLTT_SIZE);
         gMain.state++;
         break;
     case 1:
@@ -1416,7 +1487,7 @@ static void CB2_LoadScene(void)
             ScheduleBgCopyTilemapToVram(2);
             break;
         case SCENE_SPACE:
-            LoadPicture(sSpace_Gfx, sizeof(sSpace_Gfx), sSpace_Map, sSpace_Pal, sizeof(sSpace_Pal), FALSE);
+            LoadPicture(gShipSpace_Gfx, sizeof(gShipSpace_Gfx), gShipSpace_Map, gShipSpace_Pal, sizeof(gShipSpace_Pal), FALSE);
             break;
         }
         ScheduleBgCopyTilemapToVram(1);
@@ -1463,8 +1534,8 @@ static void CB2_LoadScene(void)
     default:
         if (IsDma3ManagerBusyWithBgCopy())
             break;
-        BlendPalettes(PALETTES_ALL, 16, sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE);
+        BlendPalettes(PALETTES_ALL, 16, sFlight->scene == sFlight->firstScene && !sFlight->demo ? RGB_BLACK : RGB_WHITE);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, sFlight->scene == sFlight->firstScene && !sFlight->demo ? RGB_BLACK : RGB_WHITE);
         if (warp)
         {
             struct ScanlineEffectParams params =
@@ -1479,9 +1550,10 @@ static void CB2_LoadScene(void)
             gScanlineEffect.srcBuffer ^= 1;
             FillTunnelBend();
             ScanlineEffect_SetParams(params);
-            PlayBGM(MUS_CYCLING);
+            if (!sFlight->demo)
+                PlayBGM(MUS_CYCLING);
         }
-        if (warp || sFlight->scene == SCENE_SPACE)
+        if ((warp || sFlight->scene == SCENE_SPACE) && !sFlight->demo)
             ShowBg(0);
         ShowBg(1);
         if (warp)
@@ -1509,6 +1581,18 @@ void StartShipFlight(MainCallback exitCallback, u32 origin, u32 destination, boo
     sFlight->scene = sFlight->firstScene;
     gMain.state = 0;
     SetMainCallback2(CB2_LoadScene);
+}
+
+// For the opening: take off and warp until vblankCounter1 reaches endFrame. VAR_RESULT is TRUE if a key cut it short.
+void StartShipDemo(MainCallback exitCallback, u32 endFrame)
+{
+    gSpecialVar_Result = FALSE;
+    StartShipFlight(exitCallback, SHIP_AT_NEBULANE, SHIP_AT_VERDANT, FALSE);
+    if (sFlight == NULL)
+        return;
+    sFlight->demo = TRUE;
+    sFlight->demoEnd = endFrame;
+    sFlight->lastScene = SCENE_WARP;
 }
 
 static void Task_StartFromField(u8 taskId)
