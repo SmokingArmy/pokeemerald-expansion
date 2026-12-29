@@ -132,6 +132,28 @@ const struct Tileset gTileset_NebulaneBaseTown =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_CorruptedWorld =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CorruptedWorld,
+    .palettes = gTilesetPalettes_CorruptedWorld,
+    .metatiles = gMetatiles_CorruptedWorld,
+    .metatileAttributes = gMetatileAttributes_CorruptedWorld,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CorruptedWorldSky =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CorruptedWorldSky,
+    .palettes = gTilesetPalettes_CorruptedWorldSky,
+    .metatiles = gMetatiles_CorruptedWorldSky,
+    .metatileAttributes = gMetatileAttributes_CorruptedWorldSky,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

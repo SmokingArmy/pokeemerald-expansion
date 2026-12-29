@@ -1,3 +1,7 @@
+gText_WantToUseHoverboard::
+	.string "The water is deep here.\n"
+	.string "Ride the HOVERBOARD?$"
+
 gText_WantToUseSurf::
 	.string "The water is dyed a deep blue…\n"
 	.string "Would you like to SURF?$"

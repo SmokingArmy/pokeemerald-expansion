@@ -1788,6 +1788,14 @@ void UpdateTimeOfDay(bool32 updateBlend)
 // Whether a map type is naturally lit/outside
 bool32 MapHasNaturalLight(enum MapType mapType)
 {
+    switch (gMapHeader.regionMapSectionId)
+    {
+    case MAPSEC_GALAXY_ROUTE:
+    case MAPSEC_NEBULANE_BASE:
+    case MAPSEC_CORRUPTED_WORLD:
+        return FALSE; // No sunrise or sunset in space
+    }
+
     return (OW_ENABLE_DNS
          && (mapType == MAP_TYPE_TOWN
           || mapType == MAP_TYPE_CITY

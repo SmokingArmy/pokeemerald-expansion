@@ -1,3 +1,13 @@
+EventScript_UseHoverboard::
+	lockall
+	msgbox gText_WantToUseHoverboard, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_ReleaseUseSurf
+	closemessage
+	setfieldeffectargument 0, 0
+	dofieldeffect FLDEFF_USE_SURF
+	releaseall
+	end
+
 EventScript_UseSurf::
 	checkfieldmove FIELD_MOVE_SURF
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_EndUseSurf

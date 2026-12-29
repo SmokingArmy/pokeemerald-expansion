@@ -1196,6 +1196,8 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #define sPrevX        data[6]
 #define sPrevY        data[7]
 
+extern const struct SpriteFrameImage gPicTable_HoverboardFemale[];
+
 u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
@@ -1207,8 +1209,16 @@ u32 FldEff_SurfBlob(void)
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
-        // Can use either gender's palette, so try to use the one that should be loaded
-        sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        // The hoverboard glows in the colour of the character riding it
+        if (gSaveBlock2Ptr->playerGender == FEMALE)
+        {
+            sprite->images = gPicTable_HoverboardFemale;
+            sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_MV_FEMALE_SURFING);
+        }
+        else
+        {
+            sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_MV_MALE_SURFING);
+        }
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;

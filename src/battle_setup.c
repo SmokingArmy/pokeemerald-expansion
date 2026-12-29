@@ -775,6 +775,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     if (gMapHeader.regionMapSectionId == MAPSEC_GALAXY_ROUTE)
         return BATTLE_ENVIRONMENT_SPACE;
+    if (gMapHeader.regionMapSectionId == MAPSEC_CORRUPTED_WORLD)
+        return BATTLE_ENVIRONMENT_CORRUPTED;
 
     if (ShouldUseFishingEnvironmentInBattle())
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);

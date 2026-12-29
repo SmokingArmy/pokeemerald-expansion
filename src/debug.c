@@ -385,6 +385,9 @@ extern const u8 Debug_EventScript_Script_5[];
 extern const u8 Debug_EventScript_Script_6[];
 extern const u8 Debug_EventScript_Script_7[];
 extern const u8 Debug_EventScript_Script_8[];
+extern const u8 Debug_EventScript_GoCorruptedWorld[];
+extern const u8 Debug_EventScript_GetHoverboard[];
+extern const u8 Debug_EventScript_OmnexionAwakening[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
 extern const u8 DebugScript_ZeroDaycareMons[];
@@ -676,7 +679,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Player[] =
 
 static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
 {
-    { COMPOUND_STRING("Script 1"), DebugAction_ExecuteScript, Debug_EventScript_Script_1 },
+    { COMPOUND_STRING("Battle: Omnexion"), DebugAction_ExecuteScript, Debug_EventScript_Script_1 },
     { COMPOUND_STRING("Go: Evermere"), DebugAction_ExecuteScript, Debug_EventScript_Script_2 },
     { COMPOUND_STRING("Go: Bellin"), DebugAction_ExecuteScript, Debug_EventScript_Script_3 },
     { COMPOUND_STRING("Go: Route 102"), DebugAction_ExecuteScript, Debug_EventScript_Script_4 },
@@ -684,6 +687,9 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Go: Old lab"), DebugAction_ExecuteScript, Debug_EventScript_Script_6 },
     { COMPOUND_STRING("Go: Galaxy Route"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
     { COMPOUND_STRING("Go: Nebulane Base"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
+    { COMPOUND_STRING("Go: Corrupted World"), DebugAction_ExecuteScript, Debug_EventScript_GoCorruptedWorld },
+    { COMPOUND_STRING("Get hoverboard"), DebugAction_ExecuteScript, Debug_EventScript_GetHoverboard },
+    { COMPOUND_STRING("Luminex awakens"), DebugAction_ExecuteScript, Debug_EventScript_OmnexionAwakening },
     { NULL }
 };
 

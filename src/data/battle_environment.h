@@ -537,6 +537,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
 
+    [BATTLE_ENVIRONMENT_CORRUPTED] =
+    {
+        .name = _("Corrupted World"),
+        .naturePower = MOVE_DARK_PULSE,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_COSMIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Space),
+        .background = ENVIRONMENT_BACKGROUND(Space),
+        .palette = gBattleEnvironmentPalette_Corrupted,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
     [BATTLE_ENVIRONMENT_SPACE_ORBIT] =
     {
         .name = _("Planet Orbit"),

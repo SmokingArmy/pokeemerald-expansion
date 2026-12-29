@@ -278,6 +278,48 @@ const u16 ALIGNED(4) gTilesetPalettes_NebulaneBaseTown[][16] =
     INCGFX_U16("data/tilesets/secondary/nebulane_base_town/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_CorruptedWorld[] = INCGFX_U32("data/tilesets/primary/corrupted_world/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_CorruptedWorld[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/corrupted_world/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_CorruptedWorldSky[] = INCGFX_U32("data/tilesets/secondary/corrupted_world_sky/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_CorruptedWorldSky[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/corrupted_world_sky/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_EvermereTown[] = INCGFX_U32("data/tilesets/secondary/evermere_town/tiles.png", ".4bpp");
 const u16 ALIGNED(4) gTilesetPalettes_EvermereTown[][16] =
 {

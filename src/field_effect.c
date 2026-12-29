@@ -3376,6 +3376,13 @@ static void SurfFieldEffect_FieldMovePose(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
+        if (FlagGet(FLAG_HOVERBOARD))
+        {
+            // No Pokemon needed: step straight onto the board
+            PlaySE(SE_M_HYPER_BEAM2);
+            task->tState += 2;
+            return;
+        }
         SetPlayerAvatarFieldMove();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
         task->tState++;

@@ -254,6 +254,7 @@ extern const u32 gBattleEnvironmentAnimTilemap_Rock[];
 extern const u16 gBattleEnvironmentPalette_Rock[];
 extern const u32 gBattleEnvironmentTiles_Space[];
 extern const u16 gBattleEnvironmentPalette_Space[];
+extern const u16 gBattleEnvironmentPalette_Corrupted[];
 extern const u32 gBattleEnvironmentTilemap_Space[];
 extern const u32 gBattleEnvironmentAnimTiles_Space[];
 extern const u32 gBattleEnvironmentAnimTilemap_Space[];

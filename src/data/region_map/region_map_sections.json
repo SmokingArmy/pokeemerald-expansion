@@ -1642,6 +1642,10 @@
     {
       "id": "MAPSEC_NEBULANE_BASE",
       "name": "NEBULANE BASE"
+    },
+    {
+      "id": "MAPSEC_CORRUPTED_WORLD",
+      "name": "CORRUPTED WORLD"
     }
   ]
 }

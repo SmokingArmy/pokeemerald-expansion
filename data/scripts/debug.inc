@@ -843,3 +843,22 @@ Debug_EventScript_TellTheTime_Text_0:
 
 DebugEventScript_PrintWeekday_Text_0:
 	.string "Time of day: {STR_VAR_1}$"
+
+Debug_EventScript_GoCorruptedWorld::
+	closemessage
+	clearflag FLAG_CORRUPTED_BLUE_BRIDGES
+	warp MAP_CORRUPTED_WORLD, 11, 61
+	waitstate
+	end
+
+Debug_EventScript_OmnexionAwakening::
+	goto EventScript_OmnexionAwakeningTrigger
+
+Debug_EventScript_GetHoverboard::
+	setflag FLAG_HOVERBOARD
+	msgbox Debug_Text_Hoverboard, MSGBOX_DEFAULT
+	releaseall
+	end
+Debug_Text_Hoverboard:
+	.string "Hoverboard ready! Face deep water\n"
+	.string "and press A.$"

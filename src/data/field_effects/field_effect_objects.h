@@ -200,6 +200,10 @@ static const struct SpriteFrameImage sPicTable_SurfBlob[] = {
     overworld_ascending_frames(gFieldEffectObjectPic_SurfBlob, 4, 4),
 };
 
+const struct SpriteFrameImage gPicTable_HoverboardFemale[] = {
+    overworld_ascending_frames(gFieldEffectObjectPic_HoverboardFemale, 4, 4),
+};
+
 static const union AnimCmd sSurfBlobAnim_FaceSouth[] =
 {
     ANIMCMD_FRAME(0, 1),
@@ -234,7 +238,7 @@ static const union AnimCmd *const sAnimTable_SurfBlob[] =
 
 const struct SpriteTemplate gFieldEffectObjectTemplate_SurfBlob = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MV_MALE_SURFING,
     .oam = &gObjectEventBaseOam_32x32,
     .anims = sAnimTable_SurfBlob,
     .images = sPicTable_SurfBlob,

@@ -9411,6 +9411,17 @@
       "border_filepath": "data/layouts/DrescoCity_RedDoor_Lab/border.bin",
       "blockdata_filepath": "data/layouts/DrescoCity_RedDoor_Lab/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CORRUPTED_WORLD",
+      "name": "CorruptedWorld_Layout",
+      "width": 80,
+      "height": 75,
+      "primary_tileset": "gTileset_CorruptedWorld",
+      "secondary_tileset": "gTileset_CorruptedWorldSky",
+      "border_filepath": "data/layouts/CorruptedWorld/border.bin",
+      "blockdata_filepath": "data/layouts/CorruptedWorld/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
