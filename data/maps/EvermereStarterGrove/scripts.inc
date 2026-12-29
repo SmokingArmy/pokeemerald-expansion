@@ -105,6 +105,8 @@ EvermereStarterGrove_Emerge::
 	setobjectxyperm 3, 17, 12
 	playmoncry SPECIES_DEWLUNE, CRY_MODE_NORMAL
 	waitmoncry
+	delay 20
+	mugshot MUGSHOT_PROFESSOR
 	msgbox EvermereStarterGrove_TextChoose, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -140,6 +142,7 @@ EvermereStarterGrove_ChooseAstrobud::
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
+	mugshot MUGSHOT_PROFESSOR
 	msgbox EvermereStarterGrove_TextAstrobud, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
 	givemon SPECIES_ASTROBUD, 5
@@ -153,6 +156,7 @@ EvermereStarterGrove_ChooseCindrite::
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
+	mugshot MUGSHOT_PROFESSOR
 	msgbox EvermereStarterGrove_TextCindrite, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
 	givemon SPECIES_CINDRITE, 5
@@ -166,6 +170,7 @@ EvermereStarterGrove_ChooseDewlune::
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
+	mugshot MUGSHOT_PROFESSOR
 	msgbox EvermereStarterGrove_TextDewlune, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
 	givemon SPECIES_DEWLUNE, 5
@@ -238,14 +243,19 @@ EvermereStarterGrove_TextProfessor:
     .string "I opened this portal to send you\n"
     .string "a partner for the journey ahead.$"
 EvermereStarterGrove_TextChoose:
-    .string "PROFESSOR: Choose a POKéMON to\n"
+    .string "PROFESSOR: Three partners came\n"
+    .string "through with my signal.\p"
+    .string "Walk up to the one you want to\n"
     .string "travel with.$"
 EvermereStarterGrove_TextAstrobud:
-	.string "Choose ASTROBUD?$"
+	.string "PROFESSOR: ASTROBUD, a sprout\n"
+	.string "of starlight. Take it with you?$"
 EvermereStarterGrove_TextCindrite:
-	.string "Choose CINDRITE?$"
+	.string "PROFESSOR: CINDRITE, born from\n"
+	.string "a cinder. Take it with you?$"
 EvermereStarterGrove_TextDewlune:
-	.string "Choose DEWLUNE?$"
+	.string "PROFESSOR: DEWLUNE, a drop of\n"
+	.string "moonlight. Take it with you?$"
 EvermereStarterGrove_TextComplete:
 	.string "PROFESSOR: We will speak again.\p"
 	.string "Take good care of your partner.$"

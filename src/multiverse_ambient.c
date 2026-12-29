@@ -639,6 +639,7 @@ void UpdateMapAmbience(void)
         return;
     switch (GetCurrentWeather())
     {
+    case WEATHER_FOG_HORIZONTAL:
     case WEATHER_RAIN:
     case WEATHER_RAIN_THUNDERSTORM:
     case WEATHER_DOWNPOUR:
