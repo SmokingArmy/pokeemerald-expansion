@@ -1962,50 +1962,78 @@ static u8 NewGameBirchSpeech_CreateLotadSprite(u8 x, u8 y)
     return CreateMonPicSprite_Affine(SPECIES_LOTAD, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
 }
 
-// Full-height standing art for the BOY/GIRL choice (64x96: a 64x64 piece over a 64x32 piece).
-// Everywhere else uses the 64x64 trainer pics.
+// Tall standing art for the BOY/GIRL choice. The head (64x32) and the body (64x96) are two sprites,
+// so each has its own 15 colours. Every other screen uses the 64x64 trainer pics.
 #define TAG_HERO_STANDING 0x2F00
 
-static const u32 sHeroStandingGfx_Boy[] = INCGFX_U32("graphics/multiverse_intro/boy_standing.png", ".4bpp");
-static const u32 sHeroStandingGfx_Girl[] = INCGFX_U32("graphics/multiverse_intro/girl_standing.png", ".4bpp");
-static const u16 sHeroStandingPal_Boy[] = INCGFX_U16("graphics/trainers/palettes/brendan.pal", ".gbapal");
-static const u16 sHeroStandingPal_Girl[] = INCGFX_U16("graphics/trainers/palettes/may.pal", ".gbapal");
+static const u32 sHeroBoyHeadGfx[] = INCGFX_U32("graphics/multiverse_intro/boy_head.png", ".4bpp");
+static const u32 sHeroBoyBodyGfx[] = INCGFX_U32("graphics/multiverse_intro/boy_body.png", ".4bpp");
+static const u16 sHeroBoyHeadPal[] = INCGFX_U16("graphics/multiverse_intro/boy_head.pal", ".gbapal");
+static const u16 sHeroBoyBodyPal[] = INCGFX_U16("graphics/multiverse_intro/boy_body.pal", ".gbapal");
+static const u32 sHeroGirlHeadGfx[] = INCGFX_U32("graphics/multiverse_intro/girl_head.png", ".4bpp");
+static const u32 sHeroGirlBodyGfx[] = INCGFX_U32("graphics/multiverse_intro/girl_body.png", ".4bpp");
+static const u16 sHeroGirlHeadPal[] = INCGFX_U16("graphics/multiverse_intro/girl_head.pal", ".gbapal");
+static const u16 sHeroGirlBodyPal[] = INCGFX_U16("graphics/multiverse_intro/girl_body.pal", ".gbapal");
 
-static const struct OamData sOam_HeroStanding =
+static const struct OamData sOam_HeroHead = {.shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32)};
+static const struct OamData sOam_HeroBody = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64)};
+
+static const struct Subsprite sSubsprites_HeroHead[] =
 {
-    .shape = SPRITE_SHAPE(64x64),
-    .size = SPRITE_SIZE(64x64),
+    {.x = -32, .y = -58, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 0},
 };
 
-static const struct Subsprite sSubsprites_HeroStanding[] =
+static const struct Subsprite sSubsprites_HeroBody[] =
 {
-    {.x = -32, .y = -48, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .tileOffset = 0},
-    {.x = -32, .y =  16, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 64},
+    {.x = -32, .y = -26, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .tileOffset = 0},
+    {.x = -32, .y =  38, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 64},
 };
 
-static const struct SubspriteTable sSubspriteTable_HeroStanding[] =
-{
-    {ARRAY_COUNT(sSubsprites_HeroStanding), sSubsprites_HeroStanding},
-};
+static const struct SubspriteTable sSubspriteTable_HeroHead[] = {{ARRAY_COUNT(sSubsprites_HeroHead), sSubsprites_HeroHead}};
+static const struct SubspriteTable sSubspriteTable_HeroBody[] = {{ARRAY_COUNT(sSubsprites_HeroBody), sSubsprites_HeroBody}};
 
-static u8 CreateHeroStandingSprite(enum Gender gender, s16 x, s16 y)
+// The body copies everything the menu does to the head.
+static void SpriteCB_HeroBody(struct Sprite *sprite)
+{
+    struct Sprite *head = &gSprites[sprite->data[0]];
+
+    sprite->x = head->x;
+    sprite->y = head->y;
+    sprite->invisible = head->invisible;
+    sprite->oam.objMode = head->oam.objMode;
+    sprite->oam.priority = head->oam.priority;
+}
+
+static u8 CreateHeroPiece(const u32 *gfx, u32 size, const u16 *pal, u16 tag, const struct OamData *oam, const struct SubspriteTable *table, s16 x, s16 y, u8 subpriority)
 {
     u8 spriteId;
-    u16 tag = TAG_HERO_STANDING + gender;
-    struct SpriteSheet sheet = {gender == MALE ? sHeroStandingGfx_Boy : sHeroStandingGfx_Girl, 64 * 96 / 2, tag};
-    struct SpritePalette palette = {gender == MALE ? sHeroStandingPal_Boy : sHeroStandingPal_Girl, tag};
+    struct SpriteSheet sheet = {gfx, size, tag};
+    struct SpritePalette palette = {pal, tag};
     struct SpriteTemplate template = gDummySpriteTemplate;
 
     LoadSpriteSheet(&sheet);
     LoadSpritePalette(&palette);
     template.tileTag = tag;
     template.paletteTag = tag;
-    template.oam = &sOam_HeroStanding;
+    template.oam = oam;
     template.callback = SpriteCB_Null;
-    spriteId = CreateSprite(&template, x, y, 0);
-    SetSubspriteTables(&gSprites[spriteId], sSubspriteTable_HeroStanding);
+    spriteId = CreateSprite(&template, x, y, subpriority);
+    SetSubspriteTables(&gSprites[spriteId], table);
     gSprites[spriteId].subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
     return spriteId;
+}
+
+static u8 CreateHeroStandingSprite(enum Gender gender, s16 x, s16 y)
+{
+    bool32 boy = (gender == MALE);
+    u16 tag = TAG_HERO_STANDING + (boy ? 0 : 2);
+    u8 headId = CreateHeroPiece(boy ? sHeroBoyHeadGfx : sHeroGirlHeadGfx, 64 * 32 / 2, boy ? sHeroBoyHeadPal : sHeroGirlHeadPal, tag, &sOam_HeroHead, sSubspriteTable_HeroHead, x, y, 0);
+    u8 bodyId = CreateHeroPiece(boy ? sHeroBoyBodyGfx : sHeroGirlBodyGfx, 64 * 96 / 2, boy ? sHeroBoyBodyPal : sHeroGirlBodyPal, tag + 1, &sOam_HeroBody, sSubspriteTable_HeroBody, x, y, 1);
+
+    gSprites[bodyId].data[0] = headId;
+    gSprites[bodyId].invisible = TRUE;
+    gSprites[bodyId].callback = SpriteCB_HeroBody;
+    return headId;
 }
 
 static void AddBirchSpeechObjects(u8 taskId)
