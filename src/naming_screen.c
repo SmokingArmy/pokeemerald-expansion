@@ -1411,7 +1411,7 @@ static void NamingScreen_CreatePlayerIcon(void)
         return;
     // The naming UI must use the raw player palette, not overworld time/weather tint.
     PatchObjectPalette(GetObjectEventGraphicsInfo(playerGfxId)->paletteTag, gSprites[spriteId].oam.paletteNum);
-    gSprites[spriteId].oam.priority = 3;
+    gSprites[spriteId].oam.priority = 0; // in front of the name panel, so its frame doesn't cut through the hair
     StartSpriteAnim(&gSprites[spriteId], ANIM_STD_GO_SOUTH);
 }
 

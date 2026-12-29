@@ -535,6 +535,23 @@ static const union AnimCmd sAnimCmd_Point_HGSS_Red_Leaf[] =
     ANIMCMD_END,
 };
 
+// Multiverse heroes: 0 = ready with the ball, 1 = wind up, 2 = arm back, 3 = release
+static const union AnimCmd sAnimCmd_Heroes[] =
+{
+    ANIMCMD_FRAME(1, 14),
+    ANIMCMD_FRAME(2, 19),
+    ANIMCMD_FRAME(3, 60),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnimCmd_Heroes_Point[] =
+{
+    ANIMCMD_FRAME(1, 9),
+    ANIMCMD_FRAME(2, 9),
+    ANIMCMD_FRAME(3, 60),
+    ANIMCMD_END,
+};
+
 static const union AnimCmd *const sBackAnims_None[] = {
     sAnim_GeneralFrame0,
     sAnim_GeneralFrame0
@@ -545,6 +562,13 @@ static const union AnimCmd *const sBackAnims_Hoenn[] =
     sAnim_GeneralFrame3,
     sAnimCmd_Hoenn,
     sAnimCmd_Point_HGSS,
+};
+
+static const union AnimCmd *const sBackAnims_Heroes[] =
+{
+    sAnim_GeneralFrame0,
+    sAnimCmd_Heroes,
+    sAnimCmd_Heroes_Point,
 };
 
 static const union AnimCmd *const sBackAnims_Kanto[] =
@@ -593,12 +617,12 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_BRENDAN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Brendan, gTrainerPalette_Brendan),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Brendan, gTrainerPalette_Brendan, sBackAnims_Hoenn),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Brendan, gTrainerPalette_Brendan, sBackAnims_Heroes),
     },
     [TRAINER_PIC_MAY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_May, gTrainerPalette_May),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_Hoenn),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_Heroes),
     },
     [TRAINER_PIC_RED] =
     {
