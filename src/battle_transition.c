@@ -4846,7 +4846,6 @@ static bool8 FrontierSquaresScroll_End(struct Task *task)
 
 static const u32 sMultiverseTunnel_Gfx[] = INCGFX_U32("graphics/battle_transitions/multiverse_tunnel.png", ".4bpp");
 static const u32 sMultiverseEmblem_Gfx[] = INCGFX_U32("graphics/battle_transitions/multiverse_emblem.png", ".4bpp");
-static const u32 sMultiverseWord_Gfx[] = INCGFX_U32("graphics/battle_transitions/multiverse_word.png", ".4bpp");
 static const u16 sMultiverseWild_Pal[] = INCGFX_U16("graphics/battle_transitions/multiverse_wild.pal", ".gbapal");
 static const u16 sMultiverseTrainer_Pal[] = INCGFX_U16("graphics/battle_transitions/multiverse_trainer.pal", ".gbapal");
 static const u16 sMultiverseEmblem_Pal[] = INCGFX_U16("graphics/battle_transitions/multiverse_emblem.pal", ".gbapal");
@@ -4854,13 +4853,11 @@ static const u16 sMultiverseEmblem_Pal[] = INCGFX_U16("graphics/battle_transitio
 // The logo is drawn when the portal hides the whole map, so it takes tiles and a palette that the map
 // no longer shows. The battle loads all of them again.
 #define MV_EMBLEM_TILE  832
-#define MV_WORD_TILE    (MV_EMBLEM_TILE + 128)
 #define MV_OBJ_PAL      0
 #define MV_CYCLE_COLORS 13
 #define MV_FULL_RADIUS  148
 #define MV_CENTER_X     (DISPLAY_WIDTH / 2)
-#define MV_EMBLEM_Y     66
-#define MV_WORD_Y       140
+#define MV_EMBLEM_Y     (DISPLAY_HEIGHT / 2)
 
 #define tMvState   data[0]
 #define tMvTimer   data[1]
@@ -4868,11 +4865,10 @@ static const u16 sMultiverseEmblem_Pal[] = INCGFX_U16("graphics/battle_transitio
 #define tMvCycle   data[3]
 #define tMvMatrixA data[4]
 #define tMvMatrixB data[5]
-#define tMvSprite(i) data[6 + (i)] // 0-3 emblem, 4-5 word
+#define tMvSprite(i) data[6 + (i)] // 0-3 emblem
 #define tMvVBlank  data[12]
 
 static const struct OamData sOam_MultiverseEmblem = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 0};
-static const struct OamData sOam_MultiverseWord = {.shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 0};
 
 static void MultiverseUpdateTunnelPalette(struct Task *task, u32 blend, u16 color)
 {
@@ -4920,33 +4916,25 @@ static void MultiverseCreateLogo(struct Task *task)
     u32 i;
 
     CpuCopy32(sMultiverseEmblem_Gfx, (void *)(OBJ_VRAM0 + MV_EMBLEM_TILE * TILE_SIZE_4BPP), 128 * TILE_SIZE_4BPP);
-    CpuCopy32(sMultiverseWord_Gfx, (void *)(OBJ_VRAM0 + MV_WORD_TILE * TILE_SIZE_4BPP), 64 * TILE_SIZE_4BPP);
     LoadPalette(sMultiverseEmblem_Pal, OBJ_PLTT_ID(MV_OBJ_PAL), PLTT_SIZE_4BPP);
     task->tMvMatrixA = AllocOamMatrix();
     task->tMvMatrixB = AllocOamMatrix();
     template.callback = SpriteCallbackDummy;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < 4; i++)
     {
         u32 id;
 
-        template.oam = i < 4 ? &sOam_MultiverseEmblem : &sOam_MultiverseWord;
-        id = CreateSprite(&template, i < 4 ? MV_CENTER_X : MV_CENTER_X - 32 + 64 * (i - 4), i < 4 ? MV_EMBLEM_Y : DISPLAY_HEIGHT + 24, 0);
+        template.oam = &sOam_MultiverseEmblem;
+        id = CreateSprite(&template, MV_CENTER_X, MV_EMBLEM_Y, 0);
         task->tMvSprite(i) = id;
         if (id == MAX_SPRITES)
             continue;
         gSprites[id].oam.paletteNum = MV_OBJ_PAL;
         gSprites[id].animPaused = TRUE;
-        if (i < 4)
-        {
-            // Left half and its mirror image, top and bottom
-            gSprites[id].oam.tileNum = MV_EMBLEM_TILE + ((i & 2) ? 64 : 0);
-            gSprites[id].oam.matrixNum = (i & 1) ? task->tMvMatrixB : task->tMvMatrixA;
-            gSprites[id].invisible = TRUE;
-        }
-        else
-        {
-            gSprites[id].oam.tileNum = MV_WORD_TILE + (i - 4) * 32;
-        }
+        // Left half and its mirror image, top and bottom
+        gSprites[id].oam.tileNum = MV_EMBLEM_TILE + ((i & 2) ? 64 : 0);
+        gSprites[id].oam.matrixNum = (i & 1) ? task->tMvMatrixB : task->tMvMatrixA;
+        gSprites[id].invisible = TRUE;
     }
 }
 
@@ -5019,11 +5007,6 @@ static void Task_MultiverseTransition(u8 taskId, bool32 trainer)
             MultiversePlaceEmblem(task, 290 - 34 * (time - 12) / 4);
         if (time == 12)
             PlaySE(trainer ? SE_M_THUNDERBOLT2 : SE_M_COMET_PUNCH);
-        for (i = 4; i < 6; i++)
-        {
-            if (time >= 10 && task->tMvSprite(i) < MAX_SPRITES)
-                gSprites[task->tMvSprite(i)].y = max(MV_WORD_Y, DISPLAY_HEIGHT + 24 - (time - 10) * 8);
-        }
         MultiverseUpdateTunnelPalette(task, time < 12 ? 0 : max(0, 14 - (time - 12) * 2), RGB_WHITE);
         if (time >= 16 + holdTime)
         {
@@ -5046,7 +5029,7 @@ static void Task_MultiverseTransition(u8 taskId, bool32 trainer)
         BlendPalettes(PALETTES_ALL, 16, RGB(i, i, i));
         if (i == 0)
         {
-            for (i = 0; i < 6; i++)
+            for (i = 0; i < 4; i++)
             {
                 if (task->tMvSprite(i) < MAX_SPRITES)
                 {

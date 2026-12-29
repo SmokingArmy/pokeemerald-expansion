@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bike.h"
 #include "outfit_menu.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -1879,6 +1880,7 @@ static void OverworldBasic(void)
     UpdateBigFollowerLayer();
     UpdateFollowerTrail();
     UpdateMapAmbience();
+    UpdateHoverboardBob();
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();

@@ -115,7 +115,7 @@
       "id": "LAYOUT_OLDALE_TOWN",
       "name": "OldaleTown_Layout",
       "width": 50,
-      "height": 37,
+      "height": 42,
       "primary_tileset": "gTileset_BellinOutdoors",
       "secondary_tileset": "gTileset_BellinTown",
       "border_filepath": "data/layouts/OldaleTown/border.bin",

@@ -856,9 +856,10 @@ Debug_EventScript_OmnexionAwakening::
 
 Debug_EventScript_GetHoverboard::
 	setflag FLAG_HOVERBOARD
+	additem ITEM_HOVERBOARD
 	msgbox Debug_Text_Hoverboard, MSGBOX_DEFAULT
 	releaseall
 	end
 Debug_Text_Hoverboard:
-	.string "Hoverboard ready! Face deep water\n"
-	.string "and press A.$"
+	.string "The HOVERBOARD is in your Key Items.\n"
+	.string "It rides on land and water.$"

@@ -94,5 +94,10 @@ void Bike_UpdateBikeCounterSpeed(u8 counter);
 enum PlayerSpeed GetPlayerSpeed(void);
 void Bike_HandleBumpySlopeJump(void);
 bool32 IsRunningDisallowed(u8 metatile);
+bool32 HasHoverboard(void);
+void UpdateHoverboardBob(void);
+
+extern bool8 gHoverboardLaunch; // riding from land straight onto water
+extern bool8 gHoverboardRide;   // stay on the board when reaching land again
 
 #endif // GUARD_BIKE_H

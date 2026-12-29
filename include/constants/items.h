@@ -863,6 +863,7 @@ enum __attribute__((packed)) Item
     ITEM_BICYCLE = 706,
     ITEM_MACH_BIKE = 707,
     ITEM_ACRO_BIKE = 708,
+    ITEM_HOVERBOARD = ITEM_ACRO_BIKE, // The hoverboard took the trick bike's place
     ITEM_OLD_ROD = 709,
     ITEM_GOOD_ROD = 710,
     ITEM_SUPER_ROD = 711,

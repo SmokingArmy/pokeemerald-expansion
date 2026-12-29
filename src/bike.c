@@ -1,6 +1,10 @@
 #include "global.h"
 #include "bike.h"
+#include "event_data.h"
 #include "event_object_movement.h"
+#include "field_effect.h"
+#include "follower_npc.h"
+#include "item.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "field_specials.h"
@@ -10,7 +14,14 @@
 #include "sound.h"
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
+#include "constants/event_object_movement.h"
+#include "constants/field_effects.h"
+#include "constants/items.h"
 #include "constants/songs.h"
+
+EWRAM_DATA bool8 gHoverboardLaunch = FALSE;
+EWRAM_DATA bool8 gHoverboardRide = FALSE;
+static EWRAM_DATA bool8 sHoverboardBobbing = FALSE;
 
 // this file's functions
 static void MovePlayerOnMachBike(enum Direction, u16, u16);
@@ -835,6 +846,46 @@ static void AcroBikeTransition_TurnDirection(enum Direction direction)
     PlayerFaceDirection(direction);
 }
 
+bool32 HasHoverboard(void)
+{
+    return FlagGet(FLAG_HOVERBOARD) || CheckBagHasItem(ITEM_HOVERBOARD, 1);
+}
+
+// The hoverboard doesn't stop at the shore
+static bool32 TryRideOntoWater(enum Direction direction)
+{
+    if (GetPlayerFacingDirection() != direction || !HasHoverboard() || !IsPlayerFacingSurfableFishableWater()
+     || !CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF))
+        return FALSE;
+    gHoverboardLaunch = TRUE;
+    gFieldEffectArguments[0] = 0;
+    FieldEffectStart(FLDEFF_USE_SURF);
+    return TRUE;
+}
+
+// Floats up and down a little while standing still
+void UpdateHoverboardBob(void)
+{
+    static const s8 sBob[] = {0, 0, -1, -1, -2, -2, -1, -1};
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct Sprite *sprite = &gSprites[player->spriteId];
+
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE
+     && gPlayerAvatar.acroBikeState == ACRO_STATE_NORMAL
+     && gPlayerAvatar.runningState == NOT_MOVING
+     && player->movementActionId <= MOVEMENT_ACTION_FACE_RIGHT)
+    {
+        sprite->y2 = sBob[(gMain.vblankCounter1 / 8) % ARRAY_COUNT(sBob)];
+        sHoverboardBobbing = TRUE;
+    }
+    else if (sHoverboardBobbing)
+    {
+        sHoverboardBobbing = FALSE;
+        if (gPlayerAvatar.runningState == NOT_MOVING || player->movementActionId <= MOVEMENT_ACTION_WALK_FASTER_RIGHT)
+            sprite->y2 = 0;
+    }
+}
+
 static void AcroBikeTransition_Moving(enum Direction direction)
 {
     enum Collision collision;
@@ -848,6 +899,8 @@ static void AcroBikeTransition_Moving(enum Direction direction)
     collision = GetBikeCollision(direction);
     if (collision > COLLISION_NONE && collision < COLLISION_VERTICAL_RAIL)
     {
+        if (TryRideOntoWater(direction))
+            return;
         if (collision == COLLISION_LEDGE_JUMP)
             PlayerJumpLedge(direction);
         else if (collision == COLLISION_OBJECT_EVENT && IsPlayerCollidingWithFarawayIslandMew(direction))
@@ -1288,6 +1341,8 @@ void GetOnOffBike(u8 transitionFlags)
     else
     {
         EndORASDowsing();
+        if (transitionFlags == PLAYER_AVATAR_FLAG_ACRO_BIKE)
+            PlaySE(SE_M_HYPER_BEAM2); // the hoverboard powers up
         SetPlayerAvatarTransitionFlags(transitionFlags);
         Overworld_SetSavedMusic(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);
         Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_CYCLING : MUS_CYCLING);

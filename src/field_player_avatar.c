@@ -1988,10 +1988,19 @@ static void CreateStopSurfingTask(enum Direction direction)
     u8 taskId;
 
     LockPlayerFieldControls();
-    Overworld_ClearSavedMusic();
-    Overworld_ChangeMusicToDefault();
+    if (!Overworld_IsBikingAllowed())
+        gHoverboardRide = FALSE;
     gPlayerAvatar.flags ^= PLAYER_AVATAR_FLAG_SURFING;
-    gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_ON_FOOT;
+    if (gHoverboardRide)
+    {
+        gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_ACRO_BIKE;
+    }
+    else
+    {
+        Overworld_ClearSavedMusic();
+        Overworld_ChangeMusicToDefault();
+        gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_ON_FOOT;
+    }
     gPlayerAvatar.preventStep = TRUE;
     taskId = CreateTask(Task_StopSurfingInit, 0xFF);
     gTasks[taskId].data[0] = direction;
@@ -2008,6 +2017,17 @@ static void Task_StopSurfingInit(u8 taskId)
         if (!ObjectEventClearHeldMovementIfFinished(playerObjEvent))
             return;
     }
+    if (gHoverboardRide)
+    {
+        // Glides ashore without leaving the board
+        DestroySprite(&gSprites[playerObjEvent->fieldEffectSpriteId]);
+        ObjectEventSetGraphicsId(playerObjEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
+        gSprites[playerObjEvent->spriteId].y2 = 0;
+        ObjectEventTurn(playerObjEvent, gTasks[taskId].data[0]);
+        ObjectEventSetHeldMovement(playerObjEvent, GetWalkFastMovementAction((u8)gTasks[taskId].data[0]));
+        gTasks[taskId].func = Task_WaitStopSurfing;
+        return;
+    }
     SetSurfBlob_BobState(playerObjEvent->fieldEffectSpriteId, BOB_JUST_MON);
     ObjectEventSetHeldMovement(playerObjEvent, GetJumpSpecialMovementAction((u8)gTasks[taskId].data[0]));
     gTasks[taskId].func = Task_WaitStopSurfing;
@@ -2019,11 +2039,16 @@ static void Task_WaitStopSurfing(u8 taskId)
 
     if (ObjectEventClearHeldMovementIfFinished(playerObjEvent))
     {
-        ObjectEventSetGraphicsId(playerObjEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
+        if (gHoverboardRide)
+            BikeClearState(0, 0);
+        else
+            ObjectEventSetGraphicsId(playerObjEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
         ObjectEventSetHeldMovement(playerObjEvent, GetFaceDirectionMovementAction(playerObjEvent->facingDirection));
         gPlayerAvatar.preventStep = FALSE;
         UnlockPlayerFieldControls();
-        DestroySprite(&gSprites[playerObjEvent->fieldEffectSpriteId]);
+        if (!gHoverboardRide)
+            DestroySprite(&gSprites[playerObjEvent->fieldEffectSpriteId]);
+        gHoverboardRide = FALSE;
 #ifdef BUGFIX
         // If this is not defined but the player steps into grass from surfing, they will appear over the grass instead of in the grass.
         playerObjEvent->triggerGroundEffectsOnMove = TRUE;

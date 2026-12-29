@@ -131,8 +131,26 @@
     },
     {
       "type": "trigger",
+      "x": 19,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "MultiverseOldale_NorthClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "MultiverseOldale_NorthClosed"
+    },
+    {
+      "type": "trigger",
       "x": 23,
-      "y": 1,
+      "y": 5,
       "elevation": 0,
       "var": "VAR_TEMP_7",
       "var_value": "0",
@@ -141,7 +159,7 @@
     {
       "type": "trigger",
       "x": 24,
-      "y": 1,
+      "y": 5,
       "elevation": 0,
       "var": "VAR_TEMP_7",
       "var_value": "0",
@@ -150,7 +168,43 @@
     {
       "type": "trigger",
       "x": 25,
-      "y": 1,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "MultiverseOldale_NorthClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "MultiverseOldale_NorthClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "MultiverseOldale_NorthClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 5,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "MultiverseOldale_NorthClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 5,
       "elevation": 0,
       "var": "VAR_TEMP_7",
       "var_value": "0",

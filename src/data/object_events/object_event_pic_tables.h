@@ -101,6 +101,14 @@ static const struct SpriteFrameImage sPicTable_BrendanMachBike[] = {
     overworld_ascending_frames(gObjectEventPic_BrendanMachBike, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_MultiverseBrendanHoverboard[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseBrendanHoverboard, 8, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_MultiverseMayHoverboard[] = {
+    overworld_ascending_frames(gObjectEventPic_MultiverseMayHoverboard, 8, 8),
+};
+
 static const struct SpriteFrameImage sPicTable_BrendanAcroBike[] = {
     overworld_ascending_frames(gObjectEventPic_BrendanAcroBike, 4, 4),
 };

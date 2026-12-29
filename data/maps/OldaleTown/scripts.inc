@@ -401,7 +401,7 @@ OldaleTown_Text_TownSign:
 
 MultiverseOldale_ToRoute101::
     lockall
-    warp MAP_ROUTE101, 22, 1
+    warp MAP_ROUTE101, 23, 6
     waitstate
     releaseall
     end

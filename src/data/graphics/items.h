@@ -1828,6 +1828,8 @@ const u16 gItemIconPalette_Bicycle[] = INCGFX_U16("graphics/items/icon_palettes/
 const u32 gItemIcon_MachBike[] = INCGFX_U32("graphics/items/icons/mach_bike.png", ".4bpp.smol");
 const u16 gItemIconPalette_MachBike[] = INCGFX_U16("graphics/items/icon_palettes/mach_bike.pal", ".gbapal");
 
+const u32 gItemIcon_Hoverboard[] = INCGFX_U32("graphics/items/icons/hoverboard.png", ".4bpp.smol");
+const u16 gItemIconPalette_Hoverboard[] = INCGFX_U16("graphics/items/icon_palettes/hoverboard.pal", ".gbapal");
 const u32 gItemIcon_AcroBike[] = INCGFX_U32("graphics/items/icons/acro_bike.png", ".4bpp.smol");
 const u16 gItemIconPalette_AcroBike[] = INCGFX_U16("graphics/items/icon_palettes/acro_bike.pal", ".gbapal");
 

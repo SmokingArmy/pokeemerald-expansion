@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bike.h"
 #include "data.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -3339,8 +3340,13 @@ u8 FldEff_UseSurf(void)
 {
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
-    Overworld_ClearSavedMusic();
-    Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+    gHoverboardRide = gHoverboardLaunch;
+    gHoverboardLaunch = FALSE;
+    if (!gHoverboardRide) // the riding music carries on
+    {
+        Overworld_ClearSavedMusic();
+        Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+    }
     return FALSE;
 }
 
@@ -3376,7 +3382,7 @@ static void SurfFieldEffect_FieldMovePose(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
-        if (FlagGet(FLAG_HOVERBOARD))
+        if (HasHoverboard())
         {
             // No Pokemon needed: step straight onto the board
             PlaySE(SE_M_HYPER_BEAM2);
@@ -3407,6 +3413,15 @@ static void SurfFieldEffect_JumpOnSurfBlob(struct Task *task)
     if (!FieldEffectActiveListContains(FLDEFF_FIELD_MOVE_SHOW_MON))
     {
         objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+        if (gHoverboardRide)
+        {
+            // Glides over the shore without leaving the board
+            ObjectEventClearHeldMovementIfFinished(objectEvent);
+            ObjectEventSetHeldMovement(objectEvent, GetWalkFastMovementAction(objectEvent->movementDirection));
+            FollowerNPC_FollowerToWater();
+            task->tState++;
+            return;
+        }
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
         ObjectEventClearHeldMovementIfFinished(objectEvent);
         ObjectEventSetHeldMovement(objectEvent, GetJumpSpecialMovementAction(objectEvent->movementDirection));
@@ -3426,6 +3441,15 @@ static void SurfFieldEffect_End(struct Task *task)
     struct ObjectEvent *followerObject = GetFollowerObject();
     if (ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
+        if (gHoverboardRide)
+        {
+            ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
+            ObjectEventTurn(objectEvent, objectEvent->movementDirection);
+            gFieldEffectArguments[0] = task->tDestX;
+            gFieldEffectArguments[1] = task->tDestY;
+            gFieldEffectArguments[2] = gPlayerAvatar.objectEventId;
+            objectEvent->fieldEffectSpriteId = FieldEffectStart(FLDEFF_SURF_BLOB);
+        }
         gPlayerAvatar.preventStep = FALSE;
         gPlayerAvatar.flags &= ~PLAYER_AVATAR_FLAG_CONTROLLABLE;
         ObjectEventSetHeldMovement(objectEvent, GetFaceDirectionMovementAction(objectEvent->movementDirection));

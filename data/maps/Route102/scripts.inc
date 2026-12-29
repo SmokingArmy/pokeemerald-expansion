@@ -110,7 +110,7 @@ Route102_Text_RouteSignPetalburg:
 
 Multiverse102_ToOldale::
 	lockall
-	warp MAP_OLDALE_TOWN, 24, 2
+	warp MAP_OLDALE_TOWN, 24, 6
 	waitstate
 	releaseall
 	end
