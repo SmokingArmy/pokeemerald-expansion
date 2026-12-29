@@ -1962,6 +1962,52 @@ static u8 NewGameBirchSpeech_CreateLotadSprite(u8 x, u8 y)
     return CreateMonPicSprite_Affine(SPECIES_LOTAD, FALSE, 0, MON_PIC_AFFINE_FRONT, x, y, 14, TAG_NONE);
 }
 
+// Full-height standing art for the BOY/GIRL choice (64x96: a 64x64 piece over a 64x32 piece).
+// Everywhere else uses the 64x64 trainer pics.
+#define TAG_HERO_STANDING 0x2F00
+
+static const u32 sHeroStandingGfx_Boy[] = INCGFX_U32("graphics/multiverse_intro/boy_standing.png", ".4bpp");
+static const u32 sHeroStandingGfx_Girl[] = INCGFX_U32("graphics/multiverse_intro/girl_standing.png", ".4bpp");
+static const u16 sHeroStandingPal_Boy[] = INCGFX_U16("graphics/trainers/palettes/brendan.pal", ".gbapal");
+static const u16 sHeroStandingPal_Girl[] = INCGFX_U16("graphics/trainers/palettes/may.pal", ".gbapal");
+
+static const struct OamData sOam_HeroStanding =
+{
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+};
+
+static const struct Subsprite sSubsprites_HeroStanding[] =
+{
+    {.x = -32, .y = -48, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .tileOffset = 0},
+    {.x = -32, .y =  16, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .tileOffset = 64},
+};
+
+static const struct SubspriteTable sSubspriteTable_HeroStanding[] =
+{
+    {ARRAY_COUNT(sSubsprites_HeroStanding), sSubsprites_HeroStanding},
+};
+
+static u8 CreateHeroStandingSprite(enum Gender gender, s16 x, s16 y)
+{
+    u8 spriteId;
+    u16 tag = TAG_HERO_STANDING + gender;
+    struct SpriteSheet sheet = {gender == MALE ? sHeroStandingGfx_Boy : sHeroStandingGfx_Girl, 64 * 96 / 2, tag};
+    struct SpritePalette palette = {gender == MALE ? sHeroStandingPal_Boy : sHeroStandingPal_Girl, tag};
+    struct SpriteTemplate template = gDummySpriteTemplate;
+
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+    template.tileTag = tag;
+    template.paletteTag = tag;
+    template.oam = &sOam_HeroStanding;
+    template.callback = SpriteCB_Null;
+    spriteId = CreateSprite(&template, x, y, 0);
+    SetSubspriteTables(&gSprites[spriteId], sSubspriteTable_HeroStanding);
+    gSprites[spriteId].subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+    return spriteId;
+}
+
 static void AddBirchSpeechObjects(u8 taskId)
 {
     u8 birchSpriteId;
@@ -1979,12 +2025,12 @@ static void AddBirchSpeechObjects(u8 taskId)
     gSprites[lotadSpriteId].oam.priority = 0;
     gSprites[lotadSpriteId].invisible = TRUE;
     gTasks[taskId].tLotadSpriteId = lotadSpriteId;
-    brendanSpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_BRENDAN), 120, 60, 0, NULL);
+    brendanSpriteId = CreateHeroStandingSprite(MALE, 120, 60);
     gSprites[brendanSpriteId].callback = SpriteCB_Null;
     gSprites[brendanSpriteId].invisible = TRUE;
     gSprites[brendanSpriteId].oam.priority = 0;
     gTasks[taskId].tBrendanSpriteId = brendanSpriteId;
-    maySpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_MAY), 120, 60, 0, NULL);
+    maySpriteId = CreateHeroStandingSprite(FEMALE, 120, 60);
     gSprites[maySpriteId].callback = SpriteCB_Null;
     gSprites[maySpriteId].invisible = TRUE;
     gSprites[maySpriteId].oam.priority = 0;
