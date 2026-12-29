@@ -1027,6 +1027,12 @@ extern const u8 gBattleAnimGeneral_ProtectedItself[];
 
 extern const u8 gBattleAnimMove_RiftPulse[];
 extern const u8 gBattleAnimMove_EclipseNova[];
+extern const u8 gBattleAnimMove_MeteorSpark[];
+extern const u8 gBattleAnimMove_NovaBurst[];
+extern const u8 gBattleAnimMove_MoonSplash[];
+extern const u8 gBattleAnimMove_LunarTide[];
+extern const u8 gBattleAnimMove_StarSeed[];
+extern const u8 gBattleAnimMove_AstralBloom[];
 extern const u8 gBattleAnimMove_CosmicVeil[];
 extern const u8 gBattleAnimMove_WorldlineBreak[];
 

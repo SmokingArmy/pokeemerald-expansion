@@ -35103,3 +35103,94 @@ gBattleAnimMove_WorldlineBreak::
     waitforvisualfinish
     end
 
+gBattleAnimMove_MeteorSpark::
+    createvisualtask AnimTask_MultiverseMove, 2, 0
+    playsewithpan SE_M_ROCK_THROW, SOUND_PAN_ATTACKER
+    delay 38
+    playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER
+    delay 26
+    playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 16, 1
+    waitforvisualfinish
+    end
+
+gBattleAnimMove_NovaBurst::
+    fadetobg BG_COSMIC
+    waitbgfadeout
+    createvisualtask AnimTask_StartSlidingBg, 5, 256, 0, 1, -1
+    waitbgfadein
+    createvisualtask AnimTask_MultiverseMove, 2, 1
+    playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
+    delay 38
+    playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_ATTACKER
+    delay 26
+    playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 30, 1
+    delay 18
+    playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+    createvisualtask AnimTask_HorizontalShake, 5, ANIM_PLAYER_RIGHT, 4, 24
+    waitforvisualfinish
+    restorebg
+    waitbgfadeout
+    setarg 7, 0xFFFF
+    waitbgfadein
+    end
+
+gBattleAnimMove_MoonSplash::
+    createvisualtask AnimTask_MultiverseMove, 2, 2
+    playsewithpan SE_M_BUBBLE, SOUND_PAN_ATTACKER
+    delay 38
+    playsewithpan SE_M_WHIRLPOOL, SOUND_PAN_ATTACKER
+    delay 26
+    playsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 16, 1
+    waitforvisualfinish
+    end
+
+gBattleAnimMove_LunarTide::
+    fadetobg BG_COSMIC
+    waitbgfadeout
+    createvisualtask AnimTask_StartSlidingBg, 5, 256, 0, 1, -1
+    waitbgfadein
+    createvisualtask AnimTask_MultiverseMove, 2, 3
+    playsewithpan SE_M_MOONLIGHT, SOUND_PAN_ATTACKER
+    delay 58
+    playsewithpan SE_M_SURF, SOUND_PAN_TARGET
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 30, 1
+    waitforvisualfinish
+    restorebg
+    waitbgfadeout
+    setarg 7, 0xFFFF
+    waitbgfadein
+    end
+
+gBattleAnimMove_StarSeed::
+    createvisualtask AnimTask_MultiverseMove, 2, 4
+    playsewithpan SE_M_MORNING_SUN, SOUND_PAN_ATTACKER
+    delay 38
+    playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
+    delay 26
+    playsewithpan SE_M_GRASSWHISTLE, SOUND_PAN_TARGET
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 16, 1
+    waitforvisualfinish
+    end
+
+gBattleAnimMove_AstralBloom::
+    fadetobg BG_COSMIC
+    waitbgfadeout
+    createvisualtask AnimTask_StartSlidingBg, 5, 256, 0, 1, -1
+    waitbgfadein
+    createvisualtask AnimTask_MultiverseMove, 2, 5
+    playsewithpan SE_M_COSMIC_POWER, SOUND_PAN_ATTACKER
+    delay 38
+    playsewithpan SE_M_PETAL_DANCE, SOUND_PAN_ATTACKER
+    delay 26
+    playsewithpan SE_M_SOLAR_BEAM, SOUND_PAN_TARGET
+    createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 30, 1
+    waitforvisualfinish
+    restorebg
+    waitbgfadeout
+    setarg 7, 0xFFFF
+    waitbgfadein
+    end
+

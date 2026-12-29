@@ -10185,6 +10185,10 @@ static u8 ObjectEventGetNearbyReflectionType(struct ObjectEvent *objEvent)
     u8 result, b; // used by RETURN_REFLECTION_TYPE_AT
     s16 one = 1;
 
+    // A big sprite would be mirrored on the grass next to the water: only at the water's edge, and only below its feet
+    if (info->height > 32)
+        width = height = 1;
+
     for (i = 0; i < height; i++)
     {
         RETURN_REFLECTION_TYPE_AT(objEvent->currentCoords.x, objEvent->currentCoords.y + one + i)

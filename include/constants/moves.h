@@ -907,6 +907,12 @@ enum __attribute__((packed)) Move
     MOVE_ECLIPSE_NOVA,
     MOVE_COSMIC_VEIL,
     MOVE_WORLDLINE_BREAK,
+    MOVE_METEOR_SPARK,
+    MOVE_NOVA_BURST,
+    MOVE_MOON_SPLASH,
+    MOVE_LUNAR_TIDE,
+    MOVE_STAR_SEED,
+    MOVE_ASTRAL_BLOOM,
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

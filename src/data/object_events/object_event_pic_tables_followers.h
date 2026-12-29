@@ -30,6 +30,12 @@ static const struct SpriteFrameImage sPicTable_Florastra[] = {
 static const struct SpriteFrameImage sPicTable_Verdastra[] = {
     overworld_ascending_frames(gObjectEventPic_Verdastra, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Nexling[] = {
+    overworld_ascending_frames(gObjectEventPic_Nexling, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Nexion[] = {
+    overworld_ascending_frames(gObjectEventPic_Nexion, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Omnexion[] = {
     overworld_ascending_frames(gObjectEventPic_Omnexion, 8, 8),
 };

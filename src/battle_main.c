@@ -38,6 +38,7 @@
 #include "main.h"
 #include "malloc.h"
 #include "m4a.h"
+#include "multiverse_effects.h"
 #include "palette.h"
 #include "party_menu.h"
 #include "pokeball.h"
@@ -1734,6 +1735,7 @@ static void CB2_HandleStartMultiBattle(void)
 void BattleMainCB2(void)
 {
     AnimateSprites();
+    UpdateBattlerGlow();
     BuildOamBuffer();
     RunTextPrinters();
     UpdatePaletteFade();

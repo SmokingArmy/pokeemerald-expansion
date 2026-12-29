@@ -23900,4 +23900,165 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_WorldlineBreak,
         .validApprenticeMove = TRUE,
     },
+
+    [MOVE_METEOR_SPARK] =
+    {
+        .name = COMPOUND_STRING("Meteor Spark"),
+        .description = COMPOUND_STRING(
+            "Hurls a tiny meteor that\n"
+            "may leave a burn."),
+        .effect = EFFECT_HIT,
+        .power = 50,
+        .type = TYPE_FIRE,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 20,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_MeteorSpark,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_NOVA_BURST] =
+    {
+        .name = COMPOUND_STRING("Nova Burst"),
+        .description = COMPOUND_STRING(
+            "Blasts the foe like a dying\n"
+            "star. It may cause a burn."),
+        .effect = EFFECT_HIT,
+        .power = 110,
+        .type = TYPE_FIRE,
+        .accuracy = 90,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_NovaBurst,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_MOON_SPLASH] =
+    {
+        .name = COMPOUND_STRING("Moon Splash"),
+        .description = COMPOUND_STRING(
+            "A crescent of cold water. It\n"
+            "may lower the foe's Speed."),
+        .effect = EFFECT_HIT,
+        .power = 50,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .speed = 1,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_MoonSplash,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_LUNAR_TIDE] =
+    {
+        .name = COMPOUND_STRING("Lunar Tide"),
+        .description = COMPOUND_STRING(
+            "The moon pulls up a tide. It\n"
+            "may lower the foe's Attack."),
+        .effect = EFFECT_HIT,
+        .power = 100,
+        .type = TYPE_WATER,
+        .accuracy = 95,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .attack = 1,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_LunarTide,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_STAR_SEED] =
+    {
+        .name = COMPOUND_STRING("Star Seed"),
+        .description = COMPOUND_STRING(
+            "A star seed sprouts on the\n"
+            "foe. May lower its Sp. Def."),
+        .effect = EFFECT_HIT,
+        .power = 50,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .spDef = 1,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_StarSeed,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_ASTRAL_BLOOM] =
+    {
+        .name = COMPOUND_STRING("Astral Bloom"),
+        .description = COMPOUND_STRING(
+            "A flower of light opens. It\n"
+            "may raise the user's Sp. Def."),
+        .effect = EFFECT_HIT,
+        .power = 100,
+        .type = TYPE_GRASS,
+        .accuracy = 95,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_PLUS,
+            .self = TRUE,
+            .spDef = 1,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_AstralBloom,
+        .validApprenticeMove = TRUE,
+    },
 };

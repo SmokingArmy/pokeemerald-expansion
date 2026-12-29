@@ -1,4 +1,6 @@
 static const struct LevelUpMove sOmnexionLevelUpLearnset[] = {
+    LEVEL_UP_MOVE(0, MOVE_RIFT_PULSE),
+    LEVEL_UP_MOVE(1, MOVE_RIFT_PULSE),
     LEVEL_UP_MOVE(1, MOVE_CONFUSION),
     LEVEL_UP_MOVE(1, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(1, MOVE_TAIL_WHIP),

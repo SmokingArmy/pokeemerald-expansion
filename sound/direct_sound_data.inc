@@ -8788,6 +8788,16 @@ Cry_Verdastra::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/verdastra.bin"
 .endif
+	.align 2
+Cry_Nexling::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/nexling.bin"
+.endif
+	.align 2
+Cry_Nexion::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/nexion.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE
