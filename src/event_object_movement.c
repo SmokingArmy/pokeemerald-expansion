@@ -10359,6 +10359,90 @@ static void ObjectEventUpdateSubpriority(struct ObjectEvent *objEvent, struct Sp
     SetObjectSubpriorityByElevation(objEvent->previousElevation, sprite, 1);
 }
 
+// A 64x64 follower is wider than the tile it stands on. On the normal layer, a treetop beside it
+// covers its body while its legs show in front of the trunk. So it is drawn above BG1 instead,
+// together with anyone standing in front of it, unless something really is over their heads.
+static bool32 CanDrawAboveTreetops(struct ObjectEvent *objEvent)
+{
+    u32 i;
+
+    if (objEvent->fixedPriority || sElevationToPriority[objEvent->previousElevation] != 2)
+        return FALSE;
+    for (i = 0; i < 2; i++)
+    {
+        s32 x = i ? objEvent->previousCoords.x : objEvent->currentCoords.x;
+        s32 y = i ? objEvent->previousCoords.y : objEvent->currentCoords.y;
+        u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+        if (MapGridGetElevationAt(x, y) == ELEVATION_MULTI_LEVEL
+         || MetatileBehavior_IsTallGrass(behavior)
+         || MetatileBehavior_IsLongGrass(behavior)
+         || MapTileCoversObjectsAt(x, y))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void UpdateBigFollowerLayer(void)
+{
+    static EWRAM_DATA u16 sRaisedObjects = 0;
+    struct ObjectEvent *follower = GetFollowerObject();
+    u32 i, raised = 0;
+
+    if (follower != NULL && !follower->invisible
+     && gSprites[follower->spriteId].oam.shape == SPRITE_SHAPE(64x64)
+     && GetObjectEventGraphicsInfo(follower->graphicsId)->width == 64
+     && CanDrawAboveTreetops(follower))
+    {
+        struct Sprite *big = &gSprites[follower->spriteId];
+        s32 bigFeet = big->y + big->y2 - big->centerToCornerVecY;
+
+        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            struct ObjectEvent *objEvent = &gObjectEvents[i];
+            struct Sprite *sprite = &gSprites[objEvent->spriteId];
+            s32 dx, dy;
+
+            if (objEvent == follower)
+            {
+                raised |= 1 << i;
+                continue;
+            }
+            if (!objEvent->active || objEvent->invisible)
+                continue;
+            dx = (sprite->x + sprite->x2) - (big->x + big->x2);
+            dy = (sprite->y + sprite->y2 - sprite->centerToCornerVecY) - bigFeet;
+            if (dx <= -48 || dx >= 48 || dy < 0 || dy >= 48)
+                continue;
+            if (!CanDrawAboveTreetops(objEvent))
+            {
+                raised = 0;
+                break;
+            }
+            raised |= 1 << i;
+        }
+    }
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *objEvent = &gObjectEvents[i];
+        struct Sprite *sprite = &gSprites[objEvent->spriteId];
+
+        if (!objEvent->active)
+            continue;
+        if (raised & (1 << i))
+        {
+            sprite->subspriteTableNum = 2;
+            sprite->oam.priority = 1;
+        }
+        else if (sRaisedObjects & (1 << i) && !objEvent->fixedPriority)
+        {
+            InitObjectPriorityByElevation(sprite, objEvent->previousElevation);
+        }
+    }
+    sRaisedObjects = raised;
+}
+
 bool8 AreElevationsCompatible(u8 a, u8 b)
 {
     if (a == ELEVATION_TRANSITION || b == ELEVATION_TRANSITION)

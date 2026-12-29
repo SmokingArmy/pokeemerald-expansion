@@ -258,6 +258,29 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
     DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
 }
 
+// TRUE if this tile draws anything on BG1, the layer that covers people (treetops, roofs, arches).
+bool32 MapTileCoversObjectsAt(s32 x, s32 y)
+{
+    const struct MapLayout *mapLayout = gMapHeader.mapLayout;
+    u32 metatileId = MapGridGetMetatileIdAt(x, y);
+    const u16 *tiles;
+    u32 i;
+
+    if (metatileId > NUM_METATILES_TOTAL)
+        metatileId = 0;
+    if (metatileId < GetNumMetatilesInPrimary(mapLayout))
+        tiles = mapLayout->primaryTileset->metatiles + metatileId * NUM_TILES_PER_METATILE;
+    else
+        tiles = mapLayout->secondaryTileset->metatiles + (metatileId - GetNumMetatilesInPrimary(mapLayout)) * NUM_TILES_PER_METATILE;
+
+    for (i = 8; i < NUM_TILES_PER_METATILE; i++)
+    {
+        if (tiles[i] & 0x3FF)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
 {
     // Stored metatiles now specify physical BG3, BG2, BG1 in that order.

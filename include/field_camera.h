@@ -31,4 +31,6 @@ void InstallCameraPanAheadCallback(void);
 void UpdateCameraPanning(void);
 void FieldUpdateBgTilemapScroll(void);
 
+bool32 MapTileCoversObjectsAt(s32 x, s32 y);
+
 #endif //GUARD_FIELD_CAMERA_H

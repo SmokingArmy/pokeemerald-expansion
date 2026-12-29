@@ -1866,6 +1866,7 @@ static void OverworldBasic(void)
     AnimateSprites();
     CameraUpdate();
     UpdateCameraPanning();
+    UpdateBigFollowerLayer();
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();
@@ -3875,6 +3876,7 @@ void Overworld_CreditsMainCB(void)
     AnimateSprites();
     CameraUpdateNoObjectRefresh();
     UpdateCameraPanning();
+    UpdateBigFollowerLayer();
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();
