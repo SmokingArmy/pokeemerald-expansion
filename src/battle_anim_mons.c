@@ -1340,7 +1340,7 @@ u32 GetBattlePalettesMask(bool8 battleBackground, bool8 attacker, bool8 target, 
     if (battleBackground)
     {
         if (!IsContest())
-            selectedPalettes = 0x1e; // Palettes 1-4: battle backgrounds load three palettes, at 2, 3 and 4
+            selectedPalettes = BATTLE_BG_PALETTES;
         else
             selectedPalettes = 1 << GetBattleBgPaletteNum();
     }
