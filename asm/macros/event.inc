@@ -3002,3 +3002,15 @@
 	getbraillestringwidth \text
 	call EventScript_BrailleCursorWaitButton
 	.endm
+
+	@ Shows a portrait on the text box, or changes the one that is there. closemessage and release remove it.
+	@ See include/constants/mugshots.h for the characters and the expressions.
+	.macro mugshot who:req, expression=MUGSHOT_NEUTRAL
+	callnative Script_ShowMugshot, requests_effects=1
+	.byte \who
+	.byte \expression
+	.endm
+
+	.macro hidemugshot
+	callnative Script_HideMugshot, requests_effects=1
+	.endm

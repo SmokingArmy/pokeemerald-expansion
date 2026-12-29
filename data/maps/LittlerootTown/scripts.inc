@@ -1102,6 +1102,7 @@ EvermereTown_PortalAppears::
     waitmovement 0
     applymovement LOCALID_PLAYER, Common_Movement_Delay48
     waitmovement 0
+    mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
     msgbox EvermereTown_TextPortal, MSGBOX_DEFAULT
     releaseall
     end
@@ -1130,13 +1131,18 @@ EvermereTown_BridgePrompt::
     goto_if_lt VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEarly
     goto_if_ge VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_BridgeRepeat
     playse SE_PIN
+    mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
     msgbox EvermereTown_TextBridge, MSGBOX_DEFAULT
+    mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+    msgbox EvermereTown_TextBridge2, MSGBOX_DEFAULT
     setvar VAR_EVERMERE_BRIDGE_WARNED, 1
     goto EvermereTown_BridgeStepBack
 EvermereTown_BridgeEarly:
+    mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
     msgbox EvermereTown_TextBridgeEarly, MSGBOX_DEFAULT
     goto EvermereTown_BridgeStepBack
 EvermereTown_BridgeRepeat:
+    mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
     msgbox EvermereTown_TextBridgeRepeat, MSGBOX_DEFAULT
 EvermereTown_BridgeStepBack:
     closemessage
@@ -1149,10 +1155,14 @@ EvermereTown_HomeBridgePrompt::
     lockall
     goto_if_ge VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_HomeBridgeRepeat
     playse SE_PIN
+    mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
     msgbox EvermereTown_TextBridge, MSGBOX_DEFAULT
+    mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+    msgbox EvermereTown_TextBridge2, MSGBOX_DEFAULT
     setvar VAR_EVERMERE_BRIDGE_WARNED, 1
     goto EvermereTown_HomeBridgeStepBack
 EvermereTown_HomeBridgeRepeat:
+    mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
     msgbox EvermereTown_TextBridgeRepeat, MSGBOX_DEFAULT
 EvermereTown_HomeBridgeStepBack:
     closemessage
@@ -1171,7 +1181,8 @@ EvermereTown_Movement_BridgeStepBack:
 EvermereTown_TextBridgeEarly:
     .string "I should finish what I need to do here first.$"
 EvermereTown_TextBridge:
-    .string "Huh? What was that?\p"
+    .string "Huh? What was that?$"
+EvermereTown_TextBridge2:
     .string "It came from the trees out west.\n"
     .string "I need to go check it out!$"
 EvermereTown_TextBridgeRepeat:
@@ -1188,6 +1199,7 @@ EvermereTown_ToRoute101::
 
 EvermereTown_SouthClosed::
     lockall
+    mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
     msgbox EvermereTown_TextSouthClosed, MSGBOX_DEFAULT
     closemessage
     applymovement LOCALID_PLAYER, EvermereTown_Movement_BridgeStepBack

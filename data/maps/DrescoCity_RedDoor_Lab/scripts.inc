@@ -53,6 +53,9 @@ RedDoorLab_Scene::
 	call RedDoorLab_HoloOff
 	special DrawWholeMapView
 	setvar VAR_DRESCO_LAB_STATE, 2
+	delay 30
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox RedDoorLab_TextHero, MSGBOX_DEFAULT
 	releaseall
 	end
 RedDoorLab_CameraUp:
@@ -94,6 +97,9 @@ RedDoorLab_TextGo:
 	.string "GALAXY ROUTE. Follow it to my base.\p"
 	.string "Bring your partner.\n"
 	.string "I will be waiting.$"
+RedDoorLab_TextHero:
+	.string "{PLAYER}: So the dream was real…\p"
+	.string "All right. I'm going through!$"
 RedDoorLab_TextPortal:
 	.string "Starlight pours through the portal…$"
 

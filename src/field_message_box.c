@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mugshot.h"
 #include "menu.h"
 #include "string_util.h"
 #include "task.h"
@@ -158,6 +159,7 @@ static void StartDrawFieldMessage(void)
 
 void HideFieldMessageBox(void)
 {
+    HideFieldMugshot();
     DestroyTask_DrawFieldMessage();
     DestroyNamebox();
     ClearDialogWindowAndFrame(0, TRUE);

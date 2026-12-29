@@ -199,6 +199,10 @@ EvermereStarterGrove_Complete:
 	special DrawWholeMapView
 	delay 110
 	msgbox EvermereStarterGrove_TextComplete, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox EvermereStarterGrove_TextHero, MSGBOX_DEFAULT
 EvermereStarterGrove_End:
 	releaseall
 	end
@@ -237,6 +241,9 @@ EvermereStarterGrove_TextMudkip:
 EvermereStarterGrove_TextComplete:
 	.string "PROFESSOR: We will speak again.\p"
 	.string "Take good care of your partner.$"
+EvermereStarterGrove_TextHero:
+	.string "{PLAYER}: Looks like it's you and\n"
+	.string "me now, partner!$"
 EvermereStarterGrove_TextNoRoom:
 	.string "There is no room for a partner.$"
 
@@ -273,6 +280,7 @@ EvermereStarterGrove_ClosePortal:
     delay 8
     return
 EvermereStarterGrove_TooEarly:
+    mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
     msgbox EvermereStarterGrove_TextTooEarly, MSGBOX_DEFAULT
     warp MAP_LITTLEROOT_TOWN, 9, 6
     waitstate

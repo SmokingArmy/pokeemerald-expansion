@@ -72,6 +72,7 @@
 #include "constants/trainer_card.h"
 #include "constants/tv.h"
 #include "constants/union_room.h"
+#include "constants/mugshots.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"

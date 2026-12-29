@@ -1,0 +1,18 @@
+#ifndef GUARD_CONSTANTS_MUGSHOTS_H
+#define GUARD_CONSTANTS_MUGSHOTS_H
+
+// Who is talking. MUGSHOT_PLAYER picks the boy or the girl by itself.
+#define MUGSHOT_PLAYER  0
+#define MUGSHOT_BOY     1
+#define MUGSHOT_GIRL    2
+#define MUGSHOT_COUNT   3
+
+#define MUGSHOT_NEUTRAL     0
+#define MUGSHOT_HAPPY       1
+#define MUGSHOT_SURPRISED   2
+#define MUGSHOT_ANGRY       3
+#define MUGSHOT_SAD         4
+#define MUGSHOT_DETERMINED  5
+#define MUGSHOT_EXPRESSION_COUNT 6
+
+#endif // GUARD_CONSTANTS_MUGSHOTS_H
