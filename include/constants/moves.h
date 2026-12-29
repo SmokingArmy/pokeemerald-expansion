@@ -913,6 +913,7 @@ enum __attribute__((packed)) Move
     MOVE_LUNAR_TIDE,
     MOVE_STAR_SEED,
     MOVE_ASTRAL_BLOOM,
+    MOVE_NEBULA_SPARK,
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

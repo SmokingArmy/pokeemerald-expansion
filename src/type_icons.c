@@ -154,6 +154,12 @@ const union AnimCmd sSpriteAnim_TypeIcon_Fairy[] =
     ANIMCMD_END
 };
 
+const union AnimCmd sSpriteAnim_TypeIcon_Cosmic[] =
+{
+    ANIMCMD_FRAME(TYPE_ICON_2_FRAME(TYPE_COSMIC), 0),
+    ANIMCMD_END
+};
+
 const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
 {
     [TYPE_NONE] =       sSpriteAnim_TypeIcon_Mystery,
@@ -177,6 +183,7 @@ const union AnimCmd *const sSpriteAnimTable_TypeIcons[] =
     [TYPE_DARK] =       sSpriteAnim_TypeIcon_Dark,
     [TYPE_FAIRY] =      sSpriteAnim_TypeIcon_Fairy,
     [TYPE_STELLAR] =    sSpriteAnim_TypeIcon_Mystery,
+    [TYPE_COSMIC] =     sSpriteAnim_TypeIcon_Cosmic,
 };
 
 const struct SpritePalette sTypeIconPal1 =
@@ -203,7 +210,7 @@ const struct OamData sOamData_TypeIcons =
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
 {
     .data = gBattleIcons_Gfx2,
-    .size = (8*16) * 9,
+    .size = (8*16) * 11,
     .tag = TYPE_ICON_TAG_2,
 };
 

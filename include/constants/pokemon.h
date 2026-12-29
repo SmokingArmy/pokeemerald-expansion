@@ -25,6 +25,7 @@ enum __attribute__((packed)) Type
     TYPE_DARK = 18,
     TYPE_FAIRY = 19,
     TYPE_STELLAR = 20,
+    TYPE_COSMIC = 21,
     NUMBER_OF_MON_TYPES
 };
 
@@ -350,6 +351,7 @@ enum EvoTriggerVersion {
     EVO_TRIGGER_TABLET_CURSE,
     EVO_TRIGGER_DARK_SCROLL,
     EVO_TRIGGER_WATER_SCROLL,
+    EVO_TRIGGER_OMNEXION_AWAKENING, // Story scene, see EventScript_OmnexionAwakening
 };
 
 enum EvolutionEventResult {

@@ -8864,7 +8864,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "with a mystic power."),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC,
         .accuracy = 0,
         .pp = 20,
         .target = TARGET_USER,
@@ -23802,7 +23802,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "the foe's Sp. Def."),
         .effect = EFFECT_HIT,
         .power = 95,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC,
         .accuracy = 100,
         .pp = 10,
         .target = TARGET_SELECTED,
@@ -23825,11 +23825,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Eclipse Nova"),
         .description = COMPOUND_STRING(
-            "A dark blast that breaks\n"
+            "A cosmic blast that breaks\n"
             "protective screens."),
         .effect = EFFECT_HIT,
         .power = 110,
-        .type = TYPE_DARK,
+        .type = TYPE_COSMIC,
         .accuracy = 90,
         .pp = 5,
         .target = TARGET_SELECTED,
@@ -23855,7 +23855,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "and Sp. Def."),
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC,
         .accuracy = 0,
         .pp = 5,
         .target = TARGET_USER,
@@ -23884,10 +23884,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Worldline Break"),
         .description = COMPOUND_STRING(
             "Shatters the fabric of\n"
-            "space with psychic power."),
+            "space with cosmic power."),
         .effect = EFFECT_HIT,
         .power = 130,
-        .type = TYPE_PSYCHIC,
+        .type = TYPE_COSMIC,
         .accuracy = 85,
         .pp = 5,
         .target = TARGET_SELECTED,
@@ -24031,6 +24031,34 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
         .battleAnimScript = gBattleAnimMove_StarSeed,
+        .validApprenticeMove = TRUE,
+    },
+
+    [MOVE_NEBULA_SPARK] =
+    {
+        .name = COMPOUND_STRING("Nebula Spark"),
+        .description = COMPOUND_STRING(
+            "Sparks from a newborn star.\n"
+            "May raise the user's Sp. Atk."),
+        .effect = EFFECT_HIT,
+        .power = 50,
+        .type = TYPE_COSMIC,
+        .accuracy = 100,
+        .pp = 20,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_PLUS,
+            .self = TRUE,
+            .spAtk = 1,
+            .chance = 10,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_NebulaSpark,
         .validApprenticeMove = TRUE,
     },
 

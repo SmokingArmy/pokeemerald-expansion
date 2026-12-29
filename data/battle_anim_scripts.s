@@ -35103,6 +35103,37 @@ gBattleAnimMove_WorldlineBreak::
     waitforvisualfinish
     end
 
+gBattleAnimMove_NebulaSpark::
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_YELLOW_STAR, 0, 11, 11, RGB(22, 8, 31)
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(5, 1, 12)
+	waitforvisualfinish
+	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=0, target_y=0, duration=24, wave_amplitude=22, target_both=0
+	delay 4
+	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=6, target_y=8, duration=24, wave_amplitude=-20, target_both=0
+	delay 4
+	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=-6, target_y=-10, duration=24, wave_amplitude=16, target_both=0
+	delay 4
+	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=4, target_y=-4, duration=24, wave_amplitude=-26, target_both=0
+	delay 4
+	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
+	create_swift_star_sprite ANIM_TARGET, 3, initial_x=20, initial_y=-10, target_x=-4, target_y=6, duration=24, wave_amplitude=12, target_both=0
+	delay 4
+	delay 12
+	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 16, 1
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 8, 0, RGB(5, 1, 12)
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
+
 gBattleAnimMove_MeteorSpark::
     createvisualtask AnimTask_MultiverseMove, 2, 0
     playsewithpan SE_M_ROCK_THROW, SOUND_PAN_ATTACKER

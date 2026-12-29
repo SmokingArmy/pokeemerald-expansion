@@ -1,12 +1,15 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "multiverse_effects.h"
 #include "palette.h"
+#include "pokemon.h"
 #include "random.h"
+#include "script.h"
 #include "sprite.h"
 #include "trig.h"
 #include "constants/event_objects.h"
@@ -303,5 +306,21 @@ void UpdateBattlerGlow(void)
             }
             sGlowColors[battler][i] = gPlttBufferFaded[slot];
         }
+    }
+}
+
+// Points the story evolution at the first Luminex in the party.
+void Script_PickLuminexForAwakening(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = FALSE;
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) != SPECIES_LUMINEX)
+            continue;
+        gSpecialVar_0x8000 = FALSE; // can't be cancelled
+        gSpecialVar_0x8004 = i;
+        gSpecialVar_0x8005 = EVO_TRIGGER_OMNEXION_AWAKENING;
+        gSpecialVar_Result = TRUE;
+        return;
     }
 }

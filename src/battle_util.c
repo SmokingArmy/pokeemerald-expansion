@@ -6679,7 +6679,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         break;
     }
 
-    if (gFieldTimers.riftSpaceTimer && (moveType == TYPE_DARK || moveType == TYPE_PSYCHIC))
+    if (gFieldTimers.riftSpaceTimer && (moveType == TYPE_DARK || moveType == TYPE_PSYCHIC || moveType == TYPE_COSMIC))
         modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
 
     // field abilities
