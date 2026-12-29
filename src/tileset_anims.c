@@ -736,6 +736,24 @@ void InitTilesetAnim_NebulaneHQ(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_NebulaneHQ;
 }
 
+// Verdant Expanse: the falls. Their tiles come first in the tileset; build_scripts/pad/vinst.py writes waterfall.bin
+// and prints the count.
+#define VERDANT_FALLS_TILES 38
+static const u16 sTilesetAnims_VerdantFalls[] = INCBIN_U16("data/tilesets/primary/verdant_expanse/anim/waterfall.bin");
+
+static void TilesetAnim_VerdantExpanse(u16 timer)
+{
+    if (timer % 6 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_VerdantFalls + (timer / 6) % 8 * VERDANT_FALLS_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), VERDANT_FALLS_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_VerdantExpanse(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 240;
+    sPrimaryTilesetAnimCallback = TilesetAnim_VerdantExpanse;
+}
+
 static void TilesetAnim_General(u16 timer)
 {
     if (timer % 16 == 0)

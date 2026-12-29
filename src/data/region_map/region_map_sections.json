@@ -1646,6 +1646,10 @@
     {
       "id": "MAPSEC_CORRUPTED_WORLD",
       "name": "CORRUPTED WORLD"
+    },
+    {
+      "id": "MAPSEC_VERDANT_EXPANSE",
+      "name": "VERDANT EXPANSE"
     }
   ]
 }

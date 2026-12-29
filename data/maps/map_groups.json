@@ -144,7 +144,9 @@
     "NebulaneBase",
     "Route102_OldMansHouse",
     "CorruptedWorld",
-    "NebulaneBase_HQ"
+    "NebulaneBase_HQ",
+    "NebulaneBase_LaunchPad",
+    "VerdantExpanse"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

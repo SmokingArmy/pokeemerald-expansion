@@ -176,6 +176,50 @@ const struct Tileset gTileset_NebulaneHQLab =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NebulaneLaunchPad =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NebulaneLaunchPad,
+    .palettes = gTilesetPalettes_NebulaneLaunchPad,
+    .metatiles = gMetatiles_NebulaneLaunchPad,
+    .metatileAttributes = gMetatileAttributes_NebulaneLaunchPad,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NebulaneLaunchPadShip =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NebulaneLaunchPadShip,
+    .palettes = gTilesetPalettes_NebulaneLaunchPadShip,
+    .metatiles = gMetatiles_NebulaneLaunchPadShip,
+    .metatileAttributes = gMetatileAttributes_NebulaneLaunchPadShip,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_VerdantExpanse =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VerdantExpanse,
+    .palettes = gTilesetPalettes_VerdantExpanse,
+    .metatiles = gMetatiles_VerdantExpanse,
+    .metatileAttributes = gMetatileAttributes_VerdantExpanse,
+    .callback = InitTilesetAnim_VerdantExpanse,
+};
+
+const struct Tileset gTileset_VerdantExpanseFlora =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VerdantExpanseFlora,
+    .palettes = gTilesetPalettes_VerdantExpanseFlora,
+    .metatiles = gMetatiles_VerdantExpanseFlora,
+    .metatileAttributes = gMetatileAttributes_VerdantExpanseFlora,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

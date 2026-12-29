@@ -388,6 +388,7 @@ extern const u8 Debug_EventScript_Script_8[];
 extern const u8 Debug_EventScript_GoCorruptedWorld[];
 extern const u8 Debug_EventScript_GetHoverboard[];
 extern const u8 Debug_EventScript_FlyShip[];
+extern const u8 Debug_EventScript_GoLaunchPad[];
 extern const u8 Debug_EventScript_GetNexusDevice[];
 extern const u8 Debug_EventScript_OmnexionAwakening[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
@@ -681,6 +682,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Player[] =
 
 static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
 {
+    { COMPOUND_STRING("Go: Launch Pad"), DebugAction_ExecuteScript, Debug_EventScript_GoLaunchPad },
     { COMPOUND_STRING("Fly the ship"), DebugAction_ExecuteScript, Debug_EventScript_FlyShip },
     { COMPOUND_STRING("Battle: Omnexion"), DebugAction_ExecuteScript, Debug_EventScript_Script_1 },
     { COMPOUND_STRING("Go: Evermere"), DebugAction_ExecuteScript, Debug_EventScript_Script_2 },

@@ -9433,6 +9433,50 @@
       "border_filepath": "data/layouts/NebulaneBase_HQ/border.bin",
       "blockdata_filepath": "data/layouts/NebulaneBase_HQ/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEBULANE_BASE_LAUNCH_PAD",
+      "name": "NebulaneBase_LaunchPad_Layout",
+      "width": 25,
+      "height": 20,
+      "primary_tileset": "gTileset_NebulaneLaunchPad",
+      "secondary_tileset": "gTileset_NebulaneLaunchPadShip",
+      "border_filepath": "data/layouts/NebulaneBase_LaunchPad/border.bin",
+      "blockdata_filepath": "data/layouts/NebulaneBase_LaunchPad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEBULANE_BASE_LAUNCH_PAD_EMPTY",
+      "name": "NebulaneBase_LaunchPad_Empty_Layout",
+      "width": 25,
+      "height": 20,
+      "primary_tileset": "gTileset_NebulaneLaunchPad",
+      "secondary_tileset": "gTileset_NebulaneLaunchPadShip",
+      "border_filepath": "data/layouts/NebulaneBase_LaunchPad_Empty/border.bin",
+      "blockdata_filepath": "data/layouts/NebulaneBase_LaunchPad_Empty/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VERDANT_EXPANSE",
+      "name": "VerdantExpanse_Layout",
+      "width": 42,
+      "height": 50,
+      "primary_tileset": "gTileset_VerdantExpanse",
+      "secondary_tileset": "gTileset_VerdantExpanseFlora",
+      "border_filepath": "data/layouts/VerdantExpanse/border.bin",
+      "blockdata_filepath": "data/layouts/VerdantExpanse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VERDANT_EXPANSE_EMPTY",
+      "name": "VerdantExpanse_Empty_Layout",
+      "width": 42,
+      "height": 50,
+      "primary_tileset": "gTileset_VerdantExpanse",
+      "secondary_tileset": "gTileset_VerdantExpanseFlora",
+      "border_filepath": "data/layouts/VerdantExpanse_Empty/border.bin",
+      "blockdata_filepath": "data/layouts/VerdantExpanse_Empty/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -62,10 +62,10 @@
 #define FLAG_MISSION_EVERMERE_DONE   0x28
 #define FLAG_MISSION_ANCHOR_ACTIVE   0x29
 #define FLAG_MISSION_ANCHOR_DONE     0x2A
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
+#define FLAG_VERDANT_DRONE_GONE       0x2B // The lost survey drone was found
+#define FLAG_VERDANT_DRONE_REWARD     0x2C // The surveyor said thank you
+#define FLAG_ITEM_VERDANT_EXPANSE_1   0x2D
+#define FLAG_ITEM_VERDANT_EXPANSE_2   0x2E
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag

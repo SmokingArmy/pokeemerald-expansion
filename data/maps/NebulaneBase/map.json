@@ -97,6 +97,13 @@
       "elevation": 0,
       "dest_map": "MAP_NEBULANE_BASE_HQ",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 58,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_NEBULANE_BASE_LAUNCH_PAD",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -148,14 +155,6 @@
       "type": "sign",
       "x": 13,
       "y": 31,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NebulaneBase_Locked"
-    },
-    {
-      "type": "sign",
-      "x": 58,
-      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "NebulaneBase_Locked"
@@ -223,6 +222,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "NebulaneBase_Locked"
+    },
+    {
+      "type": "sign",
+      "x": 59,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "NebulaneBase_LaunchPadSign"
     }
   ]
 }

@@ -273,8 +273,8 @@
 #define VAR_NEXUS_TRACKED_MISSION                        0x40FA // id from src/nexus_mission_registry.inc
 #define VAR_NEBULANE_HQ_STATE                            0x40FB // 0 professor not met, 1 Nexus Device received
 #define VAR_EVERMERE_RIFT_STATE                          0x40FC // Lakeside rift: 0 not seen, 1 open on the hill, 2 sealed
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
+#define VAR_SHIP_LOCATION                                0x40FD // Where the ship is parked: 0 Nebulane launch pad, 1 Verdant Expanse
+#define VAR_SHIP_ARRIVING                                0x40FE // 1 while the player is about to step out of the ship
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
 #define VARS_END                                         0x40FF

@@ -42,6 +42,14 @@ const u16 gMetatiles_NebulaneHQ[] = INCBIN_U16("data/tilesets/primary/nebulane_h
 const u16 gMetatileAttributes_NebulaneHQ[] = INCBIN_U16("data/tilesets/primary/nebulane_hq/metatile_attributes.bin");
 const u16 gMetatiles_NebulaneHQLab[] = INCBIN_U16("data/tilesets/secondary/nebulane_hq_lab/metatiles.bin");
 const u16 gMetatileAttributes_NebulaneHQLab[] = INCBIN_U16("data/tilesets/secondary/nebulane_hq_lab/metatile_attributes.bin");
+const u16 gMetatiles_NebulaneLaunchPad[] = INCBIN_U16("data/tilesets/primary/nebulane_launch_pad/metatiles.bin");
+const u16 gMetatileAttributes_NebulaneLaunchPad[] = INCBIN_U16("data/tilesets/primary/nebulane_launch_pad/metatile_attributes.bin");
+const u16 gMetatiles_NebulaneLaunchPadShip[] = INCBIN_U16("data/tilesets/secondary/nebulane_launch_pad_ship/metatiles.bin");
+const u16 gMetatileAttributes_NebulaneLaunchPadShip[] = INCBIN_U16("data/tilesets/secondary/nebulane_launch_pad_ship/metatile_attributes.bin");
+const u16 gMetatiles_VerdantExpanse[] = INCBIN_U16("data/tilesets/primary/verdant_expanse/metatiles.bin");
+const u16 gMetatileAttributes_VerdantExpanse[] = INCBIN_U16("data/tilesets/primary/verdant_expanse/metatile_attributes.bin");
+const u16 gMetatiles_VerdantExpanseFlora[] = INCBIN_U16("data/tilesets/secondary/verdant_expanse_flora/metatiles.bin");
+const u16 gMetatileAttributes_VerdantExpanseFlora[] = INCBIN_U16("data/tilesets/secondary/verdant_expanse_flora/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 

@@ -23,6 +23,7 @@
 #include "text.h"
 #include "trig.h"
 #include "window.h"
+#include "constants/map_groups.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -37,23 +38,28 @@
 #define TAG_HOME      0x5308
 #define TAG_TARGET    0x5309
 
+#define TAG_SHIP_SIDE 0x530A
+#define TAG_SHADOW    0x530B
+#define TAG_FLAME_PAL 0x530C
+
 #define COURSE_SPRITES 14
 #define SPARK_SPRITES  12
 #define STAR_SPRITES   14
+#define METEOR_SPRITES 5
 #define ALIEN_SPRITES  3
 
 #define TUNNEL_HALF    62   // how far the ship's centre may drift from the middle of the tunnel
 #define SPACE_WIDTH    520
 #define SPACE_HEIGHT   240
-#define VERDANT_X      430
-#define VERDANT_Y      92
-#define HOME_X         44
-#define HOME_Y         168
+#define GOAL_X         430
+#define GOAL_Y         92
+#define START_X        44
+#define START_Y        168
 #define LAND_RANGE     50
 
-enum { SCENE_LEAVE, SCENE_WARP, SCENE_SPACE, SCENE_ENTER, SCENE_COUNT };
+enum { SCENE_LAUNCH, SCENE_LEAVE, SCENE_WARP, SCENE_SPACE, SCENE_ENTER, SCENE_LAND };
 enum { COURSE_ORB, COURSE_ROCK_A, COURSE_ROCK_B };
-enum { VIEW_UP, VIEW_DOWN, VIEW_LEFT, VIEW_RIGHT };
+enum { VIEW_UP, VIEW_DOWN, VIEW_LEFT, VIEW_RIGHT, VIEW_UP_LEFT, VIEW_UP_RIGHT, VIEW_DOWN_LEFT, VIEW_DOWN_RIGHT };
 enum { MATRIX_SHIP, MATRIX_FIRE, MATRIX_ROCK_A, MATRIX_ROCK_B, MATRIX_COUNT };
 enum { WIN_LEFT, WIN_RIGHT, WIN_BOTTOM };
 
@@ -70,6 +76,12 @@ struct ShipFlight
 {
     MainCallback exitCallback;
     u8 scene;
+    u8 firstScene;
+    u8 lastScene;
+    u8 origin;
+    u8 destination;
+    u8 newView;
+    u8 newViewTimer;
     bool8 leaving;
     bool8 landing;
     u8 view;
@@ -90,12 +102,13 @@ struct ShipFlight
     bool8 hintShown;
     bool8 inRange;
     bool8 boosting;
-    u8 shipSprites[4];
+    u8 shipSprites[6];
     u8 fireSprites[2];
     u8 courseSprites[COURSE_SPRITES];
     u8 courseIds[COURSE_SPRITES];
     u8 sparkSprites[SPARK_SPRITES];
     u8 starSprites[STAR_SPRITES];
+    u8 meteorSprites[METEOR_SPRITES];
     u8 alienSprites[ALIEN_SPRITES];
     u8 planetSprites[2];
     u8 targetSprites[4];
@@ -119,6 +132,17 @@ static const u16 sLeave_Pal[] = INCGFX_U16("graphics/ship_flight/leave.pal", ".g
 static const u32 sEnter_Gfx[] = INCBIN_U32("graphics/ship_flight/enter_tiles.bin");
 static const u16 sEnter_Map[] = INCBIN_U16("graphics/ship_flight/enter_map.bin");
 static const u16 sEnter_Pal[] = INCGFX_U16("graphics/ship_flight/enter.pal", ".gbapal");
+
+static const u32 sPad_Gfx[] = INCBIN_U32("graphics/ship_flight/pad_tiles.bin");
+static const u16 sPad_Map[] = INCBIN_U16("graphics/ship_flight/pad_map.bin");
+static const u16 sPad_Pal[] = INCGFX_U16("graphics/ship_flight/pad.pal", ".gbapal");
+static const u32 sPadVerdant_Gfx[] = INCBIN_U32("graphics/ship_flight/pad_verdant_tiles.bin");
+static const u16 sPadVerdant_Map[] = INCBIN_U16("graphics/ship_flight/pad_verdant_map.bin");
+static const u16 sPadVerdant_Pal[] = INCGFX_U16("graphics/ship_flight/pad_verdant.pal", ".gbapal");
+static const u32 sPadShip_Gfx[] = INCGFX_U32("graphics/ship_flight/pad_ship.png", ".4bpp");
+static const u32 sPadShipSide_Gfx[] = INCGFX_U32("graphics/ship_flight/pad_ship_side.png", ".4bpp");
+static const u32 sPadShadow_Gfx[] = INCGFX_U32("graphics/ship_flight/pad_shadow.png", ".4bpp");
+static const u16 sPadShip_Pal[] = INCGFX_U16("graphics/ship_flight/pad_ship.pal", ".gbapal");
 
 static const u32 sShip_Gfx[] = INCGFX_U32("graphics/ship_flight/ship.png", ".4bpp");
 static const u16 sShip_Pal[] = INCGFX_U16("graphics/ship_flight/ship.pal", ".gbapal");
@@ -153,10 +177,75 @@ static const u8 sTextColor_Label[] = {TEXT_COLOR_TRANSPARENT, 2, 4};
 static const u8 sTextColor_White[] = {TEXT_COLOR_TRANSPARENT, 3, 4};
 
 static const u8 sText_Steer[] = _("D-PAD: Steer     {B_BUTTON}: Boost");
-static const u8 sText_Verdant[] = _("VERDANT EXPANSE");
-static const u8 sText_FlyRight[] = _("Fly to the green planet!");
 static const u8 sText_Land[] = _("{A_BUTTON}: Land");
 static const u8 sText_Orbs[] = _("{STR_VAR_1}");
+
+struct Destination
+{
+    const u8 *name;
+    const u8 *hint;
+    // The view over this world: leaving it, and coming in to land
+    const u32 *skyTiles;
+    u32 skySize;
+    const u16 *skyMap;
+    const u16 *skyPal;
+    u32 skyPalSize;
+    bool8 horizonOnLeft; // which way round the picture was painted
+    const u32 *padTiles;
+    u32 padSize;
+    const u16 *padMap;
+    const u16 *padPal;
+    u32 padPalSize;
+    u16 planetTag;
+    // Where the ship's hatch is
+    u16 map;
+    u8 x, y;
+};
+
+// Indexed by VAR_SHIP_LOCATION. A new world needs an entry here and a map with a pad.
+static const struct Destination sDestinations[] =
+{
+    [SHIP_AT_NEBULANE] =
+    {
+        .name = COMPOUND_STRING("NEBULANE BASE"),
+        .hint = COMPOUND_STRING("Fly to the blue planet!"),
+        .skyTiles = sLeave_Gfx,
+        .skySize = sizeof(sLeave_Gfx),
+        .skyMap = sLeave_Map,
+        .skyPal = sLeave_Pal,
+        .skyPalSize = sizeof(sLeave_Pal),
+        .horizonOnLeft = TRUE,
+        .padTiles = sPad_Gfx,
+        .padSize = sizeof(sPad_Gfx),
+        .padMap = sPad_Map,
+        .padPal = sPad_Pal,
+        .padPalSize = sizeof(sPad_Pal),
+        .planetTag = TAG_HOME,
+        .map = MAP_NEBULANE_BASE_LAUNCH_PAD,
+        .x = 12,
+        .y = 10,
+    },
+    [SHIP_AT_VERDANT] =
+    {
+        .name = COMPOUND_STRING("VERDANT EXPANSE"),
+        .hint = COMPOUND_STRING("Fly to the green planet!"),
+        .skyTiles = sEnter_Gfx,
+        .skySize = sizeof(sEnter_Gfx),
+        .skyMap = sEnter_Map,
+        .skyPal = sEnter_Pal,
+        .skyPalSize = sizeof(sEnter_Pal),
+        .horizonOnLeft = FALSE,
+        .padTiles = sPadVerdant_Gfx,
+        .padSize = sizeof(sPadVerdant_Gfx),
+        .padMap = sPadVerdant_Map,
+        .padPal = sPadVerdant_Pal,
+        .padPalSize = sizeof(sPadVerdant_Pal),
+        .planetTag = TAG_VERDANT,
+        .map = MAP_VERDANT_EXPANSE,
+        .x = 20,
+        .y = 13,
+    },
+};
 
 static const struct BgTemplate sBgTemplates_Warp[] =
 {
@@ -210,6 +299,16 @@ static const struct SpriteSheet sSheets_Space[] =
     {}
 };
 
+static const struct SpriteSheet sSheets_Pad[] =
+{
+    {sPadShip_Gfx, sizeof(sPadShip_Gfx), TAG_SHIP},
+    {sPadShipSide_Gfx, sizeof(sPadShipSide_Gfx), TAG_SHIP_SIDE},
+    {sPadShadow_Gfx, sizeof(sPadShadow_Gfx), TAG_SHADOW},
+    {sFire_Gfx, sizeof(sFire_Gfx), TAG_FIRE},
+    {sSpark_Gfx, sizeof(sSpark_Gfx), TAG_SPARK},
+    {}
+};
+
 static const struct SpriteSheet sSheets_Leave[] =
 {
     {sLeaveShip_Gfx, sizeof(sLeaveShip_Gfx), TAG_SHIP},
@@ -235,10 +334,19 @@ static const struct SpritePalette sPalettes_Flight[] =
     {}
 };
 
+static const struct SpritePalette sPalettes_Pad[] =
+{
+    {sPadShip_Pal, TAG_SHIP},
+    {sShip_Pal, TAG_FLAME_PAL},
+    {}
+};
+
 static const struct SpritePalette sPalette_Leave = {sLeaveShip_Pal, TAG_SHIP};
 static const struct SpritePalette sPalette_Enter = {sEnterShip_Pal, TAG_SHIP};
 
 static const struct OamData sOam_64x64 = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1};
+static const struct OamData sOam_32x64 = {.shape = SPRITE_SHAPE(32x64), .size = SPRITE_SIZE(32x64), .priority = 1};
+static const struct OamData sOam_64x32 = {.shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 2};
 static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
 static const struct OamData sOam_16x32 = {.shape = SPRITE_SHAPE(16x32), .size = SPRITE_SIZE(16x32), .priority = 1};
 static const struct OamData sOam_16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
@@ -335,8 +443,8 @@ static void DrawProgress(void)
 static void DrawPlanetPanel(bool32 inRange)
 {
     DrawPanel(WIN_LEFT);
-    AddTextPrinterParameterized4(WIN_LEFT, FONT_NORMAL, 7, 1, 0, 0, sTextColor_Label, TEXT_SKIP_DRAW, sText_Verdant);
-    AddTextPrinterParameterized4(WIN_LEFT, inRange ? FONT_NORMAL : FONT_SMALL, 7, 16, 0, 0, sTextColor_White, TEXT_SKIP_DRAW, inRange ? sText_Land : sText_FlyRight);
+    AddTextPrinterParameterized4(WIN_LEFT, FONT_NORMAL, 7, 1, 0, 0, sTextColor_Label, TEXT_SKIP_DRAW, sDestinations[sFlight->destination].name);
+    AddTextPrinterParameterized4(WIN_LEFT, inRange ? FONT_NORMAL : FONT_SMALL, 7, 16, 0, 0, sTextColor_White, TEXT_SKIP_DRAW, inRange ? sText_Land : sDestinations[sFlight->destination].hint);
     CopyWindowToVram(WIN_LEFT, COPYWIN_GFX);
     sFlight->inRange = inRange;
 }
@@ -400,6 +508,10 @@ static void PlaceShip(s32 x, s32 y)
         [VIEW_DOWN] = {{-14, -33}, {13, -33}},
         [VIEW_LEFT] = {{38, 0}, {38, 0}},
         [VIEW_RIGHT] = {{-38, 0}, {-38, 0}},
+        [VIEW_UP_LEFT] = {{20, 25}, {35, 18}},
+        [VIEW_UP_RIGHT] = {{-20, 25}, {-35, 18}},
+        [VIEW_DOWN_LEFT] = {{13, -29}, {28, -22}},
+        [VIEW_DOWN_RIGHT] = {{-13, -29}, {-28, -22}},
     };
     struct Sprite *ship = &gSprites[sFlight->shipSprites[0]];
     s32 cos = gSineTable[(sFlight->bank + 64) & 0xFF];
@@ -421,11 +533,119 @@ static void PlaceShip(s32 x, s32 y)
         }
         fire->x = x + ((dx * cos - dy * sin) >> 8);
         fire->y = y + ((dx * sin + dy * cos) >> 8);
-        fire->invisible = ship->invisible || (i == 1 && sFlight->view >= VIEW_LEFT);
+        fire->invisible = ship->invisible || (i == 1 && (sFlight->view == VIEW_LEFT || sFlight->view == VIEW_RIGHT));
     }
 }
 
-// ---- scene 1 and 4: painted shots ----
+// ---- first and last scene: the pad ----
+
+// Matches the field's view while the player stands on top of the ramp
+#define PAD_BG_Y       56
+#define PAD_SHIP_X     48
+#define PAD_SHIP_Y     (-9)
+#define PAD_DOOR_SHUT  34
+#define PAD_IGNITE     58
+#define PAD_LIFT       96
+#define PAD_GO         170
+#define PAD_GONE       222
+
+static void InitPadScene(void)
+{
+    LoadSpriteSheets(sSheets_Pad);
+    LoadSpritePalettes(sPalettes_Pad);
+    for (u32 i = 0; i < 4; i++)
+        sFlight->shipSprites[i] = AddSprite(TAG_SHIP, TAG_SHIP, &sOam_64x64, 0, -64, 1);
+    for (u32 i = 4; i < 6; i++)
+        sFlight->shipSprites[i] = AddSprite(TAG_SHIP_SIDE, TAG_SHIP, &sOam_32x64, 0, -64, 1);
+    for (u32 i = 0; i < 2; i++)
+    {
+        sFlight->fireSprites[i] = AddSprite(TAG_FIRE, TAG_FLAME_PAL, &sOam_16x32, 0, -64, 2);
+        sFlight->targetSprites[i] = AddSprite(TAG_SHADOW, TAG_SHIP, &sOam_64x32, 0, -64, 8);
+        gSprites[sFlight->targetSprites[i]].oam.matrixNum = i << 3; // the right half is flipped
+        gSprites[sFlight->targetSprites[i]].hFlip = i;
+    }
+    for (u32 i = 0; i < SPARK_SPRITES; i++)
+    {
+        sFlight->sparkSprites[i] = AddSprite(TAG_SPARK, TAG_FLAME_PAL, &sOam_8x8, 0, 0, 0);
+        gSprites[sFlight->sparkSprites[i]].invisible = TRUE;
+    }
+    sFlight->bgY = PAD_BG_Y;
+}
+
+// How far into the lift-off the ship is. Landing plays it backwards.
+static s32 PadTime(void)
+{
+    if (sFlight->scene == SCENE_LAUNCH)
+        return sFlight->timer;
+    return max(0, PAD_GONE - (s32)sFlight->timer);
+}
+
+static void UpdatePadScene(void)
+{
+    s32 time = PadTime();
+    s32 rise = 0;
+    s32 x = PAD_SHIP_X;
+    s32 y;
+    bool32 launch = sFlight->scene == SCENE_LAUNCH;
+
+    if (sFlight->timer > 1)
+    {
+        if (time == PAD_DOOR_SHUT)
+            PlaySE(SE_SLIDING_DOOR);
+        if (time == PAD_IGNITE)
+            PlaySE(launch ? SE_SHIP : SE_BANG);
+        if (time == PAD_GO)
+            PlaySE(SE_M_HYPER_BEAM);
+    }
+
+    // Shudder, float up and hang there, then climb out
+    if (time > PAD_IGNITE && time < PAD_LIFT)
+        x += (time & 2) ? 1 : 0;
+    if (time >= PAD_LIFT)
+    {
+        s32 t = min(time - PAD_LIFT, 48);
+
+        rise = (t * t * (144 - 2 * t) * 18) / (48 * 48 * 48); // eases in and out over 18 pixels
+        if (time < PAD_GO)
+            rise += Sin(((time - PAD_LIFT) * 4) & 0xFF, 2);
+    }
+    if (time >= PAD_GO)
+        rise += ((time - PAD_GO) * (time - PAD_GO)) >> 4;
+
+    // The camera follows a little way
+    sFlight->bgY = PAD_BG_Y - min(rise / 2, PAD_BG_Y);
+    y = PAD_SHIP_Y - rise + (PAD_BG_Y - sFlight->bgY);
+    for (u32 i = 0; i < 6; i++)
+    {
+        struct Sprite *sprite = &gSprites[sFlight->shipSprites[i]];
+
+        sprite->x = x + (i < 4 ? 32 + (i % 2) * 64 : 144);
+        sprite->y = y + 32 + (i < 4 ? i / 2 : i - 4) * 64;
+        sprite->invisible = sprite->y < -32;
+    }
+    for (u32 i = 0; i < 2; i++)
+    {
+        struct Sprite *fire = &gSprites[sFlight->fireSprites[i]];
+        struct Sprite *shadow = &gSprites[sFlight->targetSprites[i]];
+
+        fire->x = x + 72 + (i ? 21 : -21);
+        fire->y = y + 102;
+        fire->invisible = time < PAD_IGNITE || (time < PAD_LIFT && (time & 4)) || fire->y < -16;
+        shadow->x = PAD_SHIP_X + 72 + (i ? 32 : -32);
+        shadow->y = 160 - sFlight->bgY;
+    }
+    // Dust off the deck
+    if (time > PAD_IGNITE && time < PAD_GO + 10 && time % 6 == 0)
+        SpawnSparks(PAD_SHIP_X + 72 + ((time / 6) & 1 ? 24 : -24), 156 - sFlight->bgY, 2);
+    UpdateSparks();
+
+    if (launch ? time > PAD_GONE : sFlight->timer > PAD_GONE + 6)
+        sFlight->leaving = TRUE;
+    if (sFlight->timer > 20 && JOY_NEW(B_BUTTON | START_BUTTON))
+        sFlight->leaving = TRUE;
+}
+
+// ---- second and second to last scene: painted shots ----
 
 static void InitPictureScene(void)
 {
@@ -617,7 +837,7 @@ static void UpdateCourse(void)
             continue;
         object = &sCourse[sFlight->courseIds[i]];
         sprite = &gSprites[sFlight->courseSprites[i]];
-        sprite->x = TunnelCentre(object->distance) + object->offset;
+        sprite->x = TunnelCentre(object->distance) + (sFlight->destination == SHIP_AT_NEBULANE ? -object->offset : object->offset);
         sprite->y = DISPLAY_HEIGHT - (object->distance - distance);
         dx = abs(sprite->x - shipX);
         dy = abs(sprite->y - shipY);
@@ -753,17 +973,22 @@ static void InitSpaceScene(void)
         gSprites[sFlight->targetSprites[i]].vFlip = i >> 1;
         gSprites[sFlight->targetSprites[i]].oam.matrixNum = ((i & 1) << 3) | ((i >> 1) << 4);
     }
-    sFlight->planetSprites[0] = AddSprite(TAG_VERDANT, TAG_VERDANT, &sOam_64x64, 0, 0, 10);
-    sFlight->planetSprites[1] = AddSprite(TAG_HOME, TAG_HOME, &sOam_64x64, 0, 0, 10);
+    sFlight->planetSprites[0] = AddSprite(sDestinations[sFlight->destination].planetTag, sDestinations[sFlight->destination].planetTag, &sOam_64x64, 0, 0, 10);
+    sFlight->planetSprites[1] = AddSprite(sDestinations[sFlight->origin].planetTag, sDestinations[sFlight->origin].planetTag, &sOam_64x64, 0, 0, 10);
     for (u32 i = 0; i < ALIEN_SPRITES; i++)
         sFlight->alienSprites[i] = AddSprite(TAG_ALIEN, TAG_ALIEN, &sOam_32x16, 0, 0, 12);
     for (u32 i = 0; i < STAR_SPRITES; i++)
         sFlight->starSprites[i] = AddSprite(TAG_STAR, TAG_STAR, &sOam_8x8, 0, 0, 14);
+    for (u32 i = 0; i < METEOR_SPRITES; i++)
+    {
+        sFlight->meteorSprites[i] = AddSprite(TAG_STAR, TAG_STAR, &sOam_8x8, 0, 0, 13);
+        gSprites[sFlight->meteorSprites[i]].invisible = TRUE;
+    }
     sFlight->x = 40 << 8;
     sFlight->y = 120 << 8;
     sFlight->vx = 0x380;
     sFlight->vy = 0;
-    sFlight->view = VIEW_RIGHT;
+    sFlight->view = sFlight->newView = VIEW_RIGHT;
     sFlight->scale = 0x100;
     sFlight->bank = 0;
     DrawPlanetPanel(FALSE);
@@ -779,6 +1004,56 @@ static void PutInSpace(u8 spriteId, s32 x, s32 y)
     sprite->invisible = (x < -40 || x > DISPLAY_WIDTH + 40 || y < -40 || y > DISPLAY_HEIGHT + 40);
 }
 
+// Eight headings. A new one has to be held for a few frames, so letting go of a diagonal never flashes by.
+static void SteerShip(s32 x, s32 y)
+{
+    u32 view;
+
+    if (x == 0 && y == 0)
+    {
+        sFlight->newView = sFlight->view;
+        return;
+    }
+    if (y == 0)
+        view = x < 0 ? VIEW_LEFT : VIEW_RIGHT;
+    else if (x == 0)
+        view = y < 0 ? VIEW_UP : VIEW_DOWN;
+    else if (y < 0)
+        view = x < 0 ? VIEW_UP_LEFT : VIEW_UP_RIGHT;
+    else
+        view = x < 0 ? VIEW_DOWN_LEFT : VIEW_DOWN_RIGHT;
+
+    if (view != sFlight->newView)
+    {
+        sFlight->newView = view;
+        sFlight->newViewTimer = 0;
+    }
+    else if (view != sFlight->view && ++sFlight->newViewTimer >= 4)
+    {
+        sFlight->view = view;
+        sFlight->bank = 0;
+    }
+}
+
+// A shooting star now and then: a bright head and a tail of smaller lights
+static void UpdateMeteor(void)
+{
+    static const u8 sFrames[METEOR_SPRITES] = {2, 1, 1, 0, 0};
+    u32 timer = sFlight->timer % 260;
+    u32 round = sFlight->timer / 260;
+
+    for (u32 i = 0; i < METEOR_SPRITES; i++)
+    {
+        s32 t = (s32)timer - 90 - i;
+        struct Sprite *sprite = &gSprites[sFlight->meteorSprites[i]];
+
+        sprite->invisible = t < 0 || t > 34;
+        sprite->x = 20 + (round * 97) % 150 + t * 5;
+        sprite->y = 6 + (round * 37) % 40 + t * 2;
+        sprite->data[0] = sFrames[i];
+    }
+}
+
 static void UpdateSpaceScene(void)
 {
     s32 planetX, planetY, dx, dy, reach;
@@ -788,8 +1063,8 @@ static void UpdateSpaceScene(void)
     if (sFlight->landing)
     {
         // Dive at the planet, getting smaller
-        sFlight->x += ((VERDANT_X << 8) - sFlight->x) / 12;
-        sFlight->y += ((VERDANT_Y << 8) - sFlight->y) / 12;
+        sFlight->x += ((GOAL_X << 8) - sFlight->x) / 12;
+        sFlight->y += ((GOAL_Y << 8) - sFlight->y) / 12;
         sFlight->scale += 14;
         if (sFlight->scale > 0x500)
             sFlight->leaving = TRUE;
@@ -815,25 +1090,19 @@ static void UpdateSpaceScene(void)
                 targetX = targetX * 3 / 2;
                 targetY = targetY * 3 / 2;
             }
-            // Turn to the key that is held; keep the old heading while it still is
-            if (targetX == 0 && targetY != 0)
-                sFlight->view = targetY < 0 ? VIEW_UP : VIEW_DOWN;
-            else if (targetY == 0 && targetX != 0)
-                sFlight->view = targetX < 0 ? VIEW_LEFT : VIEW_RIGHT;
-            else if (targetX != 0 && sFlight->view >= VIEW_LEFT)
-                sFlight->view = targetX < 0 ? VIEW_LEFT : VIEW_RIGHT;
-            else if (targetY != 0)
-                sFlight->view = targetY < 0 ? VIEW_UP : VIEW_DOWN;
+            SteerShip(targetX, targetY);
         }
         sFlight->vx = Approach(sFlight->vx, targetX, 0x18);
         sFlight->vy = Approach(sFlight->vy, targetY, 0x18);
         sFlight->x = Clamp(sFlight->x + sFlight->vx, 34 << 8, (SPACE_WIDTH - 34) << 8);
-        sFlight->y = Clamp(sFlight->y + sFlight->vy, 30 << 8, (SPACE_HEIGHT - 34) << 8);
-        // Lean into the sideways part of the turn
-        if (sFlight->view >= VIEW_LEFT)
-            targetX = sFlight->vy * (sFlight->view == VIEW_LEFT ? -12 : 12) / 0x220;
+        sFlight->y = Clamp(sFlight->y + sFlight->vy, 30 << 8, (SPACE_HEIGHT - 72) << 8);
+        // A little lean while it drifts sideways; the diagonal views are drawn leaning already
+        if (sFlight->view >= VIEW_UP_LEFT)
+            targetX = 0;
+        else if (sFlight->view >= VIEW_LEFT)
+            targetX = sFlight->vy * (sFlight->view == VIEW_LEFT ? -5 : 5) / 0x220;
         else
-            targetX = sFlight->vx * (sFlight->view == VIEW_DOWN ? -12 : 12) / 0x260;
+            targetX = sFlight->vx * (sFlight->view == VIEW_DOWN ? -5 : 5) / 0x260;
         sFlight->bank = Approach(sFlight->bank, targetX, 1);
     }
 
@@ -842,13 +1111,13 @@ static void UpdateSpaceScene(void)
     sFlight->bgX = sFlight->cameraX * 16 / (SPACE_WIDTH - DISPLAY_WIDTH);
     sFlight->bgY = sFlight->cameraY * 16 / (SPACE_HEIGHT - DISPLAY_HEIGHT);
 
-    planetX = VERDANT_X - sFlight->cameraX;
-    planetY = VERDANT_Y - sFlight->cameraY;
+    planetX = GOAL_X - sFlight->cameraX;
+    planetY = GOAL_Y - sFlight->cameraY;
     PutInSpace(sFlight->planetSprites[0], planetX, planetY);
-    PutInSpace(sFlight->planetSprites[1], HOME_X - sFlight->cameraX, HOME_Y - sFlight->cameraY);
+    PutInSpace(sFlight->planetSprites[1], START_X - sFlight->cameraX, START_Y - sFlight->cameraY);
 
-    dx = abs((sFlight->x >> 8) - VERDANT_X);
-    dy = abs((sFlight->y >> 8) - VERDANT_Y);
+    dx = abs((sFlight->x >> 8) - GOAL_X);
+    dy = abs((sFlight->y >> 8) - GOAL_Y);
     inRange = dx < LAND_RANGE && dy < LAND_RANGE;
     if (!sFlight->landing)
     {
@@ -892,6 +1161,7 @@ static void UpdateSpaceScene(void)
 
         PutInSpace(sFlight->starSprites[i], (x < 0 ? x + 256 : x) - 8, (y < 0 ? y + 176 : y) - 8);
     }
+    UpdateMeteor();
     PlaceShip((sFlight->x >> 8) - sFlight->cameraX, (sFlight->y >> 8) - sFlight->cameraY);
 }
 
@@ -900,9 +1170,23 @@ static void UpdateSpaceScene(void)
 static void PoseSprites(void)
 {
     static const u8 sTwinkle[] = {0, 0, 1, 2, 1, 0, 0, 0};
-    static const u8 sFireAngle[] = {[VIEW_UP] = 0, [VIEW_DOWN] = 128, [VIEW_LEFT] = 192, [VIEW_RIGHT] = 64};
+    static const u8 sFireAngle[] = {[VIEW_UP] = 0, [VIEW_DOWN] = 128, [VIEW_LEFT] = 192, [VIEW_RIGHT] = 64, [VIEW_UP_LEFT] = 224, [VIEW_UP_RIGHT] = 32, [VIEW_DOWN_LEFT] = 160, [VIEW_DOWN_RIGHT] = 96};
     u32 flicker = (sFlight->timer / 3) % 3;
 
+    if (sFlight->scene == SCENE_LAUNCH || sFlight->scene == SCENE_LAND)
+    {
+        u32 closed = PadTime() >= PAD_DOOR_SHUT; // the second drawing has the ramp in and the pilot aboard
+
+        for (u32 i = 0; i < 4; i++)
+            SetFrame(sFlight->shipSprites[i], (closed * 4 + i) * 64);
+        for (u32 i = 4; i < 6; i++)
+            SetFrame(sFlight->shipSprites[i], (closed * 2 + i - 4) * 32);
+        for (u32 i = 0; i < 2; i++)
+            SetFrame(sFlight->fireSprites[i], (PadTime() < PAD_LIFT ? 0 : flicker) * 8);
+        for (u32 i = 0; i < SPARK_SPRITES; i++)
+            SetFrame(sFlight->sparkSprites[i], min(gSprites[sFlight->sparkSprites[i]].data[0] / 6, 2));
+        return;
+    }
     if (sFlight->scene == SCENE_LEAVE || sFlight->scene == SCENE_ENTER)
     {
         for (u32 i = 0; i < (sFlight->scene == SCENE_LEAVE ? 4 : 2); i++)
@@ -944,6 +1228,8 @@ static void PoseSprites(void)
     {
         for (u32 i = 0; i < STAR_SPRITES; i++)
             SetFrame(sFlight->starSprites[i], sTwinkle[(sFlight->timer / 8 + i * 5) & 7]);
+        for (u32 i = 0; i < METEOR_SPRITES; i++)
+            SetFrame(sFlight->meteorSprites[i], gSprites[sFlight->meteorSprites[i]].data[0]);
         for (u32 i = 0; i < ALIEN_SPRITES; i++)
         {
             u32 frame = gSprites[sFlight->alienSprites[i]].data[0];
@@ -981,6 +1267,17 @@ static void VBlankCB_ShipFlight(void)
 static void CloseFlight(void)
 {
     MainCallback exitCallback = sFlight->exitCallback;
+    const struct Destination *world = &sDestinations[sFlight->destination];
+
+    if (sFlight->lastScene == SCENE_LAND)
+    {
+        // Touched down: the ship is parked here now, and the map's own script walks the player out
+        VarSet(VAR_SHIP_LOCATION, sFlight->destination);
+        VarSet(VAR_SHIP_ARRIVING, 1);
+        SetWarpDestination(MAP_GROUP(world->map), MAP_NUM(world->map), WARP_ID_NONE, world->x, world->y);
+        WarpIntoMap();
+        exitCallback = CB2_LoadMap;
+    }
 
     SetVBlankCallback(NULL);
     ScanlineEffect_Stop();
@@ -998,7 +1295,7 @@ static void CB2_RunScene(void)
 
     if (sFlight->leaving && !gPaletteFade.active)
     {
-        if (sFlight->scene + 1 == SCENE_COUNT)
+        if (sFlight->scene == sFlight->lastScene)
         {
             CloseFlight();
             return;
@@ -1015,6 +1312,10 @@ static void CB2_RunScene(void)
     sFlight->timer++;
     switch (sFlight->scene)
     {
+    case SCENE_LAUNCH:
+    case SCENE_LAND:
+        UpdatePadScene();
+        break;
     case SCENE_WARP:
         UpdateWarpScene();
         break;
@@ -1032,8 +1333,8 @@ static void CB2_RunScene(void)
     else if (sFlight->leaving)
     {
         // White light between scenes, black at the very end
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sFlight->scene == SCENE_ENTER ? RGB_BLACK : RGB_WHITE);
-        if (sFlight->scene == SCENE_ENTER)
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, sFlight->scene == sFlight->lastScene ? RGB_BLACK : RGB_WHITE);
+        if (sFlight->scene == sFlight->lastScene)
             FadeOutBGM(2);
     }
     RunTasks();
@@ -1044,18 +1345,25 @@ static void CB2_RunScene(void)
     UpdatePaletteFade();
 }
 
-static void LoadPicture(const u32 *tiles, u32 tilesSize, const u16 *map, const u16 *palette, u32 paletteSize)
+static void LoadPicture(const u32 *tiles, u32 tilesSize, const u16 *map, const u16 *palette, u32 paletteSize, bool32 mirror)
 {
     // The copy queue never runs a request over 40 KB, so these go in halves
-    LoadBgTiles(1, tiles, 0x6000, 0);
-    LoadBgTiles(1, tiles + 0x6000 / 4, tilesSize - 0x6000, 0x6000 / TILE_SIZE_8BPP);
-    CpuCopy16(map, sFlight->tilemaps[1], 0x800);
+    LoadBgTiles(1, tiles, min(tilesSize, 0x6000), 0);
+    if (tilesSize > 0x6000)
+        LoadBgTiles(1, tiles + 0x6000 / 4, tilesSize - 0x6000, 0x6000 / TILE_SIZE_8BPP);
+    for (u32 y = 0; y < 32; y++)
+    {
+        // The pictures are 30 tiles wide
+        for (u32 x = 0; x < 32; x++)
+            sFlight->tilemaps[1][y * 32 + x] = (mirror && x < 30) ? map[y * 32 + 29 - x] ^ BG_TILE_H_FLIP(0) : map[y * 32 + x];
+    }
     LoadPalette(palette, BG_PLTT_ID(1), paletteSize);
 }
 
 static void CB2_LoadScene(void)
 {
     bool32 warp = sFlight->scene == SCENE_WARP;
+    const struct Destination *world = &sDestinations[sFlight->scene <= SCENE_LEAVE ? sFlight->origin : sFlight->destination];
 
     switch (gMain.state)
     {
@@ -1070,8 +1378,8 @@ static void CB2_LoadScene(void)
         ResetSpriteData();
         FreeAllSpritePalettes();
         // Hold the colour the last scene ended on while this one loads
-        FillPalette(sFlight->scene == SCENE_LEAVE ? RGB_BLACK : RGB_WHITE, 0, PLTT_SIZE);
-        CpuFill16(sFlight->scene == SCENE_LEAVE ? RGB_BLACK : RGB_WHITE, (void *)PLTT, PLTT_SIZE);
+        FillPalette(sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE, 0, PLTT_SIZE);
+        CpuFill16(sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE, (void *)PLTT, PLTT_SIZE);
         gMain.state++;
         break;
     case 1:
@@ -1088,8 +1396,14 @@ static void CB2_LoadScene(void)
         SetGpuReg(REG_OFFSET_BLDY, 0);
         switch (sFlight->scene)
         {
+        case SCENE_LAUNCH:
+        case SCENE_LAND:
+            LoadPicture(world->padTiles, world->padSize, world->padMap, world->padPal, world->padPalSize, FALSE);
+            break;
         case SCENE_LEAVE:
-            LoadPicture(sLeave_Gfx, sizeof(sLeave_Gfx), sLeave_Map, sLeave_Pal, sizeof(sLeave_Pal));
+        case SCENE_ENTER:
+            // The ship flies up to the right when it leaves and down to the right when it comes in
+            LoadPicture(world->skyTiles, world->skySize, world->skyMap, world->skyPal, world->skyPalSize, world->horizonOnLeft != (sFlight->scene == SCENE_LEAVE));
             break;
         case SCENE_WARP:
             SetBgTilemapBuffer(2, sFlight->tilemaps[2]);
@@ -1102,10 +1416,7 @@ static void CB2_LoadScene(void)
             ScheduleBgCopyTilemapToVram(2);
             break;
         case SCENE_SPACE:
-            LoadPicture(sSpace_Gfx, sizeof(sSpace_Gfx), sSpace_Map, sSpace_Pal, sizeof(sSpace_Pal));
-            break;
-        case SCENE_ENTER:
-            LoadPicture(sEnter_Gfx, sizeof(sEnter_Gfx), sEnter_Map, sEnter_Pal, sizeof(sEnter_Pal));
+            LoadPicture(sSpace_Gfx, sizeof(sSpace_Gfx), sSpace_Map, sSpace_Pal, sizeof(sSpace_Pal), FALSE);
             break;
         }
         ScheduleBgCopyTilemapToVram(1);
@@ -1129,6 +1440,10 @@ static void CB2_LoadScene(void)
             AllocOamMatrix(); // 0 to 3, straight after a reset
         switch (sFlight->scene)
         {
+        case SCENE_LAUNCH:
+        case SCENE_LAND:
+            InitPadScene();
+            break;
         case SCENE_WARP:
             InitWarpScene();
             break;
@@ -1148,8 +1463,8 @@ static void CB2_LoadScene(void)
     default:
         if (IsDma3ManagerBusyWithBgCopy())
             break;
-        BlendPalettes(PALETTES_ALL, 16, sFlight->scene == SCENE_LEAVE ? RGB_BLACK : RGB_WHITE);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, sFlight->scene == SCENE_LEAVE ? RGB_BLACK : RGB_WHITE);
+        BlendPalettes(PALETTES_ALL, 16, sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, sFlight->scene == sFlight->firstScene ? RGB_BLACK : RGB_WHITE);
         if (warp)
         {
             struct ScanlineEffectParams params =
@@ -1177,7 +1492,8 @@ static void CB2_LoadScene(void)
     }
 }
 
-void StartShipFlight(MainCallback exitCallback)
+// The whole trip ends on the destination's map. Without the pads it is only a joyride and ends in exitCallback.
+void StartShipFlight(MainCallback exitCallback, u32 origin, u32 destination, bool32 withPads)
 {
     sFlight = AllocZeroed(sizeof(*sFlight));
     if (sFlight == NULL)
@@ -1186,6 +1502,11 @@ void StartShipFlight(MainCallback exitCallback)
         return;
     }
     sFlight->exitCallback = exitCallback;
+    sFlight->origin = origin < ARRAY_COUNT(sDestinations) ? origin : SHIP_AT_NEBULANE;
+    sFlight->destination = destination < ARRAY_COUNT(sDestinations) ? destination : SHIP_AT_VERDANT;
+    sFlight->firstScene = withPads ? SCENE_LAUNCH : SCENE_LEAVE;
+    sFlight->lastScene = withPads ? SCENE_LAND : SCENE_ENTER;
+    sFlight->scene = sFlight->firstScene;
     gMain.state = 0;
     SetMainCallback2(CB2_LoadScene);
 }
@@ -1196,11 +1517,12 @@ static void Task_StartFromField(u8 taskId)
     {
         CleanupOverworldWindowsAndTilemaps();
         DestroyTask(taskId);
-        StartShipFlight(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        StartShipFlight(CB2_ReturnToFieldContinueScriptPlayMapMusic, gSpecialVar_0x8004 ? VarGet(VAR_SHIP_LOCATION) : SHIP_AT_NEBULANE, gSpecialVar_0x8005, gSpecialVar_0x8004);
     }
 }
 
-// callnative Script_FlyShip, then waitstate. VAR_RESULT comes back holding the orbs collected.
+// callnative Script_FlyShip, then waitstate. VAR_0x8005 is the destination (see SHIP_AT_). With VAR_0x8004 = 1 it is
+// the real trip: it starts on the pad, and lands on the other world's map. With 0 it only shows the flight. VAR_RESULT comes back holding the orbs collected.
 void Script_FlyShip(void)
 {
     LockPlayerFieldControls();

@@ -75,3 +75,11 @@ NebulaneBase_TextWoman:
 NebulaneBase_TextBoy:
 	.string "My ball rolled off the edge once.\n"
 	.string "It came back a week later!$"
+
+NebulaneBase_LaunchPadSign::
+	msgbox NebulaneBase_TextLaunchPad, MSGBOX_SIGN
+	end
+
+NebulaneBase_TextLaunchPad:
+	.string "NEBULANE LAUNCH PAD\n"
+	.string "Next stop: the stars!$"

@@ -874,6 +874,8 @@ Debug_Text_Hoverboard:
 	.string "It rides on land and water.$"
 
 Debug_EventScript_FlyShip::
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, 1
 	callnative Script_FlyShip
 	waitstate
 	buffernumberstring STR_VAR_1, VAR_RESULT
@@ -883,3 +885,10 @@ Debug_EventScript_FlyShip::
 Debug_Text_FlyShip:
 	.string "Welcome back, pilot!\n"
 	.string "Energy orbs collected: {STR_VAR_1}$"
+
+Debug_EventScript_GoLaunchPad::
+	closemessage
+	setvar VAR_SHIP_LOCATION, 0
+	warp MAP_NEBULANE_BASE_LAUNCH_PAD, 12, 16
+	waitstate
+	end
