@@ -30,6 +30,7 @@ struct DoorGraphics
     enum DoorSize size:8;
     const void *tiles;
     const void *palettes;
+    bool8 layered; // door art sits over the map's own ground instead of repainting it
 };
 
 struct DoorAnimFrame
@@ -271,12 +272,12 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
 };
 
 static const u8 sDoorAnimPalettes_DrescoRed[] = {5, 5, 5, 5, 5, 5, 5, 5};
-static const u8 sDoorAnimPalettes_EvermereHome[] = {10, 10, 10, 9, 10, 10, 10, 9};
-static const u8 sDoorAnimPalettes_EvermereFriend[] = {9, 9, 10, 10, 10, 9, 8, 8};
-static const u8 sDoorAnimPalettes_EvermereLab[] = {9, 9, 6, 10, 10, 10, 8, 8};
-static const u8 sDoorAnimPalettes_BellinHouse1[] = {7, 9, 7, 7, 7, 9, 7, 7};
+static const u8 sDoorAnimPalettes_EvermereHome[] = {10, 10, 10, 10, 10, 10, 10, 10};
+static const u8 sDoorAnimPalettes_EvermereFriend[] = {9, 9, 10, 10, 10, 10, 0, 0};
+static const u8 sDoorAnimPalettes_EvermereLab[] = {9, 9, 10, 10, 10, 10, 0, 0};
+static const u8 sDoorAnimPalettes_BellinHouse1[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_BellinHouse2[] = {3, 3, 3, 3, 3, 3, 3, 3};
-static const u8 sDoorAnimPalettes_BellinGlass[] = {9, 9, 9, 9, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_BellinGlass[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_OldManHouse[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
@@ -554,13 +555,13 @@ static const u8 MGDoor_18FPal[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
     { .metatileNum = 597, .tileset = &gTileset_DrescoCity, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_DrescoRed, .palettes = sDoorAnimPalettes_DrescoRed },
-    { .metatileNum = 553, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_EvermereHome, .palettes = sDoorAnimPalettes_EvermereHome },
-    { .metatileNum = 597, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x2, .tiles = sDoorAnimTiles_EvermereFriend, .palettes = sDoorAnimPalettes_EvermereFriend },
-    { .metatileNum = 593, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x2, .tiles = sDoorAnimTiles_EvermereLab, .palettes = sDoorAnimPalettes_EvermereLab },
-    { .metatileNum = 545, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinHouse1, .palettes = sDoorAnimPalettes_BellinHouse1 },
-    { .metatileNum = 577, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinHouse2, .palettes = sDoorAnimPalettes_BellinHouse2 },
-    { .metatileNum = 609, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_SLIDING, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinGlass, .palettes = sDoorAnimPalettes_BellinGlass },
-    { .metatileNum = 703, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_OldManHouse, .palettes = sDoorAnimPalettes_OldManHouse },
+    { .metatileNum = 553, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_EvermereHome, .palettes = sDoorAnimPalettes_EvermereHome, .layered = TRUE },
+    { .metatileNum = 597, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x2, .tiles = sDoorAnimTiles_EvermereFriend, .palettes = sDoorAnimPalettes_EvermereFriend, .layered = TRUE },
+    { .metatileNum = 593, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x2, .tiles = sDoorAnimTiles_EvermereLab, .palettes = sDoorAnimPalettes_EvermereLab, .layered = TRUE },
+    { .metatileNum = 545, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinHouse1, .palettes = sDoorAnimPalettes_BellinHouse1, .layered = TRUE },
+    { .metatileNum = 577, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinHouse2, .palettes = sDoorAnimPalettes_BellinHouse2, .layered = TRUE },
+    { .metatileNum = 609, .tileset = &gTileset_BellinTown, .sound = DOOR_SOUND_SLIDING, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_BellinGlass, .palettes = sDoorAnimPalettes_BellinGlass, .layered = TRUE },
+    { .metatileNum = 703, .tileset = &gTileset_EvermereTown, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = sDoorAnimTiles_OldManHouse, .palettes = sDoorAnimPalettes_OldManHouse, .layered = TRUE },
 #if !IS_FRLG && MULTIVERSE_GENERAL_PREVIEW_DOORS
     { .metatileNum = 0x03D, .tileset = &gTileset_MultiverseGeneral, .sound = DOOR_SOUND_NORMAL, .size = DOOR_SIZE_1x1, .tiles = MGDoor_03D, .palettes = MGDoor_03DPal },
     { .metatileNum = 0x062, .tileset = &gTileset_MultiverseGeneral, .sound = DOOR_SOUND_SLIDING, .size = DOOR_SIZE_1x1, .tiles = MGDoor_062, .palettes = MGDoor_062Pal },
@@ -1295,9 +1296,43 @@ static void BuildDoorTiles(u16 *tiles, u16 tileNum, const u8 *paletteNums)
     }
 }
 
+static void DrawLayeredDoorMetatile(u32 x, u32 y, u16 tileNum, const u8 *paletteNums)
+{
+    u16 tiles[NUM_TILES_PER_METATILE];
+    u32 metatileId = MapGridGetMetatileIdAt(x, y);
+    const u16 *ground;
+
+    if (metatileId < NUM_METATILES_IN_PRIMARY)
+        ground = gMapHeader.mapLayout->primaryTileset->metatiles + metatileId * NUM_TILES_PER_METATILE;
+    else
+        ground = gMapHeader.mapLayout->secondaryTileset->metatiles + (metatileId - NUM_METATILES_IN_PRIMARY) * NUM_TILES_PER_METATILE;
+
+    for (u32 i = 0; i < 4; i++)
+    {
+        tiles[i] = ground[i];
+        tiles[8 + i] = ground[8 + i]; // the beam over the door stays in front of the player
+        tiles[4 + i] = tiles[8 + i] ? 0 : (paletteNums[i] << 12) | (tileNum + i);
+    }
+    DrawLayeredDoorMetatileAt(x, y, tiles);
+}
+
 static void DrawCurrentDoorAnimFrame(const struct DoorGraphics *gfx, u32 x, u32 y, const u8 *paletteNums)
 {
     u16 tiles[24];
+
+    if (gfx->layered)
+    {
+        if (gfx->size == DOOR_SIZE_1x2)
+        {
+            DrawLayeredDoorMetatile(x, y - 1, DOOR_TILE_START_SIZE1 + 0, &paletteNums[0]);
+            DrawLayeredDoorMetatile(x, y, DOOR_TILE_START_SIZE1 + 4, &paletteNums[4]);
+        }
+        else
+        {
+            DrawLayeredDoorMetatile(x, y, DOOR_TILE_START_SIZE1, paletteNums);
+        }
+        return;
+    }
 
     switch (gfx->size)
     {

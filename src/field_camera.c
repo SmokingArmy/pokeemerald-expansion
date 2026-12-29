@@ -227,6 +227,18 @@ void DrawDoorMetatileAt(int x, int y, u16 *tiles)
     }
 }
 
+// Door frame with all three layers given by the caller.
+void DrawLayeredDoorMetatileAt(int x, int y, const u16 *tiles)
+{
+    int offset = MapPosToBgTilemapOffset(&sFieldCameraOffset, x, y);
+
+    if (offset >= 0)
+    {
+        DrawMetatile(METATILE_LAYER_TYPE_COVERED, tiles, offset);
+        sFieldCameraOffset.copyBGToVRAM = TRUE;
+    }
+}
+
 static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
