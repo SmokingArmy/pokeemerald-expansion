@@ -619,7 +619,7 @@
         .teachableLearnset = sRoseradeTeachableLearnset,
     },
 
-    [SPECIES_NEXLING] =
+    [SPECIES_NEXSPARK] =
     {
         .baseHP = 50,
         .baseAttack = 40,
@@ -638,10 +638,10 @@
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
         .abilities = { ABILITY_MULTIVERSAL_CORE, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
-        .speciesName = _("Nexling"),
-        .cryId = CRY_NEXLING,
-        .natDexNum = NATIONAL_DEX_NEXLING,
-        .categoryName = _("Star Seed"),
+        .speciesName = _("Nexspark"),
+        .cryId = CRY_NEXSPARK,
+        .natDexNum = NATIONAL_DEX_NEXSPARK,
+        .categoryName = _("Cosmic Cub"),
         .height = 6,
         .weight = 65,
         .description = COMPOUND_STRING(
@@ -652,9 +652,9 @@
         .pokemonOffset = 18,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Nexling,
+        .frontPic = gMonFrontPic_Nexspark,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 5,
+        .frontPicYOffset = 6,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 6),
             ANIMCMD_FRAME(1, 14),
@@ -663,32 +663,32 @@
             ANIMCMD_FRAME(0, 4),
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_Nexling,
+        .backPic = gMonBackPic_Nexspark,
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_V_SHAKE,
-        .palette = gMonPalette_Nexling,
-        .shinyPalette = gMonShinyPalette_Nexling,
-        .iconSprite = gMonIcon_Nexling,
+        .palette = gMonPalette_Nexspark,
+        .shinyPalette = gMonShinyPalette_Nexspark,
+        .iconSprite = gMonIcon_Nexspark,
         .iconPalIndex = 6,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(-4, 6, SHADOW_SIZE_S)
-        FOOTPRINT(Nexling)
+        SHADOW(0, 6, SHADOW_SIZE_M)
+        FOOTPRINT(Nexspark)
         OVERWORLD(
-            sPicTable_Nexling,
+            sPicTable_Nexspark,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Nexling,
-            gShinyOverworldPalette_Nexling
+            gOverworldPalette_Nexspark,
+            gShinyOverworldPalette_Nexspark
         )
-        .levelUpLearnset = sNexlingLevelUpLearnset,
+        .levelUpLearnset = sNexsparkLevelUpLearnset,
         .teachableLearnset = sOmnexionTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_NEXION}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_LUMINEX}),
     },
 
-    [SPECIES_NEXION] =
+    [SPECIES_LUMINEX] =
     {
         .baseHP = 78,
         .baseAttack = 65,
@@ -707,10 +707,10 @@
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
         .abilities = { ABILITY_MULTIVERSAL_CORE, ABILITY_NONE, ABILITY_NONE },
         .bodyColor = BODY_COLOR_BLACK,
-        .speciesName = _("Nexion"),
-        .cryId = CRY_NEXION,
-        .natDexNum = NATIONAL_DEX_NEXION,
-        .categoryName = _("Orbit"),
+        .speciesName = _("Luminex"),
+        .cryId = CRY_LUMINEX,
+        .natDexNum = NATIONAL_DEX_LUMINEX,
+        .categoryName = _("Nebula"),
         .height = 14,
         .weight = 580,
         .description = COMPOUND_STRING(
@@ -721,7 +721,7 @@
         .pokemonOffset = 4,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Nexion,
+        .frontPic = gMonFrontPic_Luminex,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
@@ -732,27 +732,27 @@
             ANIMCMD_FRAME(0, 4),
         ),
         .frontAnimId = ANIM_V_STRETCH,
-        .backPic = gMonBackPic_Nexion,
+        .backPic = gMonBackPic_Luminex,
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_V_SHAKE,
-        .palette = gMonPalette_Nexion,
-        .shinyPalette = gMonShinyPalette_Nexion,
-        .iconSprite = gMonIcon_Nexion,
+        .palette = gMonPalette_Luminex,
+        .shinyPalette = gMonShinyPalette_Luminex,
+        .iconSprite = gMonIcon_Luminex,
         .iconPalIndex = 6,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(-4, 11, SHADOW_SIZE_M)
-        FOOTPRINT(Nexion)
+        SHADOW(-3, 10, SHADOW_SIZE_L)
+        FOOTPRINT(Luminex)
         OVERWORLD(
-            sPicTable_Nexion,
-            SIZE_32x32,
+            sPicTable_Luminex,
+            SIZE_64x64,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Nexion,
-            gShinyOverworldPalette_Nexion
+            gOverworldPalette_Luminex,
+            gShinyOverworldPalette_Luminex
         )
-        .levelUpLearnset = sNexionLevelUpLearnset,
+        .levelUpLearnset = sLuminexLevelUpLearnset,
         .teachableLearnset = sOmnexionTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 55, SPECIES_OMNEXION}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_OMNEXION}),
     },

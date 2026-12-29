@@ -8789,14 +8789,14 @@ Cry_Verdastra::
 	.incbin "sound/direct_sound_samples/cries/verdastra.bin"
 .endif
 	.align 2
-Cry_Nexling::
+Cry_Nexspark::
 .if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/nexling.bin"
+	.incbin "sound/direct_sound_samples/cries/nexspark.bin"
 .endif
 	.align 2
-Cry_Nexion::
+Cry_Luminex::
 .if TESTING == FALSE
-	.incbin "sound/direct_sound_samples/cries/nexion.bin"
+	.incbin "sound/direct_sound_samples/cries/luminex.bin"
 .endif
 .endif @ P_CRIES_ENABLED
 

@@ -27829,35 +27829,35 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Nexling[] = INCGFX_U32("graphics/pokemon/nexling/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_Nexling[] = INCGFX_U16("graphics/pokemon/nexling/normal.pal", ".gbapal");
-    const u32 gMonBackPic_Nexling[] = INCGFX_U32("graphics/pokemon/nexling/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_Nexling[] = INCGFX_U16("graphics/pokemon/nexling/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Nexling[] = INCGFX_U8("graphics/pokemon/nexling/icon.png", ".4bpp");
+    const u32 gMonFrontPic_Nexspark[] = INCGFX_U32("graphics/pokemon/nexspark/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Nexspark[] = INCGFX_U16("graphics/pokemon/nexspark/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Nexspark[] = INCGFX_U32("graphics/pokemon/nexspark/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Nexspark[] = INCGFX_U16("graphics/pokemon/nexspark/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Nexspark[] = INCGFX_U8("graphics/pokemon/nexspark/icon.png", ".4bpp");
 #if P_FOOTPRINTS
-    const u8 gMonFootprint_Nexling[] = INCGFX_U8("graphics/pokemon/nexling/footprint.png", ".1bpp");
+    const u8 gMonFootprint_Nexspark[] = INCGFX_U8("graphics/pokemon/nexspark/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS
-    const u32 gObjectEventPic_Nexling[] = INCGFX_COMP("graphics/pokemon/nexling/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_Nexspark[] = INCGFX_COMP("graphics/pokemon/nexspark/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-    const u16 gOverworldPalette_Nexling[] = INCGFX_U16("graphics/pokemon/nexling/overworld_normal.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_Nexling[] = INCGFX_U16("graphics/pokemon/nexling/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_Nexspark[] = INCGFX_U16("graphics/pokemon/nexspark/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Nexspark[] = INCGFX_U16("graphics/pokemon/nexspark/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Nexion[] = INCGFX_U32("graphics/pokemon/nexion/anim_front.png", ".4bpp.smol");
-    const u16 gMonPalette_Nexion[] = INCGFX_U16("graphics/pokemon/nexion/normal.pal", ".gbapal");
-    const u32 gMonBackPic_Nexion[] = INCGFX_U32("graphics/pokemon/nexion/back.png", ".4bpp.smol");
-    const u16 gMonShinyPalette_Nexion[] = INCGFX_U16("graphics/pokemon/nexion/shiny.pal", ".gbapal");
-    const u8 gMonIcon_Nexion[] = INCGFX_U8("graphics/pokemon/nexion/icon.png", ".4bpp");
+    const u32 gMonFrontPic_Luminex[] = INCGFX_U32("graphics/pokemon/luminex/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Luminex[] = INCGFX_U16("graphics/pokemon/luminex/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Luminex[] = INCGFX_U32("graphics/pokemon/luminex/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Luminex[] = INCGFX_U16("graphics/pokemon/luminex/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Luminex[] = INCGFX_U8("graphics/pokemon/luminex/icon.png", ".4bpp");
 #if P_FOOTPRINTS
-    const u8 gMonFootprint_Nexion[] = INCGFX_U8("graphics/pokemon/nexion/footprint.png", ".1bpp");
+    const u8 gMonFootprint_Luminex[] = INCGFX_U8("graphics/pokemon/luminex/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS
-    const u32 gObjectEventPic_Nexion[] = INCGFX_COMP("graphics/pokemon/nexion/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_Luminex[] = INCGFX_COMP("graphics/pokemon/luminex/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
-    const u16 gOverworldPalette_Nexion[] = INCGFX_U16("graphics/pokemon/nexion/overworld_normal.pal", ".gbapal");
-    const u16 gShinyOverworldPalette_Nexion[] = INCGFX_U16("graphics/pokemon/nexion/overworld_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_Luminex[] = INCGFX_U16("graphics/pokemon/luminex/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Luminex[] = INCGFX_U16("graphics/pokemon/luminex/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 

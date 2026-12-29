@@ -2565,8 +2565,8 @@ enum PokemonCry
     CRY_ASTROBUD,
     CRY_FLORASTRA,
     CRY_VERDASTRA,
-    CRY_NEXLING,
-    CRY_NEXION,
+    CRY_NEXSPARK,
+    CRY_LUMINEX,
     CRY_COUNT,
 };
 

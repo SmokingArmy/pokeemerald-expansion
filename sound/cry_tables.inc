@@ -2562,8 +2562,8 @@ gCryTable::
 	cry Cry_Astrobud
 	cry Cry_Florastra
 	cry Cry_Verdastra
-	cry Cry_Nexling
-	cry Cry_Nexion
+	cry Cry_Nexspark
+	cry Cry_Luminex
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5130,6 +5130,6 @@ gCryTable_Reverse::
 	cry_reverse Cry_Astrobud
 	cry_reverse Cry_Florastra
 	cry_reverse Cry_Verdastra
-	cry_reverse Cry_Nexling
-	cry_reverse Cry_Nexion
+	cry_reverse Cry_Nexspark
+	cry_reverse Cry_Luminex
 .endif @ P_CRIES_ENABLED

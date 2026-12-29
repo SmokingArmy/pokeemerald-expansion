@@ -81,8 +81,8 @@ static u32 GetTrailElement(u32 species)
     case SPECIES_FLORASTRA:
     case SPECIES_VERDASTRA:
         return TRAIL_GRASS;
-    case SPECIES_NEXLING:
-    case SPECIES_NEXION:
+    case SPECIES_NEXSPARK:
+    case SPECIES_LUMINEX:
     case SPECIES_OMNEXION:
         return TRAIL_STAR;
     default:
@@ -253,8 +253,11 @@ static const struct GlowRamp sGlowRamps[TRAIL_COUNT] =
     [TRAIL_FIRE]  = {.first = 7, .count = 6, .speed = 5, .strength = 14},
     [TRAIL_WATER] = {.first = 4, .count = 6, .speed = 3, .strength = 10},
     [TRAIL_GRASS] = {.first = 7, .count = 6, .speed = 2, .strength = 9},
-    [TRAIL_STAR]  = {.first = 8, .count = 2, .speed = 3, .strength = 14},
+    [TRAIL_STAR]  = {.first = 9, .count = 3, .speed = 3, .strength = 14},
 };
+
+// His younger forms keep their colours in another order
+static const struct GlowRamp sGlowRamp_YoungOmnexion = {.first = 8, .count = 4, .speed = 3, .strength = 12};
 
 #define GLOW_MAX 6
 
@@ -274,6 +277,8 @@ void UpdateBattlerGlow(void)
         u32 spriteId = gBattlerSpriteIds[battler];
         u32 element = GetTrailElement(gBattleMons[battler].species);
         const struct GlowRamp *ramp = &sGlowRamps[element];
+        if (gBattleMons[battler].species == SPECIES_NEXSPARK || gBattleMons[battler].species == SPECIES_LUMINEX)
+            ramp = &sGlowRamp_YoungOmnexion;
         bool32 still = gAnimScriptActive || gPaletteFade.active;
 
         if (element == TRAIL_NONE || spriteId >= MAX_SPRITES || !gSprites[spriteId].inUse || gSprites[spriteId].oam.paletteNum != battler
