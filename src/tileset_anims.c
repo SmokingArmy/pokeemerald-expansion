@@ -712,6 +712,29 @@ void InitTilesetAnim_Building(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_Building;
 }
 
+// Professor's HQ: the ring gate turns, the specimen tubes bubble. The animated tiles are the first ones in the
+// tileset, gate first; build_scripts/hq/inst.py writes frames.bin and these two counts must match its output.
+#define NEBULANE_HQ_GATE_TILES 46
+#define NEBULANE_HQ_TUBE_TILES 38
+static const u16 sTilesetAnims_NebulaneHQ[] = INCBIN_U16("data/tilesets/primary/nebulane_hq/anim/frames.bin");
+
+static void TilesetAnim_NebulaneHQ(u16 timer)
+{
+    const u16 *tiles = sTilesetAnims_NebulaneHQ + (timer / 8) % 8 * (NEBULANE_HQ_GATE_TILES + NEBULANE_HQ_TUBE_TILES) * TILE_SIZE_4BPP / 2;
+
+    if (timer % 8 == 0)
+        AppendTilesetAnimToBuffer(tiles, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), NEBULANE_HQ_GATE_TILES * TILE_SIZE_4BPP);
+    else if (timer % 8 == 4)
+        AppendTilesetAnimToBuffer(tiles + NEBULANE_HQ_GATE_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1 + NEBULANE_HQ_GATE_TILES)), NEBULANE_HQ_TUBE_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_NebulaneHQ(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_NebulaneHQ;
+}
+
 static void TilesetAnim_General(u16 timer)
 {
     if (timer % 16 == 0)

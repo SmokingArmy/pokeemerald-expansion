@@ -162,7 +162,7 @@ const struct Tileset gTileset_NebulaneHQ =
     .palettes = gTilesetPalettes_NebulaneHQ,
     .metatiles = gMetatiles_NebulaneHQ,
     .metatileAttributes = gMetatileAttributes_NebulaneHQ,
-    .callback = NULL,
+    .callback = InitTilesetAnim_NebulaneHQ,
 };
 
 const struct Tileset gTileset_NebulaneHQLab =

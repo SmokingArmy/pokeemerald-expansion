@@ -190,6 +190,38 @@ NebulaneHQ_Table::
 	msgbox NebulaneHQ_TextTable, MSGBOX_SIGN
 	end
 
+NebulaneHQ_Server::
+	msgbox NebulaneHQ_TextServer, MSGBOX_SIGN
+	end
+NebulaneHQ_Cells::
+	msgbox NebulaneHQ_TextCells, MSGBOX_SIGN
+	end
+NebulaneHQ_Crates::
+	msgbox NebulaneHQ_TextCrates, MSGBOX_SIGN
+	end
+NebulaneHQ_Porygon::
+	lock
+	faceplayer
+	playmoncry SPECIES_PORYGON, CRY_MODE_NORMAL
+	msgbox NebulaneHQ_TextPorygon, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+NebulaneHQ_Pod::
+	lockall
+	msgbox NebulaneHQ_TextPod, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NebulaneHQ_End
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	callnative UpdateFollowingPokemon
+	fadescreen FADE_FROM_BLACK
+	msgbox NebulaneHQ_TextHealed, MSGBOX_DEFAULT
+	releaseall
+	end
+
 NebulaneHQ_TextWelcome:
 	.string "PROFESSOR: {PLAYER}! You made it.\p"
 	.string "No recording this time. It's good\n"
@@ -255,7 +287,9 @@ NebulaneHQ_TextStar:
 	.string "The glass is warm.$"
 NebulaneHQ_TextBooks:
 	.string "“The Walls Between Worlds”\n"
-	.string "The PROFESSOR wrote all of them.$"
+	.string "The PROFESSOR and one more writer.\p"
+	.string "The second name is scratched out.\n"
+	.string "Only the first letter is left: S.$"
 NebulaneHQ_TextMonitor:
 	.string "One dot blinks on the map.\n"
 	.string "It's right next to EVERMERE.$"
@@ -271,3 +305,20 @@ NebulaneHQ_TextDesk:
 NebulaneHQ_TextTable:
 	.string "Your home world turns slowly in\n"
 	.string "blue light.$"
+NebulaneHQ_TextServer:
+	.string "Years of gate logs, sorted by world.\p"
+	.string "One old folder is locked.$"
+NebulaneHQ_TextCells:
+	.string "Energy cells for the ring gate.\n"
+	.string "The pink one is almost empty.$"
+NebulaneHQ_TextCrates:
+	.string "Spare parts, and a box of instant\n"
+	.string "noodles.$"
+NebulaneHQ_TextPorygon:
+	.string "PORYGON: Bzzt?\p"
+	.string "It's checking the room for cracks.$"
+NebulaneHQ_TextPod:
+	.string "A restoring pod with six slots.\n"
+	.string "Rest your POKéMON here?$"
+NebulaneHQ_TextHealed:
+	.string "Your POKéMON are full of energy!$"
