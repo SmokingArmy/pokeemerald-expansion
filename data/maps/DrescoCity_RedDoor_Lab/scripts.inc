@@ -98,41 +98,70 @@ RedDoorLab_TextPortal:
 	.string "Starlight pours through the portal…$"
 
 RedDoorLab_HoloOn:
-	setmetatile 7, 5, 243, TRUE
-	setmetatile 7, 6, 244, TRUE
-	setmetatile 6, 7, 245, FALSE
-	setmetatile 7, 7, 246, FALSE
-	setmetatile 8, 7, 247, FALSE
+	setmetatile 6, 5, 276, FALSE
+	setmetatile 7, 5, 277, TRUE
+	setmetatile 8, 5, 278, FALSE
+	setmetatile 7, 6, 279, TRUE
+	setmetatile 6, 7, 280, FALSE
+	setmetatile 7, 7, 281, FALSE
+	setmetatile 8, 7, 282, FALSE
 	return
 
 RedDoorLab_HoloOff:
-	setmetatile 7, 5, 192, FALSE
-	setmetatile 7, 6, 206, FALSE
-	setmetatile 6, 7, 215, FALSE
-	setmetatile 7, 7, 216, FALSE
-	setmetatile 8, 7, 217, FALSE
+	setmetatile 6, 5, 198, FALSE
+	setmetatile 7, 5, 198, FALSE
+	setmetatile 8, 5, 198, FALSE
+	setmetatile 7, 6, 217, FALSE
+	setmetatile 6, 7, 229, FALSE
+	setmetatile 7, 7, 230, FALSE
+	setmetatile 8, 7, 231, FALSE
 	return
 
 RedDoorLab_PortalOn:
-	setmetatile 6, 1, 248, TRUE
-	setmetatile 7, 1, 249, TRUE
-	setmetatile 8, 1, 250, TRUE
-	setmetatile 6, 2, 251, TRUE
-	setmetatile 7, 2, 252, TRUE
-	setmetatile 8, 2, 253, TRUE
-	setmetatile 6, 3, 254, TRUE
-	setmetatile 7, 3, 255, FALSE
-	setmetatile 8, 3, 256, TRUE
+	setmetatile 6, 1, 283, TRUE
+	setmetatile 7, 1, 284, TRUE
+	setmetatile 8, 1, 285, TRUE
+	setmetatile 6, 2, 286, TRUE
+	setmetatile 7, 2, 287, TRUE
+	setmetatile 8, 2, 288, TRUE
+	setmetatile 6, 3, 289, TRUE
+	setmetatile 7, 3, 290, FALSE
+	setmetatile 8, 3, 291, TRUE
 	return
 
 RedDoorLab_PortalOff:
-	setmetatile 6, 1, 149, TRUE
-	setmetatile 7, 1, 150, TRUE
-	setmetatile 8, 1, 151, TRUE
-	setmetatile 6, 2, 164, TRUE
-	setmetatile 7, 2, 165, TRUE
-	setmetatile 8, 2, 166, TRUE
-	setmetatile 6, 3, 179, TRUE
-	setmetatile 7, 3, 180, FALSE
-	setmetatile 8, 3, 181, TRUE
+	setmetatile 6, 1, 155, TRUE
+	setmetatile 7, 1, 156, TRUE
+	setmetatile 8, 1, 157, TRUE
+	setmetatile 6, 2, 169, TRUE
+	setmetatile 7, 2, 170, TRUE
+	setmetatile 8, 2, 171, TRUE
+	setmetatile 6, 3, 184, TRUE
+	setmetatile 7, 3, 185, FALSE
+	setmetatile 8, 3, 186, TRUE
 	return
+
+RedDoorLab_Monitor::
+	msgbox RedDoorLab_TextMonitor, MSGBOX_SIGN
+	end
+RedDoorLab_Charts::
+	msgbox RedDoorLab_TextCharts, MSGBOX_SIGN
+	end
+RedDoorLab_Generator::
+	msgbox RedDoorLab_TextGenerator, MSGBOX_SIGN
+	end
+RedDoorLab_Server::
+	msgbox RedDoorLab_TextServer, MSGBOX_SIGN
+	end
+RedDoorLab_TextMonitor:
+	.string "A line of light jumps on the screen.\n"
+	.string "It beats like a heart.$"
+RedDoorLab_TextCharts:
+	.string "The charts track the walls between\n"
+	.string "dimensions. Every bar is falling.$"
+RedDoorLab_TextGenerator:
+	.string "The generator hums. Someone has kept\n"
+	.string "it running all this time.$"
+RedDoorLab_TextServer:
+	.string "A small light blinks on the server.\n"
+	.string "It holds one last recording.$"
