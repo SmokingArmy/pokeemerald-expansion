@@ -9477,6 +9477,17 @@
       "border_filepath": "data/layouts/VerdantExpanse_Empty/border.bin",
       "blockdata_filepath": "data/layouts/VerdantExpanse_Empty/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY",
+      "name": "NeonCity_Layout",
+      "width": 66,
+      "height": 64,
+      "primary_tileset": "gTileset_NeonCity",
+      "secondary_tileset": "gTileset_NeonCityLights",
+      "border_filepath": "data/layouts/NeonCity/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

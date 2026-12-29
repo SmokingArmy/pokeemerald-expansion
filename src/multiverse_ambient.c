@@ -11,6 +11,7 @@
 #include "palette.h"
 #include "random.h"
 #include "rtc.h"
+#include "script.h"
 #include "sprite.h"
 #include "trig.h"
 #include "constants/field_weather.h"
@@ -32,6 +33,7 @@
 #define TAG_LIGHTS    0x2E53
 #define TAG_BIRD      0x2E54 // tiles and palette
 #define TAG_SHADOW    0x2E55
+#define TAG_CAR       0x2E56 // tiles and palette
 
 static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
 static const u32 sFalling_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shooting_star.png", ".4bpp");
@@ -46,6 +48,8 @@ static const u32 sPidgeyShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/a
 static const u32 sPidgeottoShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeotto.png", ".4bpp");
 static const u32 sPidgeotShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeot.png", ".4bpp");
 static const u32 sNoctowlShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_noctowl.png", ".4bpp");
+static const u32 sHoverCars_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/hover_cars.png", ".4bpp", "-mwidth 8 -mheight 4");
+static const u16 sHoverCars_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/hover_cars.pal", ".gbapal");
 static const u16 sSpace_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/space.pal", ".gbapal");
 static const u16 sPidgey_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgey.pal", ".gbapal");
 static const u16 sPidgeotto_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgeotto.pal", ".gbapal");
@@ -86,12 +90,14 @@ static const struct OamData sOam_8x8 = {.shape = SPRITE_SHAPE(8x8), .size = SPRI
 static const struct OamData sOam_16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 2};
 static const struct OamData sOam_32x16 = {.shape = SPRITE_SHAPE(32x16), .size = SPRITE_SIZE(32x16), .priority = 3};
 static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
+static const struct OamData sOam_64x32 = {.shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 1};
 static const struct OamData sOam_Shadow = {.objMode = ST_OAM_OBJ_BLEND, .shape = SPRITE_SHAPE(16x8), .size = SPRITE_SIZE(16x8), .priority = 2};
 
 static EWRAM_DATA u16 sFallingTimer = 0;
 static EWRAM_DATA u16 sSaucerTimer = 0;
 static EWRAM_DATA u16 sSkyBirdTimer = 0;
 static EWRAM_DATA u16 sGroundBirdTimer = 0;
+static EWRAM_DATA u16 sTrafficTimer = 0;
 static EWRAM_DATA u8 sAmbientClock = 0;
 static EWRAM_DATA u8 sAmbientSection = 0;
 
@@ -359,6 +365,63 @@ static void UpdateSpace(void)
             }
         }
     }
+}
+
+// ---------------------------------------------------------------- traffic over the city
+
+#define HOVER_CARS     3 // kinds
+#define TRAFFIC_LANES  4
+
+static void SpriteCB_HoverCar(struct Sprite *sprite)
+{
+    s32 x;
+
+    sprite->data[0]++;
+    sprite->x += sprite->data[1];
+    sprite->y2 = gSineTable[(sprite->data[0] * 4) & 0xFF] / 160;
+    x = ScreenX(sprite);
+    sprite->invisible = ArePlayerFieldControlsLocked() && ScreenY(sprite) > 100; // stay out from behind the text box
+    if (sprite->data[1] > 0 ? x > DISPLAY_WIDTH + 40 : x < -40)
+        DestroySprite(sprite);
+}
+
+// Cars keep to lanes high above the streets. Every lane has its own direction, so they never meet head on.
+static void UpdateTraffic(void)
+{
+    static const u8 sLaneY[TRAFFIC_LANES] = {12, 38, 122, 148};
+    u32 palette, lane, i, count = 0;
+    s32 dir;
+    struct Sprite *sprite;
+
+    if (sTrafficTimer != 0)
+    {
+        sTrafficTimer--;
+        return;
+    }
+    sTrafficTimer = 40 + Random() % 80;
+    lane = Random() % TRAFFIC_LANES;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_HoverCar)
+        {
+            count++;
+            if (gSprites[i].data[2] == lane)
+                return;
+        }
+    }
+    palette = LoadPal(sHoverCars_Pal, TAG_CAR);
+    if (count >= 3 || palette == 0xFF || !HasRoom(1, 0) || !LoadGfx(sHoverCars_Gfx, sizeof(sHoverCars_Gfx), TAG_CAR))
+        return;
+    dir = lane % 2 ? -1 : 1;
+    sprite = CreateAmbientSprite(&sOam_64x32, TAG_CAR, palette, SpriteCB_HoverCar, dir > 0 ? -34 : DISPLAY_WIDTH + 34, sLaneY[lane], 1);
+    if (sprite == NULL)
+        return;
+    sprite->oam.priority = 1;
+    sprite->oam.tileNum = sprite->sBase + Random() % HOVER_CARS * 32;
+    sprite->data[1] = dir * (2 + Random() % 2);
+    sprite->data[2] = lane;
+    sprite->hFlip = dir < 0;
+    sprite->oam.matrixNum = dir < 0 ? ST_OAM_HFLIP : 0;
 }
 
 // ---------------------------------------------------------------- birds
@@ -635,6 +698,10 @@ void UpdateMapAmbience(void)
     case MAPSEC_NEBULANE_BASE:
     case MAPSEC_CORRUPTED_WORLD:
         UpdateSpace();
+        return;
+    case MAPSEC_NEON_CITY:
+        UpdateSpace();
+        UpdateTraffic();
         return;
     }
     if (!MapHasNaturalLight(gMapHeader.mapType))

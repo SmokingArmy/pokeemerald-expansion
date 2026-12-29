@@ -50,6 +50,10 @@ const u16 gMetatiles_VerdantExpanse[] = INCBIN_U16("data/tilesets/primary/verdan
 const u16 gMetatileAttributes_VerdantExpanse[] = INCBIN_U16("data/tilesets/primary/verdant_expanse/metatile_attributes.bin");
 const u16 gMetatiles_VerdantExpanseFlora[] = INCBIN_U16("data/tilesets/secondary/verdant_expanse_flora/metatiles.bin");
 const u16 gMetatileAttributes_VerdantExpanseFlora[] = INCBIN_U16("data/tilesets/secondary/verdant_expanse_flora/metatile_attributes.bin");
+const u16 gMetatiles_NeonCity[] = INCBIN_U16("data/tilesets/primary/neon_city/metatiles.bin");
+const u16 gMetatileAttributes_NeonCity[] = INCBIN_U16("data/tilesets/primary/neon_city/metatile_attributes.bin");
+const u16 gMetatiles_NeonCityLights[] = INCBIN_U16("data/tilesets/secondary/neon_city_lights/metatiles.bin");
+const u16 gMetatileAttributes_NeonCityLights[] = INCBIN_U16("data/tilesets/secondary/neon_city_lights/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 

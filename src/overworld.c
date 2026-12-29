@@ -1795,6 +1795,7 @@ bool32 MapHasNaturalLight(enum MapType mapType)
     case MAPSEC_GALAXY_ROUTE:
     case MAPSEC_NEBULANE_BASE:
     case MAPSEC_CORRUPTED_WORLD:
+    case MAPSEC_NEON_CITY:
         return FALSE; // No sunrise or sunset in space
     }
 

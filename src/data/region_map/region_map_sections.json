@@ -1650,6 +1650,10 @@
     {
       "id": "MAPSEC_VERDANT_EXPANSE",
       "name": "VERDANT EXPANSE"
+    },
+    {
+      "id": "MAPSEC_NEON_CITY",
+      "name": "NEON CITY"
     }
   ]
 }

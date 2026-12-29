@@ -220,6 +220,28 @@ const struct Tileset gTileset_VerdantExpanseFlora =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NeonCity =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NeonCity,
+    .palettes = gTilesetPalettes_NeonCity,
+    .metatiles = gMetatiles_NeonCity,
+    .metatileAttributes = gMetatileAttributes_NeonCity,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NeonCityLights =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NeonCityLights,
+    .palettes = gTilesetPalettes_NeonCityLights,
+    .metatiles = gMetatiles_NeonCityLights,
+    .metatileAttributes = gMetatileAttributes_NeonCityLights,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

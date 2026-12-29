@@ -892,3 +892,9 @@ Debug_EventScript_GoLaunchPad::
 	warp MAP_NEBULANE_BASE_LAUNCH_PAD, 12, 16
 	waitstate
 	end
+
+Debug_EventScript_GoNeonCity::
+	closemessage
+	warp MAP_NEON_CITY, 32, 60
+	waitstate
+	end
