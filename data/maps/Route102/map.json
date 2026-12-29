@@ -13,7 +13,13 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_OLDALE_TOWN",
+      "offset": 27,
+      "direction": "down"
+    }
+  ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_LITTLE_BOY",
@@ -143,105 +149,6 @@
     }
   ],
   "coord_events": [
-    {
-      "type": "trigger",
-      "x": 46,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 47,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 48,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 49,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 50,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 51,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 52,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 53,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 54,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 55,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
-    {
-      "type": "trigger",
-      "x": 56,
-      "y": 39,
-      "elevation": 0,
-      "var": "VAR_TEMP_7",
-      "var_value": "0",
-      "script": "Multiverse102_ToOldale"
-    },
     {
       "type": "trigger",
       "x": 7,

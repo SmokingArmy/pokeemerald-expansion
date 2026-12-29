@@ -1055,9 +1055,9 @@ EvermereTown_Transition:
 EvermereTown_Load:
     @ Stage 2 permits the Mart errand; stage 3 permits the southbound return.
     goto_if_lt VAR_EVERMERE_CHAPTER1, 1, EvermereTown_BlockBridgeTiles
-    setmetatile 28, 4, 450, FALSE
-    setmetatile 29, 4, 117, FALSE
-    setmetatile 30, 4, 118, FALSE
+    setmetatile 28, 4, 16, FALSE
+    setmetatile 29, 4, 17, FALSE
+    setmetatile 30, 4, 18, FALSE
     @ After the Mart errand, the player must investigate the grove before reaching home.
     goto_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BlockHomeBridge
     end
@@ -1071,7 +1071,6 @@ EvermereTown_BlockHomeBridge:
 EvermereTown_CheckMist:
     @ Mist hangs over the town for as long as the portal is open.
     goto_if_lt VAR_EVERMERE_BRIDGE_WARNED, 2, EvermereTown_NoMist
-    setweather WEATHER_FOG_HORIZONTAL
     setvar VAR_TEMP_8, 16
     savebgm MUS_SEALED_CHAMBER
 EvermereTown_NoMist:
@@ -1105,7 +1104,6 @@ EvermereTown_PortalAppears::
     @ The sky darkens and clouds roll in.
     special StartPortalStorm
     delay 8
-    setweather WEATHER_FOG_HORIZONTAL
     doweather
     delay 40
     setvar VAR_0x8004, 1
@@ -1149,12 +1147,12 @@ EvermereTown_PortalEnter::
 EvermereTown_TextPortal:
     .string "Whoa... What is this?$"
 EvermereTown_BlockBridgeTiles:
-    setmetatile 28, 4, 450, TRUE
-    setmetatile 29, 4, 117, TRUE
-    setmetatile 30, 4, 118, TRUE
+    setmetatile 28, 4, 16, TRUE
+    setmetatile 29, 4, 17, TRUE
+    setmetatile 30, 4, 18, TRUE
     end
 EvermereTown_BridgePrompt::
-    goto_if_ge VAR_EVERMERE_CHAPTER1, 4, EvermereTown_BridgeEnd
+    goto_if_ge VAR_EVERMERE_CHAPTER1, 5, EvermereTown_BridgeEnd
     goto_if_eq VAR_EVERMERE_CHAPTER1, 1, EvermereTown_BridgeEnd
     goto_if_eq VAR_EVERMERE_CHAPTER1, 2, EvermereTown_BridgeEnd
     @ Southbound players returning from Bellin must never be pushed north or trapped.
@@ -1162,6 +1160,7 @@ EvermereTown_BridgePrompt::
     goto_if_eq VAR_RESULT, DIR_SOUTH, EvermereTown_BridgeEnd
     lockall
     goto_if_lt VAR_EVERMERE_CHAPTER1, 3, EvermereTown_BridgeEarly
+    goto_if_eq VAR_EVERMERE_CHAPTER1, 4, EvermereTown_BridgeMom
     goto_if_ge VAR_EVERMERE_BRIDGE_WARNED, 1, EvermereTown_BridgeRepeat
     playse SE_PIN
     mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
@@ -1173,6 +1172,10 @@ EvermereTown_BridgePrompt::
 EvermereTown_BridgeEarly:
     mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
     msgbox EvermereTown_TextBridgeEarly, MSGBOX_DEFAULT
+    goto EvermereTown_BridgeStepBack
+EvermereTown_BridgeMom:
+    mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+    msgbox EvermereTown_TextBridgeMom, MSGBOX_DEFAULT
     goto EvermereTown_BridgeStepBack
 EvermereTown_BridgeRepeat:
     mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
@@ -1213,6 +1216,9 @@ EvermereTown_Movement_BridgeStepBack:
     step_end
 EvermereTown_TextBridgeEarly:
     .string "I should finish what I need to do here first.$"
+EvermereTown_TextBridgeMom:
+    .string "MOM is waiting for her things. And\n"
+    .string "she has to meet my new partner!$"
 EvermereTown_TextBridge:
     .string "Huh? What was that?$"
 EvermereTown_TextBridge2:

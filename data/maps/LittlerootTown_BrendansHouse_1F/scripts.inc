@@ -439,6 +439,7 @@ LittlerootTown_BrendansHouse_1F_EvermereTransition:
     clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM
     end
 LittlerootTown_BrendansHouse_1F_EvermereOwn:
+    call_if_eq VAR_EVERMERE_CHAPTER1, 4, EvermereChapter1_MomIsWaiting
     clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
     setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM
     end

@@ -215,7 +215,7 @@ Debug_EventScript_Script_2::
 
 Debug_EventScript_Script_3::
 	closemessage
-	warp MAP_OLDALE_TOWN, 23, 34
+	warp MAP_OLDALE_TOWN, 23, 41
 	waitstate
 	end
 

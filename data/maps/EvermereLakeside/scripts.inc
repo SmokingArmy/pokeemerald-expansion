@@ -16,7 +16,6 @@ EvermereLakeside_OnTransition:
 EvermereLakeside_RiftIsOpen:
 	clearflag FLAG_TEMP_2
 	clearflag FLAG_TEMP_3
-	setweather WEATHER_FOG_HORIZONTAL
 	setvar VAR_TEMP_8, 16
 	savebgm MUS_SEALED_CHAMBER
 	return
@@ -56,7 +55,6 @@ EvermereLakeside_RiftScene::
 	waitmovement LOCALID_CAMERA
 	special StartPortalStorm
 	delay 8
-	setweather WEATHER_FOG_HORIZONTAL
 	doweather
 	delay 40
 	playse SE_M_THUNDERBOLT2

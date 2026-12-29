@@ -13,7 +13,6 @@ EvermereStarterGrove_OnTransition:
 	end
 
 EvermereStarterGrove_Mist:
-	setweather WEATHER_FOG_HORIZONTAL
 	setvar VAR_TEMP_8, 16
 	savebgm MUS_SEALED_CHAMBER
 	return
@@ -422,6 +421,7 @@ EvermereChapter1_MomAfter:
     release
     end
 EvermereChapter1_MomSaysAfter:
+    goto_if_lt VAR_DRESCO_LAB_STATE, 2, EvermereChapter1_MomSaysWay
     msgbox EvermereChapter1_TextMomAfter, MSGBOX_DEFAULT
     return
 EvermereChapter1_MomSaysRift:
@@ -441,11 +441,141 @@ EvermereChapter1_TextMomSafe:
 EvermereChapter1_TextMomHealed:
     .string "MOM: All rested! Off you go, honey.$"
 EvermereChapter1_MomErrandDone:
-    mugshot MUGSHOT_MOM
-    msgbox EvermereChapter1_TextMomErrandDone, MSGBOX_DEFAULT
-    setvar VAR_EVERMERE_CHAPTER1, 5
+    call EvermereChapter1_MomScene
     release
     end
+
+@ Set when the player walks into their own house with the groceries and a new partner
+EvermereChapter1_MomIsWaiting::
+    setvar VAR_TEMP_1, 1
+    return
+
+EvermereChapter1_MomMeetsPartner::
+    setvar VAR_TEMP_1, 2
+    setflag FLAG_SAFE_FOLLOWER_MOVEMENT @ MOM may move without sending the partner back to its ball
+    @ The first step in brings the partner out of its ball: give it time before everyone freezes
+    delay 60
+    lockall
+    applymovement 1, Common_Movement_FacePlayer
+    waitmovement 0
+    call EvermereChapter1_MomScene
+    clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
+    releaseall
+    end
+
+EvermereChapter1_MomScene:
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomErrandDone, MSGBOX_DEFAULT
+    closemessage
+    delay 20
+    playse SE_PIN
+    applymovement 1, Common_Movement_ExclamationMark
+    waitmovement 0
+    applymovement 1, EvermereChapter1_MomJumps
+    waitmovement 0
+    delay 16
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomWhat, MSGBOX_DEFAULT
+    closemessage
+    call_if_eq VAR_STARTER_MON, 0, EvermereChapter1_MomSeesAstrobud
+    call_if_eq VAR_STARTER_MON, 1, EvermereChapter1_MomSeesCindrite
+    call_if_eq VAR_STARTER_MON, 2, EvermereChapter1_MomSeesDewlune
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomNeverSeen, MSGBOX_DEFAULT
+    mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
+    msgbox EvermereChapter1_TextTellMom, MSGBOX_DEFAULT
+    closemessage
+    applymovement 1, Common_Movement_Delay48
+    waitmovement 0
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomRedDoor, MSGBOX_DEFAULT
+    mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+    msgbox EvermereChapter1_TextTheRedDoor, MSGBOX_DEFAULT
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomDirections, MSGBOX_DEFAULT
+    closemessage
+    setvar VAR_EVERMERE_CHAPTER1, 5
+    setflag FLAG_MISSION_RED_DOOR_ACTIVE
+    giveitem ITEM_POKE_BALL, 5
+    giveitem ITEM_POTION, 3
+    special HealPlayerParty
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomGoOn, MSGBOX_DEFAULT
+    closemessage
+    return
+EvermereChapter1_MomSeesAstrobud:
+    playmoncry SPECIES_ASTROBUD, CRY_MODE_NORMAL
+    waitmoncry
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomAstrobud, MSGBOX_DEFAULT
+    return
+EvermereChapter1_MomSeesCindrite:
+    playmoncry SPECIES_CINDRITE, CRY_MODE_NORMAL
+    waitmoncry
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomCindrite, MSGBOX_DEFAULT
+    return
+EvermereChapter1_MomSeesDewlune:
+    playmoncry SPECIES_DEWLUNE, CRY_MODE_NORMAL
+    waitmoncry
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomDewlune, MSGBOX_DEFAULT
+    return
+EvermereChapter1_MomJumps:
+    jump_in_place_down
+    delay_8
+    step_end
+EvermereChapter1_TextMomWhat:
+    .string "MOM: Wait. Sweetie…\n"
+    .string "WHAT is THAT behind you?!$"
+EvermereChapter1_TextMomAstrobud:
+    .string "MOM: It has little STARS on its\n"
+    .string "leaves! Actual stars!\p"
+    .string "Plants don't do that! I have a\n"
+    .string "garden, I would know!$"
+EvermereChapter1_TextMomCindrite:
+    .string "MOM: It's made of rock… and it's\n"
+    .string "ON FIRE!\p"
+    .string "Not near the curtains!\n"
+    .string "NOT near the curtains!$"
+EvermereChapter1_TextMomDewlune:
+    .string "MOM: It's glowing! It's just…\n"
+    .string "floating there and glowing!\p"
+    .string "It looks like a piece of the moon\n"
+    .string "followed you home!$"
+EvermereChapter1_TextMomNeverSeen:
+    .string "MOM: I know every POKéMON around\n"
+    .string "EVERMERE. I grew up with them.\p"
+    .string "I have never seen one like this.\n"
+    .string "Where did you find it?$"
+EvermereChapter1_TextTellMom:
+    .string "{PLAYER}: It came out of a light in\n"
+    .string "the woods. A voice sent it to me.\p"
+    .string "Then it said something about a\n"
+    .string "red door.$"
+EvermereChapter1_TextMomRedDoor:
+    .string "MOM: A red door?\p"
+    .string "…There's an old building like that\n"
+    .string "in DRESCO CITY.\p"
+    .string "Everything on that street is grey,\n"
+    .string "except for one bright red door.\p"
+    .string "It was locked up years ago. Nobody\n"
+    .string "remembers who lived there.$"
+EvermereChapter1_TextTheRedDoor:
+    .string "{PLAYER}: That has to be it!$"
+EvermereChapter1_TextMomDirections:
+    .string "MOM: I can see it on your face.\n"
+    .string "You're going, aren't you?\p"
+    .string "Then listen. Go north through\n"
+    .string "BELLIN TOWN again.\p"
+    .string "Keep going north to ROUTE 102 and\n"
+    .string "follow the road west to DRESCO.\p"
+    .string "And take these with you.$"
+EvermereChapter1_TextMomGoOn:
+    .string "MOM: Come home whenever you need\n"
+    .string "a rest, okay?\p"
+    .string "And you, little one… take care of\n"
+    .string "my kid.$"
 EvermereChapter1_NeighborMom::
     msgbox EvermereChapter1_TextNeighborMom, MSGBOX_NPC
     end
@@ -497,13 +627,17 @@ EvermereChapter1_TextMomReturnReminder:
 EvermereChapter1_TextMomErrandDone:
     .string "MOM: There you are, sweetie!\p"
     .string "You got everything from the store?\n"
-    .string "Thank you so much!\p"
-    .string "Wait… Who's this with you?\p"
-    .string "You found a POKéMON partner!\n"
-    .string "Take good care of it, honey.$"
+    .string "Thank you so much!$"
+EvermereChapter1_MomSaysWay:
+    msgbox EvermereChapter1_TextMomWay, MSGBOX_DEFAULT
+    return
+EvermereChapter1_TextMomWay:
+    .string "MOM: The red door is in DRESCO CITY.\p"
+    .string "North to BELLIN TOWN, up to\n"
+    .string "ROUTE 102, then west.$"
 EvermereChapter1_TextMomAfter:
-    .string "Oh! You found a POKéMON partner!\n"
-    .string "Take good care of it, honey.$"
+    .string "MOM: I still can't get over your new\n"
+    .string "friend. What a pair you two are!$"
 EvermereChapter1_TextNeighborMom:
     .string "Good morning! Your friend is\n"
     .string "upstairs.$"

@@ -55,6 +55,7 @@ RedDoorLab_Scene::
 	call RedDoorLab_HoloOff
 	special DrawWholeMapView
 	setvar VAR_DRESCO_LAB_STATE, 2
+	setflag FLAG_MISSION_RED_DOOR_DONE
 	delay 30
 	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
 	msgbox RedDoorLab_TextHero, MSGBOX_DEFAULT

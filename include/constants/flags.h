@@ -66,8 +66,8 @@
 #define FLAG_VERDANT_DRONE_REWARD     0x2C // The surveyor said thank you
 #define FLAG_ITEM_VERDANT_EXPANSE_1   0x2D
 #define FLAG_ITEM_VERDANT_EXPANSE_2   0x2E
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
+#define FLAG_MISSION_RED_DOOR_ACTIVE  0x2F // Mom told the player where the red door is
+#define FLAG_MISSION_RED_DOOR_DONE    0x30
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag

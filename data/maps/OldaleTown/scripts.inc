@@ -343,8 +343,9 @@ OldaleTown_Movement_ReturnToOriginalPosition:
 	step_end
 
 OldaleTown_Text_SavingMyProgress:
-	.string "I want to take a rest, so I'm saving my\n"
-	.string "progress.$"
+	.string "The road north joins ROUTE 102.\p"
+	.string "Follow it west and you'll reach\n"
+	.string "DRESCO, the biggest city around!$"
 
 OldaleTown_Text_IWorkAtPokemonMart:
 	.string "Hi!\n"

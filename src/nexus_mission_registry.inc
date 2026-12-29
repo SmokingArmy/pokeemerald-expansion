@@ -19,4 +19,12 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Win the DRESCO GYM badge."),
         .reward = COMPOUND_STRING("GYM badge and anchor data"),
     },
+    {
+        .id = 3, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_RED_DOOR_ACTIVE, .completedFlag = FLAG_MISSION_RED_DOOR_DONE,
+        .title = COMPOUND_STRING("THE RED DOOR"),
+        .description = COMPOUND_STRING("A voice spoke of a red door."),
+        .objective = COMPOUND_STRING("Find it in DRESCO CITY."),
+        .reward = COMPOUND_STRING("Answers"),
+    },
 };
