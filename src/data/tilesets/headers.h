@@ -242,6 +242,50 @@ const struct Tileset gTileset_NeonCityLights =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NeonCityPort =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NeonCityPort,
+    .palettes = gTilesetPalettes_NeonCityPort,
+    .metatiles = gMetatiles_NeonCityPort,
+    .metatileAttributes = gMetatileAttributes_NeonCityPort,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NeonCityPortShip =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NeonCityPortShip,
+    .palettes = gTilesetPalettes_NeonCityPortShip,
+    .metatiles = gMetatiles_NeonCityPortShip,
+    .metatileAttributes = gMetatileAttributes_NeonCityPortShip,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DrescoHangar =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_DrescoHangar,
+    .palettes = gTilesetPalettes_DrescoHangar,
+    .metatiles = gMetatiles_DrescoHangar,
+    .metatileAttributes = gMetatileAttributes_DrescoHangar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DrescoHangarShip =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrescoHangarShip,
+    .palettes = gTilesetPalettes_DrescoHangarShip,
+    .metatiles = gMetatiles_DrescoHangarShip,
+    .metatileAttributes = gMetatileAttributes_DrescoHangarShip,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

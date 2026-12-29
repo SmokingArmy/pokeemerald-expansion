@@ -1058,6 +1058,7 @@ gStdScripts_End::
 
 	.include "data/scripts/config.inc"
 	.include "data/scripts/debug.inc"
+	.include "data/scripts/ship.inc"
 
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
@@ -1745,6 +1746,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/EvermereStarterGrove/scripts.inc"
 	.include "data/maps/EvermereLakeside/scripts.inc"
+	.include "data/maps/DrescoCity_Hangar/scripts.inc"
+	.include "data/maps/NeonCity_Port/scripts.inc"
 	.include "data/maps/NeonCity/scripts.inc"
 	.include "data/maps/VerdantExpanse/scripts.inc"
 	.include "data/maps/NebulaneBase_LaunchPad/scripts.inc"

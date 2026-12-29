@@ -3,7 +3,9 @@ DrescoCity_RedDoor_Lab_MapScripts::
 	.byte 0
 
 RedDoorLab_OnLoad:
+	goto_if_set FLAG_NEXUS_DEVICE, RedDoorLab_TunnelOpen @ the portal is switched off for good; the arch leads to the hangar
 	call_if_ge VAR_DRESCO_LAB_STATE, 2, RedDoorLab_PortalOn
+RedDoorLab_TunnelOpen:
 	end
 
 RedDoorLab_Scene::
@@ -77,7 +79,7 @@ RedDoorLab_FaceUp:
 
 RedDoorLab_Portal::
 	lockall
-	goto_if_set FLAG_NEXUS_DEVICE, RedDoorLab_PortalChoice
+	goto_if_set FLAG_NEXUS_DEVICE, RedDoorLab_ToHangar
 	msgbox RedDoorLab_TextPortal, MSGBOX_DEFAULT
 	closemessage
 	warpteleport MAP_GALAXY_ROUTE, 13, 60
@@ -85,36 +87,12 @@ RedDoorLab_Portal::
 	releaseall
 	end
 
-RedDoorLab_PortalChoice:
-	message RedDoorLab_TextWhere
-	waitmessage
-	dynmultichoice 14, 5, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, RedDoorLab_TextToHQ, RedDoorLab_TextToRoute, RedDoorLab_TextStay
-	switch VAR_RESULT
-	case 0, RedDoorLab_GoHQ
-	case 1, RedDoorLab_GoRoute
-	closemessage
-	releaseall
-	end
-RedDoorLab_GoHQ:
-	closemessage
-	warpteleport MAP_NEBULANE_BASE_HQ, 21, 7
+RedDoorLab_ToHangar:
+	playse SE_EXIT
+	warp MAP_DRESCO_CITY_HANGAR, 12, 18
 	waitstate
 	releaseall
 	end
-RedDoorLab_GoRoute:
-	closemessage
-	warpteleport MAP_GALAXY_ROUTE, 13, 60
-	waitstate
-	releaseall
-	end
-RedDoorLab_TextWhere:
-	.string "The portal hums. Where to?$"
-RedDoorLab_TextToHQ:
-	.string "PROFESSOR$"
-RedDoorLab_TextToRoute:
-	.string "GALAXY ROUTE$"
-RedDoorLab_TextStay:
-	.string "STAY$"
 
 RedDoorLab_TextHolo:
 	.string "PROFESSOR: So you found the red\n"

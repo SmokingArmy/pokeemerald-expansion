@@ -54,6 +54,14 @@ const u16 gMetatiles_NeonCity[] = INCBIN_U16("data/tilesets/primary/neon_city/me
 const u16 gMetatileAttributes_NeonCity[] = INCBIN_U16("data/tilesets/primary/neon_city/metatile_attributes.bin");
 const u16 gMetatiles_NeonCityLights[] = INCBIN_U16("data/tilesets/secondary/neon_city_lights/metatiles.bin");
 const u16 gMetatileAttributes_NeonCityLights[] = INCBIN_U16("data/tilesets/secondary/neon_city_lights/metatile_attributes.bin");
+const u16 gMetatiles_NeonCityPort[] = INCBIN_U16("data/tilesets/primary/neon_city_port/metatiles.bin");
+const u16 gMetatileAttributes_NeonCityPort[] = INCBIN_U16("data/tilesets/primary/neon_city_port/metatile_attributes.bin");
+const u16 gMetatiles_NeonCityPortShip[] = INCBIN_U16("data/tilesets/secondary/neon_city_port_ship/metatiles.bin");
+const u16 gMetatileAttributes_NeonCityPortShip[] = INCBIN_U16("data/tilesets/secondary/neon_city_port_ship/metatile_attributes.bin");
+const u16 gMetatiles_DrescoHangar[] = INCBIN_U16("data/tilesets/primary/dresco_hangar/metatiles.bin");
+const u16 gMetatileAttributes_DrescoHangar[] = INCBIN_U16("data/tilesets/primary/dresco_hangar/metatile_attributes.bin");
+const u16 gMetatiles_DrescoHangarShip[] = INCBIN_U16("data/tilesets/secondary/dresco_hangar_ship/metatiles.bin");
+const u16 gMetatileAttributes_DrescoHangarShip[] = INCBIN_U16("data/tilesets/secondary/dresco_hangar_ship/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 

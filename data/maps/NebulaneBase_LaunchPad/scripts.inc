@@ -40,7 +40,7 @@ NebulaneLaunchPad_Arrive::
 
 NebulaneLaunchPad_Board::
 	lockall
-	msgbox NebulaneLaunchPad_TextBoard, MSGBOX_YESNO
+	call Ship_EventScript_ChooseWorld
 	goto_if_eq VAR_RESULT, NO, NebulaneLaunchPad_StepBack
 	closemessage
 	applymovement LOCALID_PLAYER, NebulaneLaunchPad_WalkIn
@@ -48,7 +48,6 @@ NebulaneLaunchPad_Board::
 	playse SE_SLIDING_DOOR
 	delay 24
 	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 1
 	callnative Script_FlyShip
 	waitstate
 	releaseall
@@ -83,7 +82,7 @@ NebulaneLaunchPad_WalkDown:
 
 @ Got here some other way while the ship is on the other world: have it flown back
 NebulaneLaunchPad_CallShip::
-	msgbox NebulaneLaunchPad_TextCallShip, MSGBOX_YESNO
+	msgbox Ship_Text_Call, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, NebulaneLaunchPad_NoCall
 	closemessage
 	setvar VAR_SHIP_LOCATION, 0
@@ -131,13 +130,6 @@ NebulaneLaunchPad_Window::
 	msgbox NebulaneLaunchPad_TextWindow, MSGBOX_SIGN
 	end
 
-NebulaneLaunchPad_TextBoard:
-	.string "The ship's ramp is down.\n"
-	.string "Fly to the VERDANT EXPANSE?$"
-NebulaneLaunchPad_TextCallShip:
-	.string "Your ship is still parked on the\n"
-	.string "VERDANT EXPANSE.\p"
-	.string "Want me to fly it home by remote?$"
 NebulaneLaunchPad_TextEngineer:
 	.string "She's fueled and ready to fly!\n"
 	.string "Just walk up the ramp.\p"

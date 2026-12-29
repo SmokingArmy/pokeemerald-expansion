@@ -157,11 +157,7 @@ NebulaneHQ_GiveAgain:
 
 NebulaneHQ_Portal::
 	lockall
-	msgbox NebulaneHQ_TextPortal, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, NebulaneHQ_End
-	closemessage
-	warpteleport MAP_DRESCO_CITY_RED_DOOR_LAB, 7, 4
-	waitstate
+	msgbox NebulaneHQ_TextPortal, MSGBOX_DEFAULT
 NebulaneHQ_End:
 	releaseall
 	end
@@ -266,9 +262,14 @@ NebulaneHQ_TextDevice:
 	.string "Win that badge in battle. Nobody\n"
 	.string "hands them out over a dream.$"
 NebulaneHQ_TextGate:
-	.string "PROFESSOR: That ring is my own\n"
-	.string "gate. It opens in my lab in DRESCO.\p"
-	.string "Use it whenever you like.$"
+	.string "PROFESSOR: One more thing. Every\n"
+	.string "portal wears the walls thinner.\p"
+	.string "So I have just shut mine down.\p"
+	.string "From now on, you'll fly. My ship is\n"
+	.string "on the launch pad, right here in\l"
+	.string "the base. She's yours now.\p"
+	.string "My old hangar lies under the lab in\n"
+	.string "DRESCO. Land there to get home.$"
 NebulaneHQ_TextHero:
 	.string "{PLAYER}: Got it. We're going home!$"
 NebulaneHQ_TextNoRoom:
@@ -279,7 +280,8 @@ NebulaneHQ_TextReminder:
 	.string "and don't forget the DRESCO GYM.\p"
 	.string "You're still a TRAINER. Enjoy it!$"
 NebulaneHQ_TextPortal:
-	.string "Step through to the lab in DRESCO?$"
+	.string "The ring is locked. A note says:\n"
+	.string "“Closed for good. Take the ship.”$"
 NebulaneHQ_TextTech1:
 	.string "The walls lose a little strength\n"
 	.string "every day. We chart it from here.$"

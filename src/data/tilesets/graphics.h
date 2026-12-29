@@ -488,6 +488,90 @@ const u16 ALIGNED(4) gTilesetPalettes_NeonCityLights[][16] =
     INCGFX_U16("data/tilesets/secondary/neon_city_lights/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_NeonCityPort[] = INCGFX_U32("data/tilesets/primary/neon_city_port/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_NeonCityPort[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/neon_city_port/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_NeonCityPortShip[] = INCGFX_U32("data/tilesets/secondary/neon_city_port_ship/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_NeonCityPortShip[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/neon_city_port_ship/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_DrescoHangar[] = INCGFX_U32("data/tilesets/primary/dresco_hangar/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_DrescoHangar[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dresco_hangar/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_DrescoHangarShip[] = INCGFX_U32("data/tilesets/secondary/dresco_hangar_ship/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_DrescoHangarShip[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dresco_hangar_ship/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_EvermereTown[] = INCGFX_U32("data/tilesets/secondary/evermere_town/tiles.png", ".4bpp");
 const u16 ALIGNED(4) gTilesetPalettes_EvermereTown[][16] =
 {

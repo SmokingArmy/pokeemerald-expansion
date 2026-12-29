@@ -9479,6 +9479,50 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_NEON_CITY_PORT",
+      "name": "NeonCity_Port_Layout",
+      "width": 31,
+      "height": 28,
+      "primary_tileset": "gTileset_NeonCityPort",
+      "secondary_tileset": "gTileset_NeonCityPortShip",
+      "border_filepath": "data/layouts/NeonCity_Port/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Port/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_PORT_EMPTY",
+      "name": "NeonCity_Port_Empty_Layout",
+      "width": 31,
+      "height": 28,
+      "primary_tileset": "gTileset_NeonCityPort",
+      "secondary_tileset": "gTileset_NeonCityPortShip",
+      "border_filepath": "data/layouts/NeonCity_Port_Empty/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Port_Empty/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DRESCO_CITY_HANGAR",
+      "name": "DrescoCity_Hangar_Layout",
+      "width": 25,
+      "height": 20,
+      "primary_tileset": "gTileset_DrescoHangar",
+      "secondary_tileset": "gTileset_DrescoHangarShip",
+      "border_filepath": "data/layouts/DrescoCity_Hangar/border.bin",
+      "blockdata_filepath": "data/layouts/DrescoCity_Hangar/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DRESCO_CITY_HANGAR_EMPTY",
+      "name": "DrescoCity_Hangar_Empty_Layout",
+      "width": 25,
+      "height": 20,
+      "primary_tileset": "gTileset_DrescoHangar",
+      "secondary_tileset": "gTileset_DrescoHangarShip",
+      "border_filepath": "data/layouts/DrescoCity_Hangar_Empty/border.bin",
+      "blockdata_filepath": "data/layouts/DrescoCity_Hangar_Empty/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_NEON_CITY",
       "name": "NeonCity_Layout",
       "width": 66,

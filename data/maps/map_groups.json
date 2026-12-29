@@ -147,7 +147,9 @@
     "NebulaneBase_HQ",
     "NebulaneBase_LaunchPad",
     "VerdantExpanse",
-    "NeonCity"
+    "NeonCity",
+    "NeonCity_Port",
+    "DrescoCity_Hangar"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

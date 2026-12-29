@@ -6,6 +6,8 @@ enum
 {
     SHIP_AT_NEBULANE,
     SHIP_AT_VERDANT,
+    SHIP_AT_NEON_CITY,
+    SHIP_AT_DRESCO,
 };
 
 // The galaxy backdrop, also used by the opening

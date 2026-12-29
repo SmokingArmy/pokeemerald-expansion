@@ -14,6 +14,7 @@
 #include "script.h"
 #include "sprite.h"
 #include "trig.h"
+#include "constants/map_groups.h"
 #include "constants/field_weather.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/region_map_sections.h"
@@ -701,7 +702,8 @@ void UpdateMapAmbience(void)
         return;
     case MAPSEC_NEON_CITY:
         UpdateSpace();
-        UpdateTraffic();
+        if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_NEON_CITY) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_NEON_CITY))
+            UpdateTraffic(); // never across the landing platform
         return;
     }
     if (!MapHasNaturalLight(gMapHeader.mapType))

@@ -42,7 +42,7 @@ VerdantExpanse_Arrive::
 
 VerdantExpanse_Board::
 	lockall
-	msgbox VerdantExpanse_TextBoard, MSGBOX_YESNO
+	call Ship_EventScript_ChooseWorld
 	goto_if_eq VAR_RESULT, NO, VerdantExpanse_StepBack
 	closemessage
 	applymovement LOCALID_PLAYER, VerdantExpanse_WalkIn
@@ -50,7 +50,6 @@ VerdantExpanse_Board::
 	playse SE_SLIDING_DOOR
 	delay 24
 	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 0
 	callnative Script_FlyShip
 	waitstate
 	releaseall
@@ -85,7 +84,7 @@ VerdantExpanse_WalkDown:
 
 @ Got here some other way while the ship is on the other world: have it flown back
 VerdantExpanse_CallShip::
-	msgbox VerdantExpanse_TextCallShip, MSGBOX_YESNO
+	msgbox Ship_Text_Call, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, VerdantExpanse_NoCall
 	closemessage
 	setvar VAR_SHIP_LOCATION, 1
@@ -166,13 +165,6 @@ VerdantExpanse_Pond::
 	msgbox VerdantExpanse_TextPond, MSGBOX_SIGN
 	end
 
-VerdantExpanse_TextBoard:
-	.string "The ship's ramp is down.\n"
-	.string "Fly back to NEBULANE BASE?$"
-VerdantExpanse_TextCallShip:
-	.string "How did you get here without your\n"
-	.string "ship? It's still at NEBULANE BASE.\p"
-	.string "Want me to call it over?$"
 VerdantExpanse_TextLost:
 	.string "Welcome to the VERDANT EXPANSE!\n"
 	.string "Nobody has mapped this place yet.\p"

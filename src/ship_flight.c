@@ -36,6 +36,8 @@
 #define TAG_ALIEN     0x5306
 #define TAG_VERDANT   0x5307
 #define TAG_HOME      0x5308
+#define TAG_NEBULANE  0x5309
+#define TAG_NEON      0x530A
 #define TAG_TARGET    0x5309
 
 #define TAG_SHIP_SIDE 0x530A
@@ -141,6 +143,15 @@ static const u16 sPad_Map[] = INCBIN_U16("graphics/ship_flight/pad_map.bin");
 static const u16 sPad_Pal[] = INCGFX_U16("graphics/ship_flight/pad.pal", ".gbapal");
 static const u32 sPadVerdant_Gfx[] = INCBIN_U32("graphics/ship_flight/pad_verdant_tiles.bin");
 static const u16 sPadVerdant_Map[] = INCBIN_U16("graphics/ship_flight/pad_verdant_map.bin");
+static const u32 sPadNeon_Gfx[] = INCBIN_U32("graphics/ship_flight/pad_neon_tiles.bin");
+static const u16 sPadNeon_Map[] = INCBIN_U16("graphics/ship_flight/pad_neon_map.bin");
+static const u16 sPadNeon_Pal[] = INCGFX_U16("graphics/ship_flight/pad_neon.pal", ".gbapal");
+static const u32 sPadDresco_Gfx[] = INCBIN_U32("graphics/ship_flight/pad_dresco_tiles.bin");
+static const u16 sPadDresco_Map[] = INCBIN_U16("graphics/ship_flight/pad_dresco_map.bin");
+static const u16 sPadDresco_Pal[] = INCGFX_U16("graphics/ship_flight/pad_dresco.pal", ".gbapal");
+static const u32 sSkyNeon_Gfx[] = INCBIN_U32("graphics/ship_flight/sky_neon_tiles.bin");
+static const u16 sSkyNeon_Map[] = INCBIN_U16("graphics/ship_flight/sky_neon_map.bin");
+static const u16 sSkyNeon_Pal[] = INCGFX_U16("graphics/ship_flight/sky_neon.pal", ".gbapal");
 static const u16 sPadVerdant_Pal[] = INCGFX_U16("graphics/ship_flight/pad_verdant.pal", ".gbapal");
 static const u32 sPadShip_Gfx[] = INCGFX_U32("graphics/ship_flight/pad_ship.png", ".4bpp");
 static const u32 sPadShipSide_Gfx[] = INCGFX_U32("graphics/ship_flight/pad_ship_side.png", ".4bpp");
@@ -160,6 +171,10 @@ static const u16 sStar_Pal[] = INCGFX_U16("graphics/ship_flight/star.pal", ".gba
 static const u32 sAlien_Gfx[] = INCGFX_U32("graphics/ship_flight/alien.png", ".4bpp");
 static const u16 sAlien_Pal[] = INCGFX_U16("graphics/ship_flight/alien.pal", ".gbapal");
 static const u32 sVerdant_Gfx[] = INCGFX_U32("graphics/ship_flight/planet_verdant.png", ".4bpp");
+static const u32 sNebulane_Gfx[] = INCGFX_U32("graphics/ship_flight/planet_nebulane.png", ".4bpp");
+static const u16 sNebulane_Pal[] = INCGFX_U16("graphics/ship_flight/planet_nebulane.pal", ".gbapal");
+static const u32 sNeon_Gfx[] = INCGFX_U32("graphics/ship_flight/planet_neon.png", ".4bpp");
+static const u16 sNeon_Pal[] = INCGFX_U16("graphics/ship_flight/planet_neon.pal", ".gbapal");
 static const u16 sVerdant_Pal[] = INCGFX_U16("graphics/ship_flight/planet_verdant.pal", ".gbapal");
 static const u32 sHome_Gfx[] = INCGFX_U32("graphics/ship_flight/planet_home.png", ".4bpp");
 static const u16 sHome_Pal[] = INCGFX_U16("graphics/ship_flight/planet_home.pal", ".gbapal");
@@ -211,7 +226,7 @@ static const struct Destination sDestinations[] =
     [SHIP_AT_NEBULANE] =
     {
         .name = COMPOUND_STRING("NEBULANE BASE"),
-        .hint = COMPOUND_STRING("Fly to the blue planet!"),
+        .hint = COMPOUND_STRING("Fly to the violet moon!"),
         .skyTiles = sLeave_Gfx,
         .skySize = sizeof(sLeave_Gfx),
         .skyMap = sLeave_Map,
@@ -223,7 +238,7 @@ static const struct Destination sDestinations[] =
         .padMap = sPad_Map,
         .padPal = sPad_Pal,
         .padPalSize = sizeof(sPad_Pal),
-        .planetTag = TAG_HOME,
+        .planetTag = TAG_NEBULANE,
         .map = MAP_NEBULANE_BASE_LAUNCH_PAD,
         .x = 12,
         .y = 10,
@@ -247,6 +262,46 @@ static const struct Destination sDestinations[] =
         .map = MAP_VERDANT_EXPANSE,
         .x = 20,
         .y = 13,
+    },
+    [SHIP_AT_NEON_CITY] =
+    {
+        .name = COMPOUND_STRING("NEON CITY"),
+        .hint = COMPOUND_STRING("Fly to the city lights!"),
+        .skyTiles = sSkyNeon_Gfx,
+        .skySize = sizeof(sSkyNeon_Gfx),
+        .skyMap = sSkyNeon_Map,
+        .skyPal = sSkyNeon_Pal,
+        .skyPalSize = sizeof(sSkyNeon_Pal),
+        .horizonOnLeft = TRUE,
+        .padTiles = sPadNeon_Gfx,
+        .padSize = sizeof(sPadNeon_Gfx),
+        .padMap = sPadNeon_Map,
+        .padPal = sPadNeon_Pal,
+        .padPalSize = sizeof(sPadNeon_Pal),
+        .planetTag = TAG_NEON,
+        .map = MAP_NEON_CITY_PORT,
+        .x = 15,
+        .y = 13,
+    },
+    [SHIP_AT_DRESCO] =
+    {
+        .name = COMPOUND_STRING("DRESCO CITY"),
+        .hint = COMPOUND_STRING("Fly to the blue planet!"),
+        .skyTiles = sLeave_Gfx,
+        .skySize = sizeof(sLeave_Gfx),
+        .skyMap = sLeave_Map,
+        .skyPal = sLeave_Pal,
+        .skyPalSize = sizeof(sLeave_Pal),
+        .horizonOnLeft = TRUE,
+        .padTiles = sPadDresco_Gfx,
+        .padSize = sizeof(sPadDresco_Gfx),
+        .padMap = sPadDresco_Map,
+        .padPal = sPadDresco_Pal,
+        .padPalSize = sizeof(sPadDresco_Pal),
+        .planetTag = TAG_HOME,
+        .map = MAP_DRESCO_CITY_HANGAR,
+        .x = 12,
+        .y = 10,
     },
 };
 
@@ -298,6 +353,8 @@ static const struct SpriteSheet sSheets_Space[] =
     {sAlien_Gfx, sizeof(sAlien_Gfx), TAG_ALIEN},
     {sVerdant_Gfx, sizeof(sVerdant_Gfx), TAG_VERDANT},
     {sHome_Gfx, sizeof(sHome_Gfx), TAG_HOME},
+    {sNebulane_Gfx, sizeof(sNebulane_Gfx), TAG_NEBULANE},
+    {sNeon_Gfx, sizeof(sNeon_Gfx), TAG_NEON},
     {sTarget_Gfx, sizeof(sTarget_Gfx), TAG_TARGET},
     {}
 };
@@ -334,6 +391,8 @@ static const struct SpritePalette sPalettes_Flight[] =
     {sAlien_Pal, TAG_ALIEN},
     {sVerdant_Pal, TAG_VERDANT},
     {sHome_Pal, TAG_HOME},
+    {sNebulane_Pal, TAG_NEBULANE},
+    {sNeon_Pal, TAG_NEON},
     {}
 };
 

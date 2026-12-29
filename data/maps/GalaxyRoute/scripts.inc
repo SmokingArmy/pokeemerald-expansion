@@ -3,10 +3,20 @@ GalaxyRoute_MapScripts::
 
 GalaxyRoute_ToLab::
 	lockall
+	goto_if_set FLAG_NEXUS_DEVICE, GalaxyRoute_PortalClosed
 	warpteleport MAP_DRESCO_CITY_RED_DOOR_LAB, 7, 5
 	waitstate
 	releaseall
 	end
+
+GalaxyRoute_PortalClosed:
+	msgbox GalaxyRoute_TextPortalClosed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+GalaxyRoute_TextPortalClosed:
+	.string "The other side is closed. It won't\n"
+	.string "open in DRESCO anymore.$"
 
 GalaxyRoute_Gate::
 	lockall
