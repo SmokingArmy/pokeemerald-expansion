@@ -77,6 +77,11 @@ EvermereStarterGrove_Emerge::
     call EvermereStarterGrove_OpenPortal
     waitstate
     playbgm MUS_SEALED_CHAMBER, TRUE
+	delay 30
+	mugshot MUGSHOT_PROFESSOR
+	msgbox EvermereStarterGrove_TextProfessor, MSGBOX_DEFAULT
+	closemessage
+	delay 16
 	clearflag FLAG_TEMP_1
 	addobject 1
 	applymovement 1, EvermereStarterGrove_Left
@@ -100,7 +105,7 @@ EvermereStarterGrove_Emerge::
 	setobjectxyperm 3, 17, 12
 	playmoncry SPECIES_MUDKIP, CRY_MODE_NORMAL
 	waitmoncry
-	msgbox EvermereStarterGrove_TextProfessor, MSGBOX_DEFAULT
+	msgbox EvermereStarterGrove_TextChoose, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -198,6 +203,7 @@ EvermereStarterGrove_Complete:
 	call EvermereStarterGrove_ClearPortal
 	special DrawWholeMapView
 	delay 110
+	mugshot MUGSHOT_PROFESSOR
 	msgbox EvermereStarterGrove_TextComplete, MSGBOX_DEFAULT
 	closemessage
 	delay 30
@@ -230,8 +236,10 @@ EvermereStarterGrove_TextProfessor:
     .string "I've been watching you and your\n"
     .string "friend for some time.\p"
     .string "I opened this portal to send you\n"
-    .string "a partner for the journey ahead.\p"
-    .string "Choose a POKéMON to travel with.$"
+    .string "a partner for the journey ahead.$"
+EvermereStarterGrove_TextChoose:
+    .string "PROFESSOR: Choose a POKéMON to\n"
+    .string "travel with.$"
 EvermereStarterGrove_TextTreecko:
 	.string "Choose TREECKO?$"
 EvermereStarterGrove_TextTorchic:
@@ -305,6 +313,7 @@ EvermereChapter1_MomCallsOver:
     applymovement LOCALID_PLAYER, EvermereChapter1_PlayerComesDown
     applymovement 1, EvermereChapter1_MomWalksOver
     waitmovement 0
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMom, MSGBOX_DEFAULT
     closemessage
     setvar VAR_LITTLEROOT_INTRO_STATE, 7
@@ -349,32 +358,39 @@ EvermereChapter1_Mom::
     goto_if_eq VAR_EVERMERE_CHAPTER1, 2, EvermereChapter1_MomStoreReminder
     goto_if_ge VAR_EVERMERE_CHAPTER1, 3, EvermereChapter1_MomReturnReminder
     setvar VAR_LITTLEROOT_INTRO_STATE, 7
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMom, MSGBOX_DEFAULT
     setvar VAR_EVERMERE_CHAPTER1, 1
     release
     end
 EvermereChapter1_MomRepeat:
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomFriendReminder, MSGBOX_DEFAULT
     release
     end
 EvermereChapter1_MomStoreReminder:
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomStoreReminder, MSGBOX_DEFAULT
     release
     end
 EvermereChapter1_MomReturnReminder:
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomReturnReminder, MSGBOX_DEFAULT
     release
     end
 EvermereChapter1_MomClock:
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextClock, MSGBOX_DEFAULT
     release
     end
 EvermereChapter1_MomAfter:
     goto_if_eq VAR_EVERMERE_CHAPTER1, 4, EvermereChapter1_MomErrandDone
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomAfter, MSGBOX_DEFAULT
     release
     end
 EvermereChapter1_MomErrandDone:
+    mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomErrandDone, MSGBOX_DEFAULT
     setvar VAR_EVERMERE_CHAPTER1, 5
     release

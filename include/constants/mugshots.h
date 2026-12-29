@@ -5,7 +5,11 @@
 #define MUGSHOT_PLAYER  0
 #define MUGSHOT_BOY     1
 #define MUGSHOT_GIRL    2
-#define MUGSHOT_COUNT   3
+#define MUGSHOT_PROFESSOR           3
+#define MUGSHOT_PROFESSOR_HOLOGRAM  4
+#define MUGSHOT_MOM                 5
+#define MUGSHOT_OLD_MAN             6
+#define MUGSHOT_COUNT               7
 
 #define MUGSHOT_NEUTRAL     0
 #define MUGSHOT_HAPPY       1

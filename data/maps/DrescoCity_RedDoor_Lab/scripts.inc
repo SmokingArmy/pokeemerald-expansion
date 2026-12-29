@@ -27,6 +27,7 @@ RedDoorLab_Scene::
 	call RedDoorLab_HoloOn
 	special DrawWholeMapView
 	delay 30
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
 	msgbox RedDoorLab_TextHolo, MSGBOX_DEFAULT
 	closemessage
 	special SpawnCameraObject
@@ -43,6 +44,7 @@ RedDoorLab_Scene::
 	call RedDoorLab_PortalOn
 	special DrawWholeMapView
 	delay 50
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
 	msgbox RedDoorLab_TextGo, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CAMERA, RedDoorLab_CameraDown

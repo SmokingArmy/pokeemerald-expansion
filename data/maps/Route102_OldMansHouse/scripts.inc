@@ -7,6 +7,7 @@ OldMansHouse_OldMan::
 	goto_if_set FLAG_RECEIVED_OLD_MAN_GIFT, OldMansHouse_After
 	getpartysize
 	goto_if_eq VAR_RESULT, 0, OldMansHouse_NoPartner
+	mugshot MUGSHOT_OLD_MAN
 	msgbox OldMansHouse_TextOffer, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, OldMansHouse_Declined
 	givemon SPECIES_BELDUM, 5
@@ -29,21 +30,25 @@ OldMansHouse_PC:
 OldMansHouse_Done:
 	setflag FLAG_RECEIVED_OLD_MAN_GIFT
 OldMansHouse_After:
+	mugshot MUGSHOT_OLD_MAN
 	msgbox OldMansHouse_TextAfter, MSGBOX_DEFAULT
 	release
 	end
 
 OldMansHouse_Declined:
+	mugshot MUGSHOT_OLD_MAN
 	msgbox OldMansHouse_TextDeclined, MSGBOX_DEFAULT
 	release
 	end
 
 OldMansHouse_NoPartner:
+	mugshot MUGSHOT_OLD_MAN
 	msgbox OldMansHouse_TextNoPartner, MSGBOX_DEFAULT
 	release
 	end
 
 OldMansHouse_Fanfare:
+	hidemugshot
 	playfanfare MUS_OBTAIN_ITEM
 	message OldMansHouse_TextReceived
 	waitmessage

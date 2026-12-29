@@ -39,9 +39,17 @@ static const u32 sGirl_Angry[] = INCGFX_U32("graphics/mugshots/girl_angry.png", 
 static const u32 sGirl_Sad[] = INCGFX_U32("graphics/mugshots/girl_sad.png", ".4bpp");
 static const u32 sGirl_Determined[] = INCGFX_U32("graphics/mugshots/girl_determined.png", ".4bpp");
 static const u16 sGirl_Pal[] = INCGFX_U16("graphics/mugshots/girl.pal", ".gbapal");
+static const u32 sProfessor_Neutral[] = INCGFX_U32("graphics/mugshots/professor.png", ".4bpp");
+static const u16 sProfessor_Pal[] = INCGFX_U16("graphics/mugshots/professor.pal", ".gbapal");
+static const u16 sProfessorHologram_Pal[] = INCGFX_U16("graphics/mugshots/professor_hologram.pal", ".gbapal");
+static const u32 sMom_Neutral[] = INCGFX_U32("graphics/mugshots/mom.png", ".4bpp");
+static const u16 sMom_Pal[] = INCGFX_U16("graphics/mugshots/mom.pal", ".gbapal");
+static const u32 sOldMan_Neutral[] = INCGFX_U32("graphics/mugshots/old_man.png", ".4bpp");
+static const u16 sOldMan_Pal[] = INCGFX_U16("graphics/mugshots/old_man.pal", ".gbapal");
 static const u32 sFrame_Gfx[] = INCGFX_U32("graphics/mugshots/frame.png", ".4bpp");
 static const u16 sFrame_Pal[] = INCGFX_U16("graphics/mugshots/frame.pal", ".gbapal");
 
+// Expressions that a character does not have show the neutral picture.
 struct Mugshot
 {
     const u32 *images[MUGSHOT_EXPRESSION_COUNT];
@@ -75,6 +83,26 @@ static const struct Mugshot sMugshots[MUGSHOT_COUNT] =
             [MUGSHOT_DETERMINED] = sGirl_Determined,
         },
         .palette = sGirl_Pal,
+    },
+    [MUGSHOT_PROFESSOR] =
+    {
+        .images = {[MUGSHOT_NEUTRAL] = sProfessor_Neutral},
+        .palette = sProfessor_Pal,
+    },
+    [MUGSHOT_PROFESSOR_HOLOGRAM] =
+    {
+        .images = {[MUGSHOT_NEUTRAL] = sProfessor_Neutral},
+        .palette = sProfessorHologram_Pal,
+    },
+    [MUGSHOT_MOM] =
+    {
+        .images = {[MUGSHOT_NEUTRAL] = sMom_Neutral},
+        .palette = sMom_Pal,
+    },
+    [MUGSHOT_OLD_MAN] =
+    {
+        .images = {[MUGSHOT_NEUTRAL] = sOldMan_Neutral},
+        .palette = sOldMan_Pal,
     },
 };
 
@@ -123,6 +151,13 @@ static u32 ResolveMugshot(u32 who)
     return who;
 }
 
+static const u32 *GetMugshotImage(u32 who, u32 expression)
+{
+    if (expression >= MUGSHOT_EXPRESSION_COUNT || sMugshots[who].images[expression] == NULL)
+        expression = MUGSHOT_NEUTRAL;
+    return sMugshots[who].images[expression];
+}
+
 static bool32 LoadPart(const u32 *gfx, u32 size, u16 tileTag, const u16 *pal, u16 palTag)
 {
     if (GetSpriteTileStartByTag(tileTag) == 0xFFFF)
@@ -164,12 +199,10 @@ u8 CreateMugshot(u32 who, u32 expression, s16 x, s16 y)
     u16 tag;
 
     who = ResolveMugshot(who);
-    if (expression >= MUGSHOT_EXPRESSION_COUNT)
-        expression = MUGSHOT_NEUTRAL;
     tag = TAG_MUGSHOT + who;
 
     // Better no portrait than a broken one if the map has used up its sprite memory.
-    if (!LoadPart(sMugshots[who].images[expression], MUGSHOT_SIZE, tag, sMugshots[who].palette, tag))
+    if (!LoadPart(GetMugshotImage(who, expression), MUGSHOT_SIZE, tag, sMugshots[who].palette, tag))
     {
         FreePart(tag, tag);
         return MAX_SPRITES;
@@ -201,8 +234,8 @@ void SetMugshotExpression(u8 spriteId, u32 expression)
 {
     struct Sprite *sprite = &gSprites[spriteId];
 
-    if (spriteId < MAX_SPRITES && expression < MUGSHOT_EXPRESSION_COUNT)
-        RequestSpriteCopy((const u8 *)sMugshots[sprite->sWho].images[expression], (u8 *)OBJ_VRAM0 + GetSpriteTileStartByTag(TAG_MUGSHOT + sprite->sWho) * TILE_SIZE_4BPP, MUGSHOT_SIZE);
+    if (spriteId < MAX_SPRITES)
+        RequestSpriteCopy((const u8 *)GetMugshotImage(sprite->sWho, expression), (u8 *)OBJ_VRAM0 + GetSpriteTileStartByTag(TAG_MUGSHOT + sprite->sWho) * TILE_SIZE_4BPP, MUGSHOT_SIZE);
 }
 
 static void LoadDimmedPalette(const u16 *src, u32 slot)
