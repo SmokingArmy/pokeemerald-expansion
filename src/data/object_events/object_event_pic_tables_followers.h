@@ -31,7 +31,7 @@ static const struct SpriteFrameImage sPicTable_Verdastra[] = {
     overworld_ascending_frames(gObjectEventPic_Verdastra, 4, 4),
 };
 static const struct SpriteFrameImage sPicTable_Nexspark[] = {
-    overworld_ascending_frames(gObjectEventPic_Nexspark, 4, 4),
+    overworld_ascending_frames(gObjectEventPic_Nexspark, 8, 8),
 };
 static const struct SpriteFrameImage sPicTable_Luminex[] = {
     overworld_ascending_frames(gObjectEventPic_Luminex, 8, 8),

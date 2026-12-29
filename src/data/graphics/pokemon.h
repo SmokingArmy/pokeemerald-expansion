@@ -27838,7 +27838,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Nexspark[] = INCGFX_U8("graphics/pokemon/nexspark/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS
-    const u32 gObjectEventPic_Nexspark[] = INCGFX_COMP("graphics/pokemon/nexspark/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gObjectEventPic_Nexspark[] = INCGFX_COMP("graphics/pokemon/nexspark/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Nexspark[] = INCGFX_U16("graphics/pokemon/nexspark/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Nexspark[] = INCGFX_U16("graphics/pokemon/nexspark/overworld_shiny.pal", ".gbapal");
