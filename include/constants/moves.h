@@ -915,6 +915,11 @@ enum __attribute__((packed)) Move
     MOVE_ASTRAL_BLOOM,
     MOVE_NEBULA_SPARK,
     MOVE_CUBE_BARRAGE,
+    MOVE_CREST_FLARE,
+    MOVE_VOID_CURRENT,
+    MOVE_HUSH_VEIL,
+    MOVE_DREAM_PULSE,
+    MOVE_ARC_ORBIT,
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!

@@ -8813,6 +8813,81 @@ Cry_Cubiverse::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/cubiverse.bin"
 .endif
+	.align 2
+Cry_Kindrake::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/kindrake.bin"
+.endif
+	.align 2
+Cry_Pyremane::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pyremane.bin"
+.endif
+	.align 2
+Cry_Dracinder::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/dracinder.bin"
+.endif
+	.align 2
+Cry_Abyssion::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/abyssion.bin"
+.endif
+	.align 2
+Cry_Tidevoid::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/tidevoid.bin"
+.endif
+	.align 2
+Cry_Nerolith::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/nerolith.bin"
+.endif
+	.align 2
+Cry_Murklume::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/murklume.bin"
+.endif
+	.align 2
+Cry_Mourilume::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/mourilume.bin"
+.endif
+	.align 2
+Cry_Requilume::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/requilume.bin"
+.endif
+	.align 2
+Cry_Loomi::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/loomi.bin"
+.endif
+	.align 2
+Cry_Synarel::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/synarel.bin"
+.endif
+	.align 2
+Cry_Noovara::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/noovara.bin"
+.endif
+	.align 2
+Cry_Fizli::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/fizli.bin"
+.endif
+	.align 2
+Cry_Arcore::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/arcore.bin"
+.endif
+	.align 2
+Cry_Voltaris::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/voltaris.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

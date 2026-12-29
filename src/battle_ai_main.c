@@ -3459,6 +3459,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break;
             case ABILITY_LIGHTNING_ROD:
             case ABILITY_MOTOR_DRIVE:
+            case ABILITY_OVERCHARGE_CORE:
             case ABILITY_VOLT_ABSORB:
                 if (moveType == TYPE_ELECTRIC)
                 {

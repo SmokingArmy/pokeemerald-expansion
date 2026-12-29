@@ -2567,6 +2567,21 @@ gCryTable::
 	cry Cry_Cubilume
 	cry Cry_Cubivault
 	cry Cry_Cubiverse
+	cry Cry_Kindrake
+	cry Cry_Pyremane
+	cry Cry_Dracinder
+	cry Cry_Abyssion
+	cry Cry_Tidevoid
+	cry Cry_Nerolith
+	cry Cry_Murklume
+	cry Cry_Mourilume
+	cry Cry_Requilume
+	cry Cry_Loomi
+	cry Cry_Synarel
+	cry Cry_Noovara
+	cry Cry_Fizli
+	cry Cry_Arcore
+	cry Cry_Voltaris
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5138,4 +5153,19 @@ gCryTable_Reverse::
 	cry_reverse Cry_Cubilume
 	cry_reverse Cry_Cubivault
 	cry_reverse Cry_Cubiverse
+	cry_reverse Cry_Kindrake
+	cry_reverse Cry_Pyremane
+	cry_reverse Cry_Dracinder
+	cry_reverse Cry_Abyssion
+	cry_reverse Cry_Tidevoid
+	cry_reverse Cry_Nerolith
+	cry_reverse Cry_Murklume
+	cry_reverse Cry_Mourilume
+	cry_reverse Cry_Requilume
+	cry_reverse Cry_Loomi
+	cry_reverse Cry_Synarel
+	cry_reverse Cry_Noovara
+	cry_reverse Cry_Fizli
+	cry_reverse Cry_Arcore
+	cry_reverse Cry_Voltaris
 .endif @ P_CRIES_ENABLED

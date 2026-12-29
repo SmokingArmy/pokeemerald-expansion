@@ -30,6 +30,51 @@ static const struct SpriteFrameImage sPicTable_Florastra[] = {
 static const struct SpriteFrameImage sPicTable_Verdastra[] = {
     overworld_ascending_frames(gObjectEventPic_Verdastra, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Kindrake[] = {
+    overworld_ascending_frames(gObjectEventPic_Kindrake, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Pyremane[] = {
+    overworld_ascending_frames(gObjectEventPic_Pyremane, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Dracinder[] = {
+    overworld_ascending_frames(gObjectEventPic_Dracinder, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Abyssion[] = {
+    overworld_ascending_frames(gObjectEventPic_Abyssion, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Tidevoid[] = {
+    overworld_ascending_frames(gObjectEventPic_Tidevoid, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Nerolith[] = {
+    overworld_ascending_frames(gObjectEventPic_Nerolith, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Murklume[] = {
+    overworld_ascending_frames(gObjectEventPic_Murklume, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Mourilume[] = {
+    overworld_ascending_frames(gObjectEventPic_Mourilume, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Requilume[] = {
+    overworld_ascending_frames(gObjectEventPic_Requilume, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Loomi[] = {
+    overworld_ascending_frames(gObjectEventPic_Loomi, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Synarel[] = {
+    overworld_ascending_frames(gObjectEventPic_Synarel, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Noovara[] = {
+    overworld_ascending_frames(gObjectEventPic_Noovara, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Fizli[] = {
+    overworld_ascending_frames(gObjectEventPic_Fizli, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Arcore[] = {
+    overworld_ascending_frames(gObjectEventPic_Arcore, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Voltaris[] = {
+    overworld_ascending_frames(gObjectEventPic_Voltaris, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Cubilume[] = {
     overworld_ascending_frames(gObjectEventPic_Cubilume, 4, 4),
 };

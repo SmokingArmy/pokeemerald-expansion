@@ -1037,5 +1037,10 @@ extern const u8 gBattleAnimMove_CosmicVeil[];
 extern const u8 gBattleAnimMove_WorldlineBreak[];
 extern const u8 gBattleAnimMove_NebulaSpark[];
 extern const u8 gBattleAnimMove_CubeBarrage[];
+extern const u8 gBattleAnimMove_CrestFlare[];
+extern const u8 gBattleAnimMove_VoidCurrent[];
+extern const u8 gBattleAnimMove_HushVeil[];
+extern const u8 gBattleAnimMove_DreamPulse[];
+extern const u8 gBattleAnimMove_ArcOrbit[];
 
 #endif // GUARD_BATTLE_ANIM_SCRIPTS_H

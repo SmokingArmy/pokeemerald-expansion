@@ -52,6 +52,19 @@ static const u8 sAstralBloom_Charge[] = INCGFX_U8("graphics/battle_anims/multive
 static const u8 sAstralBloom_Burst[] = INCGFX_U8("graphics/battle_anims/multiverse/astral_bloom_burst.png", ".4bpp");
 static const u16 sAstralBloom_Pal[] = INCGFX_U16("graphics/battle_anims/multiverse/astral_bloom_charge.png", ".gbapal");
 
+static const u8 sCrestFlare_Charge[] = INCGFX_U8("graphics/battle_anims/multiverse/crest_flare_charge.png", ".4bpp");
+static const u8 sCrestFlare_Burst[] = INCGFX_U8("graphics/battle_anims/multiverse/crest_flare_burst.png", ".4bpp");
+static const u16 sCrestFlare_Pal[] = INCGFX_U16("graphics/battle_anims/multiverse/crest_flare_charge.png", ".gbapal");
+static const u8 sVoidCurrent_Charge[] = INCGFX_U8("graphics/battle_anims/multiverse/void_current_charge.png", ".4bpp");
+static const u8 sVoidCurrent_Burst[] = INCGFX_U8("graphics/battle_anims/multiverse/void_current_burst.png", ".4bpp");
+static const u16 sVoidCurrent_Pal[] = INCGFX_U16("graphics/battle_anims/multiverse/void_current_charge.png", ".gbapal");
+static const u8 sDreamPulse_Charge[] = INCGFX_U8("graphics/battle_anims/multiverse/dream_pulse_charge.png", ".4bpp");
+static const u8 sDreamPulse_Burst[] = INCGFX_U8("graphics/battle_anims/multiverse/dream_pulse_burst.png", ".4bpp");
+static const u16 sDreamPulse_Pal[] = INCGFX_U16("graphics/battle_anims/multiverse/dream_pulse_charge.png", ".gbapal");
+static const u8 sArcOrbit_Charge[] = INCGFX_U8("graphics/battle_anims/multiverse/arc_orbit_charge.png", ".4bpp");
+static const u8 sArcOrbit_Burst[] = INCGFX_U8("graphics/battle_anims/multiverse/arc_orbit_burst.png", ".4bpp");
+static const u16 sArcOrbit_Pal[] = INCGFX_U16("graphics/battle_anims/multiverse/arc_orbit_charge.png", ".gbapal");
+
 static const struct MultiverseMoveAnim sMultiverseMoveAnims[] =
 {
     {sMeteorSpark_Charge, sMeteorSpark_Burst, sMeteorSpark_Pal, 8,  FALSE, FALSE, 14},
@@ -60,6 +73,10 @@ static const struct MultiverseMoveAnim sMultiverseMoveAnims[] =
     {sLunarTide_Charge,   sLunarTide_Burst,   sLunarTide_Pal,   10, TRUE,  TRUE,  0},
     {sStarSeed_Charge,    sStarSeed_Burst,    sStarSeed_Pal,    8,  FALSE, FALSE, 20},
     {sAstralBloom_Charge, sAstralBloom_Burst, sAstralBloom_Pal, 10, TRUE,  FALSE, 10},
+    {sCrestFlare_Charge, sCrestFlare_Burst, sCrestFlare_Pal, 10, TRUE, FALSE, 18},
+    {sVoidCurrent_Charge, sVoidCurrent_Burst, sVoidCurrent_Pal, 10, TRUE, FALSE, 6},
+    {sDreamPulse_Charge, sDreamPulse_Burst, sDreamPulse_Pal, 10, TRUE, FALSE, 10},
+    {sArcOrbit_Charge, sArcOrbit_Burst, sArcOrbit_Pal, 10, TRUE, FALSE, 24},
 };
 
 #define tKind        data[0]

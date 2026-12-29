@@ -35134,6 +35134,73 @@ gBattleAnimMove_NebulaSpark::
 	blendoff
 	end
 
+gBattleAnimMove_CrestFlare::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 9, RGB(12, 2, 0)
+	createvisualtask AnimTask_MultiverseMove, 2, 6
+	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER
+	delay 38
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_ATTACKER
+	delay 26
+	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 24, 1
+	delay 34
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 9, 0, RGB(12, 2, 0)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_VoidCurrent::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 9, RGB(1, 0, 4)
+	createvisualtask AnimTask_MultiverseMove, 2, 7
+	playsewithpan SE_M_CONFUSE_RAY, SOUND_PAN_ATTACKER
+	delay 38
+	playsewithpan SE_M_GUST, SOUND_PAN_ATTACKER
+	delay 26
+	playsewithpan SE_M_FAINT_ATTACK, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 24, 1
+	delay 34
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 9, 0, RGB(1, 0, 4)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_DreamPulse::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 9, RGB(11, 2, 15)
+	createvisualtask AnimTask_MultiverseMove, 2, 8
+	playsewithpan SE_M_MORNING_SUN, SOUND_PAN_ATTACKER
+	delay 38
+	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
+	delay 26
+	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 24, 1
+	delay 34
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 9, 0, RGB(11, 2, 15)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_ArcOrbit::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 9, RGB(2, 3, 9)
+	createvisualtask AnimTask_MultiverseMove, 2, 9
+	playsewithpan SE_M_CHARGE, SOUND_PAN_ATTACKER
+	delay 38
+	playsewithpan SE_M_THUNDER_WAVE, SOUND_PAN_ATTACKER
+	delay 26
+	playsewithpan SE_M_THUNDERBOLT, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 3, 0, 24, 1
+	delay 34
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 9, 0, RGB(2, 3, 9)
+	waitforvisualfinish
+	end
+
+gBattleAnimMove_HushVeil::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 0, 8, RGB(0, 6, 8)
+	waitforvisualfinish
+	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_OmnexionEffect, 2, 2
+	createvisualtask AnimTask_BlendColorCycle, 2, F_PAL_ATTACKER, 2, 3, 0, 9, RGB(13, 31, 26)
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 2, 8, 0, RGB(0, 6, 8)
+	waitforvisualfinish
+	end
+
 gBattleAnimMove_CubeBarrage::
 	playsewithpan SE_M_CONFUSE_RAY, SOUND_PAN_ATTACKER
 	createvisualtask AnimTask_CubeBarrage, 2

@@ -4895,17 +4895,20 @@ static void MultiversePlaceEmblem(struct Task *task, s32 scale) // 256 is full s
     if (task->tMvMatrixA == 0xFF || task->tMvMatrixB == 0xFF)
         return;
     SetOamMatrix(task->tMvMatrixA, inverse, 0, 0, inverse);
-    SetOamMatrix(task->tMvMatrixB, -inverse, 0, 0, inverse);
+    SetOamMatrix(task->tMvMatrixB, -inverse, 0, 0, -inverse);
     for (i = 0; i < 4; i++)
     {
         struct Sprite *sprite = &gSprites[task->tMvSprite(i)];
 
         if (task->tMvSprite(i) >= MAX_SPRITES)
             continue;
-        sprite->oam.affineMode = scale > 256 ? ST_OAM_AFFINE_DOUBLE : ST_OAM_AFFINE_NORMAL;
-        sprite->centerToCornerVecX = sprite->centerToCornerVecY = scale > 256 ? -64 : -32;
-        sprite->x = MV_CENTER_X + ((i & 1) ? offset - 1 : -offset); // A mirrored sprite starts one pixel late
-        sprite->y = MV_EMBLEM_Y + ((i & 2) ? offset : -offset);
+        // The turned halves need the larger box even at full size, or they lose their edge row
+        bool32 large = scale > 256 || (i & 1);
+
+        sprite->oam.affineMode = large ? ST_OAM_AFFINE_DOUBLE : ST_OAM_AFFINE_NORMAL;
+        sprite->centerToCornerVecX = sprite->centerToCornerVecY = large ? -64 : -32;
+        sprite->x = MV_CENTER_X + ((i & 1) ? offset - 1 : -offset); // A turned sprite starts one pixel late
+        sprite->y = MV_EMBLEM_Y + ((i & 2) ? offset : -offset) - (i & 1);
         sprite->invisible = FALSE;
     }
 }
@@ -4931,8 +4934,8 @@ static void MultiverseCreateLogo(struct Task *task)
             continue;
         gSprites[id].oam.paletteNum = MV_OBJ_PAL;
         gSprites[id].animPaused = TRUE;
-        // Left half and its mirror image, top and bottom
-        gSprites[id].oam.tileNum = MV_EMBLEM_TILE + ((i & 2) ? 64 : 0);
+        // The galaxy looks the same upside down: the right half is the left half turned by 180 degrees
+        gSprites[id].oam.tileNum = MV_EMBLEM_TILE + ((((i & 2) >> 1) ^ (i & 1)) ? 64 : 0);
         gSprites[id].oam.matrixNum = (i & 1) ? task->tMvMatrixB : task->tMvMatrixA;
         gSprites[id].invisible = TRUE;
     }
@@ -5007,7 +5010,10 @@ static void Task_MultiverseTransition(u8 taskId, bool32 trainer)
             MultiversePlaceEmblem(task, 290 - 34 * (time - 12) / 4);
         if (time == 12)
             PlaySE(trainer ? SE_M_THUNDERBOLT2 : SE_M_COMET_PUNCH);
-        MultiverseUpdateTunnelPalette(task, time < 12 ? 0 : max(0, 14 - (time - 12) * 2), RGB_WHITE);
+        if (time < 19)
+            MultiverseUpdateTunnelPalette(task, time < 12 ? 0 : 14 - (time - 12) * 2, RGB_WHITE);
+        else // The portal goes dark behind the galaxy, so the logo stands out
+            MultiverseUpdateTunnelPalette(task, min(9, time - 18), RGB(1, 1, 5));
         if (time >= 16 + holdTime)
         {
             task->tMvTimer = 0;

@@ -2569,4 +2569,24 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
         .breakable = TRUE,
     },
+    [ABILITY_MINDWAKE] =
+    {
+        .name = _("Mindwake"),
+        .description = COMPOUND_STRING("Raises Sp. Atk on entry."),
+        .aiRating = 7,
+    },
+    [ABILITY_VEILSHIFT] =
+    {
+        .name = _("Veilshift"),
+        .description = COMPOUND_STRING("Softens the first hit it takes."),
+        .aiRating = 5,
+        .breakable = TRUE,
+    },
+    [ABILITY_OVERCHARGE_CORE] =
+    {
+        .name = _("Overcharge Core"),
+        .description = COMPOUND_STRING("Electricity makes it faster."),
+        .aiRating = 6,
+        .breakable = TRUE,
+    },
 };

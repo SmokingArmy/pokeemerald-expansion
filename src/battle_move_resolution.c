@@ -3070,6 +3070,7 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
     }
 
     GetBattlerPartyState(cv->battlerDef)->timesGotHit++;
+    gBattleMons[cv->battlerDef].volatiles.veilshiftUsed = TRUE;
     gSpecialStatuses[cv->battlerDef].damagedByAttack = TRUE;
     return FALSE;
 }
