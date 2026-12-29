@@ -872,3 +872,14 @@ Debug_EventScript_GetHoverboard::
 Debug_Text_Hoverboard:
 	.string "The HOVERBOARD is in your Key Items.\n"
 	.string "It rides on land and water.$"
+
+Debug_EventScript_FlyShip::
+	callnative Script_FlyShip
+	waitstate
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox Debug_Text_FlyShip, MSGBOX_DEFAULT
+	releaseall
+	end
+Debug_Text_FlyShip:
+	.string "Welcome back, pilot!\n"
+	.string "Energy orbs collected: {STR_VAR_1}$"
