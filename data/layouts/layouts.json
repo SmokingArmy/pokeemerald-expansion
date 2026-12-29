@@ -9532,6 +9532,28 @@
       "border_filepath": "data/layouts/NeonCity/border.bin",
       "blockdata_filepath": "data/layouts/NeonCity/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DRESCO_CITY_GYM",
+      "name": "DrescoCity_Gym_Layout",
+      "width": 17,
+      "height": 17,
+      "primary_tileset": "gTileset_DrescoHideout",
+      "secondary_tileset": "gTileset_DrescoHideoutLab",
+      "border_filepath": "data/layouts/DrescoCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/DrescoCity_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EVERMERE_RIFT_POCKET",
+      "name": "EvermereRiftPocket_Layout",
+      "width": 21,
+      "height": 23,
+      "primary_tileset": "gTileset_GalaxyRoute",
+      "secondary_tileset": "gTileset_GalaxyRouteSky",
+      "border_filepath": "data/layouts/EvermereRiftPocket/border.bin",
+      "blockdata_filepath": "data/layouts/EvermereRiftPocket/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

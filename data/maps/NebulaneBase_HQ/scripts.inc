@@ -51,7 +51,6 @@ NebulaneHQ_Briefing::
 	goto_if_eq VAR_RESULT, FALSE, NebulaneHQ_NoRoom
 	setflag FLAG_NEXUS_DEVICE
 	setflag FLAG_MISSION_EVERMERE_ACTIVE
-	setflag FLAG_MISSION_ANCHOR_ACTIVE
 	setvar VAR_NEXUS_TRACKED_MISSION, 1
 	setvar VAR_NEBULANE_HQ_STATE, 1
 	delay 10
@@ -124,6 +123,8 @@ NebulaneHQ_Professor::
 	faceplayer
 	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_GiveAgain
 	mugshot MUGSHOT_PROFESSOR
+	goto_if_eq VAR_EVERMERE_RIFT_STATE, 2, NebulaneHQ_RiftResolved
+	goto_if_set FLAG_MISSION_ANCHOR_DONE, NebulaneHQ_CalibrateRift
 	goto_if_eq VAR_EVERMERE_RIFT_STATE, 1, NebulaneHQ_FractureFound
 	msgbox NebulaneHQ_TextReminder, MSGBOX_DEFAULT
 	release
@@ -145,7 +146,6 @@ NebulaneHQ_GiveAgain:
 	goto_if_eq VAR_RESULT, FALSE, NebulaneHQ_NoRoom
 	setflag FLAG_NEXUS_DEVICE
 	setflag FLAG_MISSION_EVERMERE_ACTIVE
-	setflag FLAG_MISSION_ANCHOR_ACTIVE
 	setvar VAR_NEXUS_TRACKED_MISSION, 1
 	setvar VAR_NEBULANE_HQ_STATE, 1
 	mugshot MUGSHOT_PROFESSOR
@@ -334,3 +334,62 @@ NebulaneHQ_TextPod:
 	.string "Rest your POKéMON here?$"
 NebulaneHQ_TextHealed:
 	.string "Your POKéMON are full of energy!$"
+
+
+NebulaneHQ_CalibrateRift:
+	goto_if_set FLAG_RIFT_GATE_READY, NebulaneHQ_CalibrateAgain
+	msgbox NebulaneHQ_TextCalibrate, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PC_LOGIN
+	delay 24
+	setflag FLAG_RIFT_GATE_READY
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextCalibrateAgain, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_CalibrateAgain:
+	msgbox NebulaneHQ_TextCalibrateAgain, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_RiftResolved:
+	goto_if_set FLAG_NEXSPARK_RESCUED, NebulaneHQ_ChapterDone
+	msgbox NebulaneHQ_TextRescue, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NebulaneHQ_ChapterDone
+	closemessage
+	givemon SPECIES_NEXSPARK, 10
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, NebulaneHQ_NexsparkNoRoom
+	setflag FLAG_NEXSPARK_RESCUED
+	msgbox NebulaneHQ_TextNexsparkGift, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_NexsparkNoRoom:
+	msgbox NebulaneHQ_TextNexsparkNoRoom, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_ChapterDone:
+	msgbox NebulaneHQ_TextChapterDone, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_TextCalibrate:
+	.string "PROFESSOR: The League's anchor\n"
+	.string "gave us a stable reference.\p"
+	.string "I'm tuning your NEXUS DEVICE to\n"
+	.string "the fracture's frequency now.$"
+NebulaneHQ_TextCalibrateAgain:
+	.string "PROFESSOR: Return to the lake.\n"
+	.string "Your NEXUS can open a safe gate.\p"
+	.string "Find the stabilizer inside, and\n"
+	.string "watch for displaced POKéMON.$"
+NebulaneHQ_TextRescue:
+	.string "PROFESSOR: The NEXSPARK you helped\n"
+	.string "has been waiting here for you.\p"
+	.string "Would you like to take it along?$"
+NebulaneHQ_TextNexsparkGift:
+	.string "NEXSPARK joined your adventure!$"
+NebulaneHQ_TextNexsparkNoRoom:
+	.string "There's no room at the moment.\n"
+	.string "I'll look after NEXSPARK here.$"
+NebulaneHQ_TextChapterDone:
+	.string "PROFESSOR: Evermere is safe.\n"
+	.string "Go enjoy your journey for a while.\p"
+	.string "I'll call if I find anything new.$"

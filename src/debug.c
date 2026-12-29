@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/maps.h"
 #include "battle.h"
 #include "battle_setup.h"
 #include "berry.h"
@@ -1808,13 +1809,21 @@ static u32 DebugSelectionStep_GetLastWarp(u8 taskId)
     u16 mapGroup = DebugSelection_GetData(taskId, gTasks[taskId].tStep - 2);
     u16 mapNum = DebugSelection_GetData(taskId, gTasks[taskId].tStep - 1);
     u32 count = Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->events->warpCount;
-    return (count - 1);
+    return count ? count - 1 : 0;
 }
 
 static bool32 DebugSelection_SetWarp_OnComplete(u8 taskId)
 {
-    SetWarpDestinationToMapWarp(DebugSelection_GetData(taskId, 0),
-        DebugSelection_GetData(taskId, 1), DebugSelection_GetData(taskId, 2));
+    u16 group = DebugSelection_GetData(taskId, 0);
+    u16 map = DebugSelection_GetData(taskId, 1);
+    // Script-controlled entrances have no normal warp events. Land at their
+    // verified open spawn cells rather than in the middle of a prop or cliff.
+    if (group == MAP_GROUP(MAP_DRESCO_CITY_GYM) && map == MAP_NUM(MAP_DRESCO_CITY_GYM))
+        SetWarpDestination(group, map, WARP_ID_NONE, 8, 15);
+    else if (group == MAP_GROUP(MAP_EVERMERE_RIFT_POCKET) && map == MAP_NUM(MAP_EVERMERE_RIFT_POCKET))
+        SetWarpDestination(group, map, WARP_ID_NONE, 10, 19);
+    else
+        SetWarpDestinationToMapWarp(group, map, DebugSelection_GetData(taskId, 2));
     DoWarp();
     ResetInitialPlayerAvatarState();
     DebugAction_DestroyExtraWindow(taskId);

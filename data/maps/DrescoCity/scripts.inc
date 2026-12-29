@@ -68,6 +68,13 @@ DrescoCity_TextNpc9:
 	.string "anybody.$"
 
 DrescoCity_GymClosed::
+	goto_if_eq VAR_EVERMERE_RIFT_STATE, 0, DrescoCity_GymStillClosed
+	lockall
+	warp MAP_DRESCO_CITY_GYM, 8, 15
+	waitstate
+	releaseall
+	end
+DrescoCity_GymStillClosed:
 	msgbox DrescoCity_TextGymClosed, MSGBOX_SIGN
 	end
 DrescoCity_TextGymClosed:

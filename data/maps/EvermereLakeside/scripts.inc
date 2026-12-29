@@ -5,13 +5,33 @@
 EvermereLakeside_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EvermereLakeside_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, EvermereLakeside_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, EvermereLakeside_OnFrame
 	.byte 0
 
 EvermereLakeside_OnTransition:
+	setvar VAR_TEMP_6, 0
+	call_if_eq VAR_EVERMERE_RIFT_STATE, 2, EvermereLakeside_QueueChapterEnd
 	setflag FLAG_TEMP_1
 	setflag FLAG_TEMP_2
 	setflag FLAG_TEMP_3
 	call_if_eq VAR_EVERMERE_RIFT_STATE, 1, EvermereLakeside_RiftIsOpen
+	end
+EvermereLakeside_QueueChapterEnd:
+	call_if_unset FLAG_CHAPTER1_COMPLETE, EvermereLakeside_SetChapterEnd
+	return
+EvermereLakeside_SetChapterEnd:
+	setvar VAR_TEMP_6, 1
+	return
+EvermereLakeside_OnFrame:
+	map_script_2 VAR_TEMP_6, 1, EvermereLakeside_ChapterEnd
+	.2byte 0
+EvermereLakeside_ChapterEnd:
+	lockall
+	setvar VAR_TEMP_6, 0
+	setflag FLAG_CHAPTER1_COMPLETE
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox RiftPocket_TextHome, MSGBOX_DEFAULT
+	releaseall
 	end
 EvermereLakeside_RiftIsOpen:
 	clearflag FLAG_TEMP_2
@@ -36,6 +56,7 @@ EvermereLakeside_ShowRift:
 
 @ ---- the rift opens as the player reaches the top of the stairs
 EvermereLakeside_RiftScene::
+	goto_if_unset FLAG_NEXUS_DEVICE, EvermereLakeside_End
 	goto_if_ne VAR_EVERMERE_RIFT_STATE, 0, EvermereLakeside_End
 	lockall
 	setvar VAR_TEMP_5, 0
@@ -128,6 +149,7 @@ EvermereLakeside_Caught:
 	playse SE_PC_OFF
 	delay 20
 	setflag FLAG_MISSION_EVERMERE_DONE
+	setflag FLAG_MISSION_ANCHOR_ACTIVE
 	setvar VAR_NEXUS_TRACKED_MISSION, 2
 	playfanfare MUS_OBTAIN_ITEM
 	message EvermereLakeside_TextMission
@@ -204,7 +226,15 @@ EvermereLakeside_MoveLeave:
 EvermereLakeside_RiftSign::
 	lockall
 	goto_if_ne VAR_EVERMERE_RIFT_STATE, 1, EvermereLakeside_Release
+	goto_if_set FLAG_RIFT_GATE_READY, EvermereLakeside_EnterPocket
 	msgbox EvermereLakeside_TextTouch, MSGBOX_DEFAULT
+	goto EvermereLakeside_Release
+EvermereLakeside_EnterPocket:
+	msgbox EvermereLakeside_TextEnterPocket, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EvermereLakeside_Release
+	closemessage
+	warp MAP_EVERMERE_RIFT_POCKET, 10, 19
+	waitstate
 EvermereLakeside_Release:
 	releaseall
 	end
@@ -214,6 +244,7 @@ EvermereLakeside_End:
 @ The road south is not built yet.
 EvermereLakeside_SouthClosed::
 	lockall
+	goto_if_set FLAG_CHAPTER1_COMPLETE, EvermereLakeside_SouthReady
 	mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
 	msgbox EvermereLakeside_TextSouth, MSGBOX_DEFAULT
 	closemessage
@@ -381,6 +412,16 @@ EvermereLakeside_TextTouch:
 	.string "The air crackles. Something is\n"
 	.string "breathing on the other side…\p"
 	.string "Better not touch it yet.$"
+EvermereLakeside_SouthReady:
+	msgbox EvermereLakeside_TextSouthReady, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, EvermereTown_Movement_BridgeStepBack
+	waitmovement LOCALID_PLAYER
+	releaseall
+	end
+EvermereLakeside_TextSouthReady:
+	.string "The trail is calm again.\n"
+	.string "My next adventure will start here.$"
 EvermereLakeside_TextSouth:
 	.string "This trail goes a long way south.\n"
 	.string "I have things to do here first.$"
@@ -460,3 +501,7 @@ EvermereLakeside_TextSignBlue:
 EvermereLakeside_TextSignGreen:
 	.string "THE GARDENER'S HOUSE\n"
 	.string "Please don't pick the flowers.$"
+
+EvermereLakeside_TextEnterPocket:
+	.string "NEXUS: Gate calibrated. The pocket\n"
+	.string "is safe to enter. Go through?$"

@@ -27,4 +27,12 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Find it in DRESCO CITY."),
         .reward = COMPOUND_STRING("Answers"),
     },
+    {
+        .id = 4, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_SEAL_RIFT_ACTIVE, .completedFlag = FLAG_MISSION_SEAL_RIFT_DONE,
+        .title = COMPOUND_STRING("SEAL THE RIFT"),
+        .description = COMPOUND_STRING("Calibrate the fracture at HQ."),
+        .objective = COMPOUND_STRING("Visit HQ, then Evermere Lake."),
+        .reward = COMPOUND_STRING("Evermere restored"),
+    },
 };

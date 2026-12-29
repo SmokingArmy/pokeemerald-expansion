@@ -36772,6 +36772,75 @@
           }
         },
         {
+          "map": "MAP_EVERMERE_RIFT_POCKET",
+          "base_label": "gEvermereRiftPocket",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_LOOMI"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_FIZLI"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_LOOMI"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_MURKLUME"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_FIZLI"
+              },
+              {
+                "min_level": 9,
+                "max_level": 11,
+                "species": "SPECIES_CUBILUME"
+              },
+              {
+                "min_level": 10,
+                "max_level": 12,
+                "species": "SPECIES_MURKLUME"
+              },
+              {
+                "min_level": 10,
+                "max_level": 12,
+                "species": "SPECIES_LOOMI"
+              },
+              {
+                "min_level": 10,
+                "max_level": 12,
+                "species": "SPECIES_FIZLI"
+              },
+              {
+                "min_level": 10,
+                "max_level": 12,
+                "species": "SPECIES_CUBILUME"
+              },
+              {
+                "min_level": 10,
+                "max_level": 12,
+                "species": "SPECIES_ABYSSION"
+              },
+              {
+                "min_level": 10,
+                "max_level": 12,
+                "species": "SPECIES_ABYSSION"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_CORRUPTED_WORLD",
           "base_label": "gCorruptedWorld",
           "land_mons": {

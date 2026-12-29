@@ -68,14 +68,14 @@
 #define FLAG_ITEM_VERDANT_EXPANSE_2   0x2E
 #define FLAG_MISSION_RED_DOOR_ACTIVE  0x2F // Mom told the player where the red door is
 #define FLAG_MISSION_RED_DOOR_DONE    0x30
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
+#define FLAG_DRESCO_TM_RECEIVED 0x31
+#define FLAG_MISSION_SEAL_RIFT_ACTIVE 0x32
+#define FLAG_RIFT_GATE_READY 0x33
+#define FLAG_RIFT_GUARD_CLEARED 0x34
+#define FLAG_MISSION_SEAL_RIFT_DONE 0x35
+#define FLAG_NEXSPARK_RESCUED 0x36
+#define FLAG_RIFT_NEXSPARK_FRIEND 0x37
+#define FLAG_CHAPTER1_COMPLETE 0x38
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag

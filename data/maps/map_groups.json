@@ -149,7 +149,9 @@
     "VerdantExpanse",
     "NeonCity",
     "NeonCity_Port",
-    "DrescoCity_Hangar"
+    "DrescoCity_Hangar",
+    "DrescoCity_Gym",
+    "EvermereRiftPocket"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
