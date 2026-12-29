@@ -1,0 +1,273 @@
+@ The professor's control room. VAR_NEBULANE_HQ_STATE: 0 first visit, 1 Nexus Device received.
+NebulaneBase_HQ_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, NebulaneHQ_OnFrame
+	.byte 0
+
+NebulaneHQ_OnFrame:
+	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
+	.2byte 0
+
+NebulaneHQ_Briefing::
+	lockall
+	delay 20
+	applymovement LOCALID_PLAYER, NebulaneHQ_PlayerIn
+	waitmovement LOCALID_PLAYER
+	delay 20
+	playse SE_PIN
+	applymovement 1, Common_Movement_ExclamationMark
+	waitmovement 1
+	delay 30
+	applymovement 1, NebulaneHQ_ProfessorComes
+	waitmovement 1
+	delay 10
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextWelcome, MSGBOX_DEFAULT
+	closemessage
+	applymovement 1, NebulaneHQ_LookUp
+	waitmovement 1
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, NebulaneHQ_CameraUp
+	waitmovement LOCALID_CAMERA
+	delay 40
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox NebulaneHQ_TextAsk, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextWalls, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	applymovement LOCALID_CAMERA, NebulaneHQ_CameraDown
+	waitmovement LOCALID_CAMERA
+	special RemoveCameraObject
+	applymovement 1, NebulaneHQ_LookDown
+	waitmovement 1
+	delay 10
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextHome, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextGift, MSGBOX_DEFAULT
+	closemessage
+	delay 10
+	giveitem ITEM_NEXUS_DEVICE
+	goto_if_eq VAR_RESULT, FALSE, NebulaneHQ_NoRoom
+	setflag FLAG_NEXUS_DEVICE
+	setflag FLAG_MISSION_EVERMERE_ACTIVE
+	setflag FLAG_MISSION_ANCHOR_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 1
+	setvar VAR_NEBULANE_HQ_STATE, 1
+	delay 10
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextDevice, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextGate, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox NebulaneHQ_TextHero, MSGBOX_DEFAULT
+	releaseall
+	end
+NebulaneHQ_NoRoom:
+	@ Key item pocket full: he keeps it and offers it again when spoken to.
+	setvar VAR_NEBULANE_HQ_STATE, 2
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextNoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+NebulaneHQ_PlayerIn:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+NebulaneHQ_ProfessorComes:
+	face_down
+	delay_16
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	face_down
+	step_end
+NebulaneHQ_CameraUp:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+NebulaneHQ_CameraDown:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+NebulaneHQ_LookUp:
+	face_up
+	step_end
+NebulaneHQ_LookDown:
+	face_down
+	step_end
+
+NebulaneHQ_Professor::
+	lock
+	faceplayer
+	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_GiveAgain
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextReminder, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_GiveAgain:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextGift, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_NEXUS_DEVICE
+	goto_if_eq VAR_RESULT, FALSE, NebulaneHQ_NoRoom
+	setflag FLAG_NEXUS_DEVICE
+	setflag FLAG_MISSION_EVERMERE_ACTIVE
+	setflag FLAG_MISSION_ANCHOR_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 1
+	setvar VAR_NEBULANE_HQ_STATE, 1
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextDevice, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextGate, MSGBOX_DEFAULT
+	release
+	end
+
+NebulaneHQ_Portal::
+	lockall
+	msgbox NebulaneHQ_TextPortal, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NebulaneHQ_End
+	closemessage
+	warpteleport MAP_DRESCO_CITY_RED_DOOR_LAB, 7, 4
+	waitstate
+NebulaneHQ_End:
+	releaseall
+	end
+
+NebulaneHQ_Tech1::
+	msgbox NebulaneHQ_TextTech1, MSGBOX_NPC
+	end
+NebulaneHQ_Tech2::
+	msgbox NebulaneHQ_TextTech2, MSGBOX_NPC
+	end
+NebulaneHQ_Crystal::
+	msgbox NebulaneHQ_TextCrystal, MSGBOX_SIGN
+	end
+NebulaneHQ_Plant::
+	msgbox NebulaneHQ_TextPlant, MSGBOX_SIGN
+	end
+NebulaneHQ_Star::
+	msgbox NebulaneHQ_TextStar, MSGBOX_SIGN
+	end
+NebulaneHQ_Books::
+	msgbox NebulaneHQ_TextBooks, MSGBOX_SIGN
+	end
+NebulaneHQ_Monitor::
+	msgbox NebulaneHQ_TextMonitor, MSGBOX_SIGN
+	end
+NebulaneHQ_Reactor::
+	msgbox NebulaneHQ_TextReactor, MSGBOX_SIGN
+	end
+NebulaneHQ_Robot::
+	msgbox NebulaneHQ_TextRobot, MSGBOX_SIGN
+	end
+NebulaneHQ_Desk::
+	msgbox NebulaneHQ_TextDesk, MSGBOX_SIGN
+	end
+NebulaneHQ_Table::
+	msgbox NebulaneHQ_TextTable, MSGBOX_SIGN
+	end
+
+NebulaneHQ_TextWelcome:
+	.string "PROFESSOR: {PLAYER}! You made it.\p"
+	.string "No recording this time. It's good\n"
+	.string "to finally meet you.$"
+NebulaneHQ_TextAsk:
+	.string "{PLAYER}: Is that…my planet?$"
+NebulaneHQ_TextWalls:
+	.string "PROFESSOR: That's home. I watch\n"
+	.string "over it from here.\p"
+	.string "Walls stand between our world and\n"
+	.string "the others. They're cracking.\p"
+	.string "Small fractures open near towns,\n"
+	.string "and POKéMON slip through them.\p"
+	.string "Someone may be causing it.\n"
+	.string "I can't prove that yet.$"
+NebulaneHQ_TextHome:
+	.string "PROFESSOR: My sensors just found\n"
+	.string "one. It's close to EVERMERE.\p"
+	.string "Your world needs you more than\n"
+	.string "this place does right now.$"
+NebulaneHQ_TextGift:
+	.string "PROFESSOR: Take this NEXUS DEVICE.\p"
+	.string "With it, we can stay in contact\n"
+	.string "even when you're back home.$"
+NebulaneHQ_TextDevice:
+	.string "PROFESSOR: Press START to open it.\p"
+	.string "Your missions are inside. I've\n"
+	.string "already sent you two.\p"
+	.string "The other one is the DRESCO GYM.\n"
+	.string "The LEAGUE guards an old machine\l"
+	.string "there. I need its signal.\p"
+	.string "Win that badge in battle. Nobody\n"
+	.string "hands them out over a dream.$"
+NebulaneHQ_TextGate:
+	.string "PROFESSOR: That ring is my own\n"
+	.string "gate. It opens in my lab in DRESCO.\p"
+	.string "Use it whenever you like.$"
+NebulaneHQ_TextHero:
+	.string "{PLAYER}: Got it. We're going home!$"
+NebulaneHQ_TextNoRoom:
+	.string "PROFESSOR: Your bag is full. Make\n"
+	.string "some room and talk to me again.$"
+NebulaneHQ_TextReminder:
+	.string "PROFESSOR: Look around EVERMERE,\n"
+	.string "and don't forget the DRESCO GYM.\p"
+	.string "You're still a TRAINER. Enjoy it!$"
+NebulaneHQ_TextPortal:
+	.string "Step through to the lab in DRESCO?$"
+NebulaneHQ_TextTech1:
+	.string "The walls lose a little strength\n"
+	.string "every day. We chart it from here.$"
+NebulaneHQ_TextTech2:
+	.string "The PROFESSOR hasn't slept since\n"
+	.string "he saw you in the forest.$"
+NebulaneHQ_TextCrystal:
+	.string "A crystal from inside a fracture.\n"
+	.string "It hums when you come close.$"
+NebulaneHQ_TextPlant:
+	.string "A plant from the GALAXY ROUTE.\n"
+	.string "It grows without any sun.$"
+NebulaneHQ_TextStar:
+	.string "A tiny star floats in the tube.\n"
+	.string "The glass is warm.$"
+NebulaneHQ_TextBooks:
+	.string "“The Walls Between Worlds”\n"
+	.string "The PROFESSOR wrote all of them.$"
+NebulaneHQ_TextMonitor:
+	.string "One dot blinks on the map.\n"
+	.string "It's right next to EVERMERE.$"
+NebulaneHQ_TextReactor:
+	.string "This reactor powers the whole base.\n"
+	.string "Best not to touch the levers.$"
+NebulaneHQ_TextRobot:
+	.string "A small robot. It's fast asleep\n"
+	.string "on its charger.$"
+NebulaneHQ_TextDesk:
+	.string "Cold coffee, and a drawing of three\n"
+	.string "small POKéMON by a portal.$"
+NebulaneHQ_TextTable:
+	.string "Your home world turns slowly in\n"
+	.string "blue light.$"

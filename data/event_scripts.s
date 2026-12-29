@@ -1745,6 +1745,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/EvermereStarterGrove/scripts.inc"
 	.include "data/maps/EvermereLakeside/scripts.inc"
+	.include "data/maps/NebulaneBase_HQ/scripts.inc"
 	.include "data/maps/CorruptedWorld/scripts.inc"
 	.include "data/maps/Route102_OldMansHouse/scripts.inc"
 	.include "data/maps/NebulaneBase/scripts.inc"

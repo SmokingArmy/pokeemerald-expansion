@@ -1055,6 +1055,7 @@ enum __attribute__((packed)) Item
 
     ITEM_MULTIVERSE_BALL = 874,
     ITEM_OUTFIT_BOX = 875,
+    ITEM_NEXUS_DEVICE = 876,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

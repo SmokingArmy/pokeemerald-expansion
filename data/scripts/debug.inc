@@ -854,6 +854,15 @@ Debug_EventScript_GoCorruptedWorld::
 Debug_EventScript_OmnexionAwakening::
 	goto EventScript_OmnexionAwakeningTrigger
 
+Debug_EventScript_GetNexusDevice::
+	additem ITEM_NEXUS_DEVICE
+	setflag FLAG_NEXUS_DEVICE
+	msgbox Debug_Text_NexusDevice, MSGBOX_DEFAULT
+	releaseall
+	end
+Debug_Text_NexusDevice:
+	.string "Nexus Device ready. Press START.$"
+
 Debug_EventScript_GetHoverboard::
 	setflag FLAG_HOVERBOARD
 	additem ITEM_HOVERBOARD

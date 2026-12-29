@@ -23,6 +23,7 @@
 
 #define sFrameId data[0]
 #define sWho     data[1]
+#define sTimer   data[2]
 #define sOwner   data[0]
 
 static const u32 sBoy_Neutral[] = INCGFX_U32("graphics/mugshots/boy_neutral.png", ".4bpp");
@@ -46,6 +47,9 @@ static const u32 sMom_Neutral[] = INCGFX_U32("graphics/mugshots/mom.png", ".4bpp
 static const u16 sMom_Pal[] = INCGFX_U16("graphics/mugshots/mom.pal", ".gbapal");
 static const u32 sOldMan_Neutral[] = INCGFX_U32("graphics/mugshots/old_man.png", ".4bpp");
 static const u16 sOldMan_Pal[] = INCGFX_U16("graphics/mugshots/old_man.pal", ".gbapal");
+static const u32 sMystery_Neutral[] = INCGFX_U32("graphics/mugshots/mystery.png", ".4bpp");
+static const u32 sMystery_Glitch[] = INCGFX_U32("graphics/mugshots/mystery_glitch.png", ".4bpp");
+static const u16 sMystery_Pal[] = INCGFX_U16("graphics/mugshots/mystery.pal", ".gbapal");
 static const u32 sFrame_Gfx[] = INCGFX_U32("graphics/mugshots/frame.png", ".4bpp");
 static const u16 sFrame_Pal[] = INCGFX_U16("graphics/mugshots/frame.pal", ".gbapal");
 
@@ -104,6 +108,11 @@ static const struct Mugshot sMugshots[MUGSHOT_COUNT] =
         .images = {[MUGSHOT_NEUTRAL] = sOldMan_Neutral},
         .palette = sOldMan_Pal,
     },
+    [MUGSHOT_MYSTERY] =
+    {
+        .images = {[MUGSHOT_NEUTRAL] = sMystery_Neutral, [MUGSHOT_SURPRISED] = sMystery_Glitch},
+        .palette = sMystery_Pal,
+    },
 };
 
 static const struct OamData sOam_Mugshot = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64)};
@@ -132,6 +141,16 @@ static EWRAM_DATA bool8 sFieldMugshotShown = FALSE;
 
 static void SpriteCB_Mugshot(struct Sprite *sprite)
 {
+    // The mystery caller's picture breaks up now and then
+    if (sprite->sWho == MUGSHOT_MYSTERY)
+    {
+        u32 t = ++sprite->sTimer % 96;
+
+        if (t == 40 || t == 52 || t == 90)
+            SetMugshotExpression(sprite - gSprites, MUGSHOT_SURPRISED);
+        else if (t == 46 || t == 55 || t == 0)
+            SetMugshotExpression(sprite - gSprites, MUGSHOT_NEUTRAL);
+    }
 }
 
 static void SpriteCB_MugshotFrame(struct Sprite *sprite)

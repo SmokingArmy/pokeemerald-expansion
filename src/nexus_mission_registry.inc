@@ -1,11 +1,22 @@
-// Intentionally empty: do not invent story content or reserve event IDs yet.
-// Future story integration: add rows with unique nonzero stable mission IDs,
-// permanent accepted/completed flags, and optionally a permanent progress variable.
-// Set flags/vars through existing event script commands (setflag, setvar, addvar).
-// The story scripts, not this UI, own quest acceptance, completion and rewards.
-// Once a dedicated permanent variable has been audited and reserved, replace 0
-// below with its constant. Tracking then persists via normal SaveBlock1 saves.
-#define NX_MISSION_TRACK_VAR 0
+// One row per mission. Ids are stable: never reuse one.
+// Title at most 24 letters, the other lines at most 33.
+// The story scripts own acceptance, completion and rewards through the two flags.
+#define NX_MISSION_TRACK_VAR VAR_NEXUS_TRACKED_MISSION
 static const struct NexusMission sNexusMissions[] = {
-    {0}, // sentinel, not a mission
+    {
+        .id = 1, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_EVERMERE_ACTIVE, .completedFlag = FLAG_MISSION_EVERMERE_DONE,
+        .title = COMPOUND_STRING("TROUBLE AT HOME"),
+        .description = COMPOUND_STRING("Something stirs near EVERMERE."),
+        .objective = COMPOUND_STRING("Look around home for a fracture."),
+        .reward = COMPOUND_STRING("A safe hometown"),
+    },
+    {
+        .id = 2, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_ANCHOR_ACTIVE, .completedFlag = FLAG_MISSION_ANCHOR_DONE,
+        .title = COMPOUND_STRING("THE FIRST ANCHOR"),
+        .description = COMPOUND_STRING("The LEAGUE guards old machines."),
+        .objective = COMPOUND_STRING("Win the DRESCO GYM badge."),
+        .reward = COMPOUND_STRING("GYM badge and anchor data"),
+    },
 };

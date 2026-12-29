@@ -14205,6 +14205,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokemonBoxLink,
     },
 
+    [ITEM_NEXUS_DEVICE] =
+    {
+        .name = ITEM_NAME("Nexus Device"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "The PROFESSOR's\n"
+            "communicator. Press\n"
+            "START to open it."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_NexusDevice,
+        .iconPalette = gItemIconPalette_NexusDevice,
+    },
+
     [ITEM_OUTFIT_BOX] =
     {
         .name = ITEM_NAME("Outfit Box"),

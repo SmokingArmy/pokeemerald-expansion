@@ -387,6 +387,7 @@ extern const u8 Debug_EventScript_Script_7[];
 extern const u8 Debug_EventScript_Script_8[];
 extern const u8 Debug_EventScript_GoCorruptedWorld[];
 extern const u8 Debug_EventScript_GetHoverboard[];
+extern const u8 Debug_EventScript_GetNexusDevice[];
 extern const u8 Debug_EventScript_OmnexionAwakening[];
 extern const u8 DebugScript_DaycareMonsNotCompatible[];
 extern const u8 DebugScript_OneDaycareMons[];
@@ -688,6 +689,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_Scripts[] =
     { COMPOUND_STRING("Go: Galaxy Route"), DebugAction_ExecuteScript, Debug_EventScript_Script_7 },
     { COMPOUND_STRING("Go: Nebulane Base"), DebugAction_ExecuteScript, Debug_EventScript_Script_8 },
     { COMPOUND_STRING("Go: Corrupted World"), DebugAction_ExecuteScript, Debug_EventScript_GoCorruptedWorld },
+    { COMPOUND_STRING("Get Nexus Device"), DebugAction_ExecuteScript, Debug_EventScript_GetNexusDevice },
     { COMPOUND_STRING("Get hoverboard"), DebugAction_ExecuteScript, Debug_EventScript_GetHoverboard },
     { COMPOUND_STRING("Luminex awakens"), DebugAction_ExecuteScript, Debug_EventScript_OmnexionAwakening },
     { NULL }

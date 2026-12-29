@@ -559,7 +559,8 @@ static u8 MvLockedIconMask(void)
 }
 static bool8 MvNormal(void)
 {
-    return !IsOverworldLinkActive() && !InUnionRoom() && !GetSafariZoneFlag()
+    return FlagGet(FLAG_NEXUS_DEVICE) // before the professor hands it over, START opens the plain list
+        && !IsOverworldLinkActive() && !InUnionRoom() && !GetSafariZoneFlag()
         && !InBattlePike() && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE
         && !InMultiPartnerRoom() && !(DEBUG_OVERWORLD_MENU && DEBUG_OVERWORLD_IN_MENU);
 }
@@ -2091,7 +2092,7 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 
     do
     {
-        if (sNexusReject && sCurrentStartMenuActions[index] == MENU_ACTION_EXIT)
+        if (sNexusReject && FlagGet(FLAG_NEXUS_DEVICE) && sCurrentStartMenuActions[index] == MENU_ACTION_EXIT)
         {
             u8 code[] = {CHAR_N, CHAR_X, CHAR_SPACE, CHAR_0 + sNexusReject / 10, CHAR_0 + sNexusReject % 10, EOS};
             AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, code, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);

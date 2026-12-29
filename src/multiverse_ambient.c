@@ -627,6 +627,8 @@ void UpdateMapAmbience(void)
     }
     sAmbientClock++;
 
+    if (gMapHeader.mapType == MAP_TYPE_INDOOR)
+        return;
     switch (section)
     {
     case MAPSEC_GALAXY_ROUTE:

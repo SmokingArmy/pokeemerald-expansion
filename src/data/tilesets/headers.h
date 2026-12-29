@@ -154,6 +154,28 @@ const struct Tileset gTileset_CorruptedWorldSky =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NebulaneHQ =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NebulaneHQ,
+    .palettes = gTilesetPalettes_NebulaneHQ,
+    .metatiles = gMetatiles_NebulaneHQ,
+    .metatileAttributes = gMetatileAttributes_NebulaneHQ,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NebulaneHQLab =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NebulaneHQLab,
+    .palettes = gTilesetPalettes_NebulaneHQLab,
+    .metatiles = gMetatiles_NebulaneHQLab,
+    .metatileAttributes = gMetatileAttributes_NebulaneHQLab,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

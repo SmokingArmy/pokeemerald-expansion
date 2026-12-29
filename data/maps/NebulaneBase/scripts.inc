@@ -44,10 +44,6 @@ NebulaneBase_MartList:
 	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_NONE
 
-NebulaneBase_HQ::
-	msgbox NebulaneBase_TextHQ, MSGBOX_SIGN
-	end
-
 NebulaneBase_Locked::
 	msgbox NebulaneBase_TextLocked, MSGBOX_SIGN
 	end
@@ -68,9 +64,6 @@ NebulaneBase_TextCenter:
 	.string "Rest your POKéMON here?$"
 NebulaneBase_TextHealed:
 	.string "Your POKéMON are fully healed!$"
-NebulaneBase_TextHQ:
-	.string "NEBULANE HEADQUARTERS\n"
-	.string "The doors are sealed for now.$"
 NebulaneBase_TextLocked:
 	.string "It's locked.$"
 NebulaneBase_TextTech:

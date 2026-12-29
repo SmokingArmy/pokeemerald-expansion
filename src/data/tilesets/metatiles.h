@@ -38,6 +38,10 @@ const u16 gMetatiles_CorruptedWorld[] = INCBIN_U16("data/tilesets/primary/corrup
 const u16 gMetatileAttributes_CorruptedWorld[] = INCBIN_U16("data/tilesets/primary/corrupted_world/metatile_attributes.bin");
 const u16 gMetatiles_CorruptedWorldSky[] = INCBIN_U16("data/tilesets/secondary/corrupted_world_sky/metatiles.bin");
 const u16 gMetatileAttributes_CorruptedWorldSky[] = INCBIN_U16("data/tilesets/secondary/corrupted_world_sky/metatile_attributes.bin");
+const u16 gMetatiles_NebulaneHQ[] = INCBIN_U16("data/tilesets/primary/nebulane_hq/metatiles.bin");
+const u16 gMetatileAttributes_NebulaneHQ[] = INCBIN_U16("data/tilesets/primary/nebulane_hq/metatile_attributes.bin");
+const u16 gMetatiles_NebulaneHQLab[] = INCBIN_U16("data/tilesets/secondary/nebulane_hq_lab/metatiles.bin");
+const u16 gMetatileAttributes_NebulaneHQLab[] = INCBIN_U16("data/tilesets/secondary/nebulane_hq_lab/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 

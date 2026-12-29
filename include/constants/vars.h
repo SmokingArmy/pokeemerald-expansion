@@ -270,8 +270,8 @@
 #define VAR_UNUSED_0x40F7                                0x40F7 // Unused Var
 #define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
 #define VAR_DRESCO_LAB_STATE                             0x40F9 // Red door in Dresco: 0 untouched, 1 bookcase open, 2 hologram seen, portal awake
-#define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
-#define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
+#define VAR_NEXUS_TRACKED_MISSION                        0x40FA // id from src/nexus_mission_registry.inc
+#define VAR_NEBULANE_HQ_STATE                            0x40FB // 0 professor not met, 1 Nexus Device received
 #define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var

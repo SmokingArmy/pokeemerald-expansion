@@ -78,8 +78,17 @@ EvermereStarterGrove_Emerge::
     waitstate
     playbgm MUS_SEALED_CHAMBER, TRUE
 	delay 30
-	mugshot MUGSHOT_PROFESSOR
-	msgbox EvermereStarterGrove_TextProfessor, MSGBOX_DEFAULT
+	mugshot MUGSHOT_MYSTERY
+	msgbox EvermereStarterGrove_TextVoice1, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 30
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox EvermereStarterGrove_TextWho, MSGBOX_DEFAULT
+	mugshot MUGSHOT_MYSTERY
+	msgbox EvermereStarterGrove_TextVoice2, MSGBOX_DEFAULT
 	closemessage
 	delay 16
 	clearflag FLAG_TEMP_1
@@ -106,7 +115,7 @@ EvermereStarterGrove_Emerge::
 	playmoncry SPECIES_DEWLUNE, CRY_MODE_NORMAL
 	waitmoncry
 	delay 20
-	mugshot MUGSHOT_PROFESSOR
+	mugshot MUGSHOT_MYSTERY
 	msgbox EvermereStarterGrove_TextChoose, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -142,7 +151,7 @@ EvermereStarterGrove_ChooseAstrobud::
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
-	mugshot MUGSHOT_PROFESSOR
+	mugshot MUGSHOT_MYSTERY
 	msgbox EvermereStarterGrove_TextAstrobud, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
 	givemon SPECIES_ASTROBUD, 5
@@ -156,7 +165,7 @@ EvermereStarterGrove_ChooseCindrite::
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
-	mugshot MUGSHOT_PROFESSOR
+	mugshot MUGSHOT_MYSTERY
 	msgbox EvermereStarterGrove_TextCindrite, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
 	givemon SPECIES_CINDRITE, 5
@@ -170,7 +179,7 @@ EvermereStarterGrove_ChooseDewlune::
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
-	mugshot MUGSHOT_PROFESSOR
+	mugshot MUGSHOT_MYSTERY
 	msgbox EvermereStarterGrove_TextDewlune, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
 	givemon SPECIES_DEWLUNE, 5
@@ -208,10 +217,13 @@ EvermereStarterGrove_Complete:
 	call EvermereStarterGrove_ClearPortal
 	special DrawWholeMapView
 	delay 110
-	mugshot MUGSHOT_PROFESSOR
+	mugshot MUGSHOT_MYSTERY
 	msgbox EvermereStarterGrove_TextComplete, MSGBOX_DEFAULT
 	closemessage
-	delay 30
+	playse SE_PC_OFF
+	delay 40
+	mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
+	msgbox EvermereStarterGrove_TextRedDoor, MSGBOX_DEFAULT
 	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
 	msgbox EvermereStarterGrove_TextHero, MSGBOX_DEFAULT
 EvermereStarterGrove_End:
@@ -234,31 +246,35 @@ EvermereStarterGrove_SendDown:
 	removeobject 3
 	return
 
-EvermereStarterGrove_TextProfessor:
-    .string "PROFESSOR: At last, we meet.\p"
-    .string "I'm a scientist from another\n"
-    .string "dimension.\p"
-    .string "I've been watching you and your\n"
-    .string "friend for some time.\p"
-    .string "I opened this portal to send you\n"
-    .string "a partner for the journey ahead.$"
+EvermereStarterGrove_TextVoice1:
+    .string "???: …hello? Can you…hear me?$"
+EvermereStarterGrove_TextWho:
+    .string "{PLAYER}: Who said that?!$"
+EvermereStarterGrove_TextVoice2:
+    .string "???: The signal is weak. I don't\n"
+    .string "have long.\p"
+    .string "A storm is coming. You can't face it\n"
+    .string "alone.\p"
+    .string "So I'm sending you help!$"
 EvermereStarterGrove_TextChoose:
-    .string "PROFESSOR: Three partners came\n"
-    .string "through with my signal.\p"
+    .string "???: Three partners made it through.\p"
     .string "Walk up to the one you want to\n"
     .string "travel with.$"
 EvermereStarterGrove_TextAstrobud:
-	.string "PROFESSOR: ASTROBUD, a sprout\n"
-	.string "of starlight. Take it with you?$"
+	.string "???: ASTROBUD, a sprout of\n"
+	.string "starlight. Take it with you?$"
 EvermereStarterGrove_TextCindrite:
-	.string "PROFESSOR: CINDRITE, born from\n"
-	.string "a cinder. Take it with you?$"
+	.string "???: CINDRITE, born from a cinder.\n"
+	.string "Take it with you?$"
 EvermereStarterGrove_TextDewlune:
-	.string "PROFESSOR: DEWLUNE, a drop of\n"
-	.string "moonlight. Take it with you?$"
+	.string "???: DEWLUNE, a drop of moonlight.\n"
+	.string "Take it with you?$"
 EvermereStarterGrove_TextComplete:
-	.string "PROFESSOR: We will speak again.\p"
-	.string "Take good care of your partner.$"
+	.string "???: Good. Keep it close.\p"
+	.string "When you find the red door…open…$"
+EvermereStarterGrove_TextRedDoor:
+	.string "{PLAYER}: The voice is gone…\n"
+	.string "What red door?$"
 EvermereStarterGrove_TextHero:
 	.string "{PLAYER}: Looks like it's you and\n"
 	.string "me now, partner!$"

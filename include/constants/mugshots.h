@@ -9,7 +9,8 @@
 #define MUGSHOT_PROFESSOR_HOLOGRAM  4
 #define MUGSHOT_MOM                 5
 #define MUGSHOT_OLD_MAN             6
-#define MUGSHOT_COUNT               7
+#define MUGSHOT_MYSTERY             7 // "???": the voice before the hidden lab
+#define MUGSHOT_COUNT               8
 
 #define MUGSHOT_NEUTRAL     0
 #define MUGSHOT_HAPPY       1
