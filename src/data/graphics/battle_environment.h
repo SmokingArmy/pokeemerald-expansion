@@ -96,3 +96,29 @@ const u16 gBattleEnvironmentPalette_Space[] = INCGFX_U16("graphics/battle_enviro
 const u32 gBattleEnvironmentTilemap_Space[] = INCGFX_U32("graphics/battle_environment/space/map.bin", ".smolTM");
 const u32 gBattleEnvironmentAnimTiles_Space[] = INCGFX_U32("graphics/battle_environment/space/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_Space[] = INCGFX_U32("graphics/battle_environment/space/anim_map.bin", ".smolTM");
+
+// Space battle arenas
+
+const u32 gBattleEnvironmentTiles_SpaceOrbit[] = INCGFX_U32("graphics/battle_environment/space_orbit/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_SpaceOrbit[] = INCGFX_U16("graphics/battle_environment/space_orbit/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_SpaceOrbit[] = INCGFX_U32("graphics/battle_environment/space_orbit/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_SpaceOrbit[] = INCGFX_U32("graphics/battle_environment/space_orbit/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_SpaceOrbit[] = INCGFX_U32("graphics/battle_environment/space_orbit/anim_map.bin", ".smolTM");
+
+const u32 gBattleEnvironmentTiles_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_SpaceAsteroids[] = INCGFX_U16("graphics/battle_environment/space_asteroids/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/anim_map.bin", ".smolTM");
+
+const u32 gBattleEnvironmentTiles_SpaceNebula[] = INCGFX_U32("graphics/battle_environment/space_nebula/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_SpaceNebula[] = INCGFX_U16("graphics/battle_environment/space_nebula/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_SpaceNebula[] = INCGFX_U32("graphics/battle_environment/space_nebula/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_SpaceNebula[] = INCGFX_U32("graphics/battle_environment/space_nebula/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_SpaceNebula[] = INCGFX_U32("graphics/battle_environment/space_nebula/anim_map.bin", ".smolTM");
+
+const u32 gBattleEnvironmentTiles_SpaceBlackHole[] = INCGFX_U32("graphics/battle_environment/space_blackhole/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_SpaceBlackHole[] = INCGFX_U16("graphics/battle_environment/space_blackhole/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_SpaceBlackHole[] = INCGFX_U32("graphics/battle_environment/space_blackhole/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_SpaceBlackHole[] = INCGFX_U32("graphics/battle_environment/space_blackhole/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_SpaceBlackHole[] = INCGFX_U32("graphics/battle_environment/space_blackhole/anim_map.bin", ".smolTM");

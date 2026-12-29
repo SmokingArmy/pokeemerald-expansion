@@ -764,6 +764,15 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     u16 tileBehavior;
     s16 x, y;
 
+    // Scripts can pick a space arena for the next battles: setvar VAR_SPACE_ARENA, 1-4 (0 turns it off).
+    switch (VarGet(VAR_SPACE_ARENA))
+    {
+    case 1: return BATTLE_ENVIRONMENT_SPACE_ORBIT;
+    case 2: return BATTLE_ENVIRONMENT_SPACE_ASTEROIDS;
+    case 3: return BATTLE_ENVIRONMENT_SPACE_NEBULA;
+    case 4: return BATTLE_ENVIRONMENT_SPACE_BLACK_HOLE;
+    }
+
     if (gMapHeader.regionMapSectionId == MAPSEC_GALAXY_ROUTE)
         return BATTLE_ENVIRONMENT_SPACE;
 

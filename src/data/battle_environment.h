@@ -537,6 +537,62 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
 
+    [BATTLE_ENVIRONMENT_SPACE_ORBIT] =
+    {
+        .name = _("Planet Orbit"),
+        .naturePower = MOVE_DRACO_METEOR,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_DRAGON,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(SpaceOrbit),
+        .background = ENVIRONMENT_BACKGROUND(SpaceOrbit),
+        .palette = gBattleEnvironmentPalette_SpaceOrbit,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_SPACE_ASTEROIDS] =
+    {
+        .name = _("Asteroid Belt"),
+        .naturePower = MOVE_DRACO_METEOR,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_DRAGON,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(SpaceAsteroids),
+        .background = ENVIRONMENT_BACKGROUND(SpaceAsteroids),
+        .palette = gBattleEnvironmentPalette_SpaceAsteroids,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_SPACE_NEBULA] =
+    {
+        .name = _("Nebula"),
+        .naturePower = MOVE_DRACO_METEOR,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_DRAGON,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(SpaceNebula),
+        .background = ENVIRONMENT_BACKGROUND(SpaceNebula),
+        .palette = gBattleEnvironmentPalette_SpaceNebula,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_SPACE_BLACK_HOLE] =
+    {
+        .name = _("Black Hole"),
+        .naturePower = MOVE_DRACO_METEOR,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_DRAGON,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(SpaceBlackHole),
+        .background = ENVIRONMENT_BACKGROUND(SpaceBlackHole),
+        .palette = gBattleEnvironmentPalette_SpaceBlackHole,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
     [BATTLE_ENVIRONMENT_ULTRA_SPACE] =
     {
         .name = _("Ultra Space"),
