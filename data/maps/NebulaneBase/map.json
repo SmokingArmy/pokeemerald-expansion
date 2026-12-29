@@ -61,14 +61,7 @@
       "y": 41,
       "elevation": 0,
       "dest_map": "MAP_NEBULANE_BASE",
-      "dest_warp_id": "2"
-    },
-    {
-      "x": 31,
-      "y": 41,
-      "elevation": 0,
-      "dest_map": "MAP_NEBULANE_BASE",
-      "dest_warp_id": "3"
+      "dest_warp_id": "1"
     },
     {
       "x": 40,
@@ -78,39 +71,18 @@
       "dest_warp_id": "0"
     },
     {
-      "x": 41,
-      "y": 25,
-      "elevation": 0,
-      "dest_map": "MAP_NEBULANE_BASE",
-      "dest_warp_id": "1"
-    },
-    {
       "x": 54,
       "y": 23,
       "elevation": 0,
       "dest_map": "MAP_NEBULANE_BASE",
-      "dest_warp_id": "6"
-    },
-    {
-      "x": 55,
-      "y": 23,
-      "elevation": 0,
-      "dest_map": "MAP_NEBULANE_BASE",
-      "dest_warp_id": "7"
+      "dest_warp_id": "3"
     },
     {
       "x": 65,
       "y": 15,
       "elevation": 0,
       "dest_map": "MAP_NEBULANE_BASE",
-      "dest_warp_id": "4"
-    },
-    {
-      "x": 66,
-      "y": 15,
-      "elevation": 0,
-      "dest_map": "MAP_NEBULANE_BASE",
-      "dest_warp_id": "5"
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [
