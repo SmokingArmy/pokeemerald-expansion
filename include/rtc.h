@@ -25,6 +25,8 @@ u16 RtcCheckInfo(struct SiiRtcInfo *rtc);
 void RtcReset(void);
 void RtcCalcTimeDifference(struct SiiRtcInfo *rtc, struct Time *result, struct Time *t);
 void RtcCalcLocalTime(void);
+void RtcGetLightingTime(s32 *hours, s32 *minutes);
+void RtcSetLightingPreview(u8 hour);
 bool8 IsBetweenHours(s32 hours, s32 begin, s32 end);
 enum TimeOfDay GetTimeOfDay(void);
 enum TimeOfDay GetTimeOfDayForDex(void);

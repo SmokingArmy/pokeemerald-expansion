@@ -1694,7 +1694,7 @@ void CB1_Overworld(void)
         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
 }
 
-#define TINT_NIGHT Q_8_8(0.456) | Q_8_8(0.456) << 8 | Q_8_8(0.615) << 16
+#define TINT_NIGHT Q_8_8(0.62) | Q_8_8(0.65) << 8 | Q_8_8(0.80) << 16
 
 const struct BlendSettings gTimeOfDayBlend[] =
 {
@@ -1712,9 +1712,12 @@ const struct BlendSettings gTimeOfDayBlend[] =
 void UpdateTimeOfDay(bool32 updateBlend)
 {
     s32 hours, minutes;
-    RtcCalcLocalTime();
-    hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
-    minutes = sHoursOverride ? 0 : gLocalTime.minutes;
+    RtcGetLightingTime(&hours, &minutes);
+    if (sHoursOverride)
+    {
+        hours = sHoursOverride;
+        minutes = 0;
+    }
 
     if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
     {
@@ -1892,7 +1895,7 @@ static void OverworldBasic(void)
         struct TimeBlendSettings cachedBlend = gTimeBlend;
         u32 *bld0 = (u32*)&cachedBlend;
         u32 *bld1 = (u32*)&gTimeBlend;
-        gTimeUpdateCounter = (SECONDS_PER_MINUTE * 60 / FakeRtc_GetSecondsRatio());
+        gTimeUpdateCounter = 5 * 60; // responsive in both hardware RTC and accelerated fallback
         UpdateTimeOfDay(TRUE);
         FormChangeTimeUpdate();
         if (MapHasNaturalLight(gMapHeader.mapType) &&

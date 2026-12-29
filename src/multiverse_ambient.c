@@ -26,6 +26,7 @@
 // Nothing here can be touched or blocks the way, and nothing is saved.
 
 #include "data/multiverse_tree_lights.h"
+#include "data/multiverse_street_lights.h"
 
 #define TAG_SPACE     0x2E50 // palette
 #define TAG_STAR      0x2E50
@@ -35,6 +36,8 @@
 #define TAG_BIRD      0x2E54 // tiles and palette
 #define TAG_SHADOW    0x2E55
 #define TAG_CAR       0x2E56 // tiles and palette
+#define TAG_STREET_GLOW 0x2E57
+#define TAG_STREET_PAL (TAG_STREET_GLOW | BLEND_IMMUNE_FLAG)
 
 static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
 static const u32 sFalling_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shooting_star.png", ".4bpp");
@@ -674,6 +677,62 @@ static void UpdateBirds(void)
 }
 
 // Runs every frame in the overworld
+// Lamps illuminate only after sunset. A small, palette-immune overlay keeps
+// the bulb readable while preserving the native lamp, pole and map palette.
+static void SpriteCB_StreetGlow(struct Sprite *sprite)
+{
+    s32 x = ScreenX(sprite), y = ScreenY(sprite);
+    if (gTimeOfDay != TIME_NIGHT || !MapHasNaturalLight(gMapHeader.mapType)
+        || sprite->data[2] != gSaveBlock1Ptr->location.mapGroup
+        || sprite->data[3] != gSaveBlock1Ptr->location.mapNum
+        || x < -16 || y < -16 || x > DISPLAY_WIDTH + 16 || y > DISPLAY_HEIGHT + 16)
+        DestroySprite(sprite);
+}
+
+static void UpdateStreetLights(void)
+{
+    static const struct OamData sOamGlow = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+    const struct Coords16 *lights;
+    u32 count, i, j, palette;
+    s16 originX, originY;
+    if (gTimeOfDay != TIME_NIGHT)
+        return;
+    switch (gSaveBlock1Ptr->location.mapNum | (gSaveBlock1Ptr->location.mapGroup << 8))
+    {
+    case MAP_DRESCO_CITY: lights = sStreetLights_Dresco; count = ARRAY_COUNT(sStreetLights_Dresco); break;
+    case MAP_LITTLEROOT_TOWN: lights = sStreetLights_Evermere; count = ARRAY_COUNT(sStreetLights_Evermere); break;
+    case MAP_OLDALE_TOWN: lights = sStreetLights_Bellin; count = ARRAY_COUNT(sStreetLights_Bellin); break;
+    case MAP_ROUTE102: lights = sStreetLights_Route2; count = ARRAY_COUNT(sStreetLights_Route2); break;
+    case MAP_EVERMERE_LAKESIDE: lights = sStreetLights_Lakeside; count = ARRAY_COUNT(sStreetLights_Lakeside); break;
+    default: return;
+    }
+    if (!LoadGfx(sStreetGlow_Gfx, sizeof(sStreetGlow_Gfx), TAG_STREET_GLOW))
+        return;
+    palette = LoadPal(sStreetGlow_Pal, TAG_STREET_PAL);
+    if (palette == 0xFF)
+        return;
+    SetSpritePosToMapCoords(MAP_OFFSET, MAP_OFFSET, &originX, &originY);
+    for (i = 0; i < count; i++)
+    {
+        s32 x = originX + lights[i].x + gSpriteCoordOffsetX;
+        s32 y = originY + lights[i].y + gSpriteCoordOffsetY;
+        struct Sprite *sprite;
+        if (x < -12 || y < -12 || x > DISPLAY_WIDTH + 12 || y > DISPLAY_HEIGHT + 12)
+            continue;
+        for (j = 0; j < MAX_SPRITES; j++)
+            if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_StreetGlow && gSprites[j].data[1] == i)
+                break;
+        if (j != MAX_SPRITES || !HasRoom(1, 0))
+            continue;
+        sprite = CreateAmbientSprite(&sOamGlow, TAG_STREET_GLOW, palette, SpriteCB_StreetGlow, x, y, 210);
+        if (!sprite)
+            return;
+        sprite->data[1] = i;
+        sprite->data[2] = gSaveBlock1Ptr->location.mapGroup;
+        sprite->data[3] = gSaveBlock1Ptr->location.mapNum;
+    }
+}
+
 void UpdateMapAmbience(void)
 {
     u32 section = gMapHeader.regionMapSectionId;
@@ -708,6 +767,8 @@ void UpdateMapAmbience(void)
     }
     if (!MapHasNaturalLight(gMapHeader.mapType))
         return;
+    if (sAmbientClock % 8 == 0)
+        UpdateStreetLights();
     switch (GetCurrentWeather())
     {
     case WEATHER_FOG_HORIZONTAL:

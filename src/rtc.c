@@ -143,10 +143,18 @@ void RtcGetInfo(struct SiiRtcInfo *rtc)
 {
     if (OW_USE_FAKE_RTC)
         FakeRtc_GetRawInfo(rtc);
-    else if (sErrorStatus & RTC_ERR_FLAG_MASK)
+    else if (sErrorStatus & (RTC_INIT_ERROR | RTC_ERR_FLAG_MASK))
         *rtc = sRtcDummy;
     else
+    {
         RtcGetRawInfo(rtc);
+        u16 errors = RtcCheckInfo(rtc);
+        if (errors & RTC_ERR_FLAG_MASK)
+        {
+            sErrorStatus |= errors;
+            *rtc = sRtcDummy;
+        }
+    }
 }
 
 void RtcGetDateTime(struct SiiRtcInfo *rtc)
@@ -197,7 +205,7 @@ u16 RtcCheckInfo(struct SiiRtcInfo *rtc)
 
     value = ConvertBcdToBinary(rtc->day);
 
-    if (value == 0xFF)
+    if (value == 0xFF || value == 0)
         errorFlags |= RTC_ERR_INVALID_DAY;
 
     if (month == MONTH_FEB)
@@ -205,9 +213,9 @@ u16 RtcCheckInfo(struct SiiRtcInfo *rtc)
         if (value > IsLeapYear(year) + sNumDaysInMonths[month - 1])
             errorFlags |= RTC_ERR_INVALID_DAY;
     }
-    else
+    else if (month >= 1 && month <= MONTH_COUNT)
     {
-        if (value > sNumDaysInMonths[month - 1])
+        if (value < 1 || value > sNumDaysInMonths[month - 1])
             errorFlags |= RTC_ERR_INVALID_DAY;
     }
 
@@ -326,6 +334,59 @@ bool8 IsBetweenHours(s32 hours, s32 begin, s32 end)
         return hours >= begin || hours < end;
     else
         return hours >= begin && hours < end;
+}
+
+// The bedroom clock offset is for the original game systems. Lighting follows
+// the real device RTC; if an emulator has no RTC, advance from 08:00 using
+// saved play time (12x, a complete cycle per two hours of active play).
+static EWRAM_DATA u8 sLightingPreview = 0; // zero = automatic; otherwise hour + 1
+
+void RtcSetLightingPreview(u8 hour)
+{
+    sLightingPreview = hour < HOURS_PER_DAY ? hour + 1 : 0;
+}
+
+void RtcGetLightingTime(s32 *hours, s32 *minutes)
+{
+    u32 h, m;
+    RtcCalcLocalTime(); // Keep the original local game clock and daily systems current.
+    if (sLightingPreview)
+    {
+        *hours = sLightingPreview - 1;
+        *minutes = 0;
+        return;
+    }
+
+    if (OW_USE_FAKE_RTC)
+    {
+        h = gLocalTime.hours;
+        m = gLocalTime.minutes;
+    }
+    else
+    {
+        // Probe errors are separate from RTC_ERR_FLAG_MASK.
+        if (!(RtcGetErrorStatus() & (RTC_INIT_ERROR | RTC_ERR_FLAG_MASK)))
+        {
+            if (!(RtcCheckInfo(&sRtc) & RTC_ERR_FLAG_MASK))
+            {
+                h = ConvertBcdToBinary(sRtc.hour);
+                m = ConvertBcdToBinary(sRtc.minute);
+                if (h < HOURS_PER_DAY && m < MINUTES_PER_HOUR)
+                {
+                    *hours = h;
+                    *minutes = m;
+                    return;
+                }
+            }
+        }
+        // VBlanks and seconds are saved by the normal playtime counter.
+        u32 elapsed = gSaveBlock2Ptr->playTimeHours * 60 + gSaveBlock2Ptr->playTimeMinutes;
+        u32 total = (8 * 60 + 12 * elapsed + gSaveBlock2Ptr->playTimeSeconds / 5) % (24 * 60);
+        h = total / 60;
+        m = total % 60;
+    }
+    *hours = h;
+    *minutes = m;
 }
 
 enum TimeOfDay GetTimeOfDay(void)

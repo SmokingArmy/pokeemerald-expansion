@@ -538,6 +538,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_TimeMenu_TimesOfDay[] =
     [TIME_DAY]     = { gTimeOfDayStringsTable[TIME_DAY],     DebugAction_TimeMenu_ChangeTimeOfDay },
     [TIME_EVENING] = { gTimeOfDayStringsTable[TIME_EVENING], DebugAction_TimeMenu_ChangeTimeOfDay },
     [TIME_NIGHT]   = { gTimeOfDayStringsTable[TIME_NIGHT],   DebugAction_TimeMenu_ChangeTimeOfDay },
+    [TIMES_OF_DAY_COUNT] = { COMPOUND_STRING("Automatic"), DebugAction_TimeMenu_ChangeTimeOfDay },
     { NULL }
 };
 
@@ -568,7 +569,7 @@ static const struct DebugMenuOption sDebugMenu_Actions_TimeMenu[] =
 {
     { COMPOUND_STRING("Get time…"),         DebugAction_ExecuteScript, Debug_EventScript_TellTheTime },
     { COMPOUND_STRING("Get time of day…"),  DebugAction_ExecuteScript, Debug_EventScript_PrintTimeOfDay },
-    { COMPOUND_STRING("Set time of day…"),  DebugAction_OpenSubMenuFakeRTC, sDebugMenu_Actions_TimeMenu_TimesOfDay },
+    { COMPOUND_STRING("Lighting preview…"), DebugAction_OpenSubMenu, sDebugMenu_Actions_TimeMenu_TimesOfDay },
     { COMPOUND_STRING("Set weekday…"),      DebugAction_OpenSubMenuFakeRTC, sDebugMenu_Actions_TimeMenu_Weekdays },
     { COMPOUND_STRING("Redo daily events"), DebugAction_TimeMenu_RedoDailyEvents },
     { COMPOUND_STRING("Check wall clock…"), DebugAction_ExecuteScript, PlayersHouse_2F_EventScript_CheckWallClock },
@@ -2058,11 +2059,13 @@ void DebugMenu_CalculateTime(struct ScriptContext *ctx)
     }
     else
     {
-        u32 day = ((gLocalTime.days - 1) + 6) % 7 ;
+        s32 hours, minutes;
         RtcCalcLocalTime();
+        RtcGetLightingTime(&hours, &minutes);
+        u32 day = ((gLocalTime.days - 1) + 6) % 7;
         StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[day]);
-        ConvertIntToDecimalStringN(gStringVar2, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+        ConvertIntToDecimalStringN(gStringVar2, hours, STR_CONV_MODE_LEFT_ALIGN, 3);
+        ConvertIntToDecimalStringN(gStringVar3, minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
     }
 }
 
@@ -3604,22 +3607,14 @@ static void DebugAction_Give_DayCareEgg(u8 taskId)
 static void DebugAction_TimeMenu_ChangeTimeOfDay(u8 taskId)
 {
     u32 input = ListMenu_ProcessInput(gTasks[taskId].tMenuTaskId);
-
     DebugAction_DestroyExtraWindow(taskId);
     switch (input)
     {
-    case TIME_MORNING:
-        FakeRtc_ForwardTimeTo(MORNING_HOUR_BEGIN, 0, 0);
-        break;
-    case TIME_DAY:
-        FakeRtc_ForwardTimeTo(DAY_HOUR_BEGIN, 0, 0);
-        break;
-    case TIME_EVENING:
-        FakeRtc_ForwardTimeTo(EVENING_HOUR_BEGIN, 0, 0);
-        break;
-    case TIME_NIGHT:
-            FakeRtc_ForwardTimeTo(NIGHT_HOUR_BEGIN, 0, 0);
-            break;
+    case TIME_MORNING: RtcSetLightingPreview(8); break;
+    case TIME_DAY:     RtcSetLightingPreview(13); break;
+    case TIME_EVENING: RtcSetLightingPreview(19); break;
+    case TIME_NIGHT:   RtcSetLightingPreview(22); break;
+    default:           RtcSetLightingPreview(0xFF); break;
     }
     Debug_DestroyMenu_Full(taskId);
     SetMainCallback2(CB2_LoadMap);
