@@ -997,12 +997,20 @@ void DrawMainBattleBackground(void)
     LoadBattleEnvironmentGfx(GetBattleEnvironmentOverride());
 }
 
+static const u32 sNexusMsgArt[] = INCGFX_U32("graphics/battle_interface/nexus_msg_art.png", ".4bpp");
+static const u32 sNexusPromptArt[] = INCGFX_U32("graphics/battle_interface/nexus_prompt_art.png", ".4bpp");
+
 void LoadBattleTextboxAndBackground(void)
 {
+    SetWindowUnderlay(B_WIN_MSG, sNexusMsgArt);
+    SetWindowUnderlay(B_WIN_ACTION_PROMPT, sNexusPromptArt);
     DecompressDataWithHeaderVram(gBattleTextboxTiles, (void *)(BG_CHAR_ADDR(0)));
     CopyToBgTilemapBuffer(0, gBattleTextboxTilemap, 0, 0);
     CopyBgTilemapBufferToVram(0);
     LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
+    FillWindowPixelBuffer(B_WIN_MSG, PIXEL_FILL(0xF));
+    PutWindowTilemap(B_WIN_MSG);
+    CopyWindowToVram(B_WIN_MSG, COPYWIN_FULL);
     LoadBattleMenuWindowGfx();
     if (B_TERRAIN_BG_CHANGE == TRUE)
         DrawTerrainTypeBattleBackground();

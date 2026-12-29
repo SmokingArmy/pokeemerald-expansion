@@ -20,6 +20,9 @@ static void DummyWindowBgTilemap(void)
 
 }
 
+#define MAX_WINDOW_UNDERLAYS 2
+static EWRAM_DATA const u32 *sWindowUnderlays[MAX_WINDOW_UNDERLAYS] = {NULL};
+
 bool32 InitWindowsChecked(const struct WindowTemplate *templates, s32 staticSize)
 {
     bool32 terminated;
@@ -61,6 +64,9 @@ bool32 InitWindowsUnchecked(const struct WindowTemplate *templates)
     u16 attrib;
     u8 *allocatedTilemapBuffer;
     int allocatedBaseBlock;
+
+    for (i = 0; i < MAX_WINDOW_UNDERLAYS; i++)
+        sWindowUnderlays[i] = NULL;
 
     for (i = 0; i < NUM_BACKGROUNDS; ++i)
     {
@@ -305,6 +311,37 @@ void FreeAllWindowBuffers(void)
     }
 }
 
+// A picture that sits behind a window's text. It only shows where the window is still its
+// background colour (15), so text can print, clear and scroll over it without erasing it.
+
+void SetWindowUnderlay(u32 windowId, const u32 *art)
+{
+    if (windowId < MAX_WINDOW_UNDERLAYS)
+        sWindowUnderlays[windowId] = art;
+}
+
+static bool32 CopyWindowWithUnderlay(u32 windowId, const struct Window *window, u32 size)
+{
+    const u32 *src, *art;
+    u32 *dst;
+
+    if (windowId >= MAX_WINDOW_UNDERLAYS || sWindowUnderlays[windowId] == NULL)
+        return FALSE;
+    src = (const u32 *)window->tileData;
+    art = sWindowUnderlays[windowId];
+    dst = (u32 *)(BG_CHAR_ADDR(GetBgAttribute(window->window.bg, BG_ATTR_CHARBASEINDEX)) + window->window.baseBlock * TILE_SIZE_4BPP);
+    for (size /= 4; size != 0; size--)
+    {
+        u32 text = *src++;
+        u32 mask = ~text;
+
+        mask = (mask | (mask >> 1) | (mask >> 2) | (mask >> 3)) & 0x11111111;
+        mask *= 15;
+        *dst++ = (text & mask) | (*art++ & ~mask);
+    }
+    return TRUE;
+}
+
 void CopyWindowToVram(u32 windowId, u32 mode)
 {
     struct Window windowLocal = gWindows[windowId];
@@ -316,10 +353,12 @@ void CopyWindowToVram(u32 windowId, u32 mode)
         CopyBgTilemapBufferToVram(windowLocal.window.bg);
         break;
     case COPYWIN_GFX:
-        LoadBgTiles(windowLocal.window.bg, windowLocal.tileData, windowSize, windowLocal.window.baseBlock);
+        if (!CopyWindowWithUnderlay(windowId, &windowLocal, windowSize))
+            LoadBgTiles(windowLocal.window.bg, windowLocal.tileData, windowSize, windowLocal.window.baseBlock);
         break;
     case COPYWIN_FULL:
-        LoadBgTiles(windowLocal.window.bg, windowLocal.tileData, windowSize, windowLocal.window.baseBlock);
+        if (!CopyWindowWithUnderlay(windowId, &windowLocal, windowSize))
+            LoadBgTiles(windowLocal.window.bg, windowLocal.tileData, windowSize, windowLocal.window.baseBlock);
         CopyBgTilemapBufferToVram(windowLocal.window.bg);
         break;
     }
