@@ -113,7 +113,7 @@ enum {
     MB_WATER_DOOR,
     MB_WATER_SOUTH_ARROW_WARP,
     MB_DEEP_SOUTH_WARP,
-    MB_UNUSED_6F,
+    MB_SPACE_SKY, // was MB_UNUSED_6F. Open sky on the space maps: stars and shooting stars show here
     MB_BRIDGE_OVER_OCEAN,
     MB_BRIDGE_OVER_POND_LOW,
     MB_BRIDGE_OVER_POND_MED,

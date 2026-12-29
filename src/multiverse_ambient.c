@@ -1,0 +1,650 @@
+#include "global.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "field_camera.h"
+#include "field_player_avatar.h"
+#include "field_weather.h"
+#include "fieldmap.h"
+#include "metatile_behavior.h"
+#include "multiverse_ambient.h"
+#include "overworld.h"
+#include "palette.h"
+#include "random.h"
+#include "rtc.h"
+#include "sprite.h"
+#include "trig.h"
+#include "constants/field_weather.h"
+#include "constants/metatile_behaviors.h"
+#include "constants/region_map_sections.h"
+#include "constants/rgb.h"
+
+// Life in the background of the maps.
+// Space: stars blink, now and then one falls, a saucer drops by and the trees carry little lights.
+// Everywhere else outdoors: birds cross the sky, and small ones peck at the ground until someone comes too close.
+// Nothing here can be touched or blocks the way, and nothing is saved.
+
+#include "data/multiverse_tree_lights.h"
+
+#define TAG_SPACE     0x2E50 // palette
+#define TAG_STAR      0x2E50
+#define TAG_FALLING   0x2E51
+#define TAG_SAUCER    0x2E52
+#define TAG_LIGHTS    0x2E53
+#define TAG_BIRD      0x2E54 // tiles and palette
+#define TAG_SHADOW    0x2E55
+
+static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
+static const u32 sFalling_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shooting_star.png", ".4bpp");
+static const u32 sSaucer_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/ufo.png", ".4bpp", "-mwidth 4 -mheight 2");
+static const u32 sLightsGold_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/tree_lights_gold.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sLightsPink_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/tree_lights_pink.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPidgey_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/pidgey.png", ".4bpp", "-mwidth 2 -mheight 2");
+static const u32 sPidgeotto_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/pidgeotto.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPidgeot_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/pidgeot.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sNoctowl_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/noctowl.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPidgeyShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgey.png", ".4bpp");
+static const u32 sPidgeottoShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeotto.png", ".4bpp");
+static const u32 sPidgeotShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeot.png", ".4bpp");
+static const u32 sNoctowlShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_noctowl.png", ".4bpp");
+static const u16 sSpace_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/space.pal", ".gbapal");
+static const u16 sPidgey_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgey.pal", ".gbapal");
+static const u16 sPidgeotto_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgeotto.pal", ".gbapal");
+static const u16 sPidgeot_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgeot.pal", ".gbapal");
+static const u16 sNoctowl_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/noctowl.pal", ".gbapal");
+
+enum Bird
+{
+    BIRD_PIDGEY,
+    BIRD_PIDGEOTTO,
+    BIRD_PIDGEOT,
+    BIRD_NOCTOWL,
+    BIRD_COUNT,
+};
+
+struct BirdInfo
+{
+    const u32 *gfx;
+    const u16 *pal;
+    const u32 *shadow;
+    u16 size;       // of the whole sheet
+    u8 frameTiles;
+    u8 firstBeat;   // frame where the wings go up; the next one has them down
+    u8 beat;        // frames per wing beat
+    u8 speed;       // sixteenths of a pixel per frame
+    u8 altitude;
+};
+
+static const struct BirdInfo sBirds[BIRD_COUNT] =
+{
+    [BIRD_PIDGEY]    = {sPidgey_Gfx, sPidgey_Pal, sPidgeyShadow_Gfx, sizeof(sPidgey_Gfx), 4, 2, 5, 24, 30},
+    [BIRD_PIDGEOTTO] = {sPidgeotto_Gfx, sPidgeotto_Pal, sPidgeottoShadow_Gfx, sizeof(sPidgeotto_Gfx), 16, 0, 8, 28, 40},
+    [BIRD_PIDGEOT]   = {sPidgeot_Gfx, sPidgeot_Pal, sPidgeotShadow_Gfx, sizeof(sPidgeot_Gfx), 16, 0, 11, 34, 48},
+    [BIRD_NOCTOWL]   = {sNoctowl_Gfx, sNoctowl_Pal, sNoctowlShadow_Gfx, sizeof(sNoctowl_Gfx), 16, 0, 12, 22, 42},
+};
+
+static const struct OamData sOam_8x8 = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 3};
+static const struct OamData sOam_16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 2};
+static const struct OamData sOam_32x16 = {.shape = SPRITE_SHAPE(32x16), .size = SPRITE_SIZE(32x16), .priority = 3};
+static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
+static const struct OamData sOam_Shadow = {.objMode = ST_OAM_OBJ_BLEND, .shape = SPRITE_SHAPE(16x8), .size = SPRITE_SIZE(16x8), .priority = 2};
+
+static EWRAM_DATA u16 sFallingTimer = 0;
+static EWRAM_DATA u16 sSaucerTimer = 0;
+static EWRAM_DATA u16 sSkyBirdTimer = 0;
+static EWRAM_DATA u16 sGroundBirdTimer = 0;
+static EWRAM_DATA u8 sAmbientClock = 0;
+static EWRAM_DATA u8 sAmbientSection = 0;
+
+#define sBase data[7]
+
+static u32 CountSprites(SpriteCallback callback)
+{
+    u32 i, count = 0;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == callback)
+            count++;
+    }
+    return count;
+}
+
+// People and Pokemon come first: only use what they leave over
+static bool32 HasRoom(u32 sprites, u32 palettes)
+{
+    u32 i, freeSprites = 0, freePalettes = 0;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+        freeSprites += !gSprites[i].inUse;
+    for (i = 0; i < 16; i++)
+        freePalettes += GetSpritePaletteTagByPaletteNum(i) == TAG_NONE;
+    return freeSprites >= sprites + 14 && freePalettes >= palettes;
+}
+
+static bool32 LoadGfx(const void *gfx, u32 size, u32 tag)
+{
+    struct SpriteSheet sheet = {gfx, size, tag};
+
+    if (GetSpriteTileStartByTag(tag) == TAG_NONE)
+        LoadSpriteSheet(&sheet);
+    return GetSpriteTileStartByTag(tag) != TAG_NONE;
+}
+
+static u32 LoadPal(const u16 *pal, u32 tag)
+{
+    struct SpritePalette palette = {pal, tag};
+    u32 slot = IndexOfSpritePaletteTag(tag);
+
+    if (slot != 0xFF)
+        return slot;
+    if (!HasRoom(0, 3))
+        return 0xFF;
+    slot = LoadSpritePalette(&palette);
+    if (slot != 0xFF)
+        UpdateSpritePaletteWithWeather(slot, FALSE);
+    return slot;
+}
+
+static struct Sprite *CreateAmbientSprite(const struct OamData *oam, u32 tag, u32 palette, SpriteCallback callback, s32 screenX, s32 screenY, u32 subpriority)
+{
+    struct SpriteTemplate template = gDummySpriteTemplate;
+    struct Sprite *sprite;
+    u32 id;
+
+    template.tileTag = tag;
+    template.oam = oam;
+    template.callback = callback;
+    id = CreateSprite(&template, screenX - gSpriteCoordOffsetX, screenY - gSpriteCoordOffsetY, subpriority);
+    if (id == MAX_SPRITES)
+        return NULL;
+    sprite = &gSprites[id];
+    sprite->coordOffsetEnabled = TRUE;
+    sprite->oam.paletteNum = palette;
+    sprite->sBase = sprite->oam.tileNum;
+    return sprite;
+}
+
+static s32 ScreenX(struct Sprite *sprite) { return sprite->x + sprite->x2 + gSpriteCoordOffsetX; }
+static s32 ScreenY(struct Sprite *sprite) { return sprite->y + sprite->y2 + gSpriteCoordOffsetY; }
+
+// Which map cell (with border) lies under this spot of the screen?
+static void ScreenToCell(s32 screenX, s32 screenY, s32 *x, s32 *y)
+{
+    s16 originX, originY;
+
+    SetSpritePosToMapCoords(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, &originX, &originY);
+    *x = gSaveBlock1Ptr->pos.x + ((screenX - gSpriteCoordOffsetX - originX) >> 4);
+    *y = gSaveBlock1Ptr->pos.y + ((screenY - gSpriteCoordOffsetY - originY) >> 4);
+}
+
+static bool32 IsSky(s32 screenX, s32 screenY)
+{
+    s32 x, y;
+
+    ScreenToCell(screenX, screenY, &x, &y);
+    return MapGridGetMetatileBehaviorAt(x, y) == MB_SPACE_SKY;
+}
+
+// ---------------------------------------------------------------- space
+
+static const u8 sTwinkleFrames[] = {0, 0, 1, 1, 2, 2, 3, 2, 3, 2, 1, 1, 0, 0};
+#define TWINKLE_STEP 5
+
+static void SpriteCB_Star(struct Sprite *sprite)
+{
+    if (++sprite->data[0] >= ARRAY_COUNT(sTwinkleFrames) * TWINKLE_STEP)
+        DestroySprite(sprite);
+    else
+        sprite->oam.tileNum = sprite->sBase + sTwinkleFrames[sprite->data[0] / TWINKLE_STEP];
+}
+
+static void SpriteCB_FallingStar(struct Sprite *sprite)
+{
+    s32 x, y;
+
+    sprite->data[0]++;
+    sprite->x2 = sprite->data[1] * sprite->data[0] * 4;
+    sprite->y2 = sprite->data[0] * 8 / 5;
+    x = ScreenX(sprite) + sprite->data[1] * 12;
+    y = ScreenY(sprite) + 4;
+    if (sprite->data[0] > 70 || x < -30 || x > DISPLAY_WIDTH + 30 || y > DISPLAY_HEIGHT + 8)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    // It falls behind the islands
+    sprite->invisible = !IsSky(x, y) || !IsSky(x - sprite->data[1] * 22, y - 9);
+}
+
+enum { SAUCER_ARRIVE, SAUCER_LOOK, SAUCER_LEAVE };
+
+static void SpriteCB_Saucer(struct Sprite *sprite)
+{
+    s32 dir = sprite->data[1];
+    u32 clock = ++sprite->data[0];
+
+    sprite->oam.tileNum = sprite->sBase + (clock / 9 % 3) * 8;
+    sprite->y2 = gSineTable[(clock * 3) & 0xFF] / 64;
+    switch (sprite->data[2])
+    {
+    case SAUCER_ARRIVE:
+        sprite->x += dir * (clock & 1 ? 2 : 1);
+        if (dir > 0 ? ScreenX(sprite) > sprite->data[3] : ScreenX(sprite) < sprite->data[3])
+            sprite->data[2]++;
+        break;
+    case SAUCER_LOOK: // Hangs there for a moment, as if it had seen you
+        sprite->x2 = gSineTable[(clock * 5) & 0xFF] / 50;
+        if (++sprite->data[4] > 80)
+        {
+            sprite->data[2]++;
+            sprite->data[4] = 0;
+        }
+        break;
+    case SAUCER_LEAVE: // And gone
+        sprite->data[4]++;
+        sprite->x += dir * (1 + sprite->data[4] / 4);
+        sprite->y -= sprite->data[4] / 7;
+        break;
+    }
+    if (clock > 700 || ScreenX(sprite) < -48 || ScreenX(sprite) > DISPLAY_WIDTH + 48 || ScreenY(sprite) < -40)
+        DestroySprite(sprite);
+}
+
+static void SpriteCB_TreeLights(struct Sprite *sprite)
+{
+    s32 x = ScreenX(sprite), y = ScreenY(sprite);
+
+    if (x < -24 || x > DISPLAY_WIDTH + 24 || y < -24 || y > DISPLAY_HEIGHT + 24)
+        DestroySprite(sprite);
+    else
+        sprite->oam.tileNum = sprite->sBase + ((++sprite->data[0] / 22) % 3) * 16;
+}
+
+static void UpdateTreeLights(u32 palette, const struct Coords16 *lights, u32 count, const void *gfx, u32 size)
+{
+    u32 i, j;
+    s16 originX, originY;
+
+    if (!LoadGfx(gfx, size, TAG_LIGHTS))
+        return;
+    SetSpritePosToMapCoords(MAP_OFFSET, MAP_OFFSET, &originX, &originY);
+    for (i = 0; i < count; i++)
+    {
+        s32 x = originX + lights[i].x + 16 + gSpriteCoordOffsetX;
+        s32 y = originY + lights[i].y + 16 + gSpriteCoordOffsetY;
+        struct Sprite *sprite;
+
+        if (x < -20 || x > DISPLAY_WIDTH + 20 || y < -20 || y > DISPLAY_HEIGHT + 20)
+            continue;
+        for (j = 0; j < MAX_SPRITES; j++)
+        {
+            if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_TreeLights && gSprites[j].data[1] == i)
+                break;
+        }
+        if (j != MAX_SPRITES || !HasRoom(4, 0))
+            continue;
+        sprite = CreateAmbientSprite(&sOam_32x32, TAG_LIGHTS, palette, SpriteCB_TreeLights, x, y, 200);
+        if (sprite == NULL)
+            return;
+        sprite->data[0] = (i * 37) % 66; // Every tree at its own pace
+        sprite->data[1] = i;
+    }
+}
+
+static void UpdateSpace(void)
+{
+    u32 palette = LoadPal(sSpace_Pal, TAG_SPACE);
+    struct Sprite *sprite;
+
+    if (palette == 0xFF)
+        return;
+
+    if (sAmbientClock % 7 == 0 && LoadGfx(sStar_Gfx, sizeof(sStar_Gfx), TAG_STAR) && HasRoom(2, 0) && CountSprites(SpriteCB_Star) < 9)
+    {
+        s32 x = Random() % DISPLAY_WIDTH, y = Random() % DISPLAY_HEIGHT;
+
+        if (IsSky(x, y))
+            CreateAmbientSprite(&sOam_8x8, TAG_STAR, palette, SpriteCB_Star, x, y, 250);
+    }
+
+    if (sAmbientClock % 8 == 3)
+    {
+        switch (gMapHeader.regionMapSectionId)
+        {
+        case MAPSEC_CORRUPTED_WORLD:
+            UpdateTreeLights(palette, sTreeLights_Corrupted, ARRAY_COUNT(sTreeLights_Corrupted), sLightsPink_Gfx, sizeof(sLightsPink_Gfx));
+            break;
+        case MAPSEC_GALAXY_ROUTE:
+            UpdateTreeLights(palette, sTreeLights_Galaxy, ARRAY_COUNT(sTreeLights_Galaxy), sLightsGold_Gfx, sizeof(sLightsGold_Gfx));
+            break;
+        case MAPSEC_NEBULANE_BASE:
+            UpdateTreeLights(palette, sTreeLights_Nebulane, ARRAY_COUNT(sTreeLights_Nebulane), sLightsGold_Gfx, sizeof(sLightsGold_Gfx));
+            break;
+        }
+    }
+
+    if (--sFallingTimer == 0)
+    {
+        s32 dir = Random() & 1 ? 1 : -1;
+        s32 x = 40 + Random() % (DISPLAY_WIDTH - 80), y = 8 + Random() % 60;
+
+        sFallingTimer = 20; // No sky here? Look again soon
+        if (IsSky(x, y) && LoadGfx(sFalling_Gfx, sizeof(sFalling_Gfx), TAG_FALLING) && HasRoom(2, 0))
+        {
+            sprite = CreateAmbientSprite(&sOam_32x16, TAG_FALLING, palette, SpriteCB_FallingStar, x - dir * 40, y - 16, 249);
+            if (sprite != NULL)
+            {
+                sprite->data[1] = dir;
+                sprite->hFlip = dir > 0;
+                sprite->oam.matrixNum = dir > 0 ? ST_OAM_HFLIP : 0;
+                sprite->invisible = TRUE;
+                sFallingTimer = 300 + Random() % 420;
+            }
+        }
+    }
+
+    if (--sSaucerTimer == 0)
+    {
+        s32 dir = Random() & 1 ? 1 : -1;
+
+        sSaucerTimer = 1500 + Random() % 1500;
+        if (LoadGfx(sSaucer_Gfx, sizeof(sSaucer_Gfx), TAG_SAUCER) && HasRoom(2, 0))
+        {
+            sprite = CreateAmbientSprite(&sOam_32x16, TAG_SAUCER, palette, SpriteCB_Saucer, dir > 0 ? -24 : DISPLAY_WIDTH + 24, 22 + Random() % 34, 1);
+            if (sprite != NULL)
+            {
+                sprite->oam.priority = 1;
+                sprite->data[1] = dir;
+                sprite->data[3] = 70 + Random() % 100;
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- birds
+
+#define sKind   data[0]
+#define sClock  data[1]
+#define sSpeedX data[2] // sixteenths of a pixel
+#define sSpeedY data[3]
+#define sFracX  data[4]
+#define sFracY  data[5]
+#define sShadow data[6]
+
+static void SetBirdFrame(struct Sprite *sprite, u32 frame)
+{
+    sprite->oam.tileNum = sprite->sBase + frame * sBirds[sprite->sKind].frameTiles;
+}
+
+static void FaceBird(struct Sprite *sprite, bool32 right) // They are drawn looking left
+{
+    sprite->hFlip = right;
+    sprite->oam.matrixNum = right ? ST_OAM_HFLIP : 0;
+}
+
+static void DestroyBird(struct Sprite *sprite)
+{
+    if (sprite->sShadow != MAX_SPRITES)
+        DestroySprite(&gSprites[sprite->sShadow]);
+    DestroySprite(sprite);
+}
+
+static void SpriteCB_BirdShadow(struct Sprite *sprite)
+{
+}
+
+static void SpriteCB_FlyingBird(struct Sprite *sprite)
+{
+    const struct BirdInfo *info = &sBirds[sprite->sKind];
+    u32 clock = ++sprite->sClock;
+
+    sprite->sFracX += sprite->sSpeedX;
+    sprite->x += sprite->sFracX >> 4;
+    sprite->sFracX &= 0xF;
+    sprite->sFracY += sprite->sSpeedY;
+    sprite->y += sprite->sFracY >> 4;
+    sprite->sFracY &= 0xF;
+
+    // A few beats, then a short glide. The body dips as the wings go up.
+    if (sprite->sKind != BIRD_PIDGEY && (clock / 64) % 3 == 2)
+    {
+        SetBirdFrame(sprite, info->firstBeat);
+        sprite->y2 = 1;
+    }
+    else
+    {
+        u32 beat = (clock / info->beat) & 1;
+
+        SetBirdFrame(sprite, info->firstBeat + beat);
+        sprite->y2 = beat ? -1 : 1;
+    }
+
+    if (sprite->sShadow != MAX_SPRITES)
+    {
+        struct Sprite *shadow = &gSprites[sprite->sShadow];
+
+        shadow->x = sprite->x;
+        shadow->y = sprite->y + info->altitude;
+    }
+    if (ScreenX(sprite) < -56 || ScreenX(sprite) > DISPLAY_WIDTH + 56 || ScreenY(sprite) < -72 || ScreenY(sprite) > DISPLAY_HEIGHT + 56)
+        DestroyBird(sprite);
+}
+
+static bool32 LoadBird(u32 kind)
+{
+    return LoadPal(sBirds[kind].pal, TAG_BIRD) != 0xFF && LoadGfx(sBirds[kind].gfx, sBirds[kind].size, TAG_BIRD);
+}
+
+static void StartFlock(u32 kind)
+{
+    static const s8 sFormation[][2] = {{0, 0}, {-20, -13}, {-24, 12}, {-44, -3}};
+    s32 dir = Random() & 1 ? 1 : -1;
+    s32 y = 18 + Random() % 70;
+    s32 climb = Random() % 5 - 2;
+    u32 count = kind == BIRD_PIDGEY ? 2 + Random() % 3 : kind == BIRD_PIDGEOTTO ? 1 + (Random() % 3 == 0) : 1;
+    u32 i, palette = IndexOfSpritePaletteTag(TAG_BIRD);
+
+    LoadGfx(sBirds[kind].shadow, sizeof(sPidgeyShadow_Gfx), TAG_SHADOW);
+    for (i = 0; i < count; i++)
+    {
+        s32 x = (dir > 0 ? -20 : DISPLAY_WIDTH + 20) + dir * sFormation[i][0] * (kind == BIRD_PIDGEY ? 4 : 6) / 4;
+        struct Sprite *sprite, *shadow;
+
+        x = max(-52, min(DISPLAY_WIDTH + 52, x));
+        sprite = CreateAmbientSprite(kind == BIRD_PIDGEY ? &sOam_16x16 : &sOam_32x32, TAG_BIRD, palette, SpriteCB_FlyingBird, x, y + sFormation[i][1], 2);
+        if (sprite == NULL)
+            return;
+        sprite->oam.priority = 1;
+        sprite->sKind = kind;
+        sprite->sClock = Random() % 32;
+        sprite->sSpeedX = dir * (sBirds[kind].speed + Random() % 3);
+        sprite->sSpeedY = climb;
+        FaceBird(sprite, dir > 0);
+        shadow = CreateAmbientSprite(&sOam_Shadow, TAG_SHADOW, palette, SpriteCB_BirdShadow, x, y + sFormation[i][1] + sBirds[kind].altitude, 253);
+        sprite->sShadow = shadow == NULL ? MAX_SPRITES : shadow - gSprites;
+    }
+}
+
+// Pecks, hops and looks around. Flies off when someone comes close.
+static void SpriteCB_GroundBird(struct Sprite *sprite)
+{
+    struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+    s32 dx = sprite->x - player->x, dy = sprite->y - (player->y + 6);
+    u32 step = ++sprite->sClock % 96;
+
+    if (abs(dx) > 200 || abs(dy) > 150)
+    {
+        DestroyBird(sprite);
+        return;
+    }
+    if (abs(dx) + abs(dy) * 5 / 4 < 40)
+    {
+        s32 dir = dx >= 0 ? 1 : -1;
+
+        sprite->sSpeedX = dir * (22 + Random() % 9);
+        sprite->sSpeedY = -(18 + Random() % 9);
+        sprite->oam.priority = 1;
+        sprite->subpriority = 2;
+        sprite->y2 = 0;
+        FaceBird(sprite, dir > 0);
+        sprite->callback = SpriteCB_FlyingBird;
+        return;
+    }
+    if (step == 0)
+    {
+        sprite->sSpeedY = Random() % 4; // what to do next
+        if (sprite->sSpeedY == 0)
+            FaceBird(sprite, Random() & 1);
+    }
+    sprite->y2 = 0;
+    SetBirdFrame(sprite, 0);
+    switch (sprite->sSpeedY)
+    {
+    case 1:
+    case 2: // peck, peck
+        SetBirdFrame(sprite, step < 60 && (step / 9) % 2 ? 1 : 0);
+        break;
+    case 3: // two little hops on the spot
+        if (step < 28)
+            sprite->y2 = -(s32)(gSineTable[(step % 14) * 9] / 90);
+        break;
+    }
+    SetObjectSubpriorityByElevation(3, sprite, 1);
+}
+
+static bool32 CanLandAt(s32 x, s32 y)
+{
+    u32 behavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    return !MapGridGetCollisionAt(x, y) && MapGridGetElevationAt(x, y) == 3
+        && (behavior == MB_NORMAL || behavior == MB_SHORT_GRASS)
+        && GetObjectEventIdByXY(x, y) == OBJECT_EVENTS_COUNT;
+}
+
+static bool32 LandGroundBirds(void)
+{
+    static const s8 sSpots[][4] = {{0, 0, 2, 0}, {1, 0, -1, 4}, {0, 1, 3, 2}, {1, 1, -3, -2}};
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 x, y;
+    u32 i, count = 2 + Random() % 3;
+
+    // Just out of sight, so nobody sees them appear
+    if (Random() & 1)
+    {
+        x = player->currentCoords.x + (Random() & 1 ? 9 : -10);
+        y = player->currentCoords.y - 5 + Random() % 10;
+    }
+    else
+    {
+        x = player->currentCoords.x - 7 + Random() % 14;
+        y = player->currentCoords.y + (Random() & 1 ? 7 : -8);
+    }
+    for (i = 0; i < 4; i++)
+    {
+        if (!CanLandAt(x + sSpots[i][0], y + sSpots[i][1]))
+            return FALSE;
+    }
+    // Not on bridges and other narrow places
+    if (!CanLandAt(x - 1, y) || !CanLandAt(x + 2, y + 1))
+        return FALSE;
+    if (!LoadBird(BIRD_PIDGEY))
+        return FALSE;
+    for (i = 0; i < count; i++)
+    {
+        s16 px = x + sSpots[i][0], py = y + sSpots[i][1];
+        struct Sprite *sprite;
+
+        SetSpritePosToOffsetMapCoords(&px, &py, 8 + sSpots[i][2], 6 + sSpots[i][3]);
+        sprite = CreateAmbientSprite(&sOam_16x16, TAG_BIRD, IndexOfSpritePaletteTag(TAG_BIRD), SpriteCB_GroundBird, px + gSpriteCoordOffsetX, py + gSpriteCoordOffsetY, 100);
+        if (sprite == NULL)
+            break;
+        sprite->sKind = BIRD_PIDGEY;
+        sprite->sClock = Random() % 96;
+        sprite->sSpeedY = Random() % 4;
+        sprite->sShadow = MAX_SPRITES;
+        FaceBird(sprite, Random() & 1);
+    }
+    return TRUE;
+}
+
+static bool32 IsNight(void)
+{
+    return GetTimeOfDay() == TIME_NIGHT;
+}
+
+static void UpdateBirds(void)
+{
+    u32 flying = CountSprites(SpriteCB_FlyingBird), ground = CountSprites(SpriteCB_GroundBird);
+
+    if (flying + ground == 0)
+    {
+        // The next flock may be another kind
+        FreeSpriteTilesByTag(TAG_BIRD);
+        FreeSpriteTilesByTag(TAG_SHADOW);
+        FreeSpritePaletteByTag(TAG_BIRD);
+    }
+
+    if (sGroundBirdTimer != 0)
+        sGroundBirdTimer--;
+    if (sSkyBirdTimer != 0)
+        sSkyBirdTimer--;
+    if (flying != 0 || !HasRoom(9, ground ? 0 : 3))
+        return;
+
+    if (sSkyBirdTimer == 0)
+    {
+        u32 roll = Random() % 10;
+        u32 kind = ground ? BIRD_PIDGEY : IsNight() ? BIRD_NOCTOWL : roll < 5 ? BIRD_PIDGEY : roll < 9 ? BIRD_PIDGEOTTO : BIRD_PIDGEOT;
+
+        if (LoadBird(kind))
+            StartFlock(kind);
+        sSkyBirdTimer = 420 + Random() % 540;
+        if (IsNight())
+            sSkyBirdTimer *= 2;
+    }
+    else if (ground == 0 && sGroundBirdTimer == 0 && !IsNight() && sAmbientClock % 16 == 0)
+    {
+        if (LandGroundBirds())
+            sGroundBirdTimer = 240 + Random() % 300;
+    }
+}
+
+// Runs every frame in the overworld
+void UpdateMapAmbience(void)
+{
+    u32 section = gMapHeader.regionMapSectionId;
+
+    if (gPaletteFade.active || !gSprites[gPlayerAvatar.spriteId].inUse)
+        return;
+    if (section != sAmbientSection || sFallingTimer == 0 || sSaucerTimer == 0)
+    {
+        // Something to see soon after arriving
+        sAmbientSection = section;
+        sFallingTimer = 150 + Random() % 120;
+        sSaucerTimer = 480 + Random() % 300;
+        sSkyBirdTimer = 120 + Random() % 120;
+        sGroundBirdTimer = 0;
+    }
+    sAmbientClock++;
+
+    switch (section)
+    {
+    case MAPSEC_GALAXY_ROUTE:
+    case MAPSEC_NEBULANE_BASE:
+    case MAPSEC_CORRUPTED_WORLD:
+        UpdateSpace();
+        return;
+    }
+    if (!MapHasNaturalLight(gMapHeader.mapType))
+        return;
+    switch (GetCurrentWeather())
+    {
+    case WEATHER_RAIN:
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_DOWNPOUR:
+    case WEATHER_SANDSTORM:
+    case WEATHER_VOLCANIC_ASH:
+        return; // Birds sit this out
+    }
+    UpdateBirds();
+}

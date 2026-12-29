@@ -45,6 +45,7 @@
 #include "map_preview_screen.h"
 #include "match_call.h"
 #include "menu.h"
+#include "multiverse_ambient.h"
 #include "multiverse_effects.h"
 #include "metatile_behavior.h"
 #include "mirage_tower.h"
@@ -1877,6 +1878,7 @@ static void OverworldBasic(void)
     UpdateCameraPanning();
     UpdateBigFollowerLayer();
     UpdateFollowerTrail();
+    UpdateMapAmbience();
     BuildOamBuffer();
     UpdatePaletteFade();
     UpdateTilesetAnimations();

@@ -219,7 +219,13 @@ void UpdateFollowerTrail(void)
         sTrailCoords = follower->currentCoords;
         // Leave the mark where the step began. Anything longer than a step is a new map.
         if (abs(dx) + abs(dy) == 1)
-            CreateTrailSprite(follower, element, TRUE, sprite->x, sprite->y + 9);
+        {
+            // Halfway through the step and measured from the tile, so it lies under the feet however big the sprite is
+            s16 x = sTrailCoords.x - dx, y = sTrailCoords.y - dy;
+
+            SetSpritePosToOffsetMapCoords(&x, &y, 8 + dx * 9, 13 + dy * 9);
+            CreateTrailSprite(follower, element, TRUE, x, y);
+        }
     }
 
     // Final evolutions shed more

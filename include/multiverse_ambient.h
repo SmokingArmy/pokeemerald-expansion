@@ -1,0 +1,6 @@
+#ifndef GUARD_MULTIVERSE_AMBIENT_H
+#define GUARD_MULTIVERSE_AMBIENT_H
+
+void UpdateMapAmbience(void);
+
+#endif // GUARD_MULTIVERSE_AMBIENT_H
