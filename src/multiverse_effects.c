@@ -256,9 +256,6 @@ static const struct GlowRamp sGlowRamps[TRAIL_COUNT] =
     [TRAIL_STAR]  = {.first = 9, .count = 3, .speed = 3, .strength = 14},
 };
 
-// His younger forms keep their colours in another order
-static const struct GlowRamp sGlowRamp_YoungOmnexion = {.first = 9, .count = 1, .speed = 3, .strength = 14};
-
 #define GLOW_MAX 6
 
 static EWRAM_DATA u16 sGlowColors[MAX_BATTLERS_COUNT][GLOW_MAX] = {0};
@@ -277,8 +274,6 @@ void UpdateBattlerGlow(void)
         u32 spriteId = gBattlerSpriteIds[battler];
         u32 element = GetTrailElement(gBattleMons[battler].species);
         const struct GlowRamp *ramp = &sGlowRamps[element];
-        if (gBattleMons[battler].species == SPECIES_NEXSPARK || gBattleMons[battler].species == SPECIES_LUMINEX)
-            ramp = &sGlowRamp_YoungOmnexion;
         bool32 still = gAnimScriptActive || gPaletteFade.active;
 
         if (element == TRAIL_NONE || spriteId >= MAX_SPRITES || !gSprites[spriteId].inUse || gSprites[spriteId].oam.paletteNum != battler

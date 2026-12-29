@@ -714,9 +714,9 @@
         .height = 14,
         .weight = 580,
         .description = COMPOUND_STRING(
-            "The planet on its tail is real. It keeps\n"
-            "a tiny world safe there until it grows\n"
-            "strong enough to guard a bigger one."),
+            "The smoke on its tail is a nebula. New\n"
+            "stars are born inside it each night and\n"
+            "drift up to join the sky."),
         .pokemonScale = 290,
         .pokemonOffset = 4,
         .trainerScale = 256,
