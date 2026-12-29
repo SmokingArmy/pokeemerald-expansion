@@ -200,6 +200,7 @@ static bool8 sMultiverseFirstSetup;
 extern void MultiverseIntro_StartPrologue(void (*exitCallback)(void));
 static const u8 sMultiverseChooseGender[] = _("Who are you in this world?");
 static const u8 sMultiverseChooseName[] = _("What is your name?");
+static void LoadChoiceBackground(void);
 static void Task_DisplayMainMenuInvalidActionError(u8);
 static void AddBirchSpeechObjects(u8);
 static void Task_NewGameBirchSpeech_WaitToShowBirch(u8);
@@ -472,6 +473,21 @@ static const struct BgTemplate sBirchBgTemplate = {
     .screenSize = 0,
     .paletteMode = 0,
     .priority = 0,
+    .baseTile = 0
+};
+
+// Backdrop of the BOY/GIRL and name screens: the digital city meeting the wild.
+static const u32 sChoiceBgGfx[] = INCGFX_U32("graphics/multiverse_intro/choice_bg.png", ".4bpp.smol");
+static const u16 sChoiceBgMap[] = INCBIN_U16("graphics/multiverse_intro/choice_bg_map.bin");
+static const u16 sChoiceBgPal[] = INCBIN_U16("graphics/multiverse_intro/choice_bg_pal.bin");
+
+static const struct BgTemplate sChoiceBgTemplate = {
+    .bg = 1,
+    .charBaseIndex = 0,
+    .mapBaseIndex = 23,
+    .screenSize = 0,
+    .paletteMode = 0,
+    .priority = 3,
     .baseTile = 0
 };
 
@@ -1895,14 +1911,11 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     DmaFill32(3, 0, OAM, OAM_SIZE);
     DmaFill16(3, 0, PLTT, PLTT_SIZE);
     ResetPaletteFade();
-    DecompressDataWithHeaderVram(sBirchSpeechShadowGfx, (u8 *)VRAM);
-    DecompressDataWithHeaderVram(sBirchSpeechBgMap, (u8 *)(BG_SCREEN_ADDR(7)));
-    LoadPalette(sBirchSpeechBgPals, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
-    LoadPalette(&sBirchSpeechBgGradientPal[1], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(8));
+    LoadChoiceBackground();
     ResetTasks();
     taskId = CreateTask(Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox, 0);
     gTasks[taskId].tTimer = 5;
-    gTasks[taskId].tBG1HOFS = -60;
+    gTasks[taskId].tBG1HOFS = 0;
     ScanlineEffect_Stop();
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -1922,7 +1935,6 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     gSprites[spriteId].y = 60;
     gSprites[spriteId].invisible = FALSE;
     gTasks[taskId].tPlayerSpriteId = spriteId;
-    SetGpuReg(REG_OFFSET_BG1HOFS, -60);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     SetGpuReg(REG_OFFSET_WIN0H, 0);
     SetGpuReg(REG_OFFSET_WIN0V, 0);
@@ -1932,7 +1944,7 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
     SetGpuReg(REG_OFFSET_BLDY, 0);
     ShowBg(0);
-    HideBg(1);
+    ShowBg(1);
     IntrEnable(INTR_FLAG_VBLANK);
     SetVBlankCallback(VBlankCB_MainMenu);
     SetMainCallback2(CB2_MainMenu);
@@ -2034,6 +2046,18 @@ static u8 CreateHeroStandingSprite(enum Gender gender, s16 x, s16 y)
     gSprites[bodyId].invisible = TRUE;
     gSprites[bodyId].callback = SpriteCB_HeroBody;
     return headId;
+}
+
+static void LoadChoiceBackground(void)
+{
+    InitBgFromTemplate(&sChoiceBgTemplate);
+    DecompressDataWithHeaderVram(sChoiceBgGfx, (void *)BG_CHAR_ADDR(0));
+    DmaCopy16(3, sChoiceBgMap, (void *)BG_SCREEN_ADDR(23), sizeof(sChoiceBgMap));
+    // Banks 2, 7 and 15 belong to the text boxes.
+    LoadPalette(sChoiceBgPal, BG_PLTT_ID(3), 4 * PLTT_SIZE_4BPP);
+    LoadPalette(&sChoiceBgPal[4 * 16], BG_PLTT_ID(8), 6 * PLTT_SIZE_4BPP);
+    SetGpuReg(REG_OFFSET_BG1HOFS, 0);
+    SetGpuReg(REG_OFFSET_BG1VOFS, 0);
 }
 
 static void AddBirchSpeechObjects(u8 taskId)
