@@ -124,9 +124,19 @@ NebulaneHQ_Professor::
 	faceplayer
 	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_GiveAgain
 	mugshot MUGSHOT_PROFESSOR
+	goto_if_eq VAR_EVERMERE_RIFT_STATE, 1, NebulaneHQ_FractureFound
 	msgbox NebulaneHQ_TextReminder, MSGBOX_DEFAULT
 	release
 	end
+NebulaneHQ_FractureFound:
+	msgbox NebulaneHQ_TextFound, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_TextFound:
+	.string "PROFESSOR: I'm watching the fracture\n"
+	.string "at the lake. It's holding.\p"
+	.string "Win the DRESCO GYM badge and I can\n"
+	.string "lock onto it from here.$"
 NebulaneHQ_GiveAgain:
 	mugshot MUGSHOT_PROFESSOR
 	msgbox NebulaneHQ_TextGift, MSGBOX_DEFAULT

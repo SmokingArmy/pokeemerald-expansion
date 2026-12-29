@@ -55,6 +55,7 @@
 #include "constants/event_objects.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
+#include "constants/layouts.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
@@ -777,6 +778,9 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_SPACE;
     if (gMapHeader.regionMapSectionId == MAPSEC_CORRUPTED_WORLD)
         return BATTLE_ENVIRONMENT_CORRUPTED;
+    // Evermere Lakeside under the open rift: the starlit forest shows through.
+    if (gMapHeader.mapLayoutId == LAYOUT_EVERMERE_LAKESIDE && VarGet(VAR_TEMP_5) == 5)
+        return BATTLE_ENVIRONMENT_SPACE;
 
     if (ShouldUseFishingEnvironmentInBattle())
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);

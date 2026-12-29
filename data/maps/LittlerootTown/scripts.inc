@@ -245,8 +245,39 @@ LittlerootTown_EventScript_FatMan::
 	end
 
 LittlerootTown_EventScript_Boy::
-	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_eq VAR_EVERMERE_RIFT_STATE, 1, EvermereTown_BoyRift
+	goto_if_eq VAR_EVERMERE_RIFT_STATE, 2, EvermereTown_BoySafe
+	goto_if_set FLAG_MISSION_EVERMERE_ACTIVE, EvermereTown_BoyLight
+	msgbox EvermereTown_TextBoy, MSGBOX_DEFAULT
+	release
 	end
+EvermereTown_BoyLight:
+	msgbox EvermereTown_TextBoyLight, MSGBOX_DEFAULT
+	release
+	end
+EvermereTown_BoyRift:
+	msgbox EvermereTown_TextBoyRift, MSGBOX_DEFAULT
+	release
+	end
+EvermereTown_BoySafe:
+	msgbox EvermereTown_TextBoySafe, MSGBOX_DEFAULT
+	release
+	end
+EvermereTown_TextBoy:
+	.string "There's a lake across this bridge.\n"
+	.string "I love watching the water.$"
+EvermereTown_TextBoyLight:
+	.string "Did you see it? There was a purple\n"
+	.string "light over the lake last night!\p"
+	.string "It's just across this bridge.$"
+EvermereTown_TextBoyRift:
+	.string "The sky over the lake went dark.\n"
+	.string "Is it going to reach the town?$"
+EvermereTown_TextBoySafe:
+	.string "The sky over the lake is clear.\n"
+	.string "I heard that was you. Thanks!$"
 
 LittlerootTown_EventScript_Twin::
 	lock
@@ -399,12 +430,14 @@ LittlerootTown_EventScript_TownSign::
 	end
 
 LittlerootTown_EventScript_BirchsLabSign::
-	msgbox LittlerootTown_Text_ProfBirchsLab, MSGBOX_SIGN
+	msgbox EvermereTown_TextEmptyHouse, MSGBOX_SIGN
 	end
 
 LittlerootTown_EventScript_BrendansHouseSign::
 	msgbox LittlerootTown_Text_PlayersHouse, MSGBOX_SIGN
 	end
+EvermereTown_TextEmptyHouse:
+	.string "This house is empty for now.$"
 
 LittlerootTown_EventScript_PlayersHouseSignMale::
 	msgbox LittlerootTown_Text_PlayersHouse, MSGBOX_DEFAULT
@@ -1198,6 +1231,8 @@ EvermereTown_ToRoute101::
     end
 
 EvermereTown_SouthClosed::
+    @ The professor sends the player to look around home: from then on the lake is open.
+    goto_if_set FLAG_MISSION_EVERMERE_ACTIVE, EvermereTown_BridgeEnd
     lockall
     mugshot MUGSHOT_PLAYER, MUGSHOT_NEUTRAL
     msgbox EvermereTown_TextSouthClosed, MSGBOX_DEFAULT

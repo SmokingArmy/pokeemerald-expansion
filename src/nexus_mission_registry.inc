@@ -7,9 +7,9 @@ static const struct NexusMission sNexusMissions[] = {
         .id = 1, .category = NX_MISSION_STORY,
         .acceptedFlag = FLAG_MISSION_EVERMERE_ACTIVE, .completedFlag = FLAG_MISSION_EVERMERE_DONE,
         .title = COMPOUND_STRING("TROUBLE AT HOME"),
-        .description = COMPOUND_STRING("Something stirs near EVERMERE."),
-        .objective = COMPOUND_STRING("Look around home for a fracture."),
-        .reward = COMPOUND_STRING("A safe hometown"),
+        .description = COMPOUND_STRING("A light over the lake at home."),
+        .objective = COMPOUND_STRING("Search the lake south of EVERMERE."),
+        .reward = COMPOUND_STRING("The PROFESSOR's trust"),
     },
     {
         .id = 2, .category = NX_MISSION_STORY,

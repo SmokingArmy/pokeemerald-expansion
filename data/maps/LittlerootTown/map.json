@@ -18,6 +18,11 @@
       "map": "MAP_ROUTE101",
       "offset": 10,
       "direction": "up"
+    },
+    {
+      "map": "MAP_EVERMERE_LAKESIDE",
+      "offset": 7,
+      "direction": "down"
     }
   ],
   "object_events": [
@@ -146,8 +151,8 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 24,
-      "y": 23,
+      "x": 0,
+      "y": 0,
       "elevation": 0,
       "dest_map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
       "dest_warp_id": "0"
@@ -399,6 +404,14 @@
       "y": 35,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Multiverse_DoorLocked"
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Multiverse_DoorLocked"
     }
   ]

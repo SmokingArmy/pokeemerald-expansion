@@ -267,12 +267,12 @@
 #define VAR_ROXANNE_CALL_STEP_COUNTER                    0x40F4
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
-#define VAR_UNUSED_0x40F7                                0x40F7 // Unused Var
-#define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
+#define VAR_UNUSED_0x40F7                                0x40F7 // Nexus menu display option (NEXUS_DISPLAY_VAR in src/nexus_theme.inc)
+#define VAR_UNUSED_0x40F8                                0x40F8 // Player outfit (VAR_PLAYER_OUTFIT in include/outfit_menu.h)
 #define VAR_DRESCO_LAB_STATE                             0x40F9 // Red door in Dresco: 0 untouched, 1 bookcase open, 2 hologram seen, portal awake
 #define VAR_NEXUS_TRACKED_MISSION                        0x40FA // id from src/nexus_mission_registry.inc
 #define VAR_NEBULANE_HQ_STATE                            0x40FB // 0 professor not met, 1 Nexus Device received
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
+#define VAR_EVERMERE_RIFT_STATE                          0x40FC // Lakeside rift: 0 not seen, 1 open on the hill, 2 sealed
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var

@@ -412,9 +412,34 @@ EvermereChapter1_MomClock:
 EvermereChapter1_MomAfter:
     goto_if_eq VAR_EVERMERE_CHAPTER1, 4, EvermereChapter1_MomErrandDone
     mugshot MUGSHOT_MOM
-    msgbox EvermereChapter1_TextMomAfter, MSGBOX_DEFAULT
+    call_if_eq VAR_EVERMERE_RIFT_STATE, 0, EvermereChapter1_MomSaysAfter
+    call_if_eq VAR_EVERMERE_RIFT_STATE, 1, EvermereChapter1_MomSaysRift
+    call_if_ge VAR_EVERMERE_RIFT_STATE, 2, EvermereChapter1_MomSaysSafe
+    closemessage
+    call Common_EventScript_OutOfCenterPartyHeal
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomHealed, MSGBOX_DEFAULT
     release
     end
+EvermereChapter1_MomSaysAfter:
+    msgbox EvermereChapter1_TextMomAfter, MSGBOX_DEFAULT
+    return
+EvermereChapter1_MomSaysRift:
+    msgbox EvermereChapter1_TextMomRift, MSGBOX_DEFAULT
+    return
+EvermereChapter1_MomSaysSafe:
+    msgbox EvermereChapter1_TextMomSafe, MSGBOX_DEFAULT
+    return
+EvermereChapter1_TextMomRift:
+    .string "MOM: The sky by the lake looks so\n"
+    .string "strange. The neighbors are worried.\p"
+    .string "If you have to go up there, rest\n"
+    .string "first. Please.$"
+EvermereChapter1_TextMomSafe:
+    .string "MOM: The lake is peaceful again.\n"
+    .string "I'm so proud of you, {PLAYER}!$"
+EvermereChapter1_TextMomHealed:
+    .string "MOM: All rested! Off you go, honey.$"
 EvermereChapter1_MomErrandDone:
     mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomErrandDone, MSGBOX_DEFAULT

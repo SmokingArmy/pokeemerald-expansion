@@ -28,6 +28,9 @@ static bool32 OnPortalMap(void)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN))
         return TRUE;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_EVERMERE_LAKESIDE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_EVERMERE_LAKESIDE))
+        return TRUE;
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_EVERMERE_STARTER_GROVE)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_EVERMERE_STARTER_GROVE);
 }
