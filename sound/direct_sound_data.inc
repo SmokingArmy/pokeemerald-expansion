@@ -8743,6 +8743,51 @@ Cry_Omnexion::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/omnexion.bin"
 .endif
+	.align 2
+Cry_Cindrite::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cindrite.bin"
+.endif
+	.align 2
+Cry_Cinderoid::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cinderoid.bin"
+.endif
+	.align 2
+Cry_Obsidinova::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/obsidinova.bin"
+.endif
+	.align 2
+Cry_Dewlune::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/dewlune.bin"
+.endif
+	.align 2
+Cry_Tidalune::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/tidalune.bin"
+.endif
+	.align 2
+Cry_Abyslune::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/abyslune.bin"
+.endif
+	.align 2
+Cry_Astrobud::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/astrobud.bin"
+.endif
+	.align 2
+Cry_Florastra::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/florastra.bin"
+.endif
+	.align 2
+Cry_Verdastra::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/verdastra.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

@@ -2553,6 +2553,15 @@ gCryTable::
 	cry Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
 	cry Cry_Omnexion
+	cry Cry_Cindrite
+	cry Cry_Cinderoid
+	cry Cry_Obsidinova
+	cry Cry_Dewlune
+	cry Cry_Tidalune
+	cry Cry_Abyslune
+	cry Cry_Astrobud
+	cry Cry_Florastra
+	cry Cry_Verdastra
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5110,4 +5119,13 @@ gCryTable_Reverse::
 	cry_reverse Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
 	cry_reverse Cry_Omnexion
+	cry_reverse Cry_Cindrite
+	cry_reverse Cry_Cinderoid
+	cry_reverse Cry_Obsidinova
+	cry_reverse Cry_Dewlune
+	cry_reverse Cry_Tidalune
+	cry_reverse Cry_Abyslune
+	cry_reverse Cry_Astrobud
+	cry_reverse Cry_Florastra
+	cry_reverse Cry_Verdastra
 .endif @ P_CRIES_ENABLED

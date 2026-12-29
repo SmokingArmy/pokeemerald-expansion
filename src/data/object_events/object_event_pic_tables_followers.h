@@ -3,6 +3,33 @@ static const struct SpriteFrameImage sPicTable_Substitute[] = {
 };
 
 #if OW_POKEMON_OBJECT_EVENTS
+static const struct SpriteFrameImage sPicTable_Cindrite[] = {
+    overworld_ascending_frames(gObjectEventPic_Cindrite, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Cinderoid[] = {
+    overworld_ascending_frames(gObjectEventPic_Cinderoid, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Obsidinova[] = {
+    overworld_ascending_frames(gObjectEventPic_Obsidinova, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Dewlune[] = {
+    overworld_ascending_frames(gObjectEventPic_Dewlune, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Tidalune[] = {
+    overworld_ascending_frames(gObjectEventPic_Tidalune, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Abyslune[] = {
+    overworld_ascending_frames(gObjectEventPic_Abyslune, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Astrobud[] = {
+    overworld_ascending_frames(gObjectEventPic_Astrobud, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Florastra[] = {
+    overworld_ascending_frames(gObjectEventPic_Florastra, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Verdastra[] = {
+    overworld_ascending_frames(gObjectEventPic_Verdastra, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Omnexion[] = {
     overworld_ascending_frames(gObjectEventPic_Omnexion, 8, 8),
 };

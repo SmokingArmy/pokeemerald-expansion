@@ -1365,8 +1365,7 @@ static void PrintPokemonIconsOnCard(void)
         {
             if (sData->trainerCard.monSpecies[i])
             {
-                u8 monSpecies = GetMonIconPaletteIndexFromSpecies(sData->trainerCard.monSpecies[i]);
-                WriteSequenceToBgTilemapBuffer(3, 16 * i + 224, xOffsets[i] + 3, 15, 4, 4, paletteSlots[monSpecies], 1);
+                WriteSequenceToBgTilemapBuffer(3, 16 * i + 224, xOffsets[i] + 3, 15, 4, 4, paletteSlots[i], 1);
             }
         }
     }
@@ -1376,7 +1375,9 @@ static void LoadMonIconGfx(void)
 {
     u8 i;
 
-    CpuSet(gMonIconPalettes, sData->monIconPal, 0x60);
+    // One palette for each party member, so that any icon palette can be used
+    for (i = 0; i < PARTY_SIZE; i++)
+        CpuCopy16(gMonIconPalettes[GetMonIconPaletteIndexFromSpecies(sData->trainerCard.monSpecies[i])], &sData->monIconPal[16 * i], PLTT_SIZE_4BPP);
     switch (sData->trainerCard.monIconTint)
     {
     case MON_ICON_TINT_NORMAL:

@@ -243,6 +243,7 @@ enum {
     PALTAG_MON_ICON_4, // Used implicitly in CreateMonIconSprite
     PALTAG_MON_ICON_5, // Used implicitly in CreateMonIconSprite
     PALTAG_MON_ICON_6,
+    PALTAG_MON_ICON_7, // Multiverse starters
     PALTAG_DISPLAY_MON,
     PALTAG_MISC_1,
     PALTAG_MARKING_COMBO,
@@ -8311,13 +8312,25 @@ static bool8 MultiMove_RunFunction(void)
     return FALSE;
 }
 
+// Icons are drawn on the background here. Bank 15 holds the text box colours, so the last icon palette
+// uses the wallpaper banks (4-5 or 6-7) that the box on screen does not need.
+static const u8 sMultiMoveIconBanks[] = {8, 9, 10, 11, 12, 13, 14, 0};
+
+static u32 MultiMove_GetIconBank(u32 iconPalIndex)
+{
+    if (iconPalIndex < ARRAY_COUNT(sMultiMoveIconBanks) - 1)
+        return sMultiMoveIconBanks[iconPalIndex];
+    return sStorage->wallpaperOffset ? 4 : 6;
+}
+
 static bool8 MultiMove_Start(void)
 {
     switch (sMultiMove->state)
     {
     case 0:
         HideBg(0);
-        TryLoadAllMonIconPalettesAtOffset(BG_PLTT_ID(8));
+        for (u32 i = 0; i < ARRAY_COUNT(sMultiMoveIconBanks); i++)
+            LoadPalette(gMonIconPalettes[i], BG_PLTT_ID(MultiMove_GetIconBank(i)), PLTT_SIZE_4BPP);
         sMultiMove->state++;
         break;
     case 1:
@@ -8597,7 +8610,7 @@ static void MultiMove_SetIconToBg(u8 x, u8 y)
     if (species != SPECIES_NONE)
     {
         const u8 *iconGfx = GetMonIconPtrIsEgg(species, personality, isEgg);
-        u8 index = GetValidMonIconPalIndex(species) + 8;
+        u8 index = MultiMove_GetIconBank(GetValidMonIconPalIndex(species));
 
         BlitBitmapRectToWindow4BitTo8Bit(sStorage->multiMoveWindowId,
                                          iconGfx,

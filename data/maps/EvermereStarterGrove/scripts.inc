@@ -87,7 +87,7 @@ EvermereStarterGrove_Emerge::
 	applymovement 1, EvermereStarterGrove_Left
 	waitmovement 1
 	setobjectxyperm 1, 15, 11
-	playmoncry SPECIES_TREECKO, CRY_MODE_NORMAL
+	playmoncry SPECIES_ASTROBUD, CRY_MODE_NORMAL
 	waitmoncry
 	delay 12
 	clearflag FLAG_TEMP_2
@@ -95,7 +95,7 @@ EvermereStarterGrove_Emerge::
 	applymovement 2, EvermereStarterGrove_Right
 	waitmovement 2
 	setobjectxyperm 2, 19, 11
-	playmoncry SPECIES_TORCHIC, CRY_MODE_NORMAL
+	playmoncry SPECIES_CINDRITE, CRY_MODE_NORMAL
 	waitmoncry
 	delay 12
 	clearflag FLAG_TEMP_3
@@ -103,7 +103,7 @@ EvermereStarterGrove_Emerge::
 	applymovement 3, EvermereStarterGrove_Down
 	waitmovement 3
 	setobjectxyperm 3, 17, 12
-	playmoncry SPECIES_MUDKIP, CRY_MODE_NORMAL
+	playmoncry SPECIES_DEWLUNE, CRY_MODE_NORMAL
 	waitmoncry
 	msgbox EvermereStarterGrove_TextChoose, MSGBOX_DEFAULT
 	releaseall
@@ -135,40 +135,40 @@ EvermereStarterGrove_ReturnDown:
 	walk_up
 	step_end
 
-EvermereStarterGrove_ChooseTreecko::
+EvermereStarterGrove_ChooseAstrobud::
 	lockall
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
-	msgbox EvermereStarterGrove_TextTreecko, MSGBOX_YESNO
+	msgbox EvermereStarterGrove_TextAstrobud, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
-	givemon SPECIES_TREECKO, 5
+	givemon SPECIES_ASTROBUD, 5
 	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, EvermereStarterGrove_NoRoom
 	setvar VAR_STARTER_MON, 0
 	setvar VAR_TEMP_4, 1
 	goto EvermereStarterGrove_Complete
 
-EvermereStarterGrove_ChooseTorchic::
+EvermereStarterGrove_ChooseCindrite::
 	lockall
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
-	msgbox EvermereStarterGrove_TextTorchic, MSGBOX_YESNO
+	msgbox EvermereStarterGrove_TextCindrite, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
-	givemon SPECIES_TORCHIC, 5
+	givemon SPECIES_CINDRITE, 5
 	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, EvermereStarterGrove_NoRoom
 	setvar VAR_STARTER_MON, 1
 	setvar VAR_TEMP_4, 2
 	goto EvermereStarterGrove_Complete
 
-EvermereStarterGrove_ChooseMudkip::
+EvermereStarterGrove_ChooseDewlune::
 	lockall
 	goto_if_ne VAR_EVERMERE_CHAPTER1, 3, EvermereStarterGrove_End
 	goto_if_ne VAR_TEMP_0, 1, EvermereStarterGrove_End
 	goto_if_set FLAG_SYS_POKEMON_GET, EvermereStarterGrove_End
-	msgbox EvermereStarterGrove_TextMudkip, MSGBOX_YESNO
+	msgbox EvermereStarterGrove_TextDewlune, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereStarterGrove_End
-	givemon SPECIES_MUDKIP, 5
+	givemon SPECIES_DEWLUNE, 5
 	goto_if_ne VAR_RESULT, MON_GIVEN_TO_PARTY, EvermereStarterGrove_NoRoom
 	setvar VAR_STARTER_MON, 2
 	setvar VAR_TEMP_4, 3
@@ -240,12 +240,12 @@ EvermereStarterGrove_TextProfessor:
 EvermereStarterGrove_TextChoose:
     .string "PROFESSOR: Choose a POKéMON to\n"
     .string "travel with.$"
-EvermereStarterGrove_TextTreecko:
-	.string "Choose TREECKO?$"
-EvermereStarterGrove_TextTorchic:
-	.string "Choose TORCHIC?$"
-EvermereStarterGrove_TextMudkip:
-	.string "Choose MUDKIP?$"
+EvermereStarterGrove_TextAstrobud:
+	.string "Choose ASTROBUD?$"
+EvermereStarterGrove_TextCindrite:
+	.string "Choose CINDRITE?$"
+EvermereStarterGrove_TextDewlune:
+	.string "Choose DEWLUNE?$"
 EvermereStarterGrove_TextComplete:
 	.string "PROFESSOR: We will speak again.\p"
 	.string "Take good care of your partner.$"
