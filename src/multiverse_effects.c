@@ -257,7 +257,7 @@ static const struct GlowRamp sGlowRamps[TRAIL_COUNT] =
 };
 
 // His younger forms keep their colours in another order
-static const struct GlowRamp sGlowRamp_YoungOmnexion = {.first = 8, .count = 4, .speed = 3, .strength = 12};
+static const struct GlowRamp sGlowRamp_YoungOmnexion = {.first = 8, .count = 1, .speed = 3, .strength = 14};
 
 #define GLOW_MAX 6
 
