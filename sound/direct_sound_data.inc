@@ -8798,6 +8798,21 @@ Cry_Luminex::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/luminex.bin"
 .endif
+	.align 2
+Cry_Cubilume::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cubilume.bin"
+.endif
+	.align 2
+Cry_Cubivault::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cubivault.bin"
+.endif
+	.align 2
+Cry_Cubiverse::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cubiverse.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

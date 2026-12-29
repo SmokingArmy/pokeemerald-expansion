@@ -318,4 +318,6 @@ bool32 IsVictoryCatchGuaranteed(void);
 bool32 IsBattlerInvolvedInSkyDrop(enum BattlerId battler);
 bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability);
 
+u32 GetCubeBarrageHits(u32 species);
+
 #endif // GUARD_BATTLE_UTIL_H

@@ -1375,6 +1375,11 @@ void ResetPokedex(void)
         gSaveBlock1Ptr->dexCaught[i] = 0;
         gSaveBlock1Ptr->dexSeen[i] = 0;
     }
+    for (i = 0; i < NUM_DEX_FLAG_EXTRA_BYTES; i++)
+    {
+        gSaveBlock1Ptr->dexCaughtExtra[i] = 0;
+        gSaveBlock1Ptr->dexSeenExtra[i] = 0;
+    }
 }
 
 void ResetPokedexScrollPositions(void)
@@ -4486,29 +4491,40 @@ static u8* ConvertMeasurementToMetricString(u32 num, u32* index)
     return string;
 }
 
+STATIC_ASSERT(NATIONAL_DEX_COUNT <= (NUM_DEX_FLAG_BYTES + NUM_DEX_FLAG_EXTRA_BYTES) * 8, PokedexFlagsFitInSave);
+
 s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 {
     u32 index, bit, mask;
+    u8 *seen = gSaveBlock1Ptr->dexSeen, *caught = gSaveBlock1Ptr->dexCaught;
     s8 retVal = 0;
 
     nationalDexNo--;
     index = nationalDexNo / 8;
     bit = nationalDexNo % 8;
     mask = 1 << bit;
+    if (index >= NUM_DEX_FLAG_BYTES)
+    {
+        index -= NUM_DEX_FLAG_BYTES;
+        if (index >= NUM_DEX_FLAG_EXTRA_BYTES)
+            return 0;
+        seen = gSaveBlock1Ptr->dexSeenExtra;
+        caught = gSaveBlock1Ptr->dexCaughtExtra;
+    }
 
     switch (caseID)
     {
     case FLAG_GET_SEEN:
-        retVal = ((gSaveBlock1Ptr->dexSeen[index] & mask) != 0);
+        retVal = ((seen[index] & mask) != 0);
         break;
     case FLAG_GET_CAUGHT:
-         retVal = ((gSaveBlock1Ptr->dexCaught[index] & mask) != 0);
+         retVal = ((caught[index] & mask) != 0);
         break;
     case FLAG_SET_SEEN:
-        gSaveBlock1Ptr->dexSeen[index] |= mask;
+        seen[index] |= mask;
         break;
     case FLAG_SET_CAUGHT:
-        gSaveBlock1Ptr->dexCaught[index] |= mask;
+        caught[index] |= mask;
         break;
     }
 

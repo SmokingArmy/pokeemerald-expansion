@@ -24062,6 +24062,29 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
+    [MOVE_CUBE_BARRAGE] =
+    {
+        .name = COMPOUND_STRING("Cube Barrage"),
+        .description = COMPOUND_STRING(
+            "Fires every cube around the\n"
+            "user. More cubes, more hits."),
+        .effect = EFFECT_HIT,
+        .power = 20,
+        .type = TYPE_COSMIC,
+        .accuracy = 95,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .multiHit = TRUE, // GetCubeBarrageHits
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_CubeBarrage,
+        .validApprenticeMove = TRUE,
+    },
+
     [MOVE_ASTRAL_BLOOM] =
     {
         .name = COMPOUND_STRING("Astral Bloom"),

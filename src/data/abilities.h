@@ -2562,4 +2562,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Creates Rift Space for 5 turns."),
         .aiRating = 8,
     },
+    [ABILITY_ORBIT_GUARD] =
+    {
+        .name = _("Orbit Guard"),
+        .description = COMPOUND_STRING("Cubes soften hits at full HP."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
 };

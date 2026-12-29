@@ -758,6 +758,14 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
             maximum *= basePowerOverride;
             random *= basePowerOverride;
         }
+        else if (ctx->move == MOVE_CUBE_BARRAGE)
+        {
+            u32 hits = GetCubeBarrageHits(gBattleMons[ctx->battlerAtk].species);
+            median *= hits;
+            minimum *= hits;
+            maximum *= hits;
+            random *= hits;
+        }
         else if (ctx->abilities[ctx->battlerAtk] == ABILITY_SKILL_LINK)
         {
             median *= 5;
@@ -3495,7 +3503,7 @@ bool32 BattlerHasMaxHPProtection(enum BattlerId battler)
         return TRUE;
     if (GetConfig(B_STURDY) >= GEN_5 && ability == ABILITY_STURDY)
         return TRUE;
-    if (ability == ABILITY_MULTISCALE || ability == ABILITY_SHADOW_SHIELD)
+    if (ability == ABILITY_MULTISCALE || ability == ABILITY_SHADOW_SHIELD || ability == ABILITY_ORBIT_GUARD)
         return TRUE;
     return FALSE;
 }

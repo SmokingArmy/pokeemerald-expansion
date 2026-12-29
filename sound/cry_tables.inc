@@ -2564,6 +2564,9 @@ gCryTable::
 	cry Cry_Verdastra
 	cry Cry_Nexspark
 	cry Cry_Luminex
+	cry Cry_Cubilume
+	cry Cry_Cubivault
+	cry Cry_Cubiverse
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5132,4 +5135,7 @@ gCryTable_Reverse::
 	cry_reverse Cry_Verdastra
 	cry_reverse Cry_Nexspark
 	cry_reverse Cry_Luminex
+	cry_reverse Cry_Cubilume
+	cry_reverse Cry_Cubivault
+	cry_reverse Cry_Cubiverse
 .endif @ P_CRIES_ENABLED

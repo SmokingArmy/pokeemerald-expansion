@@ -27829,6 +27829,54 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_Cubilume[] = INCGFX_U32("graphics/pokemon/cubilume/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Cubilume[] = INCGFX_U16("graphics/pokemon/cubilume/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Cubilume[] = INCGFX_U32("graphics/pokemon/cubilume/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Cubilume[] = INCGFX_U16("graphics/pokemon/cubilume/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Cubilume[] = INCGFX_U8("graphics/pokemon/cubilume/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Cubilume[] = INCGFX_U8("graphics/pokemon/cubilume/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Cubilume[] = INCGFX_COMP("graphics/pokemon/cubilume/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Cubilume[] = INCGFX_U16("graphics/pokemon/cubilume/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Cubilume[] = INCGFX_U16("graphics/pokemon/cubilume/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Cubivault[] = INCGFX_U32("graphics/pokemon/cubivault/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Cubivault[] = INCGFX_U16("graphics/pokemon/cubivault/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Cubivault[] = INCGFX_U32("graphics/pokemon/cubivault/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Cubivault[] = INCGFX_U16("graphics/pokemon/cubivault/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Cubivault[] = INCGFX_U8("graphics/pokemon/cubivault/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Cubivault[] = INCGFX_U8("graphics/pokemon/cubivault/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Cubivault[] = INCGFX_COMP("graphics/pokemon/cubivault/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Cubivault[] = INCGFX_U16("graphics/pokemon/cubivault/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Cubivault[] = INCGFX_U16("graphics/pokemon/cubivault/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+    const u32 gMonFrontPic_Cubiverse[] = INCGFX_U32("graphics/pokemon/cubiverse/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Cubiverse[] = INCGFX_U16("graphics/pokemon/cubiverse/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Cubiverse[] = INCGFX_U32("graphics/pokemon/cubiverse/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Cubiverse[] = INCGFX_U16("graphics/pokemon/cubiverse/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Cubiverse[] = INCGFX_U8("graphics/pokemon/cubiverse/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Cubiverse[] = INCGFX_U8("graphics/pokemon/cubiverse/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Cubiverse[] = INCGFX_COMP("graphics/pokemon/cubiverse/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Cubiverse[] = INCGFX_U16("graphics/pokemon/cubiverse/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Cubiverse[] = INCGFX_U16("graphics/pokemon/cubiverse/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
     const u32 gMonFrontPic_Nexspark[] = INCGFX_U32("graphics/pokemon/nexspark/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Nexspark[] = INCGFX_U16("graphics/pokemon/nexspark/normal.pal", ".gbapal");
     const u32 gMonBackPic_Nexspark[] = INCGFX_U32("graphics/pokemon/nexspark/back.png", ".4bpp.smol");

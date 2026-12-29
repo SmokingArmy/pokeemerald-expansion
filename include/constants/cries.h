@@ -2567,6 +2567,9 @@ enum PokemonCry
     CRY_VERDASTRA,
     CRY_NEXSPARK,
     CRY_LUMINEX,
+    CRY_CUBILUME,
+    CRY_CUBIVAULT,
+    CRY_CUBIVERSE,
     CRY_COUNT,
 };
 

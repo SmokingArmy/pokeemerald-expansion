@@ -35134,6 +35134,18 @@ gBattleAnimMove_NebulaSpark::
 	blendoff
 	end
 
+gBattleAnimMove_CubeBarrage::
+	playsewithpan SE_M_CONFUSE_RAY, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_CubeBarrage, 2
+	delay 10
+	playsewithpan SE_M_ROCK_THROW, SOUND_PAN_ATTACKER
+	delay 11
+	create_basic_hitsplat_sprite ANIM_TARGET, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=1
+	playsewithpan SE_M_VITAL_THROW2, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 5, 1
+	waitforvisualfinish
+	end
+
 gBattleAnimMove_MeteorSpark::
     createvisualtask AnimTask_MultiverseMove, 2, 0
     playsewithpan SE_M_ROCK_THROW, SOUND_PAN_ATTACKER

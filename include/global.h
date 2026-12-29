@@ -143,7 +143,10 @@
 
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
-#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER)
+// The first 130 bytes keep their place so that older save files stay valid. Newer Pokemon (from dex number
+// 1041) are stored at the end of SaveBlock1; there is room up to number 1296. Do not change these two numbers.
+#define NUM_DEX_FLAG_BYTES 130
+#define NUM_DEX_FLAG_EXTRA_BYTES 32
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
@@ -1210,6 +1213,8 @@ struct SaveBlock1
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
     struct DaycareMon route5DayCareMon;
 #endif
+    u8 dexSeenExtra[NUM_DEX_FLAG_EXTRA_BYTES];
+    u8 dexCaughtExtra[NUM_DEX_FLAG_EXTRA_BYTES];
     // sizeof: 0x3???
 };
 

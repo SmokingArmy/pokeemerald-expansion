@@ -2337,6 +2337,10 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
         {
             gMultiHitCounter = GetMoveSpeciesPowerOverride_NumOfHits(cv->move);
         }
+        else if (cv->move == MOVE_CUBE_BARRAGE)
+        {
+            gMultiHitCounter = GetCubeBarrageHits(gBattleMons[cv->battlerAtk].species);
+        }
         else if (cv->abilities[cv->battlerAtk] == ABILITY_SKILL_LINK)
         {
             gMultiHitCounter = 5;

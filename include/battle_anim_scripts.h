@@ -1036,5 +1036,6 @@ extern const u8 gBattleAnimMove_AstralBloom[];
 extern const u8 gBattleAnimMove_CosmicVeil[];
 extern const u8 gBattleAnimMove_WorldlineBreak[];
 extern const u8 gBattleAnimMove_NebulaSpark[];
+extern const u8 gBattleAnimMove_CubeBarrage[];
 
 #endif // GUARD_BATTLE_ANIM_SCRIPTS_H

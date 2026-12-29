@@ -6,6 +6,7 @@
 #include "sprite.h"
 #include "task.h"
 #include "constants/battle_anim.h"
+#include "constants/species.h"
 
 // Signature moves of the Multiverse starters. The art is made by 64x64 sheets that are streamed one
 // frame at a time, so a move never holds more than two frames in VRAM.
@@ -218,3 +219,117 @@ void AnimTask_MultiverseMove(u8 taskId)
     }
     DestroyAnimVisualTask(taskId);
 }
+
+// Cube Barrage: every hit throws one of the cubes that float around the user. It keeps the user's own colours.
+#define TAG_CUBE    55192
+#define CUBE_AIM    10
+#define CUBE_FLIGHT 12
+
+static const u8 sCubilumeCube[] = INCGFX_U8("graphics/battle_anims/multiverse/cube_cubilume.png", ".4bpp");
+static const u8 sCubivaultCube[] = INCGFX_U8("graphics/battle_anims/multiverse/cube_cubivault.png", ".4bpp");
+static const u8 sCubiverseCube[] = INCGFX_U8("graphics/battle_anims/multiverse/cube_cubiverse.png", ".4bpp");
+static const s8 sCubilumeCubeSpots[][2] = {{-22, 18}, {22, 19}};
+static const s8 sCubivaultCubeSpots[][2] = {{-22, -4}, {-20, 22}, {22, -4}, {17, 22}};
+static const s8 sCubiverseCubeSpots[][2] = {{-22, -13}, {-24, 9}, {-15, 22}, {24, -14}, {25, 9}, {16, 22}};
+
+static const union AffineAnimCmd sAffineAnim_CubeSpin[] =
+{
+    AFFINEANIMCMD_FRAME(0, 0, 0, CUBE_AIM),
+    AFFINEANIMCMD_FRAME(0, 0, 21, 1),
+    AFFINEANIMCMD_JUMP(1),
+};
+
+static const union AffineAnimCmd *const sAffineAnims_Cube[] = {sAffineAnim_CubeSpin};
+
+#define sTime   data[0]
+#define sStartX data[1]
+#define sStartY data[2]
+#define sTaskId data[3]
+
+static void SpriteCB_ThrownCube(struct Sprite *sprite)
+{
+    s32 tx = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    s32 ty = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    s32 t = ++sprite->sTime;
+
+    if (t <= CUBE_AIM) // Draw back before the throw
+    {
+        sprite->x = sprite->sStartX + (IsOnPlayerSide(gBattleAnimAttacker) ? -t : t) / 2;
+        sprite->y = sprite->sStartY - t / 2;
+        return;
+    }
+    t -= CUBE_AIM;
+    if (t > CUBE_FLIGHT)
+    {
+        u32 taskId = sprite->sTaskId;
+
+        FreeOamMatrix(sprite->oam.matrixNum);
+        DestroySprite(sprite);
+        FreeSpriteTilesByTag(TAG_CUBE);
+        DestroyAnimVisualTask(taskId);
+        return;
+    }
+    sprite->x = sprite->sStartX + (tx - sprite->sStartX) * t / CUBE_FLIGHT;
+    sprite->y = sprite->sStartY - CUBE_AIM / 2 + (ty - sprite->sStartY + CUBE_AIM / 2) * t / CUBE_FLIGHT - 40 * t * (CUBE_FLIGHT - t) / (CUBE_FLIGHT * CUBE_FLIGHT);
+}
+
+static const struct SpriteTemplate sCubeTemplate =
+{
+    .tileTag = TAG_CUBE,
+    .paletteTag = TAG_NONE,
+    .oam = &gOamData_AffineDouble_ObjNormal_16x16,
+    .anims = gDummySpriteAnimTable,
+    .affineAnims = sAffineAnims_Cube,
+    .callback = SpriteCB_ThrownCube,
+};
+
+static void AnimTask_WaitForCube(u8 taskId)
+{
+}
+
+void AnimTask_CubeBarrage(u8 taskId)
+{
+    struct SpriteSheet sheet = {sCubilumeCube, 4 * TILE_SIZE_4BPP, TAG_CUBE};
+    const s8 (*spots)[2] = sCubilumeCubeSpots;
+    u32 count = ARRAY_COUNT(sCubilumeCubeSpots), spot, id;
+
+    switch (gBattleMons[gBattleAnimAttacker].species)
+    {
+    case SPECIES_CUBIVAULT:
+        sheet.data = sCubivaultCube;
+        spots = sCubivaultCubeSpots;
+        count = ARRAY_COUNT(sCubivaultCubeSpots);
+        break;
+    case SPECIES_CUBIVERSE:
+        sheet.data = sCubiverseCube;
+        spots = sCubiverseCubeSpots;
+        count = ARRAY_COUNT(sCubiverseCubeSpots);
+        break;
+    default:
+        break;
+    }
+    spot = gAnimMoveTurn % count;
+    LoadSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(TAG_CUBE) != 0xFFFF)
+    {
+        id = CreateSprite(&sCubeTemplate,
+                          GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2) + spots[spot][0],
+                          GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + spots[spot][1], 0);
+        if (id < MAX_SPRITES)
+        {
+            gSprites[id].sStartX = gSprites[id].x;
+            gSprites[id].sStartY = gSprites[id].y;
+            gSprites[id].sTaskId = taskId;
+            gSprites[id].oam.paletteNum = gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].oam.paletteNum;
+            gTasks[taskId].func = AnimTask_WaitForCube;
+            return;
+        }
+        FreeSpriteTilesByTag(TAG_CUBE);
+    }
+    DestroyAnimVisualTask(taskId);
+}
+
+#undef sTime
+#undef sStartX
+#undef sStartY
+#undef sTaskId

@@ -7536,6 +7536,13 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
             recordAbility = TRUE;
         }
         break;
+    case ABILITY_ORBIT_GUARD: // The Cubi line: floating cubes take a third of the hit
+        if (IsBattlerAtMaxHp(ctx->battlerDef))
+        {
+            modifier = UQ_4_12(0.67);
+            recordAbility = TRUE;
+        }
+        break;
     case ABILITY_FILTER:
     case ABILITY_SOLID_ROCK:
     case ABILITY_PRISM_ARMOR:
@@ -11270,4 +11277,18 @@ bool32 IsBattlerInvolvedInSkyDrop(enum BattlerId battler)
 bool32 IsAsleepOrComatose(enum BattlerId battler, enum Ability ability)
 {
     return (gBattleMons[battler].status1 & STATUS1_SLEEP) || ability == ABILITY_COMATOSE;
+}
+
+// Cube Barrage hits once for every cube that floats around the user
+u32 GetCubeBarrageHits(u32 species)
+{
+    switch (species)
+    {
+    case SPECIES_CUBIVERSE:
+        return 6;
+    case SPECIES_CUBIVAULT:
+        return 4;
+    default:
+        return 2;
+    }
 }
