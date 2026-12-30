@@ -508,6 +508,31 @@ static void SpriteCB_StreetCar(struct Sprite *sprite)
     SetObjectSubpriorityByElevation(3, sprite, 1);
 }
 
+static bool32 IsInsideCar(struct Sprite *car, s32 x, s32 feet)
+{
+    return abs(x - ScreenX(car)) < 36 && abs(feet - (ScreenY(car) + 15)) < 13;
+}
+
+// Cars are solid. Anyone who already stands in one (it can't happen on purpose) may still walk out.
+bool32 IsStreetCarAt(s16 x, s16 y)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
+    s32 screenX, feet;
+
+    if (gMapHeader.regionMapSectionId != MAPSEC_DRESCO_CITY)
+        return FALSE;
+    screenX = ScreenX(sprite);
+    feet = ScreenY(sprite) - sprite->centerToCornerVecY;
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_StreetCar && !IsInsideCar(&gSprites[i], screenX, feet)
+         && IsInsideCar(&gSprites[i], screenX + (x - player->currentCoords.x) * 16, feet + (y - player->currentCoords.y) * 16))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void UpdateStreetTraffic(void)
 {
     s16 originX, originY;

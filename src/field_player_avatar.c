@@ -12,6 +12,7 @@
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "menu.h"
+#include "multiverse_ambient.h"
 #include "metatile_behavior.h"
 #include "oras_dowse.h"
 #include "overworld.h"
@@ -949,6 +950,8 @@ static enum Collision CheckForPlayerAvatarCollision(enum Direction direction)
         return COLLISION_STAIR_WARP;
 
     MoveCoords(direction, &x, &y);
+    if (IsStreetCarAt(x, y))
+        return COLLISION_OBJECT_EVENT;
     return CheckForObjectEventCollision(playerObjEvent, x, y, direction, MapGridGetMetatileBehaviorAt(x, y));
 }
 

@@ -10,16 +10,22 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [x] Ship destinations with a menu, landing platforms, portals closed once the ship is yours
 - [x] Hoverboard race: three classes, one-time prizes, best time; Rookie win gives the hoverboard
 
+- [x] Protagonist Master Kit (Review14) in every sheet, battle pictures, portraits, hoverboard and race; mirror and Outfit Box change trim, jacket, hair and skin
+- [x] Race without barriers, slipstream, helmeted racers; ship easier to steer; billboards in front of whoever walks behind; Mom without Birch
+- [x] Street light pools, lit Dresco windows, sunset; Dresco traffic (cars are solid)
+- [x] Battle backgrounds: Evermere, gym, rift, lake (day, evening, night)
+- [x] Neon City: Pokemon Center, Mart with Cosmic Counter, Arcade with STAR PILOT and prizes, three market stalls that sell
+- [x] Pokemon audit: all 29 of ours have clean frames, shiny, icon, overworld, cry, learnset. Kindrake is a rare find in Verdant Expanse
+
 ## Next: living world and quality (user's milestone, 29 Dec)
-- [ ] Night in towns: soft light pools under street lamps, some building windows lit, evening tint that is clearly different from day
-- [ ] Dresco: moving street traffic (taxi, van, green and black cars), a proper gate from Route 102, more purposeful people
-- [ ] Battle backgrounds of our own: gym, city, forest, space, night (gym fights still use the plain striped one)
+- [ ] Lit windows at night in Evermere and Bellin
+- [ ] Dresco: a proper gate house from Route 102 (building on the route, room inside, city side), more purposeful people
+- [ ] Battle backgrounds: Dresco street, Neon City
 - [ ] Map audit, one map at a time with pictures: layering, stairs, rails, doors, seams, collision
-- [ ] Pokemon audit: eyes, outlines, shiny, icons, position and following for all 30 of ours
+
+- [ ] Cosmic Forms (docs/cosmic_forms): WAIT for the user's yes on comparison_1.png, then back sprites, icons, overworld, 6 more species, habitats, story
 
 ## Neon City
-- [ ] Arcade: playable ship game with high scores, one-time prizes, safe exit
-- [ ] Pokemon Center, Mart, Cosmic shop, market stalls that sell
 - [ ] Gym (pink roof), battle arena, delivery jobs, karaoke bar, hotel
 
 ## Chapter 2 groundwork (alternate home world and space)
