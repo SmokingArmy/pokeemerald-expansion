@@ -1,6 +1,6 @@
 # Multiverse roadmap (benchmark: Pokemon Unbound)
 Work from the top. Tick what is finished and committed. Test in the emulator with both heroes before ticking.
-Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, ship, hoverboard, races). Do not reveal the main villain.
+Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, ship, hoverboard, races).
 
 ## Done (do not repeat)
 - [x] Protagonist art: front, all back-throw frames, map icons, portraits, overworld all match
@@ -36,7 +36,7 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 ## Chapter 2 groundwork (alternate home world and space)
 - [ ] South road from Evermere Lakeside: next route and town
 - [ ] Rival who shows up along the way; phone calls from Mom and the Professor; side quests in the log
-- [ ] Verdant Expanse second map and what the drone found
-- [ ] First clear villain encounter, without revealing who leads them
+- [ ] Verdant Expanse second map
+- [ ] Next story scene
 - [ ] Region map and star map in place of Hoenn
 - [ ] Secrets: hidden rooms, night-only spawns; clean out reachable Hoenn text
