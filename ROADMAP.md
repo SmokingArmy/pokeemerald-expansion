@@ -1,6 +1,6 @@
 # Multiverse roadmap (benchmark: Pokemon Unbound)
 Work from the top. Tick what is finished and committed. Test in the emulator with both heroes before ticking.
-Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, ship, hoverboard, races). Do not reveal Sevrin.
+Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, ship, hoverboard, races). Do not reveal the main villain.
 
 ## Done (do not repeat)
 - [x] Protagonist art: front, all back-throw frames, map icons, portraits, overworld all match
