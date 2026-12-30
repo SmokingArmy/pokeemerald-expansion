@@ -244,7 +244,7 @@
 #define VAR_MOUNTAIN_STATE                               0x40DC // Chapter 4: 0 nothing yet, 1 met the friend and the engineer at the stranded train, 2 ate noodles with the friend, 3 the tunnel is open, 4 the tunnel has light, 5 been in the old laboratory and has the relay, 6 the trains run
 #define VAR_GIFT_PICHU_SLOT                              0x40DD
 #define VAR_MERIDIAN_STATE                               0x40DE // Chapter 5: 0 not been there, 1 arrived by train, 2 looks for the crate, 3 has the crate, 4 museum open, 5 saw the painting
-#define VAR_GIFT_UNUSED_2                                0x40DF // Var is written to, but never read
+#define VAR_THALASSA_STATE                               0x40DF // Thalassa: 0 no course yet, 1 the ship knows the way, 2 met the keeper, 3 the hall is open, 4 heard the message
 #define VAR_GIFT_UNUSED_3                                0x40E0 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_4                                0x40E1 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_5                                0x40E2 // Var is written to, but never read

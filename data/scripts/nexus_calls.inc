@@ -148,3 +148,32 @@ NexusCall_MomBadge_1:
 	.string "MOM: They all say you look just like\n"
 	.string "me. I say so too.$"
 
+NexusCall_Thalassa::
+	lockall
+	setflag FLAG_CALL_THALASSA
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Thalassa_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Thalassa_1, MSGBOX_DEFAULT
+	setvar VAR_THALASSA_STATE, 1
+	setflag FLAG_MISSION_BELOW_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Thalassa_0:
+	.string "PROFESSOR: {PLAYER}! That star chart\n"
+	.string "kept me up all night.\p"
+	.string "The line on it is a course. It ends\n"
+	.string "at a planet with no land at all.\l"
+	.string "Only sea, from pole to pole.\p"
+	.string "The old maps call it THALASSA.$"
+
+NexusCall_Thalassa_1:
+	.string "PROFESSOR: I sent the course to your\n"
+	.string "ship. It is ready at any landing pad.\p"
+	.string "And I taught your NEXUS DEVICE a new\n"
+	.string "trick. It can hold air around you.\p"
+	.string "You will see why. Bring a towel.$"
+

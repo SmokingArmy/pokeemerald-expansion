@@ -916,6 +916,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_Emberline,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+
+    [BATTLE_ENVIRONMENT_THALASSA] =
+    {
+        .name = _("Sunken City"),
+        .naturePower = MOVE_HYDRO_PUMP,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Thalassa),
+        .background = ENVIRONMENT_BACKGROUND(Thalassa),
+        .palette = gBattleEnvironmentPalette_Thalassa,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_NEON_STREET] =
     {
         .name = _("Neon Street"),

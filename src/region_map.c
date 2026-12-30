@@ -1170,6 +1170,7 @@ static bool32 IsStarChartSection(u32 mapSecId)
     case MAPSEC_GALAXY_ROUTE:
     case MAPSEC_NEBULANE_BASE:
     case MAPSEC_NEON_CITY:
+    case MAPSEC_THALASSA:
         return TRUE;
     default:
         return FALSE;

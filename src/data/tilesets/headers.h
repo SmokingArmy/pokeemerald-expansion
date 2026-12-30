@@ -407,6 +407,72 @@ const struct Tileset gTileset_StarGymB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Thalassa =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Thalassa,
+    .palettes = gTilesetPalettes_Thalassa,
+    .metatiles = gMetatiles_Thalassa,
+    .metatileAttributes = gMetatileAttributes_Thalassa,
+    .callback = InitTilesetAnim_Thalassa,
+};
+
+const struct Tileset gTileset_ThalassaB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ThalassaB,
+    .palettes = gTilesetPalettes_ThalassaB,
+    .metatiles = gMetatiles_ThalassaB,
+    .metatileAttributes = gMetatileAttributes_ThalassaB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ThalassaDeck =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ThalassaDeck,
+    .palettes = gTilesetPalettes_ThalassaDeck,
+    .metatiles = gMetatiles_ThalassaDeck,
+    .metatileAttributes = gMetatileAttributes_ThalassaDeck,
+    .callback = InitTilesetAnim_ThalassaDeck,
+};
+
+const struct Tileset gTileset_ThalassaDeckB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ThalassaDeckB,
+    .palettes = gTilesetPalettes_ThalassaDeckB,
+    .metatiles = gMetatiles_ThalassaDeckB,
+    .metatileAttributes = gMetatileAttributes_ThalassaDeckB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ThalassaHall =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ThalassaHall,
+    .palettes = gTilesetPalettes_ThalassaHall,
+    .metatiles = gMetatiles_ThalassaHall,
+    .metatileAttributes = gMetatileAttributes_ThalassaHall,
+    .callback = InitTilesetAnim_ThalassaHall,
+};
+
+const struct Tileset gTileset_ThalassaHallB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ThalassaHallB,
+    .palettes = gTilesetPalettes_ThalassaHallB,
+    .metatiles = gMetatiles_ThalassaHallB,
+    .metatileAttributes = gMetatileAttributes_ThalassaHallB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

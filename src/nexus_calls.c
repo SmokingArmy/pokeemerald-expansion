@@ -26,6 +26,7 @@ extern const u8 NexusCall_ProfNeon[];
 extern const u8 NexusCall_Cosmic[];
 extern const u8 NexusCall_Friend[];
 extern const u8 NexusCall_MomBadge[];
+extern const u8 NexusCall_Thalassa[];
 
 static EWRAM_DATA u16 sSteps = 0;
 static EWRAM_DATA bool8 sCalled = FALSE;
@@ -60,8 +61,14 @@ static bool32 Ready_MomBadge(void)
     return FlagGet(FLAG_BADGE02_GET) && gMapHeader.regionMapSectionId != MAPSEC_LITTLEROOT_TOWN;
 }
 
+static bool32 Ready_Thalassa(void)
+{
+    return FlagGet(FLAG_MISSION_SPOT_DONE) && VarGet(VAR_THALASSA_STATE) == 0;
+}
+
 static const struct NexusCall sNexusCalls[] =
 {
+    {FLAG_CALL_THALASSA,       Ready_Thalassa, NexusCall_Thalassa},
     {FLAG_CALL_HARBOR,         Ready_Harbor,   NexusCall_Harbor},
     {FLAG_CALL_FRIEND,         Ready_Friend,   NexusCall_Friend},
     {FLAG_CALL_COSMIC,         Ready_Cosmic,   NexusCall_Cosmic},

@@ -6,11 +6,12 @@ Ship_EventScript_ChooseWorld::
 	call_if_ne VAR_SHIP_LOCATION, 0, Ship_EventScript_ListNebulane
 	call_if_ne VAR_SHIP_LOCATION, 1, Ship_EventScript_ListVerdant
 	call_if_ne VAR_SHIP_LOCATION, 2, Ship_EventScript_ListNeonCity
+	call_if_ne VAR_SHIP_LOCATION, 4, Ship_EventScript_ListThalassa
 	dynmultipush Ship_Text_Stay, 9
-	dynmultistack 14, 3, FALSE, 4, FALSE, 99, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 14, 1, FALSE, 5, FALSE, 99, DYN_MULTICHOICE_CB_NONE
 	closemessage
 	copyvar VAR_0x8005, VAR_RESULT
-	goto_if_gt VAR_RESULT, 3, Ship_EventScript_Stay
+	goto_if_gt VAR_RESULT, 4, Ship_EventScript_Stay
 	setvar VAR_RESULT, YES
 	return
 
@@ -27,6 +28,11 @@ Ship_EventScript_ListNebulane:
 Ship_EventScript_ListVerdant:
 	dynmultipush Ship_Text_Verdant, 1
 	return
+Ship_EventScript_ListThalassa:
+	goto_if_eq VAR_THALASSA_STATE, 0, Ship_EventScript_NotYet
+	dynmultipush Ship_Text_Thalassa, 4
+Ship_EventScript_NotYet:
+	return
 Ship_EventScript_ListNeonCity:
 	dynmultipush Ship_Text_NeonCity, 2
 	return
@@ -42,6 +48,8 @@ Ship_Text_Verdant:
 	.string "VERDANT EXPANSE$"
 Ship_Text_NeonCity:
 	.string "NEON CITY$"
+Ship_Text_Thalassa:
+	.string "THALASSA$"
 Ship_Text_Stay:
 	.string "STAY HERE$"
 Ship_Text_Call::

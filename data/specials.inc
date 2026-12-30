@@ -649,3 +649,4 @@ gSpecials::
 	def_special Tram_Leave
 	def_special StarGym_Draw
 	def_special StarGym_Turn
+	def_special Thalassa_IsClamOpen

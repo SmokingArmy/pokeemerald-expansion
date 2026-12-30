@@ -20,6 +20,7 @@
 #include "constants/map_groups.h"
 #include "constants/field_weather.h"
 #include "constants/metatile_behaviors.h"
+#include "constants/event_objects.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 
@@ -46,6 +47,10 @@
 #define TAG_EMBER       0x2E5B // tiles; the palette keeps its glow at night
 #define TAG_EMBER_PAL (TAG_EMBER | BLEND_IMMUNE_FLAG)
 #define TAG_TRAM        0x2E5C // tiles and palette
+#define TAG_WATER       0x2E5D // tiles of the small bubbles, and the palette
+#define TAG_AIR         0x2E5E
+#define TAG_GIANT       0x2E5F
+#define TAG_RAY         0x2E60
 #define TAG_STREET_PAL (TAG_STREET_GLOW | BLEND_IMMUNE_FLAG)
 
 static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
@@ -63,6 +68,11 @@ static const u32 sPidgeotShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/
 static const u32 sNoctowlShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_noctowl.png", ".4bpp");
 static const u32 sTram_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/tram.png", ".4bpp");
 static const u16 sTram_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/tram.pal", ".gbapal");
+static const u32 sBubbles_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/bubbles.png", ".4bpp");
+static const u32 sAirBubble_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/air_bubble.png", ".4bpp");
+static const u32 sGiant_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/giant.png", ".4bpp");
+static const u32 sLightShaft_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/light_shaft.png", ".4bpp");
+static const u16 sWater_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/water.pal", ".gbapal");
 static const u32 sStreetCars_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/street_cars.png", ".4bpp", "-mwidth 8 -mheight 4");
 static const u16 sStreetCars_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/street_cars.pal", ".gbapal");
 static const u32 sLightPool_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/light_pool.png", ".4bpp");
@@ -130,6 +140,7 @@ static EWRAM_DATA u16 sSkyBirdTimer = 0;
 static EWRAM_DATA u16 sGroundBirdTimer = 0;
 static EWRAM_DATA u16 sTrafficTimer = 0;
 static EWRAM_DATA u8 sAmbientClock = 0;
+static EWRAM_DATA u16 sAmbientClockLong = 0;
 static EWRAM_DATA u8 sAmbientSection = 0;
 
 #define sBase data[7]
@@ -1183,6 +1194,170 @@ static void UpdateStreetLights(void)
     }
 }
 
+// ---------------------------------------------------------------- under water, on Thalassa
+
+static EWRAM_DATA u16 sGiantTimer = 0;
+#define AIR_BUBBLES 7
+#define RAYS        3
+
+// The Nexus Device keeps air around everybody who needs it
+static bool32 NeedsAir(u32 i)
+{
+    struct ObjectEvent *object = &gObjectEvents[i];
+
+    if (!object->active || object->invisible || gSprites[object->spriteId].invisible)
+        return FALSE;
+    if (IS_OW_MON_OBJ(object))
+        return object->localId == OBJ_EVENT_ID_FOLLOWER;
+    return !GetObjectEventGraphicsInfo(object->graphicsId)->inanimate;
+}
+
+static void SpriteCB_AirBubble(struct Sprite *sprite)
+{
+    struct Sprite *body = &gSprites[gObjectEvents[sprite->data[1]].spriteId];
+
+    if (!NeedsAir(sprite->data[1]) || gObjectEvents[sprite->data[1]].localId != sprite->data[2])
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->x = ScreenX(body) - gSpriteCoordOffsetX;
+    sprite->y = ScreenY(body) - gSpriteCoordOffsetY + 1;
+    sprite->oam.priority = body->oam.priority;
+    sprite->subpriority = body->subpriority > 0 ? body->subpriority - 1 : 0;
+    sprite->oam.tileNum = sprite->sBase + ((++sprite->data[0] / 24) & 1) * 16;
+}
+
+static void SpriteCB_SmallBubble(struct Sprite *sprite)
+{
+    s32 t = ++sprite->data[0];
+
+    sprite->y2 = -(t * (3 + sprite->data[1])) / 6;
+    sprite->x2 = gSineTable[(t * 5 + sprite->data[2]) & 0xFF] / 80;
+    if (t > sprite->data[3] || ScreenY(sprite) < -8)
+        DestroySprite(sprite);
+}
+
+static void SpriteCB_Giant(struct Sprite *sprite)
+{
+    if (++sprite->data[0] % 2 == 0)
+        sprite->x += sprite->data[1];
+    sprite->y2 = gSineTable[(sprite->data[0] / 2) & 0xFF] / 32;
+    sprite->invisible = ArePlayerFieldControlsLocked(); // the text boxes use the same blending
+    if (sprite->data[0] > 1100 || abs(ScreenX(sprite) - DISPLAY_WIDTH / 2) > 420 || gMapHeader.mapLayoutId != LAYOUT_THALASSA)
+    {
+        FreeOamMatrix(sprite->oam.matrixNum);
+        DestroySprite(sprite);
+    }
+}
+
+// Rays hang between the player and the sea floor, so they slide by a little slower than the ground
+static void SpriteCB_Ray(struct Sprite *sprite)
+{
+    s32 x = sprite->data[1] + gSpriteCoordOffsetX / 2 + sAmbientClockLong / 10;
+    s32 y = sprite->data[2] + gSpriteCoordOffsetY / 2;
+
+    x = ((x % 336) + 336) % 336 - 48;
+    y = ((y % 256) + 256) % 256 - 48;
+    sprite->x = x - gSpriteCoordOffsetX;
+    sprite->y = y - gSpriteCoordOffsetY;
+    if (gMapHeader.mapLayoutId != LAYOUT_THALASSA || ArePlayerFieldControlsLocked())
+        DestroySprite(sprite);
+}
+
+static void UpdateWater(void)
+{
+    static const struct OamData sOamAir = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 2};
+    static const struct OamData sOamBubble = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1};
+    static const struct OamData sOamGiant = {.objMode = ST_OAM_OBJ_BLEND, .affineMode = ST_OAM_AFFINE_DOUBLE, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 2}; // drawn at twice its size
+    static const struct OamData sOamRay = {.objMode = ST_OAM_OBJ_BLEND, .shape = SPRITE_SHAPE(32x64), .size = SPRITE_SIZE(32x64), .priority = 1};
+    u32 palette = LoadPal(sWater_Pal, TAG_WATER);
+    struct Sprite *sprite;
+
+    sAmbientClockLong++;
+    if (palette == 0xFF)
+        return;
+    if (LoadGfx(sAirBubble_Gfx, sizeof(sAirBubble_Gfx), TAG_AIR))
+    {
+        for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        {
+            u32 j;
+
+            if (!NeedsAir(i))
+                continue;
+            for (j = 0; j < MAX_SPRITES; j++)
+                if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_AirBubble && gSprites[j].data[1] == i)
+                    break;
+            if (j != MAX_SPRITES || CountSprites(SpriteCB_AirBubble) >= AIR_BUBBLES || !HasRoom(1, 0))
+                continue;
+            sprite = CreateAmbientSprite(&sOamAir, TAG_AIR, palette, SpriteCB_AirBubble, ScreenX(&gSprites[gObjectEvents[i].spriteId]), ScreenY(&gSprites[gObjectEvents[i].spriteId]), 0);
+            if (sprite != NULL)
+            {
+                sprite->data[1] = i;
+                sprite->data[2] = gObjectEvents[i].localId;
+            }
+        }
+    }
+    if (sAmbientClock % 11 == 0 && CountSprites(SpriteCB_SmallBubble) < 9 && HasRoom(2, 0) && LoadGfx(sBubbles_Gfx, sizeof(sBubbles_Gfx), TAG_WATER))
+    {
+        bool32 breath = sAmbientClock % 44 == 0; // now and then somebody breathes out
+        s32 x = Random() % DISPLAY_WIDTH, y = 30 + Random() % (DISPLAY_HEIGHT - 20);
+
+        if (breath)
+        {
+            x = ScreenX(&gSprites[gPlayerAvatar.spriteId]) + 6 - Random() % 12;
+            y = ScreenY(&gSprites[gPlayerAvatar.spriteId]) - 14;
+        }
+        sprite = CreateAmbientSprite(&sOamBubble, TAG_WATER, palette, SpriteCB_SmallBubble, x, y, 0);
+        if (sprite != NULL)
+        {
+            sprite->oam.tileNum += Random() % 3;
+            sprite->data[1] = Random() % 3;
+            sprite->data[2] = Random() & 0xFF;
+            sprite->data[3] = 50 + Random() % 70;
+        }
+    }
+    if (CountSprites(SpriteCB_Ray) == 0 && !ArePlayerFieldControlsLocked() && HasRoom(RAYS + 2, 0) && LoadGfx(sLightShaft_Gfx, sizeof(sLightShaft_Gfx), TAG_RAY))
+    {
+        for (u32 i = 0; i < RAYS; i++)
+        {
+            sprite = CreateAmbientSprite(&sOamRay, TAG_RAY, palette, SpriteCB_Ray, 0, 0, 1);
+            if (sprite == NULL)
+                break;
+            sprite->data[1] = i * 112;
+            sprite->data[2] = i * 100 % 256;
+        }
+    }
+    if (sGiantTimer == 0)
+    {
+        sGiantTimer = 1500 + Random() % 1200;
+        if (HasRoom(4, 0) && LoadGfx(sGiant_Gfx, sizeof(sGiant_Gfx), TAG_GIANT))
+        {
+            s32 dir = Random() & 1 ? 1 : -1, y = 30 + Random() % 90;
+
+            u32 matrix = AllocOamMatrix();
+
+            if (matrix == 0xFF)
+                return;
+            sprite = CreateAmbientSprite(&sOamGiant, TAG_GIANT, palette, SpriteCB_Giant, dir > 0 ? -90 : DISPLAY_WIDTH + 90, y, 250);
+            if (sprite == NULL)
+            {
+                FreeOamMatrix(matrix);
+                return;
+            }
+            sprite->data[1] = dir;
+            sprite->oam.matrixNum = matrix;
+            SetOamMatrix(matrix, dir * 0x80, 0, 0, 0x80);
+        }
+    }
+    else
+    {
+        if (sGiantTimer > 1800)
+            sGiantTimer = 260; // a first look soon after arriving
+        sGiantTimer--;
+    }
+}
+
 void UpdateMapAmbience(void)
 {
     u32 section = gMapHeader.regionMapSectionId;
@@ -1208,6 +1383,10 @@ void UpdateMapAmbience(void)
     case MAPSEC_NEBULANE_BASE:
     case MAPSEC_CORRUPTED_WORLD:
         UpdateSpace();
+        return;
+    case MAPSEC_THALASSA:
+        if (gMapHeader.mapLayoutId == LAYOUT_THALASSA)
+            UpdateWater();
         return;
     case MAPSEC_NEON_CITY:
         UpdateSpace();

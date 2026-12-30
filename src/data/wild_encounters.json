@@ -38097,6 +38097,75 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_THALASSA",
+          "base_label": "gThalassa",
+          "land_mons": {
+            "encounter_rate": 12,
+            "mons": [
+              {
+                "min_level": 36,
+                "max_level": 38,
+                "species": "SPECIES_CHINCHOU"
+              },
+              {
+                "min_level": 36,
+                "max_level": 38,
+                "species": "SPECIES_STARYU"
+              },
+              {
+                "min_level": 36,
+                "max_level": 38,
+                "species": "SPECIES_SKRELP"
+              },
+              {
+                "min_level": 36,
+                "max_level": 38,
+                "species": "SPECIES_CLAUNCHER"
+              },
+              {
+                "min_level": 37,
+                "max_level": 39,
+                "species": "SPECIES_CORSOLA"
+              },
+              {
+                "min_level": 36,
+                "max_level": 38,
+                "species": "SPECIES_HORSEA"
+              },
+              {
+                "min_level": 37,
+                "max_level": 39,
+                "species": "SPECIES_FRILLISH"
+              },
+              {
+                "min_level": 37,
+                "max_level": 39,
+                "species": "SPECIES_MAREANIE"
+              },
+              {
+                "min_level": 37,
+                "max_level": 39,
+                "species": "SPECIES_CLAMPERL"
+              },
+              {
+                "min_level": 38,
+                "max_level": 40,
+                "species": "SPECIES_ABYSSION"
+              },
+              {
+                "min_level": 38,
+                "max_level": 40,
+                "species": "SPECIES_RELICANTH"
+              },
+              {
+                "min_level": 39,
+                "max_level": 40,
+                "species": "SPECIES_DHELMISE"
+              }
+            ]
+          }
         }
       ]
     },

@@ -127,4 +127,12 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Win the GYM badge of MERIDIAN CITY."),
         .reward = COMPOUND_STRING("GYM badge and an old star chart"),
     },
+    {
+        .id = 16, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_BELOW_ACTIVE, .completedFlag = FLAG_MISSION_BELOW_DONE,
+        .title = COMPOUND_STRING("THE WORLD BELOW"),
+        .description = COMPOUND_STRING("The chart points at a sea planet."),
+        .objective = COMPOUND_STRING("Fly to THALASSA. Find 3 pearls."),
+        .reward = COMPOUND_STRING("A voice from far away"),
+    },
 };

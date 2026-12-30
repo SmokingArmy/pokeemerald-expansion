@@ -51,6 +51,7 @@
 #include "strings.h"
 #include "task.h"
 #include "text.h"
+#include "tileset_anims.h"
 #include "text_window.h"
 #include "tilesets.h"
 #include "tv.h"
@@ -5765,4 +5766,10 @@ bool8 CheckAddCoins(void)
         return FALSE;
     else
         return TRUE;
+}
+
+// Thalassa: the clams open and shut by themselves
+void Thalassa_IsClamOpen(void)
+{
+    gSpecialVar_Result = IsThalassaClamOpen();
 }

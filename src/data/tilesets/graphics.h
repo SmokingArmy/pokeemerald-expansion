@@ -761,6 +761,132 @@ const u16 ALIGNED(4) gTilesetPalettes_StarGymB[][16] =
     INCGFX_U16("data/tilesets/secondary/star_gym_b/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Thalassa[] = INCGFX_U32("data/tilesets/primary/thalassa/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_Thalassa[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ThalassaB[] = INCGFX_U32("data/tilesets/secondary/thalassa_b/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_ThalassaB[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_b/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ThalassaDeck[] = INCGFX_U32("data/tilesets/primary/thalassa_deck/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_ThalassaDeck[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_deck/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ThalassaDeckB[] = INCGFX_U32("data/tilesets/secondary/thalassa_deck_b/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_ThalassaDeckB[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_deck_b/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ThalassaHall[] = INCGFX_U32("data/tilesets/primary/thalassa_hall/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_ThalassaHall[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/thalassa_hall/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ThalassaHallB[] = INCGFX_U32("data/tilesets/secondary/thalassa_hall_b/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_ThalassaHallB[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/thalassa_hall_b/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_EvermereOutdoors[] = INCGFX_U32("data/tilesets/primary/evermere_outdoors/tiles.png", ".4bpp");
 const u16 ALIGNED(4) gTilesetPalettes_EvermereOutdoors[][16] =
 {

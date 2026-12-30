@@ -827,6 +827,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 
+    if (gMapHeader.regionMapSectionId == MAPSEC_THALASSA)
+        return BATTLE_ENVIRONMENT_THALASSA;
     if (gMapHeader.regionMapSectionId == MAPSEC_VERDANT_EXPANSE && !MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
     {
         if (gTimeOfDay == TIME_EVENING || (gTimeOfDay == TIME_NIGHT

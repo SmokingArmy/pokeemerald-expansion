@@ -75,7 +75,8 @@
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
-    "gMapGroup_HomeEast"
+    "gMapGroup_HomeEast",
+    "gMapGroup_Thalassa"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1237,5 +1238,14 @@
     "Meridian_Club",
     "Meridian_Museum",
     "Meridian_Gym"
+  ],
+  "gMapGroup_Thalassa": [
+    "ThalassaDeck",
+    "Thalassa",
+    "Thalassa_PokemonCenter",
+    "Thalassa_PokemonCenter_2F",
+    "Thalassa_Home",
+    "Thalassa_House",
+    "Thalassa_Hall"
   ]
 }

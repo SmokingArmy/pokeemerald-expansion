@@ -927,6 +927,11 @@
 #define TRAINER_CAVERN_OPAL           TRAINER_BIANCA
 #define TRAINER_CAVERN_RIVET          TRAINER_WILTON_1
 
+// Thalassa
+#define TRAINER_THAL_FINN             TRAINER_SPENCER
+#define TRAINER_THAL_CORALIE          TRAINER_GRACE
+#define TRAINER_THAL_TRITON           TRAINER_ROLAND
+
 // Observatory Gym in Meridian City
 #define TRAINER_STAR_OTIS             TRAINER_PRESTON
 #define TRAINER_STAR_LUNA             TRAINER_HANNAH

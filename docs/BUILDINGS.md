@@ -46,3 +46,5 @@ Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brow
 - Meridian Museum: drawn for it (docs/build_scripts/museum)
 - Map numbers are signed bytes: gMapGroup_TownsAndRoutes is nearly full, new maps of the eastern home world go into gMapGroup_HomeEast
 - Observatory Gym in Meridian: drawn for it (docs/build_scripts/ogym); starlight, mirrors and crystals, code in src/star_gym.c
+- Thalassa, the planet under water (docs/build_scripts/thal): landing deck on the sea, sunken city; drawn for it: shell temple, glass domes, lift, clams, kelp, corals, currents; from the sheets: red Center (B 930,1112) and round hut (B 1340,1558) inside domes, broken columns (B 863,893) turned to marble; the statue is Lugia in stone. Ride the currents, catch pearls from clams while they are open; air bubbles, light rays, the giant overhead
+- docs/build_scripts/trim.py cuts empty rows off tile pictures; run it after installing maps, the ROM is nearly full

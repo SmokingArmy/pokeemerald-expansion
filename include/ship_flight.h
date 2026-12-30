@@ -8,6 +8,7 @@ enum
     SHIP_AT_VERDANT,
     SHIP_AT_NEON_CITY,
     SHIP_AT_DRESCO,
+    SHIP_AT_THALASSA,
 };
 
 // The galaxy backdrop, also used by the opening

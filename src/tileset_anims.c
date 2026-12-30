@@ -988,6 +988,79 @@ void InitTilesetAnim_MeridianMuseum(void)
 }
 // end of the museum
 
+// ThalassaDeck: written by docs/build_scripts/mount
+static const u16 sTilesetAnims_ThalassaDeck[] = INCBIN_U16("data/tilesets/primary/thalassa_deck/anim/water.bin");
+
+static void TilesetAnim_ThalassaDeck(u16 timer)
+{
+    if (timer % 10 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_ThalassaDeck + (timer / 10) % 8 * 16 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(5)), 16 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_ThalassaDeck(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 80;
+    sPrimaryTilesetAnimCallback = TilesetAnim_ThalassaDeck;
+}
+
+// Thalassa: light on the sea floor, the currents, the clams. docs/build_scripts/thal
+static const u16 sTilesetAnims_ThalassaFloor[] = INCBIN_U16("data/tilesets/primary/thalassa/anim/floor.bin");
+static const u16 sTilesetAnims_ThalassaCurrent[] = INCBIN_U16("data/tilesets/primary/thalassa/anim/current.bin");
+static const u16 sTilesetAnims_ThalassaClam[] = INCBIN_U16("data/tilesets/primary/thalassa/anim/clam.bin");
+#define THALASSA_RUN(run, frame, count, first) AppendTilesetAnimToBuffer((run) + (frame) * (count) * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(first)), (count) * TILE_SIZE_4BPP)
+
+// 0 shut, 1 ajar, 2 open. They breathe once in 384 frames.
+static u32 GetThalassaClamFrame(u16 timer)
+{
+    if (timer < 224)
+        return 0;
+    return timer < 240 || timer >= 368 ? 1 : 2;
+}
+
+bool32 IsThalassaClamOpen(void)
+{
+    return GetThalassaClamFrame(sPrimaryTilesetAnimCounter) == 2;
+}
+
+static void TilesetAnim_Thalassa(u16 timer)
+{
+    if (timer % 12 == 0)
+        THALASSA_RUN(sTilesetAnims_ThalassaFloor, (timer / 12) % 8, 16, 5);
+    if (timer % 4 == 1)
+        THALASSA_RUN(sTilesetAnims_ThalassaCurrent, (timer / 4) % 8, 8, 21);
+    if (timer % 16 == 2)
+        THALASSA_RUN(sTilesetAnims_ThalassaClam, GetThalassaClamFrame(timer), 12, 29);
+}
+
+void InitTilesetAnim_Thalassa(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 384;
+    sPrimaryTilesetAnimCallback = TilesetAnim_Thalassa;
+}
+// end of Thalassa
+
+// The hall of Thalassa: the listening post and the pools
+static const u16 sTilesetAnims_HallPost[] = INCBIN_U16("data/tilesets/primary/thalassa_hall/anim/0.bin");
+static const u16 sTilesetAnims_HallPool[] = INCBIN_U16("data/tilesets/primary/thalassa_hall/anim/1.bin");
+
+static void TilesetAnim_ThalassaHall(u16 timer)
+{
+    if (timer % 10 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_HallPost + (timer / 10) % 8 * 64 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 64 * TILE_SIZE_4BPP);
+    if (timer % 10 == 5)
+        AppendTilesetAnimToBuffer(sTilesetAnims_HallPool + (timer / 10) % 8 * 16 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(65)), 16 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_ThalassaHall(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 80;
+    sPrimaryTilesetAnimCallback = TilesetAnim_ThalassaHall;
+}
+// end of the hall
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

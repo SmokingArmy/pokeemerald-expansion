@@ -9851,6 +9851,50 @@
       "border_filepath": "data/layouts/StarGym/border.bin",
       "blockdata_filepath": "data/layouts/StarGym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THALASSA",
+      "name": "Thalassa_Layout",
+      "width": 64,
+      "height": 60,
+      "primary_tileset": "gTileset_Thalassa",
+      "secondary_tileset": "gTileset_ThalassaB",
+      "border_filepath": "data/layouts/Thalassa/border.bin",
+      "blockdata_filepath": "data/layouts/Thalassa/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THALASSA_DECK",
+      "name": "ThalassaDeck_Layout",
+      "width": 34,
+      "height": 28,
+      "primary_tileset": "gTileset_ThalassaDeck",
+      "secondary_tileset": "gTileset_ThalassaDeckB",
+      "border_filepath": "data/layouts/ThalassaDeck/border.bin",
+      "blockdata_filepath": "data/layouts/ThalassaDeck/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THALASSA_DECK_EMPTY",
+      "name": "ThalassaDeck_Empty_Layout",
+      "width": 34,
+      "height": 28,
+      "primary_tileset": "gTileset_ThalassaDeck",
+      "secondary_tileset": "gTileset_ThalassaDeckB",
+      "border_filepath": "data/layouts/ThalassaDeck_Empty/border.bin",
+      "blockdata_filepath": "data/layouts/ThalassaDeck_Empty/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THALASSA_HALL",
+      "name": "ThalassaHall_Layout",
+      "width": 20,
+      "height": 17,
+      "primary_tileset": "gTileset_ThalassaHall",
+      "secondary_tileset": "gTileset_ThalassaHallB",
+      "border_filepath": "data/layouts/ThalassaHall/border.bin",
+      "blockdata_filepath": "data/layouts/ThalassaHall/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

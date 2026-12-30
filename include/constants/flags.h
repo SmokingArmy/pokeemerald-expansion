@@ -743,15 +743,15 @@
 #define FLAG_ITEM_STAR_GYM  0x2B0 // Chapter 5
 #define FLAG_MISSION_SPOT_ACTIVE  0x2B1 // Chapter 5
 #define FLAG_MISSION_SPOT_DONE  0x2B2 // Chapter 5
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_PEARL_1  0x2B3 // Thalassa
+#define FLAG_PEARL_2  0x2B4 // Thalassa
+#define FLAG_PEARL_3  0x2B5 // Thalassa
+#define FLAG_PEARL_4  0x2B6 // Thalassa
+#define FLAG_CALL_THALASSA  0x2B7 // Thalassa
+#define FLAG_MISSION_BELOW_ACTIVE  0x2B8 // Thalassa
+#define FLAG_MISSION_BELOW_DONE  0x2B9 // Thalassa
+#define FLAG_THALASSA_GIFT  0x2BA // Thalassa
+#define FLAG_ITEM_THALASSA_1  0x2BB // Thalassa
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC

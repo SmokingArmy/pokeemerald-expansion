@@ -1726,6 +1726,14 @@
       "y": 8,
       "width": 2,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_THALASSA",
+      "name": "THALASSA",
+      "x": 20,
+      "y": 9,
+      "width": 2,
+      "height": 2
     }
   ]
 }

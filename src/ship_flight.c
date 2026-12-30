@@ -39,6 +39,7 @@
 #define TAG_NEBULANE  0x5309
 #define TAG_NEON      0x530A
 #define TAG_TARGET    0x5309
+#define TAG_THALASSA  0x530E
 
 #define TAG_SHIP_SIDE 0x530A
 #define TAG_SHADOW    0x530B
@@ -162,6 +163,12 @@ static const u16 sPadNeon_Pal[] = INCGFX_U16("graphics/ship_flight/pad_neon.pal"
 static const u32 sPadDresco_Gfx[] = INCBIN_U32("graphics/ship_flight/pad_dresco_tiles.bin");
 static const u16 sPadDresco_Map[] = INCBIN_U16("graphics/ship_flight/pad_dresco_map.bin");
 static const u16 sPadDresco_Pal[] = INCGFX_U16("graphics/ship_flight/pad_dresco.pal", ".gbapal");
+static const u32 sPadThalassa_Gfx[] = INCBIN_U32("graphics/ship_flight/pad_thalassa_tiles.bin");
+static const u16 sPadThalassa_Map[] = INCBIN_U16("graphics/ship_flight/pad_thalassa_map.bin");
+static const u16 sPadThalassa_Pal[] = INCGFX_U16("graphics/ship_flight/pad_thalassa.pal", ".gbapal");
+static const u16 sEnterThalassa_Pal[] = INCGFX_U16("graphics/ship_flight/enter_thalassa.pal", ".gbapal");
+static const u32 sThalassa_Gfx[] = INCGFX_U32("graphics/ship_flight/planet_thalassa.png", ".4bpp");
+static const u16 sThalassa_Pal[] = INCGFX_U16("graphics/ship_flight/planet_thalassa.pal", ".gbapal");
 static const u32 sSkyNeon_Gfx[] = INCBIN_U32("graphics/ship_flight/sky_neon_tiles.bin");
 static const u16 sSkyNeon_Map[] = INCBIN_U16("graphics/ship_flight/sky_neon_map.bin");
 static const u16 sSkyNeon_Pal[] = INCGFX_U16("graphics/ship_flight/sky_neon.pal", ".gbapal");
@@ -317,6 +324,26 @@ static const struct Destination sDestinations[] =
         .x = 12,
         .y = 10,
     },
+    [SHIP_AT_THALASSA] =
+    {
+        .name = COMPOUND_STRING("THALASSA"),
+        .hint = COMPOUND_STRING("Fly to the sea planet!"),
+        .skyTiles = sEnter_Gfx,
+        .skySize = sizeof(sEnter_Gfx),
+        .skyMap = sEnter_Map,
+        .skyPal = sEnterThalassa_Pal,
+        .skyPalSize = sizeof(sEnterThalassa_Pal),
+        .horizonOnLeft = FALSE,
+        .padTiles = sPadThalassa_Gfx,
+        .padSize = sizeof(sPadThalassa_Gfx),
+        .padMap = sPadThalassa_Map,
+        .padPal = sPadThalassa_Pal,
+        .padPalSize = sizeof(sPadThalassa_Pal),
+        .planetTag = TAG_THALASSA,
+        .map = MAP_THALASSA_DECK,
+        .x = 16,
+        .y = 11,
+    },
 };
 
 static const struct BgTemplate sBgTemplates_Warp[] =
@@ -370,6 +397,7 @@ static const struct SpriteSheet sSheets_Space[] =
     {sHome_Gfx, sizeof(sHome_Gfx), TAG_HOME},
     {sNebulane_Gfx, sizeof(sNebulane_Gfx), TAG_NEBULANE},
     {sNeon_Gfx, sizeof(sNeon_Gfx), TAG_NEON},
+    {sThalassa_Gfx, sizeof(sThalassa_Gfx), TAG_THALASSA},
     {sTarget_Gfx, sizeof(sTarget_Gfx), TAG_TARGET},
     {}
 };
@@ -408,6 +436,7 @@ static const struct SpritePalette sPalettes_Flight[] =
     {sHome_Pal, TAG_HOME},
     {sNebulane_Pal, TAG_NEBULANE},
     {sNeon_Pal, TAG_NEON},
+    {sThalassa_Pal, TAG_THALASSA},
     {}
 };
 
