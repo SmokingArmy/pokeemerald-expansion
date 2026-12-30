@@ -6,6 +6,7 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Dresco, Neon City: city blocks of their own
 - Tidehaven: green log house (B 861,1246), red wave roof (B 1392,1245), pink gable (B 1760,1393), teal slant roof (B 992,1544), Center (B 929,1112), Mart (B 660,1104); from sheet A: harbor office, lighthouse, blue Gym
 - River road: tent (B 463,2118), white stone bridge (B 16,1034)
+- Emberline: domed Center (B 572,1808), wooden Mart (B 716,1820), foundry Gym (A 1516,2226), dark brick inn (B 2104,2050), bell tower (B 1556,2004), row house (A 2281,3222), station (B 1138,2040); drawn for this town: chimneys, noodle stand, braziers, iron walkways
 - Willowmere: orange brick cabin (B 2083,1388), classic red Center (B 562,1090), dark blue Mart (B 1024,1112), long red-tiled barn (B 861,1390), big orange farmhouse (B 1449,1524); drawn for this town: mill, greenhouse Gym
 
 # Grass: every region has its own
@@ -18,6 +19,7 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Route 102: rock face, waterfall, Glimmer Cave behind it; a Pokemon asleep between the crystals; moving water, breathing crystals
 - Signal Platform: old radar station on stilts, the turning antenna; three buoys to light from the hoverboard; fog that lifts, singing stone
 - River road: white bridge where the grass changes, willow island; the camp where you can rest; river, campfire
+- Emberline: a town in a crater, lava lake with the Gym on an island, three lava falls; the Falls Walk and the noodle stand; lava, flames, sparks, fire birds, fire Pokemon in the streets
 - Willowmere: ledge with the turning mill, quilt of fields; the apple trail for three hungry Pokemon; mill sails
 
 ## Roads in town
@@ -29,6 +31,7 @@ Routes keep the sand road. Inside a town the road changes, at least nine cells a
 | Bellin | brick in a herringbone |
 | Tidehaven | grey harbor paving; sand by the beach and the lighthouse |
 | Willowmere | trodden farm earth |
+| Emberline | blue-grey slate, iron walkways over the lava |
 
 Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brown wood in Willowmere.
 

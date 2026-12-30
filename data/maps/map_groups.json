@@ -186,7 +186,11 @@
     "Willowmere_Barn",
     "Willowmere_Mill",
     "MountainRoad",
-    "CrystalCavern"
+    "CrystalCavern",
+    "Emberline",
+    "Emberline_PokemonCenter",
+    "Emberline_PokemonCenter_2F",
+    "Emberline_Mart"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

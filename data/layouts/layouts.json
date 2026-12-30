@@ -9730,6 +9730,17 @@
       "border_filepath": "data/layouts/CrystalCavern/border.bin",
       "blockdata_filepath": "data/layouts/CrystalCavern/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERLINE",
+      "name": "Emberline_Layout",
+      "width": 74,
+      "height": 56,
+      "primary_tileset": "gTileset_Emberline",
+      "secondary_tileset": "gTileset_EmberlineB",
+      "border_filepath": "data/layouts/Emberline/border.bin",
+      "blockdata_filepath": "data/layouts/Emberline/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -51,6 +51,10 @@ const u16 gMetatiles_CrystalCavern[] = INCBIN_U16("data/tilesets/primary/crystal
 const u16 gMetatileAttributes_CrystalCavern[] = INCBIN_U16("data/tilesets/primary/crystal_cavern/metatile_attributes.bin");
 const u16 gMetatiles_CrystalCavernB[] = INCBIN_U16("data/tilesets/secondary/crystal_cavern_b/metatiles.bin");
 const u16 gMetatileAttributes_CrystalCavernB[] = INCBIN_U16("data/tilesets/secondary/crystal_cavern_b/metatile_attributes.bin");
+const u16 gMetatiles_Emberline[] = INCBIN_U16("data/tilesets/primary/emberline/metatiles.bin");
+const u16 gMetatileAttributes_Emberline[] = INCBIN_U16("data/tilesets/primary/emberline/metatile_attributes.bin");
+const u16 gMetatiles_EmberlineB[] = INCBIN_U16("data/tilesets/secondary/emberline_b/metatiles.bin");
+const u16 gMetatileAttributes_EmberlineB[] = INCBIN_U16("data/tilesets/secondary/emberline_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

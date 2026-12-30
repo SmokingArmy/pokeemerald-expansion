@@ -43,6 +43,8 @@
 #define TAG_STREET_POOL 0x2E58
 #define TAG_STREET_CAR  0x2E59 // tiles and palette
 #define TAG_LEAF        0x2E5A // tiles and palette
+#define TAG_EMBER       0x2E5B // tiles; the palette keeps its glow at night
+#define TAG_EMBER_PAL (TAG_EMBER | BLEND_IMMUNE_FLAG)
 #define TAG_STREET_PAL (TAG_STREET_GLOW | BLEND_IMMUNE_FLAG)
 
 static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
@@ -64,6 +66,12 @@ static const u32 sLightPool_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambi
 static const u16 sStreetLight_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/street_light.pal", ".gbapal");
 static const u32 sHoverCars_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/hover_cars.png", ".4bpp", "-mwidth 8 -mheight 4");
 static const u16 sHoverCars_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/hover_cars.pal", ".gbapal");
+static const u32 sTalonflame_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/talonflame.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sFletchinder_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/fletchinder.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sEmber_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/ember.png", ".4bpp");
+static const u16 sTalonflame_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/talonflame.pal", ".gbapal");
+static const u16 sFletchinder_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/fletchinder.pal", ".gbapal");
+static const u16 sEmber_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/ember.pal", ".gbapal");
 static const u32 sLeaf_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/leaf.png", ".4bpp");
 static const u16 sLeaf_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/leaf.pal", ".gbapal");
 static const u16 sSpace_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/space.pal", ".gbapal");
@@ -78,6 +86,8 @@ enum Bird
     BIRD_PIDGEOTTO,
     BIRD_PIDGEOT,
     BIRD_NOCTOWL,
+    BIRD_FLETCHINDER,
+    BIRD_TALONFLAME,
     BIRD_COUNT,
 };
 
@@ -100,6 +110,8 @@ static const struct BirdInfo sBirds[BIRD_COUNT] =
     [BIRD_PIDGEOTTO] = {sPidgeotto_Gfx, sPidgeotto_Pal, sPidgeottoShadow_Gfx, sizeof(sPidgeotto_Gfx), 16, 0, 8, 28, 40},
     [BIRD_PIDGEOT]   = {sPidgeot_Gfx, sPidgeot_Pal, sPidgeotShadow_Gfx, sizeof(sPidgeot_Gfx), 16, 0, 11, 34, 48},
     [BIRD_NOCTOWL]   = {sNoctowl_Gfx, sNoctowl_Pal, sNoctowlShadow_Gfx, sizeof(sNoctowl_Gfx), 16, 0, 12, 22, 42},
+    [BIRD_FLETCHINDER] = {sFletchinder_Gfx, sFletchinder_Pal, sPidgeottoShadow_Gfx, sizeof(sFletchinder_Gfx), 16, 0, 7, 30, 38},
+    [BIRD_TALONFLAME]  = {sTalonflame_Gfx, sTalonflame_Pal, sPidgeotShadow_Gfx, sizeof(sTalonflame_Gfx), 16, 0, 9, 38, 48},
 };
 
 static const struct OamData sOam_8x8 = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 3};
@@ -667,7 +679,7 @@ static void StartFlock(u32 kind)
     s32 dir = Random() & 1 ? 1 : -1;
     s32 y = 18 + Random() % 70;
     s32 climb = Random() % 5 - 2;
-    u32 count = kind == BIRD_PIDGEY ? 2 + Random() % 3 : kind == BIRD_PIDGEOTTO ? 1 + (Random() % 3 == 0) : 1;
+    u32 count = kind == BIRD_PIDGEY ? 2 + Random() % 3 : kind == BIRD_PIDGEOTTO ? 1 + (Random() % 3 == 0) : kind == BIRD_FLETCHINDER ? 2 + Random() % 2 : 1;
     u32 i, palette = IndexOfSpritePaletteTag(TAG_BIRD);
 
     LoadGfx(sBirds[kind].shadow, sizeof(sPidgeyShadow_Gfx), TAG_SHADOW);
@@ -822,13 +834,17 @@ static void UpdateBirds(void)
         u32 roll = Random() % 10;
         u32 kind = ground ? BIRD_PIDGEY : IsNight() ? BIRD_NOCTOWL : roll < 5 ? BIRD_PIDGEY : roll < 9 ? BIRD_PIDGEOTTO : BIRD_PIDGEOT;
 
+        if (gMapHeader.regionMapSectionId == MAPSEC_EMBERLINE) // over the foundry only fire can fly, day and night
+            kind = roll < 5 ? BIRD_FLETCHINDER : BIRD_TALONFLAME;
         if (LoadBird(kind))
             StartFlock(kind);
         sSkyBirdTimer = 420 + Random() % 540;
-        if (IsNight())
+        if (gMapHeader.regionMapSectionId == MAPSEC_EMBERLINE)
+            sSkyBirdTimer /= 2;
+        else if (IsNight())
             sSkyBirdTimer *= 2;
     }
-    else if (ground == 0 && sGroundBirdTimer == 0 && !IsNight() && sAmbientClock % 16 == 0)
+    else if (ground == 0 && sGroundBirdTimer == 0 && !IsNight() && gMapHeader.regionMapSectionId != MAPSEC_EMBERLINE && sAmbientClock % 16 == 0)
     {
         if (LandGroundBirds())
             sGroundBirdTimer = 240 + Random() % 300;
@@ -870,6 +886,41 @@ static void UpdateLeaves(void)
     }
 }
 
+// Emberline: sparks rise from the lava and drift over the roofs
+static void SpriteCB_Ember(struct Sprite *sprite)
+{
+    s32 t = ++sprite->data[0];
+
+    sprite->x2 = (gSineTable[(t * 4 + sprite->data[2]) & 0xFF] * 6) / 256 + t * sprite->data[3] / 32;
+    sprite->y2 = -(t * sprite->data[1] / 16);
+    sprite->oam.tileNum = sprite->sBase + (t > sprite->data[4] || (t / 6) % 3 == 2);
+    if (t > sprite->data[4] + 40)
+        sprite->invisible = t & 2;
+    if (t > sprite->data[4] + 70 || gMapHeader.regionMapSectionId != MAPSEC_EMBERLINE || gMapHeader.mapType == MAP_TYPE_INDOOR || ScreenY(sprite) < -16)
+        DestroySprite(sprite);
+}
+
+static void UpdateEmbers(void)
+{
+    static const struct OamData sOamEmber = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1};
+    struct Sprite *sprite;
+    u32 palette;
+
+    if (sAmbientClock % 10 != 0 || CountSprites(SpriteCB_Ember) >= 12 || !HasRoom(2, 0))
+        return;
+    palette = LoadPal(sEmber_Pal, TAG_EMBER_PAL);
+    if (palette == 0xFF || !LoadGfx(sEmber_Gfx, sizeof(sEmber_Gfx), TAG_EMBER))
+        return;
+    sprite = CreateAmbientSprite(&sOamEmber, TAG_EMBER, palette, SpriteCB_Ember, Random() % DISPLAY_WIDTH, 40 + Random() % (DISPLAY_HEIGHT - 30), 1);
+    if (sprite != NULL)
+    {
+        sprite->data[1] = 8 + Random() % 10;
+        sprite->data[2] = Random() & 0xFF;
+        sprite->data[3] = Random() % 9 - 4;
+        sprite->data[4] = 40 + Random() % 50;
+    }
+}
+
 // Runs every frame in the overworld
 // Lamps illuminate only after sunset. A small, palette-immune overlay keeps
 // the bulb readable while preserving the native lamp, pole and map palette.
@@ -900,6 +951,7 @@ static void UpdateStreetLights(void)
     case MAP_ROUTE102: lights = sStreetLights_Route2; count = ARRAY_COUNT(sStreetLights_Route2); break;
     case MAP_TIDEHAVEN: lights = sStreetLights_Tidehaven; count = ARRAY_COUNT(sStreetLights_Tidehaven) - (VarGet(VAR_TIDEHAVEN_BEACON) < 3); break; // the last one is the lighthouse
     case MAP_EVERMERE_LAKESIDE: lights = sStreetLights_Lakeside; count = ARRAY_COUNT(sStreetLights_Lakeside); break;
+    case MAP_EMBERLINE: lights = sStreetLights_Emberline; count = ARRAY_COUNT(sStreetLights_Emberline); break;
     default: return;
     }
     if (!LoadGfx(sStreetGlow_Gfx, sizeof(sStreetGlow_Gfx), TAG_STREET_GLOW))
@@ -980,6 +1032,8 @@ void UpdateMapAmbience(void)
         UpdateStreetLights();
     if (section == MAPSEC_OLDALE_TOWN)
         UpdateLeaves();
+    if (section == MAPSEC_EMBERLINE)
+        UpdateEmbers();
     if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DRESCO_CITY) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DRESCO_CITY))
         UpdateStreetTraffic();
     switch (GetCurrentWeather())

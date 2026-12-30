@@ -389,6 +389,16 @@
       "respawn_npc": "LOCALID_WILLOWMERE_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_EMBERLINE",
+      "map": "MAP_EMBERLINE",
+      "x": 8,
+      "y": 16,
+      "respawn_map": "MAP_EMBERLINE_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_EMBERLINE_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

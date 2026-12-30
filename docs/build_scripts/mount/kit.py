@@ -45,6 +45,15 @@ class Kit:
                 k=s.free.pop(0);s.T[k]=z;s.seen[z.tobytes()]=k
                 for f,v in((0,z),(1024,z[:,::-1]),(2048,z[::-1]),(3072,z[::-1,::-1])):L.append((v.copy(),k|f))
                 return k|p<<12
+        if getattr(s,'tolc',0):                        # buildings: a picture that looks the same in these colours will do
+            L=s.wc=getattr(s,'wc',{});L=L.setdefault(p,[]);c=s.pal[p]
+            if L:
+                S_=np.stack([q for q,_ in L]);ok=((S_>0)==(z>0)).all((1,2));e=(((c[S_]-c[z])**2).sum(-1)).mean((1,2))+1e9*~ok;i=int(e.argmin())
+                if e[i]<s.tolc**2:s.fold=getattr(s,'fold',0)+1;return L[i][1]|p<<12
+            if s.free:
+                k=s.free.pop(0);s.T[k]=z;s.seen[z.tobytes()]=k
+                for f,v in((0,z),(1024,z[:,::-1]),(2048,z[::-1]),(3072,z[::-1,::-1])):L.append((v.copy(),k|f))
+                return k|p<<12
         if not s.free:s.over=getattr(s,'over',0)+1;return 1|p<<12
         k=s.free.pop(0);s.T[k]=z;s.seen[z.tobytes()]=k;return k|p<<12
     def reserve(s,n,lo=1):                             # a run of tiles for something that moves

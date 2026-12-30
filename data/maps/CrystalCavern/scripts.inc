@@ -175,12 +175,10 @@ CrystalCavern_Exit::
 	end
 
 CrystalCavern_Exit_Text:
-	.string "The way to EMBERLINE is just up\n"
-	.string "here, but some rocks came down.\p"
-	.string "Your friend squeezed past before I\n"
-	.string "could say a word!\p"
-	.string "Give us a little time. It is only\n"
-	.string "rocks.$"
+	.string "Rocks are gone, the way is free.\n"
+	.string "EMBERLINE is right through there.\p"
+	.string "Your friend ran past me shouting\n"
+	.string "something about noodles.$"
 
 CrystalCavern_Slate::
 	trainerbattle_single TRAINER_CAVERN_SLATE, CrystalCavern_Slate_Hi, CrystalCavern_Slate_Lose

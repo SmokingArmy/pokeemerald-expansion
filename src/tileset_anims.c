@@ -856,6 +856,22 @@ void InitTilesetAnim_MountainRoad(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_MountainRoad;
 }
 
+// Emberline: written by docs/build_scripts/mount
+static const u16 sTilesetAnims_Emberline[] = INCBIN_U16("data/tilesets/primary/emberline/anim/lava.bin");
+
+static void TilesetAnim_Emberline(u16 timer)
+{
+    if (timer % 9 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Emberline + (timer / 9) % 8 * 36 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(88)), 36 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_Emberline(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 72;
+    sPrimaryTilesetAnimCallback = TilesetAnim_Emberline;
+}
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

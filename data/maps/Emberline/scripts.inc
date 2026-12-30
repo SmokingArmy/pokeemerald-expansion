@@ -1,0 +1,409 @@
+Emberline_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Emberline_OnTransition
+	.byte 0
+
+Emberline_OnTransition:
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
+	setflag FLAG_VISITED_LAVARIDGE_TOWN
+	setflag FLAG_TEMP_12
+	call_if_le VAR_MOUNTAIN_STATE, 2, Emberline_FriendHere
+	end
+
+Emberline_FriendHere:
+	clearflag FLAG_TEMP_12
+	return
+
+Emberline_Friend::
+	lock
+	faceplayer
+	goto_if_ge VAR_MOUNTAIN_STATE, 2, Emberline_FriendAfter
+	call Friend_FaceHappy
+	msgbox Emberline_Friend_1, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox Emberline_Friend_2, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	call Friend_FaceSet
+	msgbox Emberline_Friend_3, MSGBOX_DEFAULT
+	hidemugshot
+	setvar VAR_MOUNTAIN_STATE, 2
+	release
+	end
+Emberline_FriendAfter:
+	call Friend_Face
+	msgbox Emberline_Friend_3, MSGBOX_DEFAULT
+	hidemugshot
+	release
+	end
+
+Emberline_Cook::
+	lock
+	faceplayer
+	msgbox Emberline_Cook_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Emberline_CookNo
+	checkmoney 300
+	goto_if_eq VAR_RESULT, FALSE, Emberline_CookPoor
+	removemoney 300
+	playse SE_SHOP
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	msgbox Emberline_Cook_Done, MSGBOX_DEFAULT
+	release
+	end
+Emberline_CookNo:
+	msgbox Emberline_Cook_No, MSGBOX_DEFAULT
+	release
+	end
+Emberline_CookPoor:
+	msgbox Emberline_Cook_Poor, MSGBOX_DEFAULT
+	release
+	end
+
+Emberline_SLUGMA::
+	lock
+	faceplayer
+	playmoncry SPECIES_SLUGMA, CRY_MODE_NORMAL
+	msgbox Emberline_SLUGMA_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_SLUGMA_Text:
+	.string "SLUGMA leaves a warm little trail.$"
+
+Emberline_MAGBY::
+	lock
+	faceplayer
+	playmoncry SPECIES_MAGBY, CRY_MODE_NORMAL
+	msgbox Emberline_MAGBY_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_MAGBY_Text:
+	.string "MAGBY puffs a smoke ring and claps.$"
+
+Emberline_GROWLITHE::
+	lock
+	faceplayer
+	playmoncry SPECIES_GROWLITHE, CRY_MODE_NORMAL
+	msgbox Emberline_GROWLITHE_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_GROWLITHE_Text:
+	.string "GROWLITHE wags so hard it nearly\nfalls over.$"
+
+Emberline_TORKOAL::
+	lock
+	faceplayer
+	playmoncry SPECIES_TORKOAL, CRY_MODE_NORMAL
+	msgbox Emberline_TORKOAL_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_TORKOAL_Text:
+	.string "TORKOAL is asleep. Steam comes out\nof its shell with every breath.$"
+
+Emberline_MAGCARGO::
+	lock
+	faceplayer
+	playmoncry SPECIES_MAGCARGO, CRY_MODE_NORMAL
+	msgbox Emberline_MAGCARGO_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_MAGCARGO_Text:
+	.string "MAGCARGO is having a bath.\nIn lava.$"
+
+Emberline_NUMEL::
+	lock
+	faceplayer
+	playmoncry SPECIES_NUMEL, CRY_MODE_NORMAL
+	msgbox Emberline_NUMEL_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_NUMEL_Text:
+	.string "NUMEL stepped on your foot and has\nnot noticed yet.$"
+
+Emberline_ROLYCOLY::
+	lock
+	faceplayer
+	playmoncry SPECIES_ROLYCOLY, CRY_MODE_NORMAL
+	msgbox Emberline_ROLYCOLY_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_ROLYCOLY_Text:
+	.string "ROLYCOLY thinks it is a train.$"
+
+Emberline_VULPIX::
+	lock
+	faceplayer
+	playmoncry SPECIES_VULPIX, CRY_MODE_NORMAL
+	msgbox Emberline_VULPIX_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_VULPIX_Text:
+	.string "VULPIX is staring at the noodles.$"
+
+Emberline_PONYTA::
+	lock
+	faceplayer
+	playmoncry SPECIES_PONYTA, CRY_MODE_NORMAL
+	msgbox Emberline_PONYTA_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_PONYTA_Text:
+	.string "PONYTA races up and down the street.\nNobody is racing it.$"
+
+Emberline_CAMERUPT::
+	lock
+	faceplayer
+	playmoncry SPECIES_CAMERUPT, CRY_MODE_NORMAL
+	msgbox Emberline_CAMERUPT_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_CAMERUPT_Text:
+	.string "CAMERUPT keeps the chimneys company.$"
+
+Emberline_CHARMANDER::
+	lock
+	faceplayer
+	playmoncry SPECIES_CHARMANDER, CRY_MODE_NORMAL
+	msgbox Emberline_CHARMANDER_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_CHARMANDER_Text:
+	.string "CHARMANDER compares its tail with\nthe street lamp. The tail wins.$"
+
+Emberline_LITWICK::
+	lock
+	faceplayer
+	playmoncry SPECIES_LITWICK, CRY_MODE_NORMAL
+	msgbox Emberline_LITWICK_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_LITWICK_Text:
+	.string "LITWICK pretends to be a lamp.$"
+
+Emberline_HOUNDOUR::
+	lock
+	faceplayer
+	playmoncry SPECIES_HOUNDOUR, CRY_MODE_NORMAL
+	msgbox Emberline_HOUNDOUR_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_HOUNDOUR_Text:
+	.string "HOUNDOUR guards the rails.$"
+
+Emberline_FLETCHINDER::
+	lock
+	faceplayer
+	playmoncry SPECIES_FLETCHINDER, CRY_MODE_NORMAL
+	msgbox Emberline_FLETCHINDER_Text, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Emberline_FLETCHINDER_Text:
+	.string "FLETCHINDER warms its wings by the\nlava.$"
+
+Emberline_Friend_1:
+	.string "HA! I win! I have been here for two\n"
+	.string "whole bowls already!\p"
+	.string "You are paying, {PLAYER}. A bet is\n"
+	.string "a bet.$"
+
+Emberline_Friend_2:
+	.string "You and your friend eat a bowl of\n"
+	.string "fire noodles. Then you eat the ice.$"
+
+Emberline_Friend_3:
+	.string "I asked the crew about that night.\p"
+	.string "The relay was not broken. Somebody\n"
+	.string "took it out. Clean, with tools.\p"
+	.string "And Dad's map has a mark right under\n"
+	.string "this town. I am going to find out\l"
+	.string "where it leads.$"
+
+Emberline_Cook_Ask:
+	.string "FIRE NOODLES! One bowl is ¥300 and\n"
+	.string "puts anybody back on their feet.\p"
+	.string "A bowl for you and your POKéMON?$"
+
+Emberline_Cook_Done:
+	.string "Red ears? Good. That means it\n"
+	.string "worked!$"
+
+Emberline_Cook_No:
+	.string "Not brave enough yet? The noodles\n"
+	.string "can wait.$"
+
+Emberline_Cook_Poor:
+	.string "No money, no noodles. The lava is\n"
+	.string "free to look at, though.$"
+
+Emberline_Welcome::
+	msgbox Emberline_Welcome_Text, MSGBOX_NPC
+	end
+
+Emberline_Welcome_Text:
+	.string "Welcome to EMBERLINE, where winter\n"
+	.string "never gets past the gate!\p"
+	.string "We cook on it, we wash with it, we\n"
+	.string "melt iron in it. Just do not fall in.$"
+
+Emberline_Smith::
+	msgbox Emberline_Smith_Text, MSGBOX_NPC
+	end
+
+Emberline_Smith_Text:
+	.string "The falls have run since before the\n"
+	.string "town. We built the foundry around\l"
+	.string "them, not the other way.$"
+
+Emberline_Kid::
+	msgbox Emberline_Kid_Text, MSGBOX_NPC
+	end
+
+Emberline_Kid_Text:
+	.string "MAGCARGO swims in the pool every\n"
+	.string "evening! I asked if I can too.\p"
+	.string "Mom said no. Very loudly.$"
+
+Emberline_Bell::
+	msgbox Emberline_Bell_Text, MSGBOX_NPC
+	end
+
+Emberline_Bell_Text:
+	.string "When the bell rings, the trains go.\p"
+	.string "It has been quiet for three days.\n"
+	.string "I miss it.$"
+
+Emberline_Chief::
+	msgbox Emberline_Chief_Text, MSGBOX_NPC
+	end
+
+Emberline_Chief_Text:
+	.string "ILSE, chief of the line. No relay,\n"
+	.string "no trains.\p"
+	.string "The spare ones are down in the\n"
+	.string "service tunnel, and the gate jammed\l"
+	.string "when the power went.\p"
+	.string "We are cutting it open. Come back\n"
+	.string "soon, a strong trainer would help.$"
+
+Emberline_Bird::
+	msgbox Emberline_Bird_Text, MSGBOX_NPC
+	end
+
+Emberline_Bird_Text:
+	.string "Look up! TALONFLAME ride the hot air\n"
+	.string "over the chimneys all day long.$"
+
+Emberline_Gran::
+	msgbox Emberline_Gran_Text, MSGBOX_NPC
+	end
+
+Emberline_Gran_Text:
+	.string "My windows never freeze, my tea is\n"
+	.string "always hot, and my cat is a VULPIX.\p"
+	.string "I would not live anywhere else.$"
+
+Emberline_View::
+	msgbox Emberline_View_Text, MSGBOX_NPC
+	end
+
+Emberline_View_Text:
+	.string "They call this the FALLS WALK. Feel\n"
+	.string "that? Better than a hair dryer.$"
+
+Emberline_Lava::
+	msgbox Emberline_Lava_Text, MSGBOX_NPC
+	end
+
+Emberline_Lava_Text:
+	.string "Three falls, one lake, and we built\n"
+	.string "a Gym right in the middle of it.\p"
+	.string "Some call it crazy. We call it\n"
+	.string "central heating.$"
+
+Emberline_SignTown::
+	msgbox Emberline_SignTown_Text, MSGBOX_SIGN
+	end
+
+Emberline_SignTown_Text:
+	.string "EMBERLINE\n"
+	.string "The town that never goes out.$"
+
+Emberline_SignGym::
+	msgbox Emberline_SignGym_Text, MSGBOX_SIGN
+	end
+
+Emberline_SignGym_Text:
+	.string "EMBERLINE POKéMON GYM\p"
+	.string "“The furnace is being lit. The Gym\n"
+	.string "opens as soon as it is hot enough.”$"
+
+Emberline_Bell_Door::
+	msgbox Emberline_Bell_Door_Text, MSGBOX_SIGN
+	end
+
+Emberline_Bell_Door_Text:
+	.string "THE BELL HOUSE. Locked.\n"
+	.string "It smells of oil and old rope.$"
+
+Emberline_Inn::
+	msgbox Emberline_Inn_Text, MSGBOX_SIGN
+	end
+
+Emberline_Inn_Text:
+	.string "THE LAST SPARK, rooms and stories.\n"
+	.string "“Full up. The trains are not going.”$"
+
+Emberline_Row::
+	msgbox Emberline_Row_Text, MSGBOX_SIGN
+	end
+
+Emberline_Row_Text:
+	.string "A row of doorbells. Every single one\n"
+	.string "is shaped like a flame.$"
+
+Emberline_Station::
+	msgbox Emberline_Station_Text, MSGBOX_SIGN
+	end
+
+Emberline_Station_Text:
+	.string "EMBERLINE STATION\p"
+	.string "“All trains cancelled. We are sorry.\n"
+	.string "We are very, very sorry.”$"
+
