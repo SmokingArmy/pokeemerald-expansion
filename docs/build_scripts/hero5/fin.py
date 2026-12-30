@@ -75,3 +75,4 @@ for k,n,pal in((0,'brendan',conv.BOY),(5,'may',conv.GIRL)):
         g=O[k+j];h,w=g.shape;x=int(round(27-c[j-1]));x=max(0,min(64-w,x));b[(j-1)*64+64-h:(j-1)*64+64,x:x+w]=g;print(n,j,x,w)
     for a,p in((f,'front_pics/'),(b,'back_pics/')):
         i=Image.fromarray(a,'P');i.putpalette([int(v) for q in pal for v in q]);i.save(R+p+n+'.png',bits=4)
+    open(R+'palettes/'+n+'.pal','w',newline='').write('JASC-PAL\r\n0100\r\n16\r\n'+''.join('%d %d %d\r\n'%tuple(c) for c in pal))

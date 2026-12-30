@@ -2,7 +2,7 @@ exec(open('tide2.py').read().split("b.warp('Tidehaven_Gym',8,20,240)")[0])
 sb=[int(l.split()[0],16) for l in open('bot.sym') if l.split()[-1]=='gSaveBlock2Ptr'][0]
 vc=0x405B
 b.flag(F_('FLAG_NEXUS_DEVICE'),1)
-for g,x in((0,31),(1,31)):
+for g,x in((1,31),):
     b.wr(b.u32(sb)+8,bytes([g]));b.var(vc,0);b.var(0x40A1,0);b.warp('Route103Coast',x,19,240);go('DOWN',2);b.step(60)
     for k in range(80):
         if not b.ow:break
