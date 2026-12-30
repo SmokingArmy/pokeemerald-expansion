@@ -413,15 +413,9 @@ EvermereLakeside_TextTouch:
 	.string "breathing on the other side…\p"
 	.string "Better not touch it yet.$"
 EvermereLakeside_SouthReady:
-	msgbox EvermereLakeside_TextSouthReady, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, EvermereTown_Movement_BridgeStepBack
-	waitmovement LOCALID_PLAYER
+	setvar VAR_TEMP_7, 1
 	releaseall
 	end
-EvermereLakeside_TextSouthReady:
-	.string "The trail is calm again.\n"
-	.string "My next adventure will start here.$"
 EvermereLakeside_TextSouth:
 	.string "This trail goes a long way south.\n"
 	.string "I have things to do here first.$"

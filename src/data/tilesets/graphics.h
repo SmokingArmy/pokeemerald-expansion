@@ -89,6 +89,48 @@ const u16 ALIGNED(4) gTilesetPalettes_BellinTown[][16] =
 
 
 // Evermere permanent tilesets
+const u32 gTilesetTiles_TidehavenHarbor[] = INCGFX_U32("data/tilesets/primary/tidehaven_harbor/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_TidehavenHarbor[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tidehaven_harbor/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_EvermereCoast[] = INCGFX_U32("data/tilesets/secondary/evermere_coast/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_EvermereCoast[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/evermere_coast/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_EvermereOutdoors[] = INCGFX_U32("data/tilesets/primary/evermere_outdoors/tiles.png", ".4bpp");
 const u16 ALIGNED(4) gTilesetPalettes_EvermereOutdoors[][16] =
 {

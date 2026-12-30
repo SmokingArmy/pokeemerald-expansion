@@ -860,6 +860,7 @@ static void UpdateStreetLights(void)
     case MAP_LITTLEROOT_TOWN: lights = sStreetLights_Evermere; count = ARRAY_COUNT(sStreetLights_Evermere); break;
     case MAP_OLDALE_TOWN: lights = sStreetLights_Bellin; count = ARRAY_COUNT(sStreetLights_Bellin); break;
     case MAP_ROUTE102: lights = sStreetLights_Route2; count = ARRAY_COUNT(sStreetLights_Route2); break;
+    case MAP_TIDEHAVEN: lights = sStreetLights_Tidehaven; count = ARRAY_COUNT(sStreetLights_Tidehaven) - (VarGet(VAR_TIDEHAVEN_BEACON) < 3); break; // the last one is the lighthouse
     case MAP_EVERMERE_LAKESIDE: lights = sStreetLights_Lakeside; count = ARRAY_COUNT(sStreetLights_Lakeside); break;
     default: return;
     }
@@ -888,7 +889,7 @@ static void UpdateStreetLights(void)
         sprite->data[2] = gSaveBlock1Ptr->location.mapGroup;
         sprite->data[3] = gSaveBlock1Ptr->location.mapNum;
         // and the light it throws on the pavement
-        if (HasRoom(1, 0) && LoadGfx(sLightPool_Gfx, sizeof(sLightPool_Gfx), TAG_STREET_POOL))
+        if (!(lights == sStreetLights_Tidehaven && i == ARRAY_COUNT(sStreetLights_Tidehaven) - 1) && HasRoom(1, 0) && LoadGfx(sLightPool_Gfx, sizeof(sLightPool_Gfx), TAG_STREET_POOL))
         {
             sprite = CreateAmbientSprite(&sOamPool, TAG_STREET_POOL, palette, SpriteCB_StreetGlow, x, y + (lights == sStreetLights_Dresco ? 19 : 29), 254);
             if (sprite != NULL)

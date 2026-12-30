@@ -359,6 +359,16 @@
       "respawn_npc": "LOCALID_NEON_CITY_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_TIDEHAVEN",
+      "map": "MAP_TIDEHAVEN",
+      "x": 27,
+      "y": 17,
+      "respawn_map": "MAP_TIDEHAVEN_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_TIDEHAVEN_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

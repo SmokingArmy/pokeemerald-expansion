@@ -15,6 +15,10 @@ const u16 gMetatileAttributes_BellinTown[] = INCBIN_U16("data/tilesets/secondary
 
 
 // Evermere permanent tilesets
+const u16 gMetatiles_TidehavenHarbor[] = INCBIN_U16("data/tilesets/primary/tidehaven_harbor/metatiles.bin");
+const u16 gMetatileAttributes_TidehavenHarbor[] = INCBIN_U16("data/tilesets/primary/tidehaven_harbor/metatile_attributes.bin");
+const u16 gMetatiles_EvermereCoast[] = INCBIN_U16("data/tilesets/secondary/evermere_coast/metatiles.bin");
+const u16 gMetatileAttributes_EvermereCoast[] = INCBIN_U16("data/tilesets/secondary/evermere_coast/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

@@ -24,6 +24,10 @@ static const struct Coords16 sStreetLights_Lakeside[] = {
     {424, 241}, {376, 481}, {296, 305}, {152, 225},
 };
 
+static const struct Coords16 sStreetLights_Tidehaven[] = {
+    {296, 193}, {632, 241}, {840, 225}, {296, 385}, {632, 417}, {891, 582},
+};
+
 static const u32 sStreetGlow_Gfx[] = {
     0x00000000, 0x00000000, 0x00000000, 0x10000000,
     0x11000000, 0x22100000, 0x32210000, 0x33211000,

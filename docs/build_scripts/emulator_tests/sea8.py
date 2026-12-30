@@ -1,0 +1,8 @@
+exec(open('sea5.py').read().split("b.warp('Route103Coast',20,13")[0])
+b.warp('Route103Coast',24,42,260);b.tap('UP',4,20);go('UP',1);b.tap('A',4,40);fight('bram');print('bram',b.flag(0x500+491))
+b.warp('EvermereLakeside',18,36,260);go('DOWN',2);snap('seam');go('RIGHT',3);go('DOWN',0);snap('seam2')
+for x,y in((23,30),(30,39),(21,24),(16,28),(44,54),(37,16)):b.warp('Route103Coast',x,y,260);snap('r')
+b.warp('Tidehaven_PokemonCenter',7,4,260);b.tap('UP',4,20);b.tap('A',4,60)
+for _ in range(14):b.tap('A',4,50)
+mash(40);snap('healed');print('respawn',b.lock)
+sheet('/tmp/fr/s8.png')

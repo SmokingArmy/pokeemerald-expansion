@@ -18,6 +18,11 @@
       "map": "MAP_LITTLEROOT_TOWN",
       "offset": -7,
       "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE103_COAST",
+      "offset": -8,
+      "direction": "down"
     }
   ],
   "object_events": [

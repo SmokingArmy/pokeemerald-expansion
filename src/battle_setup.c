@@ -807,7 +807,7 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     }
 
     // Evermere, Bellin and the routes around them
-    if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors)
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors || gMapHeader.regionMapSectionId == MAPSEC_TIDEHAVEN)
     {
         bool32 water = MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING);
 

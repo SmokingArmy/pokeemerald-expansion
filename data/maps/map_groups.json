@@ -157,7 +157,18 @@
     "NeonCity_Arcade",
     "DrescoCity_Gate",
     "NeonCity_Gym",
-    "NeonCity_Arena"
+    "NeonCity_Arena",
+    "Route103Coast",
+    "Tidehaven",
+    "Tidehaven_PokemonCenter",
+    "Tidehaven_Mart",
+    "Tidehaven_House1",
+    "Tidehaven_House2",
+    "Tidehaven_House3",
+    "Tidehaven_House4",
+    "Tidehaven_HarborOffice",
+    "Tidehaven_Lighthouse",
+    "Tidehaven_PokemonCenter_2F"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

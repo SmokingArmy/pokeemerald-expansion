@@ -9620,6 +9620,28 @@
       "border_filepath": "data/layouts/NeonCity_Arena/border.bin",
       "blockdata_filepath": "data/layouts/NeonCity_Arena/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE103_COAST",
+      "name": "Route103Coast_Layout",
+      "width": 60,
+      "height": 62,
+      "primary_tileset": "gTileset_EvermereOutdoors",
+      "secondary_tileset": "gTileset_EvermereCoast",
+      "border_filepath": "data/layouts/Route103Coast/border.bin",
+      "blockdata_filepath": "data/layouts/Route103Coast/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIDEHAVEN",
+      "name": "Tidehaven_Layout",
+      "width": 68,
+      "height": 52,
+      "primary_tileset": "gTileset_TidehavenHarbor",
+      "secondary_tileset": "gTileset_EvermereCoast",
+      "border_filepath": "data/layouts/Tidehaven/border.bin",
+      "blockdata_filepath": "data/layouts/Tidehaven/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

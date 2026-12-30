@@ -884,6 +884,13 @@
 #define TRAINER_ARENA_STAR_2          TRAINER_TOMMY
 #define TRAINER_ARENA_STAR_3          TRAINER_MARC
 
+// Route 103, in the slots of routes that cannot be reached
+#define TRAINER_COAST_DALE            TRAINER_LYLE
+#define TRAINER_COAST_WREN            TRAINER_DAISY
+#define TRAINER_COAST_BRAM            TRAINER_EDMOND
+#define TRAINER_COAST_OLLIE           TRAINER_ANDREW
+#define TRAINER_COAST_FINN            TRAINER_BILLY
+
 #define TRAINER_DRESCO_JETT           858
 #define TRAINER_DRESCO_RHEA           859
 #define TRAINER_DRESCO_STEEL_LEADER   860

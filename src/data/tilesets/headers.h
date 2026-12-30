@@ -55,6 +55,28 @@ const struct Tileset gTileset_BellinTown =
 
 
 // Evermere permanent tilesets
+const struct Tileset gTileset_TidehavenHarbor =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_TidehavenHarbor,
+    .palettes = gTilesetPalettes_TidehavenHarbor,
+    .metatiles = gMetatiles_TidehavenHarbor,
+    .metatileAttributes = gMetatileAttributes_TidehavenHarbor,
+    .callback = InitTilesetAnim_Evermere,
+};
+
+const struct Tileset gTileset_EvermereCoast =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EvermereCoast,
+    .palettes = gTilesetPalettes_EvermereCoast,
+    .metatiles = gMetatiles_EvermereCoast,
+    .metatileAttributes = gMetatileAttributes_EvermereCoast,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

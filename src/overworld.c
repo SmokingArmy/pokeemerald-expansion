@@ -880,6 +880,9 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
+    const struct Tileset *previousPrimary = gMapHeader.mapLayout->primaryTileset;
+    bool32 newPrimary;
+
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
     // Dont transition map music between BF Outside West/East
@@ -908,9 +911,18 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     Overworld_ClearSavedMusic();
     RunOnTransitionMapScript();
     InitMap();
+    // Tidehaven has its own first tileset. The ground both maps show at the border keeps its place in it.
+    newPrimary = gMapHeader.mapLayout->primaryTileset != previousPrimary;
+    if (newPrimary)
+    {
+        CopyPrimaryTilesetToVram(gMapHeader.mapLayout);
+        LoadPrimaryTilesetPalette(gMapHeader.mapLayout, TRUE);
+    }
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     LoadSecondaryTilesetPalette(gMapHeader.mapLayout, TRUE); // skip copying to Faded, gamma shift will take care of it
 
+    if (newPrimary)
+        ApplyWeatherColorMapToPals(0, GetNumPalsInPrimary(gMapHeader.mapLayout));
     ApplyWeatherColorMapToPals(GetNumPalsInPrimary(gMapHeader.mapLayout), NUM_PALS_TOTAL - GetNumPalsInPrimary(gMapHeader.mapLayout)); // palettes [6,12]
 
     InitSecondaryTilesetAnimation();

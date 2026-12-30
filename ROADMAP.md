@@ -34,7 +34,8 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [ ] Karaoke bar, hotel
 
 ## Chapter 2 groundwork (alternate home world and space)
-- [ ] South road from Evermere Lakeside: next route and town
+- [x] South road from Evermere Lakeside: Route 103 (woods, beach, creek, five trainers) and the harbor town Tidehaven (Center, Mart, stalls, four houses, harbor office, lighthouse with a side quest)
+- [ ] Tidehaven Gym (Water): the building stands, the door is locked for now
 - [ ] Rival who shows up along the way; phone calls from Mom and the Professor; side quests in the log
 - [ ] Verdant Expanse second map
 - [ ] Next story scene
