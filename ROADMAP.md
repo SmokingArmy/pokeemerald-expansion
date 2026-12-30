@@ -20,7 +20,7 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [x] Verdant Expanse battle background (day, evening, night)
 
 ## Next: living world and quality (user's milestone, 29 Dec)
-- [ ] Lit windows at night in Evermere and Bellin
+- [x] Lit windows at night in Evermere, Bellin, the lakeside and the old man's house
 - [ ] Dresco: a proper gate house from Route 102 (building on the route, room inside, city side), more purposeful people
 - [ ] Battle backgrounds: Dresco street, Neon City
 - [ ] Map audit, one map at a time with pictures: layering, stairs, rails, doors, seams, collision
