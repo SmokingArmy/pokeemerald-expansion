@@ -81,7 +81,10 @@ class Pool:                                            # the shared second tiles
         best=None;w=np.array([1.4,2,1.4]);q=q.astype(float)
         for k,p in s.pals.items():
             if s.only and k not in s.only:continue
-            e=((q[:,:,None]-p[None,None,1:])**2*w).sum(3);v=(e.min(2)*m).sum()
+            e=((q[:,:,None]-p[None,None,1:])**2*w).sum(3)
+            for b_ in(s.only or ()):                  # BAN: a colour this piece may not use, written as its negative number
+                if b_<0:e[:,:,-b_-1]=1e9
+            v=(e.min(2)*m).sum()
             if best is None or v<best[0]:best=(v,k,np.where(m,e.argmin(2)+1,0))
         return best
     def tile(s,q,m):

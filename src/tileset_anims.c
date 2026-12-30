@@ -665,6 +665,7 @@ void InitTilesetAnim_MultiverseGeneral(void)
 // Shared portal artwork in slots 745-760. The current map selects its animation phase.
 extern const struct Tileset gTileset_EvermereOutdoors;
 extern const struct Tileset gTileset_EvermereTown;
+extern const struct Tileset gTileset_EvermereVillage;
 #ifndef EVERMERE_PORTAL_ANIMATION
 #define EVERMERE_PORTAL_ANIMATION 1
 #endif
@@ -678,7 +679,7 @@ static void TilesetAnim_Evermere(u16 timer)
     if (!EVERMERE_PORTAL_ANIMATION
      || gMapHeader.mapLayout == NULL
      || gMapHeader.mapLayout->primaryTileset != &gTileset_EvermereOutdoors
-     || gMapHeader.mapLayout->secondaryTileset != &gTileset_EvermereTown
+     || (gMapHeader.mapLayout->secondaryTileset != &gTileset_EvermereTown && gMapHeader.mapLayout->secondaryTileset != &gTileset_EvermereVillage)
      || (gMapHeader.mapLayoutId != LAYOUT_LITTLEROOT_TOWN
       && gMapHeader.mapLayoutId != LAYOUT_EVERMERE_LAKESIDE
       && gMapHeader.mapLayoutId != LAYOUT_EVERMERE_STARTER_GROVE))

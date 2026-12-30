@@ -13,7 +13,7 @@ static const struct Coords16 sStreetLights_Evermere[] = {
 };
 
 static const struct Coords16 sStreetLights_Bellin[] = {
-    {648, 449}, {552, 417}, {408, 545}, {360, 273}, {344, 545}, {232, 417},
+    {648, 449}, {552, 417}, {408, 529}, {360, 273}, {344, 545}, {232, 417},
 };
 
 static const struct Coords16 sStreetLights_Route2[] = {

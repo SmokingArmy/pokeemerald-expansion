@@ -1047,7 +1047,15 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "Let's go to my LAB.$"
 
 
+@ For a short while Sky Delivery wrote over this variable. Whoever already has a partner gets the right step back.
+EvermereTown_RepairIntro:
+    goto_if_ge VAR_EVERMERE_CHAPTER1, 4, EvermereTown_NoMist
+    setvar VAR_EVERMERE_CHAPTER1, 4
+    goto_if_unset FLAG_NEXUS_DEVICE, EvermereTown_NoMist
+    setvar VAR_EVERMERE_CHAPTER1, 5
+    return
 EvermereTown_Transition:
+    call_if_set FLAG_SYS_POKEMON_GET, EvermereTown_RepairIntro
     call_if_eq VAR_EVERMERE_CHAPTER1, 3, EvermereTown_CheckMist
     setflag FLAG_VISITED_LITTLEROOT_TOWN
     call Common_EventScript_SetupRivalGfxId
@@ -1249,3 +1257,123 @@ EvermereTown_SouthClosed::
     end
 EvermereTown_TextSouthClosed:
     .string "I shouldn't go that way yet.$"
+
+@ ---- life on the lake
+Lake_Keeper::
+	msgbox Lake_Keeper_Text, MSGBOX_NPC
+	end
+
+Lake_Keeper_Text:
+	.string "I live on the water, dear.\n"
+	.string "No stairs, no neighbors, no rent!\p"
+	.string "The DUCKLETT visit every morning.$"
+
+Lake_Kid::
+	msgbox Lake_Kid_Text, MSGBOX_NPC
+	end
+
+Lake_Kid_Text:
+	.string "One day I'll row all the way\n"
+	.string "to the sea!\p"
+	.string "…After lunch.$"
+
+Lake_Duck::
+	end
+
+Lake_Fisher::
+	lock
+	faceplayer
+	goto_if_unset FLAG_SYS_POKEMON_GET, Lake_FisherEarly
+	call_if_unset FLAG_RECEIVED_OLD_ROD, Lake_FisherRod
+	switch VAR_LAKE_DERBY
+	case 0, Lake_Ask1
+	case 1, Lake_Ask2
+	case 2, Lake_Ask3
+	msgbox Lake_Fisher_Done, MSGBOX_DEFAULT
+	release
+	end
+Lake_FisherEarly:
+	msgbox Lake_Fisher_Early, MSGBOX_DEFAULT
+	release
+	end
+Lake_FisherRod:
+	msgbox Lake_Fisher_Rod, MSGBOX_DEFAULT
+	giveitem ITEM_OLD_ROD
+	setflag FLAG_RECEIVED_OLD_ROD
+	return
+
+Lake_Ask1:
+	checkspecies SPECIES_MAGIKARP
+	goto_if_eq VAR_RESULT, TRUE, Lake_Show1
+	msgbox Lake_Ask1_Text, MSGBOX_DEFAULT
+	release
+	end
+Lake_Show1:
+	msgbox Lake_Show1_Text, MSGBOX_DEFAULT
+	giveitem ITEM_POKE_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setvar VAR_LAKE_DERBY, 1
+	release
+	end
+
+Lake_Ask1_Text:
+	.string "Catch a MAGIKARP right here and\nbring it to me in your party!$"
+
+Lake_Show1_Text:
+	.string "Ho! That's a fine MAGIKARP!\n"
+	.string "You earned this.$"
+
+Lake_Ask2:
+	checkspecies SPECIES_GOLDEEN
+	goto_if_eq VAR_RESULT, TRUE, Lake_Show2
+	msgbox Lake_Ask2_Text, MSGBOX_DEFAULT
+	release
+	end
+Lake_Show2:
+	msgbox Lake_Show2_Text, MSGBOX_DEFAULT
+	giveitem ITEM_NET_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setvar VAR_LAKE_DERBY, 2
+	release
+	end
+
+Lake_Ask2_Text:
+	.string "Next, a GOLDEEN. Prettiest fish\nin the whole lake!$"
+
+Lake_Show2_Text:
+	.string "Ho! That's a fine GOLDEEN!\n"
+	.string "You earned this.$"
+
+Lake_Ask3:
+	checkspecies SPECIES_DRIFTRAY
+	goto_if_eq VAR_RESULT, TRUE, Lake_Show3
+	msgbox Lake_Ask3_Text, MSGBOX_DEFAULT
+	release
+	end
+Lake_Show3:
+	msgbox Lake_Show3_Text, MSGBOX_DEFAULT
+	giveitem ITEM_WATER_STONE, 1
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setvar VAR_LAKE_DERBY, 3
+	release
+	end
+
+Lake_Ask3_Text:
+	.string "Last one: DRIFTRAY. It swims here\nfrom who knows where.\pYou may need a better ROD for it.$"
+
+Lake_Show3_Text:
+	.string "Ho! That's a fine DRIFTRAY!\n"
+	.string "You earned this.$"
+
+Lake_Fisher_Early:
+	.string "Morning! The lake is quiet today.\n"
+	.string "Come back when you have a POKéMON.$"
+
+Lake_Fisher_Rod:
+	.string "You have the look of a fisher!\n"
+	.string "Here, my first ROD. Still works!$"
+
+Lake_Fisher_Done:
+	.string "You've caught everything I dream of.\n"
+	.string "You are the LAKE CHAMPION!$"
+

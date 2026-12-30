@@ -1,0 +1,13 @@
+exec(open('port.py').read().split("b.flag(0x860,0)")[0])
+v=V('VAR_EVERMERE_CHAPTER1');cmd(0xBEE3);b.flag(0x860,0);b.var(v,3)
+b.warp('LittlerootTown',14,7,300);print('v',hex(v),b.var(v),'t6',b.var(0x4006),b.var(0x4007))
+b.var(0x4006,0);b.var(0x4007,0);go('LEFT',2);print(b.pos,b.var(v));go('LEFT',1);print(b.pos,b.lock,b.var(v));cap()
+for i in range(16):
+    b.step(50)
+    if i in(3,6,8,10,13,15):cap()
+for _ in range(6):b.tap('A',4,40)
+snap('after')
+go('LEFT',2);go('UP',2);b.step(260);snap('through');b.step(300);cap();print(b.map,b.pos)
+for i in range(6):b.step(120);cap()
+print('grove',b.map,b.pos,b.var(v))
+sheet('/tmp/fr/po.png')

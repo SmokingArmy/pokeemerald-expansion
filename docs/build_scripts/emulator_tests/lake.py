@@ -1,0 +1,22 @@
+exec(open('sea1.py').read().split("if __name__")[0])
+A=[int(l.split()[0],16) for l in open('bot.sym') if l.split()[-1]=='sLightingPreview'][0];b.wr(A,bytes([12]))
+b.flag(F_('FLAG_ADVENTURE_STARTED'),1);cmd(0xBEE3);cmd(0xBEE1,SP['CINDRITE'],8)
+for x,y in((25,25),(24,34),(34,37),(24,43),(15,44),(11,30) if 0 else (17,43),(39,28),(30,20)):b.warp('LittlerootTown',x,y,300);b.step(60);snap('d')
+b.warp('LittlerootTown',24,34,260);go('DOWN',9);snap('walk to pier');go('LEFT',6);snap('pier')
+b.warp('LittlerootTown',23,43,260);b.tap('DOWN',4,20);b.tap('A',4,60);cap()
+for _ in range(12):b.tap('A',4,40)
+snap('rod %d'%b.flag(F_('FLAG_RECEIVED_OLD_ROD')));cmd(0xBEE1,129,6)
+b.tap('A',4,60)
+for _ in range(10):b.tap('A',4,40)
+snap('derby %d'%b.var(0x409B))
+for _ in range(12):
+    if not b.lock:break
+    b.tap('A',4,40)
+print('derby now',b.var(0x409B),b.lock)
+for k,(x,y) in dict(friend=(39,26),home=(19,31)).items():
+    b.warp('LittlerootTown',x,y+1,260);b.tap('UP',10,2);b.step(8);cap();b.step(8);cap();b.step(220);mm=b.map;print(k,mm)
+b.wr(A,bytes([23]))
+for x,y in((25,26),(24,43),(34,37)):b.warp('LittlerootTown',x,y,300);b.step(330);snap('n')
+b.wr(A,bytes([12]));b.warp('LittlerootTown',29,53,260);go('DOWN',3);snap('lake edge');go('UP',3);snap('back')
+b.warp('LittlerootTown',29,2,260);go('UP',4);snap('r101');go('DOWN',4);snap('back')
+sheet('/tmp/fr/la.png')

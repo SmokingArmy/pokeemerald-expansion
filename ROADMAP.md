@@ -19,6 +19,8 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [x] Cosmic Forms, first set (approved 30 Dec): Skitwren/Novawren, Capclaw/Nebclaw, Gecurl/Starcurl, Thistlop/Voidlop, Cairnlet/Riftcairn, Driftray/Astroray, with habitats and the Cosmic Research mission at Nebulane HQ
 - [x] Verdant Expanse battle background (day, evening, night)
 
+- [x] Home world gets its own faces: Evermere lake village, Bellin autumn town; hidden path to the first portal repainted
+
 ## Next: living world and quality (user's milestone, 29 Dec)
 - [x] Lit windows at night in Evermere, Bellin, the lakeside and the old man's house
 - [x] Dresco: gate house from Route 102 (building on the route, hall inside, city side); roadworks close the old edge

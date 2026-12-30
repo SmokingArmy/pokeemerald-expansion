@@ -42,6 +42,7 @@
 #define TAG_STREET_GLOW 0x2E57
 #define TAG_STREET_POOL 0x2E58
 #define TAG_STREET_CAR  0x2E59 // tiles and palette
+#define TAG_LEAF        0x2E5A // tiles and palette
 #define TAG_STREET_PAL (TAG_STREET_GLOW | BLEND_IMMUNE_FLAG)
 
 static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
@@ -63,6 +64,8 @@ static const u32 sLightPool_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambi
 static const u16 sStreetLight_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/street_light.pal", ".gbapal");
 static const u32 sHoverCars_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/hover_cars.png", ".4bpp", "-mwidth 8 -mheight 4");
 static const u16 sHoverCars_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/hover_cars.pal", ".gbapal");
+static const u32 sLeaf_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/leaf.png", ".4bpp");
+static const u16 sLeaf_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/leaf.pal", ".gbapal");
 static const u16 sSpace_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/space.pal", ".gbapal");
 static const u16 sPidgey_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgey.pal", ".gbapal");
 static const u16 sPidgeotto_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgeotto.pal", ".gbapal");
@@ -832,6 +835,41 @@ static void UpdateBirds(void)
     }
 }
 
+// Autumn in Bellin: leaves come off the trees and sway down
+static void SpriteCB_Leaf(struct Sprite *sprite)
+{
+    s32 t = ++sprite->data[0];
+
+    sprite->x2 = (gSineTable[(t * 3 + sprite->data[2]) & 0xFF] * 10) / 256 - t / 3;
+    sprite->y2 = t * sprite->data[1] / 16;
+    if (t % 10 == 0)
+        sprite->data[3] = (sprite->data[3] + 1) & 3;
+    sprite->oam.tileNum = sprite->sBase + sprite->data[4] * 4 + sprite->data[3];
+    if (t > 260 || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_OLDALE_TOWN) || ScreenY(sprite) > DISPLAY_HEIGHT + 8 || ScreenY(sprite) < -40 || ScreenX(sprite) < -16 || ScreenX(sprite) > DISPLAY_WIDTH + 40)
+        DestroySprite(sprite);
+}
+
+static void UpdateLeaves(void)
+{
+    static const struct OamData sOamLeaf = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1};
+    struct Sprite *sprite;
+    u32 palette;
+
+    if (sAmbientClock % 24 != 0 || CountSprites(SpriteCB_Leaf) >= 7 || !HasRoom(2, 0))
+        return;
+    palette = LoadPal(sLeaf_Pal, TAG_LEAF);
+    if (palette == 0xFF || !LoadGfx(sLeaf_Gfx, sizeof(sLeaf_Gfx), TAG_LEAF))
+        return;
+    sprite = CreateAmbientSprite(&sOamLeaf, TAG_LEAF, palette, SpriteCB_Leaf, 10 + Random() % (DISPLAY_WIDTH + 30), Random() % 90 - 10, 1);
+    if (sprite != NULL)
+    {
+        sprite->data[1] = 6 + Random() % 6;
+        sprite->data[2] = Random() & 0xFF;
+        sprite->data[4] = Random() % 3;
+        sprite->oam.tileNum = sprite->sBase + sprite->data[4] * 4;
+    }
+}
+
 // Runs every frame in the overworld
 // Lamps illuminate only after sunset. A small, palette-immune overlay keeps
 // the bulb readable while preserving the native lamp, pole and map palette.
@@ -940,6 +978,8 @@ void UpdateMapAmbience(void)
         return;
     if (sAmbientClock % 8 == 0)
         UpdateStreetLights();
+    if (section == MAPSEC_OLDALE_TOWN)
+        UpdateLeaves();
     if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DRESCO_CITY) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DRESCO_CITY))
         UpdateStreetTraffic();
     switch (GetCurrentWeather())

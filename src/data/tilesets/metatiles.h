@@ -19,6 +19,10 @@ const u16 gMetatiles_TidehavenHarbor[] = INCBIN_U16("data/tilesets/primary/tideh
 const u16 gMetatileAttributes_TidehavenHarbor[] = INCBIN_U16("data/tilesets/primary/tidehaven_harbor/metatile_attributes.bin");
 const u16 gMetatiles_EvermereCoast[] = INCBIN_U16("data/tilesets/secondary/evermere_coast/metatiles.bin");
 const u16 gMetatileAttributes_EvermereCoast[] = INCBIN_U16("data/tilesets/secondary/evermere_coast/metatile_attributes.bin");
+const u16 gMetatiles_BellinHarvest[] = INCBIN_U16("data/tilesets/primary/bellin_harvest/metatiles.bin");
+const u16 gMetatileAttributes_BellinHarvest[] = INCBIN_U16("data/tilesets/primary/bellin_harvest/metatile_attributes.bin");
+const u16 gMetatiles_BellinHarvestB[] = INCBIN_U16("data/tilesets/secondary/bellin_harvest_b/metatiles.bin");
+const u16 gMetatileAttributes_BellinHarvestB[] = INCBIN_U16("data/tilesets/secondary/bellin_harvest_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 
@@ -92,6 +96,8 @@ const u16 gMetatiles_NeonArenaB[] = INCBIN_U16("data/tilesets/secondary/neon_are
 const u16 gMetatileAttributes_NeonArenaB[] = INCBIN_U16("data/tilesets/secondary/neon_arena_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
+const u16 gMetatiles_EvermereVillage[] = INCBIN_U16("data/tilesets/secondary/evermere_village/metatiles.bin");
+const u16 gMetatileAttributes_EvermereVillage[] = INCBIN_U16("data/tilesets/secondary/evermere_village/metatile_attributes.bin");
 const u16 gMetatiles_EvermereRoute[] = INCBIN_U16("data/tilesets/secondary/evermere_route/metatiles.bin");
 const u16 gMetatileAttributes_EvermereRoute[] = INCBIN_U16("data/tilesets/secondary/evermere_route/metatile_attributes.bin");
 

@@ -106,7 +106,7 @@
       "width": 59,
       "height": 55,
       "primary_tileset": "gTileset_EvermereOutdoors",
-      "secondary_tileset": "gTileset_EvermereTown",
+      "secondary_tileset": "gTileset_EvermereVillage",
       "border_filepath": "data/layouts/LittlerootTown/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown/map.bin",
       "layout_version": "emerald"
@@ -116,8 +116,8 @@
       "name": "OldaleTown_Layout",
       "width": 50,
       "height": 49,
-      "primary_tileset": "gTileset_EvermereOutdoors",
-      "secondary_tileset": "gTileset_BellinTown",
+      "primary_tileset": "gTileset_BellinHarvest",
+      "secondary_tileset": "gTileset_BellinHarvestB",
       "border_filepath": "data/layouts/OldaleTown/border.bin",
       "blockdata_filepath": "data/layouts/OldaleTown/map.bin",
       "layout_version": "emerald"
