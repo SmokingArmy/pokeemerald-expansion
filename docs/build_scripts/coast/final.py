@@ -18,6 +18,8 @@ def level(d):                                          # water one step lower th
 print('water kinds',{k:ATT(v)&255 for k,v in WT.items()})
 RR=level(pad(RD));TT=level(pad(t.d))
 json.dump([(x+L,y) for x,y in t.lamps],open('lamps.json','w'))
+def near(k,*cs):p=POOL.pals[k];return sorted({int(np.abs(p[1:]-np.array(c)).sum(1).argmin())+1 for c in cs})
+json.dump({'01':near(1,GLASS,(96,160,208)),'03':near(3,(144,200,232)),'04':near(4,(112,112,240),(136,160,248)),'12':near(12,(104,136,240))},open('lit.json','w'));print(open('lit.json').read())
 np.savez('final.npz',route=RR,town=TT,PM0=core.PM0,PA0=core.PA0,PM=PM,PA=PA,SM=SM,SA=SA,TP=POOL.TP,TP0=core.TP0,T=POOL.T,**{'pal%d'%k:v for k,v in POOL.pals.items()},**{'orig%d'%k:v for k,v in orig.items()})
 def pic2(d,town_,path):
     P.tiles=POOL.TP if town_ else core.TP0;P.meta=(PM if town_ else core.PM0).ravel();S.meta=SM.ravel();S.tiles=POOL.T

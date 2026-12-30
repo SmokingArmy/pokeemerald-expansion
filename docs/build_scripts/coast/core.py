@@ -8,7 +8,7 @@ def holes(k,least=8):                                  # the sheet's white shows
     a,m=ART[k];w=(a>=250).all(2)&m;l,n=nd.label(w);s=np.bincount(l.ravel());s[0]=0;ART[k]=(a,m&~(w&(s[l]>=least)))
 for k in('crane','craneL'):holes(k,2)
 for k in('stY','stO','stB','crates','shop','shopC'):holes(k,12)
-for k,(x0,x1,y0,y1) in dict(pc=(20,97,16,86),mart=(18,80,18,80)).items():a,m=ART[k];ART[k]=(a[y0:y1,x0:x1],m[y0:y1,x0:x1])
+for k,(x0,x1,y0,y1) in {}.items():a,m=ART[k];ART[k]=(a[y0:y1,x0:x1],m[y0:y1,x0:x1])
 pic_=lambda i:np.asarray(pt.pic(i)).astype(np.uint8)
 LAWNP,SAND,SEA=pic_(0),pic_(17),pic_(97)
 WT=dict(WWWW=97,gggW=88,ggWg=90,Wggg=106,gWgg=104,ggWW=89,WWgg=105,gWgW=96,WgWg=98,WgWW=93,gWWW=92,WWWg=101,WWgW=100)
@@ -30,6 +30,7 @@ def shorepal():
 def sandshade(k):                                      # the shadow under a palm falls on sand
     a,m=ART[k];a=a.copy();h=a.shape[0];y=np.arange(h)[:,None]>h*.6;z=y&m&(a[...,2].astype(int)>a[...,0]+8);a[z]=CL('b09058');ART[k]=(a,m);print(k,'shade',int(z.sum()))
 sandshade('palm')
+a,m=ART['palm'];a=a[:,:52].copy();m=m[:,:52].copy();a[:,26:]=a[:,:26][:,::-1];m[:,26:]=m[:,:26][:,::-1];ART['palm']=(a,m)
 def planks():                                          # boardwalk pieces: rows top/middle/end, columns left/middle/right
     a,m=ART['pier'];o={}
     for r,y in(('t',0),('m',19),('b',41)):

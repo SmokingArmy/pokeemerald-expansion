@@ -63,4 +63,4 @@ for n,lid,b,prim in(('Route103Coast','LAYOUT_ROUTE103_COAST',z['route'],'gTilese
     else:j['layouts'].append(l)
     json.dump(j,open(f,'w'),indent=2)
 print('ok')
-for f,l in(('01',(json.load(open('glass.json')),)),('03',(6,9))):open(R+f'data/tilesets/primary/tidehaven_harbor/palettes/{f}.pla','w').write('# colours that turn into lit windows at night\n'+'\n'.join(map(str,l))+'\n')
+for f,l in json.load(open('lit.json')).items():open(R+f'data/tilesets/'+('primary/tidehaven_harbor' if f!='12' else 'secondary/evermere_coast')+f'/palettes/{f}.pla','w').write('# colours that turn into lit windows at night\n'+'\n'.join(map(str,l))+'\n')

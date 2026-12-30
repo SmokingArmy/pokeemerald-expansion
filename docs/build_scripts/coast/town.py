@@ -18,10 +18,10 @@ def town():
     for x in(16,17,18):t.plank[x,37]='mc'
     for x in(33,34,35):t.plank[x,37]='mc'
     # buildings: name, cell of the top left corner, pixels into it, rows you can walk behind, door
-    t.add('pc',17,12,dx=1,dy=10,door=(2,4),over=1);t.add('mart',24,13,dx=1,dy=0,door=(1,3),over=1)
+    t.add('pc',17,12,dx=1,dy=8,door=(2,4),over=1);t.add('mart',24,12,dx=7,dy=0,door=(1,4),over=1)
     t.add('gym',33,9,dx=0,dy=4,door=(4,7),over=2)
-    t.add('h5',5,13,dx=0,dy=6,door=(1,4),over=1);t.add('h5',46,13,dx=0,dy=6,door=(1,4),over=1)
-    t.add('h5',6,26,dx=0,dy=6,door=(1,4),over=1);t.add('h5',47,25,dx=0,dy=6,door=(1,4),over=1)
+    t.add('straw',4,12,dx=1,dy=13,door=(2,5),over=2);t.add('bluec',46,12,dx=8,dy=14,door=(1,5),over=2)
+    t.add('pink',6,25,dx=0,dy=15,door=(1,5),over=2);t.add('teal',47,24,dx=0,dy=8,door=(1,5),over=2)
     t.add('harborA',30,25,dx=0,dy=10,door=(3,6),over=1) if 0 else None
     t.add('harborA',33,25,dx=0,dy=10,door=(3,6),over=1)
     t.add('fount',22,23,dx=0,dy=0,over=0)
@@ -34,7 +34,7 @@ def town():
     for x,y in((4,29),(5,33),(1,34),(43,38) if 0 else (46,36),(11,31) if 0 else (8,27),(41,29) if 0 else (42,24)):t.add('palm',x,y+U,dx=6,dy=9,over=3)
     t.shut|={(x,y) for x in range(53,60) for y in range(18,30)}|{(x,y) for x in range(3) for y in range(38,46)}
     t.add('umbB',7,37,over=1);t.add('umbR',2,43,over=1) if 0 else None
-    bx=[(17,6,22,12),(24,7,28,11),(33,3,42,11),(5,7,9,12),(46,7,49,12),(6,20,10,25),(47,19,50,24),(33,19,41,26),(46,28,53,38)]
+    bx=[(17,6,22,12),(24,6,28,11),(33,3,42,11),(4,6,9,12),(46,6,50,12),(6,19,9,25),(47,18,50,24),(33,19,41,26),(46,28,53,38)]
     for a,b,c,d in bx:
         for y in range(b+U,d+1+U):
             for x in range(a,c+1):t.taken.add((x,y))
@@ -62,20 +62,21 @@ KEEP=[0,2,3,4,5,6,8,9,10,12,13,16,17,18,20,21,24,25,26,51,56,57,94,112,113,120,1
 def halve(k):a,m=ART[k];w=m.shape[1];a=a.copy();m=m.copy();a[:,w-w//2:]=a[:,:w//2][:,::-1];m[:,w-w//2:]=m[:,:w//2][:,::-1];ART[k]=(a,m)
 a,m=ART['light'];ART['light']=(a[:,:64] if 0 else a,m)
 a,m=ART['crates'];m=m.copy();m[:27,:27]=0;m[:,:15]=0;m[48:,:44]=0;m[40:,:28]=0;ART['crates']=(a[3:60,15:66],m[3:60,15:66])
-halve('fount')
+for k in('fount','pc','gym','harborA','stY','stB'):halve(k)
+a,m=ART['stB'];a=a.copy();q=m&(a[...,2].astype(int)>a[...,0].astype(int)+60);a[q]=CL('3888e0');ART['stB']=(a,m)
 GLASS=CL('488cb8')                                      # window glass of the harbor office gets a colour of its own, so it can light up
 a,m=ART['harborA'];a=a.copy()
 for x0,x1,y0,y1 in((29,54,63,73),(75,100,63,73),(12,40,87,98),(89,117,87,98)):
     r=a[y0:y1,x0:x1].astype(int);d=np.abs(r-np.array([72,128,184])).sum(2);r[d<60]=GLASS;a[y0:y1,x0:x1]=r
 ART['harborA']=(a,m)
 if __name__=='__main__':
-    ro=['palm','umbR','umbB','boatB'];tn=['pc','mart','gym','h5','harborA','fount','stY','stB','light','crane','boatR','crates']
+    ro=['palm','umbR','umbB','boatB'];tn=['pc','mart','gym','straw','bluec','pink','teal','harborA','fount','stY','stB','light','crane','boatR','crates']
     Q=lambda L:[q for k in L for q in quads(*padded(k))]
     shr=[q for a in SHORE.values() for q in quads(a,np.ones((16,16),bool))]+[q for a in PLK.values() for q in quads(*a)]
     orig={k:v.copy() for k,v in POOL.pals.items()};K6=(10,12,1,3,4);sp=shorepal();POOL.pals[6]=np.concatenate([sp,np.zeros((16-len(sp),3))])
     [POOL.pals.pop(k) for k in(1,3,4)]
     ow=np.concatenate([ART[k][0][ART[k][1]] for k in('palm','umbR','umbB')]).astype(float);u,c=np.unique(ow,axis=0,return_counts=True);np.random.seed(1);cc=kmeans2(np.repeat(u,np.minimum(c,40),0),15,minit='++',seed=3,iter=60)[0];POOL.pals[9]=np.r_[[[0,0,0]],np.round(cc/8).clip(0,31)*8];print('palm colours',len(u))
-    GR={1:['harborA'],3:['h5','light'],4:['gym','mart'],12:['pc','stY','stB','fount','crates'],10:['boatB','boatR','crane','+PLK']}
+    GR={1:['harborA','pc','pink'],3:['light','teal','bluec'],4:['gym','mart'],12:['straw','stY','stB','fount','crates'],10:['boatB','boatR','crane','+PLK']}
     for g,ks in GR.items():
         zz=[]
         for k in ks:
