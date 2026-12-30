@@ -2,7 +2,10 @@
 import re,json,sys;sys.path.insert(0,'/home/claude/w/wmap')
 from draw import *
 R='/home/claude/repo/';RG='graphics/pokenav/region_map/';DX='graphics/pokedex/'
-h,L,snow,desert,aut,dist=home();places_home(h);h=fit(h);s=fit(star())
+import region;from region import home,PLACES as ALL,NEXT as SOON
+NOTYET=('ROUTE_104','WILLOWMERE')                       # on the picture, but the map itself is not built
+HOME={k:v for k,v in ALL.items() if k not in NOTYET}
+h,L,kk,road,sw=home();h=fit(h);s=fit(star())
 def write(a,pngs,blank):
     cols=[tuple(c) for c in np.unique(a.reshape(-1,3),axis=0)];assert len(cols)<=47
     ix={c:112+i+1 for i,c in enumerate(cols)};idx=np.array([[ix[tuple(p)] for p in r] for r in a],np.uint8)
@@ -29,11 +32,9 @@ t=re.sub(r', "-num_tiles 23[23] -Wnum_tiles"','',t);open(f,'w').write(t)
 # ---- Nexus menu: the same two maps in the menu's own colours (11 sea or space, 5 dark, 6 middle, 2 bright, 10 gold, 15 white, 12 black)
 crop=lambda a:a[OY:OY+120,OX:OX+224]
 def nav_home():
-    a=np.full((120,224),11);l,d=crop(L),crop(dist);x=crop(h).astype(int).sum(2)
-    a[l]=6;a[l&(d<2.5)]=5
-    for nm,c in(('2c6c3c',5),('38803f',5),('5c4838',5),('94745c',5),('c8a880',2),('8c4c24',5),('ffffff',2),('e8cc84',2),('f4e0a4',2),('e4eef8',2),('c8daee',2)):a[(crop(h)==C(nm)).all(2)&l&(d>2)]=c
-    for n,(X,Y,W_,H_) in HOME.items():
-        if n.startswith('ROUTE'):a[Y*8+1:(Y+H_)*8-1 if H_>1 else Y*8+7,X*8+(1 if H_>1 else 0):(X+W_)*8-(1 if H_>1 else 0)]=2
+    a=np.full((120,224),11);l,v=crop(L),crop(kk);a[l]=5;a[l&(v>=2)]=6;a[l&(v>=5)]=2
+    g=crop(road);a[g]=2;w=crop(sw);yy,xx=np.mgrid[:120,:224];a[w&((yy//2+xx//2)%2==0)]=6
+    for X,Y,W_,H_,_ in SOON:a[Y*8:(Y+H_)*8,X*8:(X+W_)*8]=6;a[Y*8+1:(Y+H_)*8-1,X*8+1:(X+W_)*8-1]=5;a[Y*8+3:(Y+H_)*8-3,X*8+3:(X+W_)*8-3]=2
     return a
 def nav_star():
     a=np.full((120,224),11);q=crop(s)
@@ -46,7 +47,7 @@ def mark(a,P,z):
         if z==8:
             q=s if P is STAR else h;p_=q[OY+y0:OY+y1,OX+x0:OX+x1];ou=(p_==C('302028')).all(2);b_=p_.astype(int).sum(2)
             if P is STAR:in_=nd.binary_fill_holes(ou);v=a[y0:y1,x0:x1];v[in_]=10;v[in_&(b_>560)]=15;v[ou]=12;continue
-            v=a[y0:y1,x0:x1];v[:]=np.where(ou,12,10);cor=~nd.binary_fill_holes(ou);v[cor]=6;v[(b_>720)&~ou&~cor]=15;v[1:3,2:4]=15;continue
+            a[y0:y1,x0:x1]=12;a[y0+1:y1-1,x0+1:x1-1]=10;a[y0+1:y0+3,x0+1:x0+3]=15;a[[y0,y0,y1-1,y1-1],[x0,x1-1,x0,x1-1]]=5;continue
         if P is STAR:                                                      # small: a gold star
             for j,r_ in enumerate(('....a....','...aba...','...aba...','.aabbbaa.','abbbcbbba','.aabbbaa.','...aba...','...aba...','....a....')):
                 for i_,ch in enumerate(r_):

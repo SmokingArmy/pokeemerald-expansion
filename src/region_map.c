@@ -1273,7 +1273,7 @@ static void InitMapBasedOnPlayerLocation(void)
         break;
     case MAP_TYPE_UNDERGROUND:
     case MAP_TYPE_UNKNOWN:
-        if (gMapHeader.allowEscaping)
+        if (gMapHeader.allowEscaping && gMapHeader.regionMapSectionId != MAPSEC_GLIMMER_CAVE) // the cave has a mark of its own on our map
         {
             mapHeader = Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->escapeWarp.mapGroup, gSaveBlock1Ptr->escapeWarp.mapNum);
             sRegionMap->mapSecId = mapHeader->regionMapSectionId;
