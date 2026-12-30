@@ -1,0 +1,7 @@
+exec(open('trip.py').read().split("\nif __name__=='__main__'")[0])
+b.var(0x40FD,1);b.warp('VerdantExpanse',33,30,200);b.step(20)
+b.step(34,('RIGHT',));b.step(20);print(b.pos);cap();b.tap('RIGHT',3,10);b.tap('A',4,100);cap();b.step(300);cap();b.tap('A',4,120);cap();b.tap('A',4,120);cap();print(b.flag(0x2E),b.lock)
+b.step(50,('LEFT',));b.step(20);cap()
+W=Image.new('RGB',(3*480,2*320))
+for i,q in enumerate(o[:6]):W.paste(Image.fromarray(q).resize((480,320),0),(i%3*480,i//3*320))
+W.save('/tmp/fr/fw.png')

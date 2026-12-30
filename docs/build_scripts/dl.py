@@ -1,0 +1,11 @@
+exec(open('/home/claude/w/doors.py').read().split("AN=en.index")[0])
+from zoom import full
+im=full('LittlerootTown');d,b=load('LittlerootTown')
+print('ids');print(d[29:36,15:27]&1023);print(d[29:36,15:27]>>10&3);print('friend');print(d[24:31,35:45]&1023)
+W=Image.new('RGB',(1500,1000))
+W.paste(im.crop((15*16,29*16,27*16,36*16)).resize((960,560),0),(0,0));W.paste(im.crop((36*16,24*16,43*16,30*16)).resize((560,480),0),(0,570))
+W.paste(im.crop((21*16,20*16,28*16,26*16)).resize((560,480),0),(600,570));W.save('c.png')
+E=TS('gTileset_EvermereTown');A=TS('gTileset_EvermereOutdoors')
+for i in(8,9,10):print(i,E['pal'][i].tolist())
+used={int(v)&1023 for z in(A['m'],E['m']) for v in z.ravel()};print('free sec tiles',[i+512 for i in range(1,len(E['t'])) if not E['t'][i].any() and i+512 not in used and not 745<=i+512<=760],len(E['t']))
+used_m={i for n in('LittlerootTown','EvermereStarterGrove','Route101','Route102') for i in (load(n)[0]&1023).ravel().tolist()};print('path metatiles used',[ (i) for i in range(8,27)])

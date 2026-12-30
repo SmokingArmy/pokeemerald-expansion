@@ -1,0 +1,7 @@
+exec(open('new.py').read())
+b.h.retro_reset();b.step(420)
+for i in range(3):b.tap('START',4,60)
+for i in range(6):b.step(90);cap()
+W=Image.new('RGB',(3*480,2*320))
+for i,q in enumerate(o):W.paste(Image.fromarray(q).resize((480,320),0),(i%3*480,i//3*320))
+W.save('/tmp/fr/ti.png')

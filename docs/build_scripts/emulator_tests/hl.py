@@ -1,0 +1,10 @@
+exec(open('new.py').read())
+b.flag(0x860,1);b.flag(0x26,1);b.var(0x40FD,3)
+for y in(12,):
+    b.warp('DrescoCity_Hangar',12,14,150);print(b.map,b.pos);b.step(16*6,('DOWN',));b.step(150);print('lab?',b.map,b.pos,b.lock);cap()
+    for i in range(6):b.step(16,('DOWN',));print(b.pos,end=' ')
+    for i in range(8):b.step(18,('UP',));print(b.map,b.pos,b.lock,end=' ')
+    b.step(170);cap();print('\nback?',b.map,b.pos)
+W=Image.new('RGB',(480,160))
+for i,q in enumerate(o):W.paste(Image.fromarray(q),(i*240,0))
+W.save('/tmp/fr/hl.png')

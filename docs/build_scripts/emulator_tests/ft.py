@@ -1,0 +1,8 @@
+exec(open('new.py').read())
+b.flag(0x51,1);b.flag(0x860,1);b.var(0x4083,5);b.var(0x4092,7);cmd(0xBEE3);cmd(0xBEE1,SP['CINDRITE'],5)
+b.warp('LittlerootTown_BrendansHouse_1F',8,8,200)
+for i in range(4):b.step(17,('UP',) if i<2 else ('LEFT',));b.step(40);cap();print(b.pos,b.lock)
+b.warp('LittlerootTown_BrendansHouse_1F',8,8,200);b.step(30);b.step(16,('UP',));b.step(70);cap()
+W=Image.new('RGB',(5*364,244))
+for i,q in enumerate(o):W.paste(Image.fromarray(q).resize((360,240)),(i*364,0))
+W.save('/tmp/fr/ft.png')

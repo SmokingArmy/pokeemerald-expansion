@@ -1,0 +1,12 @@
+import sys;sys.argv=['x'];exec(open('/home/claude/emu/warps.py').read().split("sel=sys")[0])
+r=lambda o:struct.unpack('<H',b.rd(0x4000000+o,2))[0]
+def regs(t):print(t,b.map,b.pos,{hex(o):hex(r(o)) for o in(0,0x48,0x4a,0x50)},'pal',b.rd(SYM['gPaletteFade'],12).hex())
+b.warp('Route101',19,46);b.settle();regs('r101')
+for i in range(5):b.move('DOWN')
+b.step(30);regs('crossed');b.step(400);regs('later')
+b.goto((29,8));b.var(0x4083,3);b.var(0x408B,0);b.goto((29,12));b.step(100);S.append(b.img());regs('msg')
+for _ in range(8):b.tap('B',4,60)
+b.var(0x4083,5);b.step(30);b.goto((27,26));b.tap('UP',4,20);b.tap('A',4,120);S.append(b.img());regs('twin')
+W=Image.new('RGB',(2*240,160))
+for i,q in enumerate(S):W.paste(q,(i*240,0))
+W.save('w.png')

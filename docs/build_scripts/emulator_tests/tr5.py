@@ -1,0 +1,8 @@
+exec(open('new.py').read())
+b.wr(b.u32(SYM['gSaveBlock2Ptr'])+8,bytes([0]))
+for i in range(8):b.flag(0x867+i,1)
+cmd(0xBEE3);cmd(0xBEE1,1589,30);b.warp('EvermereStarterGrove',20,24,150);b.settle();cmd(0xBEE2,1591,30,0)
+for i in range(24):b.step(5);cap()
+W=Image.new('RGB',(6*320,4*213))
+for i,s in enumerate(o):W.paste(Image.fromarray(s).resize((320,213)),(i%6*320,i//6*213))
+W.save('/tmp/fr/tr5.png')

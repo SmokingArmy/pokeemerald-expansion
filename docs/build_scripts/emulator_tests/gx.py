@@ -1,0 +1,11 @@
+exec(open('act2.py').read().split("S='Slate")[0])
+M='GalaxyRoute'
+go(M,29,49,0,0,["press RIGHT 40 0","wait 60","shot e0"],out=0)
+go(M,33,49,0,0,["press UP 40 0","wait 300","shot e1","wait 20","shot e2"],out=0)
+go(M,31,31,1,0,["press UP 100 30","shot e3"],out=1)
+go(M,31,29,0,0,["press UP 70 30","shot e4"],out=0)
+go(M,31,9,0,0,["press UP 60 20","shot e5"],out=0)
+go(M,48,42,0,0,["press DOWN 40 0","wait 300","shot e6"],out=0)
+go(M,8,37,0,0,["press UP 24 0","wait 260","shot e7"],out=0)
+go(M,9,34,0,0,["press UP 16 0","press DOWN 60 0"]+["press LEFT 16 0","press RIGHT 16 0"]*14+["wait 200","shot e8"],out=1)
+subprocess.run(['python3','m.py','o.png']+['e%d'%i for i in range(9)])

@@ -1,0 +1,8 @@
+exec(open('new.py').read())
+b.warp('DrescoCity_RedDoor_1F',5,5,200);b.settle();cmd(0xBEE3)
+for s,l in((1573,60),(1584,40),(1583,20),(SP['ABYSLUNE'],40)):cmd(0xBEE1,s,l)
+b.step(60);b.tap('START',4,120);cap();b.tap('A',4,200);cap();b.step(100);cap();b.tap('A',4,60);cap();b.tap('A',4,200);cap()
+for i in range(3):b.tap('DOWN',4,200);cap()
+W=Image.new('RGB',(4*360,2*240))
+for i,s in enumerate(o[:8]):W.paste(Image.fromarray(s).resize((360,240),0),(i%4*360,i//4*240))
+W.save('/tmp/fr/cosp.png')

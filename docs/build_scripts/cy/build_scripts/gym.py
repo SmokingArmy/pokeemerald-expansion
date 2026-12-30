@@ -1,0 +1,4 @@
+exec(open('/tmp/cyber.py').read().split('with threadpool_limits(limits=1):')[0]);P=R/'data/tilesets/primary/multiverse_cyberpunk_common';g=np.fromfile(P/'metatiles.bin',dtype='<u2').reshape(-1,8)[0,:4];report=json.loads((R/'manifest.json').read_text());z=zipfile.ZipFile('/mnt/data/files/Multiverse_General_Phase139_Correct_Dark_Door_Compact_Gym_REVIEW.zip');n=next(n for n in z.namelist() if n.endswith('COMPONENTS_ONLY_128x128.png'));p=R/'source_originals'/'phase139_gym_components_128x128.png';p.write_bytes(z.read(n));a=np.concatenate((block(S['yellow_city'],880,1104),np.array(Image.open(p).convert('RGBA'))));
+with threadpool_limits(limits=1):
+ en=encode(a,7,512);print('gym',len(en[1]));st,_=save('multiverse_cyberpunk_gym',a,'secondary',en,g,[[0,224,'yellow_city',880],[224,352,'phase139_gym_components',0]]);st['production_core_candidate']=True;report.append(st)
+(R/'manifest.json').write_text(json.dumps(report,indent=2))

@@ -1,0 +1,6 @@
+exec(open('hv.py').read().split("W=Image")[0])
+b.warp('LittlerootTown',29,16,200);b.settle();b.flag(0x860,1)
+for i in range(9):b.step(4,('DOWN','B'));S.append(b.img().crop((88,40,152,104)))
+W=Image.new('RGB',(6*260,((len(S)+5)//6)*260))
+for i,s in enumerate(S):W.paste(s.resize((256,256),0),(i%6*260,i//6*260))
+W.save('c1.png')

@@ -1,0 +1,11 @@
+exec(open('new.py').read())
+b.wr(b.u32(SYM['gSaveBlock2Ptr'])+8,bytes([0]));cmd(0xBEE3);cmd(0xBEE1,1576,40)
+for f in(0x26,0x27,0x29):b.flag(f,1)
+b.var(0x40FA,1);b.var(0x40FB,1);b.var(0x40F9,2);b.flag(0x860,1)
+for x,y in((4,7),(13,8),(21,8),(5,12) if 0 else (9,13),(13,15),(21,13),(17,13),(1,8)):
+    b.warp('NebulaneBase_HQ',x,y,150);b.settle();b.step(40);cap();b.step(24);cap()
+b.warp('NebulaneBase_HQ',16,15,150);b.settle();b.tap('RIGHT',4,20);b.tap('A',4,120);cap();b.tap('A',4,60);b.step(260);cap();b.tap('A',4,60);b.tap('A',4,60);print('lock',b.lock)
+b.warp('NebulaneBase_HQ',25,6,150);b.settle();b.tap('UP',4,20);b.tap('A',4,120);cap();b.tap('A',4,120);cap()
+W=Image.new('RGB',(5*240,((len(o)+4)//5)*160))
+for i,s in enumerate(o):W.paste(Image.fromarray(s),(i%5*240,i//5*160))
+W.save('/tmp/fr/dec.png');print(len(o))

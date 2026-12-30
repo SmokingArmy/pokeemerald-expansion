@@ -1,0 +1,7 @@
+exec(open('fl1.py').read().split("if __name__")[0])
+b.warp('LittlerootTown',19,34,150);b.step(4,('R','START'));b.step(30)
+for _ in range(5):b.tap('DOWN',4,8)
+b.tap('A',4,30);cap();b.tap('A',4,30);r=flight();print('menu',r[0],r[1]['orbs'],r[2]);b.step(150);cap();b.tap('A',4,60);b.tap('A',4,60);p=b.pos;b.step(40,('RIGHT',));print(p,b.pos)
+W=Image.new('RGB',(960,320))
+for i,q in enumerate(o):W.paste(Image.fromarray(q).resize((480,320),0),(i*480,0))
+W.save('/tmp/fr/dbg.png')

@@ -1,0 +1,7 @@
+exec(open('act2.py').read().split("S='Slate")[0])
+go('DrescoCity_RedDoor_1F',5,5,0,0,["wait 60","shot e0"],out=0)
+go('DrescoCity_RedDoor_2F',6,4,0,0,["wait 60","shot e1","press UP 30 10","press A 4 200","press A 4 400","shot e2"],out=0)
+go('DrescoCity_RedDoor_Lab',7,6,0,997,["wait 60","shot e3"],out=0)
+go('DrescoCity_RedDoor_Lab',3,8,0,997,["wait 60","shot e4"],out=0)
+go('DrescoCity_RedDoor_Lab',11,8,0,997,["wait 60","shot e5"],out=0)
+subprocess.run(['python3','m.py','o3.png']+['e%d'%i for i in range(6)])

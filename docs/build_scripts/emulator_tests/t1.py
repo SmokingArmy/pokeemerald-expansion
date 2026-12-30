@@ -1,0 +1,6 @@
+exec(open('trip.py').read().split("\nif __name__=='__main__'")[0])
+b.warp('NebulaneBase_LaunchPad',12,16,150);cap();b.step(74,('UP',));b.step(220);cap();b.tap('A',4,2)
+for _ in range(8):b.step(30);cap();print(b.pos,S(),V(0x8004))
+W=Image.new('RGB',(1200,320))
+for i,q in enumerate(o):W.paste(Image.fromarray(q),(i%5*240,i//5*160))
+W.save('/tmp/fr/t1.png')

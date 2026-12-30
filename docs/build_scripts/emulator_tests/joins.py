@@ -1,0 +1,13 @@
+exec(open('new.py').read())
+b.flag(0x860,1);b.var(0x4083,5);b.var(0x4092,7)
+def shot(n):cap();print(n,b.map,b.pos)
+b.warp('Route101',19,46,200);b.step(20);b.step(16*8,('DOWN',));b.step(20);shot('into town')
+b.step(16*9,('UP',));b.step(10);shot('back on route')
+b.warp('Route101',23,5,200);b.step(20);shot('route top');b.step(16*5,('UP',));b.step(4);shot('at the edge');b.step(16*4,('UP',));shot('bellin edge');b.step(16*9,('UP',));b.step(10);shot('bellin stairs')
+b.step(16*12,('DOWN',));b.step(10);shot('back')
+b.warp('OldaleTown',24,6,200);b.step(16*5,('UP',));b.step(8);shot('bellin top');b.step(16*5,('UP',));b.step(10);shot('r102');b.step(16*7,('DOWN',));b.step(10);shot('down again')
+for x,y in((11,16),(11,28),(31,29),(11,36)):
+    b.warp('OldaleTown',x,y,200);b.step(20);b.step(22,('UP',));cap();b.step(110);shot('door')
+W=Image.new('RGB',(5*364,-(-len(o)//5)*244))
+for i,q in enumerate(o):W.paste(Image.fromarray(q).resize((360,240)),(i%5*364,i//5*244))
+W.save('/tmp/fr/jo.png')

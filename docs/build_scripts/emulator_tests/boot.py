@@ -1,0 +1,6 @@
+exec(open('new.py').read())
+b.h.retro_reset();o.clear()
+for i in range(24):b.step(45);cap()
+W=Image.new('RGB',(8*240,3*160))
+for i,q in enumerate(o):W.paste(Image.fromarray(q),(i%8*240,i//8*160))
+W.save('/tmp/fr/bt.png')

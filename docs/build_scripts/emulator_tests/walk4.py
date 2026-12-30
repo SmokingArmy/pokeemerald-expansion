@@ -1,0 +1,10 @@
+exec(open('act.py').read().split("S='Slate")[0])
+M='Route102'
+go('OldaleTown',24,4,0,0,["shot e0","press UP 60 0","wait 200","shot e1","press UP 200 20","wait 60","shot e2"],out=0)
+go(M,55,19,0,0,["press UP 100 20","shot e3"],out=1)
+go(M,50,15,1,0,["press UP 170 20","shot e4"],out=0)
+go(M,25,28,0,0,["press UP 230 20","shot e5"],out=0)
+go(M,3,32,1,0,["press LEFT 100 30","wait 30","shot e6"],out=1)
+go(M,30,14,0,0,["press UP 100 20","shot e7"],out=1)
+go(M,44,37,0,0,["press DOWN 60 0","wait 200","shot e8"],out=0)
+subprocess.run(['python3','m.py','o.png']+['e%d'%i for i in range(9)])

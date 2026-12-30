@@ -1,0 +1,5 @@
+exec(open('act.py').read().split("S='Slate")[0])
+go('LittlerootTown',9,8,0,0,["shot e0"],out=0)
+go('LittlerootTown',9,8,0,999,["shot e1","press UP 60 0","wait 260","shot e2"],out=0)
+go('EvermereStarterGrove',11,16,0,999,["press UP 60 0","wait 560"]+["press A 6 120"]*11+["press UP 6 30","press A 6 120","press A 6 200","shot e3"]+["press A 6 160"]*4+["shot e4"],out=0)
+subprocess.run(['python3','m.py','o.png']+['e%d'%i for i in range(5)])

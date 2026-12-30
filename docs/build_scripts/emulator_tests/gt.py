@@ -1,0 +1,20 @@
+exec(open('new.py').read())
+from PIL import Image
+b.flag(0x860,1)
+def go(k,n):
+    for _ in range(n):b.tap(k,16,4)
+P=[]
+def snap(t):b.settle() if 0 else b.step(40);cap();P.append((t,b.map,b.pos));print(P[-1])
+b.warp('Route102',19,33,200);snap('r102')
+go('UP',2);b.step(200);snap('hall right')
+go('UP',3);snap('hall up');go('LEFT',2);go('UP',1);b.tap('A',4,40);b.step(80);snap('clerk')
+for _ in range(6):b.tap('B',4,40)
+go('LEFT',5);go('DOWN',6);b.step(200);snap('dresco')
+go('RIGHT',3);snap('to barrier');go('DOWN',2);go('RIGHT',2);b.step(80);snap('closed')
+for _ in range(5):b.tap('B',4,30)
+b.step(60);snap('after');b.warp('DrescoCity',52,62,200);go('UP',2);b.step(200);snap('hall left')
+b.warp('Route102',12,32,200);go('LEFT',6);b.step(80);snap('r102 west')
+b.warp('Route102',57,8,200);snap('old man')
+n=len(o);W=Image.new('RGB',(4*245,((n+3)//4)*165))
+for i,q in enumerate(o):W.paste(Image.fromarray(q).resize((240,160)),((i%4)*245,(i//4)*165))
+W.resize((W.width*2,W.height*2),0).save('/tmp/fr/gt.png')

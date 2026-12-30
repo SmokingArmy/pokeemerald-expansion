@@ -1,0 +1,13 @@
+exec(open('new.py').read())
+o=[]
+def go(k,n):b.step(16*n+2,(k,));b.step(12)
+for f in(0x26,0x860):b.flag(f,1)
+b.warp('DrescoCity_Gym',8,15,150);cap();go('UP',5);cap();print(b.pos)
+go('LEFT',4);cap();print('t1',b.pos);b.warp('DrescoCity_Gym',8,7,150);cap();b.tap('A',4,80);cap()
+for i in range(3):b.tap('A',4,50)
+b.settle();b.warp('EvermereRiftPocket',10,19,150);cap();go('UP',4);cap();print(b.pos);b.warp('EvermereRiftPocket',10,5,150);cap();go('UP',2);b.tap('A',4,60);cap();print(b.pos,b.lock)
+for i in range(3):b.tap('A',4,50)
+b.warp('EvermereRiftPocket',13,17,150);cap()
+W=Image.new('RGB',(4*480,3*320))
+for i,q in enumerate(o[:12]):W.paste(Image.fromarray(q).resize((480,320),0),(i%4*480,i//4*320))
+W.save('/tmp/fr/ch1.png')

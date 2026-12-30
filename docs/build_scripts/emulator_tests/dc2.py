@@ -1,0 +1,11 @@
+exec(open('act2.py').read().split("S='Slate")[0])
+M='DrescoCity'
+go(M,43,33,0,0,["press UP 60 30","shot e0","press A 8 140","shot e1"],out=0)
+go(M,22,45-1,0,0,["press UP 60 30","shot e2"],out=0)
+go(M,7,33,1,0,["press UP 90 30","shot e3"],out=1)
+go(M,22,22,0,0,["press UP 60 30","shot e4"],out=1)
+go(M,2,11,0,0,["press UP 60 30","shot e5"],out=0)
+go(M,20,55,1,0,["press DOWN 60 30","shot e6"],out=1)
+go(M,10,15,0,0,["press DOWN 60 30","shot e7"],out=0)
+go(M,42,33,1,0,["press UP 40 20","press A 8 150","shot e8"],out=1)
+subprocess.run(['python3','m.py','o.png']+['e%d'%i for i in range(9)])
