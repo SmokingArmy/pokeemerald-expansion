@@ -1223,7 +1223,8 @@ EvermereTown_Movement_BridgeStepBack:
     walk_up
     step_end
 EvermereTown_TextBridgeEarly:
-    .string "I should finish what I need to do here first.$"
+    .string "I should finish what I need to do\n"
+	.string "here first.$"
 EvermereTown_TextBridgeMom:
     .string "MOM is waiting for her things. And\n"
     .string "she has to meet my new partner!$"

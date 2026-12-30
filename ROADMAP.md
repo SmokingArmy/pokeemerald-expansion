@@ -20,6 +20,9 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [x] Verdant Expanse battle background (day, evening, night)
 
 - [x] Home world gets its own faces: Evermere lake village, Bellin autumn town; hidden path to the first portal repainted
+- [x] Route 102: waterfall, stepping stones and Glimmer Cave behind the water; autumn colour runs from Bellin into both routes
+- [x] Trainer card shows our Alloy, Neon and Tide badges
+- [x] Full check, 30 Dec: opening to Galaxy Route on foot (boy; girl up to the errand), every reachable door, sign, person and text line; both gyms and Chapter 1
 
 ## Next: living world and quality (user's milestone, 29 Dec)
 - [x] Lit windows at night in Evermere, Bellin, the lakeside and the old man's house
@@ -37,8 +40,9 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 
 ## Chapter 2 groundwork (alternate home world and space)
 - [x] South road from Evermere Lakeside: Route 103 (woods, beach, creek, five trainers) and the harbor town Tidehaven (Center, Mart, stalls, four houses, harbor office, lighthouse with a side quest)
-- [ ] Tidehaven Gym (Water): the building stands, the door is locked for now
-- [ ] Rival who shows up along the way; phone calls from Mom and the Professor; side quests in the log
+- [x] Tidehaven Gym (Water): Captain Delmar, three trainers, tide wheels, Tide Badge, own battle background
+- [x] Friend from next door (Kai or Mia): battle on Route 103, second scene and battle in Tidehaven after the Tide Badge
+- [ ] Friend's next appearance; phone calls from Mom and the Professor; side quests in the log
 - [ ] Verdant Expanse second map
 - [ ] Next story scene
 - [ ] Region map and star map in place of Hoenn

@@ -10,4 +10,4 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Evermere: lake, landing and round hut; fishing challenge; swimming Pokemon and birds
 - Bellin: autumn, the great orange tree; five Pokemon hiding in leaf piles; falling leaves
 - Tidehaven: harbor, lighthouse; the lost lens; birds and dock people
-- Route 102 (next): cliffs, waterfall, hidden cave
+- Route 102: rock face, waterfall, Glimmer Cave behind it; a Pokemon asleep between the crystals; moving water, breathing crystals

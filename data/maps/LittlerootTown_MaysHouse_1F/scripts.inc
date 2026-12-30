@@ -346,7 +346,7 @@ RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
 	.string "worries about you, {PLAYER}{KUN}.$"
 
 RivalsHouse_1F_Text_MayWhoAreYou:
-	.string "MAY: Oh! Hey, {PLAYER}!\n"
+	.string "MIA: Oh! Hey, {PLAYER}!\n"
 	.string "I was hoping I'd see you today.\p"
 	.string "Something really strange happened\n"
 	.string "to me last night.\p"
@@ -364,7 +364,7 @@ RivalsHouse_1F_Text_MayWhoAreYou:
 	.string "I had that exact same dream!$"
 
 RivalsHouse_1F_Text_BrendanWhoAreYou:
-	.string "BRENDAN: Oh! Hey, {PLAYER}!\n"
+	.string "KAI: Oh! Hey, {PLAYER}!\n"
 	.string "I was hoping I'd see you today.\p"
 	.string "Something really strange happened\n"
 	.string "to me last night.\p"

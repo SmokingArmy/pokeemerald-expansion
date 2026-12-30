@@ -133,15 +133,16 @@ def town2():
             for tx in range(A.shape[1]//16):t.taken.add((x+tx,y+ty))
     for x,y in list(t.taken):                          # nothing old under the new things
         if 9<=y<40 and t.g[y,x] in(2,3,4,5,6):t.put(x,y,0,0)
-    # planting
-    free=[(x,y) for y in range(10,39) for x in range(3,47) if t.g[y,x]==0 and (x,y) not in t.taken and not any(a<=x<=a+1 and b-1<=y<=b+1 for a,b in t.tr)]
+    # planting; people and the ways to the leaf piles keep their room
+    import json as _j;ROOM={(o['x'],o['y']) for o in _j.load(open('/home/claude/repo/data/maps/OldaleTown/map.json'))['object_events']}|{(x,y) for y in(22,23) for x in range(33,41)}|{(35,20),(35,21),(35,19),(37,19),(37,20),(36,21)}
+    free=[(x,y) for y in range(10,39) for x in range(3,47) if t.g[y,x]==0 and (x,y) not in t.taken and (x,y) not in ROOM and not any(a<=x<=a+1 and b-1<=y<=b+1 for a,b in t.tr)]
     near=lambda x,y:min([abs(x-a)+abs(y-b) for a,b in list(t.tp)+[(24,23)]*3]+[99])
     t.leaf={}
     for x,y in free:
         r=rnd.rand();n_=near(x,y)
         if (x-24)**2+((y-23)*1.3)**2<16 and r<.75 or n_<=3 and r<.38 or r<.06:t.leaf[x,y]=int(rnd.randint(3)),int(rnd.choice([OR_,RD_,GD_]))
     fr=[q for q in free if q not in t.leaf];rnd.shuffle(fr)
-    for x,y in fr[:46]:t.put(x,y,int(rnd.choice([3,4,5,6],p=[.35,.1,.45,.1])),1)
+    for x,y in fr[:46]:t.put(x,y,int(rnd.choice([3,4,5,6],p=[.35,.1,.45,.1])),0)
     for x,y in fr[46:62]:t.put(x,y,2,1);t.ps[x,y]=int(rnd.choice([OR_,RD_,GD_,7]))
     for x,y in fr[62:]:
         if len([1 for q in t.ps if q[1]<0])>9 or rnd.rand()>.08:continue

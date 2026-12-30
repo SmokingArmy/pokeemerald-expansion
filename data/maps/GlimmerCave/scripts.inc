@@ -13,8 +13,16 @@ GlimmerCave_Carbink::
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, GlimmerCave_CarbinkStays
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, GlimmerCave_CarbinkStays
 	setflag FLAG_GLIMMER_CARBINK
 	removeobject VAR_LAST_TALKED
+	release
+	end
+
+@ Ran away: it goes back to sleep and can be met again
+GlimmerCave_CarbinkStays:
 	release
 	end
 

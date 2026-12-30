@@ -309,7 +309,7 @@ LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	end
 
 RivalsHouse_2F_Text_MayWhoAreYou:
-	.string "MAY: Oh! Hey, {PLAYER}!\n"
+	.string "MIA: Oh! Hey, {PLAYER}!\n"
 	.string "I was hoping I'd see you today.\p"
 	.string "Something really strange happened\n"
 	.string "to me last night.\p"
@@ -331,7 +331,7 @@ RivalsHouse_2F_Text_MayGettingReady:
 	.string "Items ready, and…$"
 
 RivalsHouse_2F_Text_BrendanWhoAreYou:
-	.string "BRENDAN: Oh! Hey, {PLAYER}!\n"
+	.string "KAI: Oh! Hey, {PLAYER}!\n"
 	.string "I was hoping I'd see you today.\p"
 	.string "Something really strange happened\n"
 	.string "to me last night.\p"
