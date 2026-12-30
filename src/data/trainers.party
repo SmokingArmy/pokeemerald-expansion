@@ -16944,8 +16944,8 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_DRESCO_RHEA ===
 Name: RHEA
-Class: Cooltrainer
-Pic: Cooltrainer F
+Class: Triathlete
+Pic: Running Triathlete F
 Gender: Female
 Music: Female
 Double Battle: No
@@ -16958,7 +16958,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 === TRAINER_DRESCO_STEEL_LEADER ===
 Name: KELLAN
 Class: Leader
-Pic: Cooltrainer M
+Pic: Engineer Frlg
 Gender: Male
 Music: Intense
 Double Battle: No

@@ -1,31 +1,31 @@
 # Multiverse roadmap (benchmark: Pokemon Unbound)
-Work from the top. Tick what is finished and committed.
+Work from the top. Tick what is finished and committed. Test in the emulator with both heroes before ticking.
+Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, ship, hoverboard, races). Do not reveal Sevrin.
 
-## 1. Neon City comes alive
-- [ ] Hoverboard race with rivals, boosts, best time and prizes
-- [ ] Arcade: playable ship game with high scores
-- [ ] Open the Pokemon Center, Mart and Cosmic shop
-- [ ] Gym (pink roof), battle arena with win streaks, night market stalls that sell
-- [ ] Delivery jobs, karaoke bar, hotel
+## Done (do not repeat)
+- [x] Protagonist art: front, all back-throw frames, map icons, portraits, overworld all match
+- [x] Chapter 1 after the lake: Dresco Gym (Kellan, Alloy Badge), anchor, HQ calibration, Rift Pocket, Nexspark, "Chapter 1 complete"
+- [x] Day and night from the clock, or from play time when the emulator has none; street lamp bulbs light up at night
+- [x] Bridge rails solid on Evermere, Route 102 and the lake; trucks off the Dresco roads
+- [x] Ship destinations with a menu, landing platforms, portals closed once the ship is yours
+- [x] Hoverboard race: three classes, one-time prizes, best time; Rookie win gives the hoverboard
 
-## 2. Story backbone
-- [ ] Dresco Gym (Steel, leader ace about Lv 13-15) and its badge
-- [ ] A rival who shows up along the way
+## Next: living world and quality (user's milestone, 29 Dec)
+- [ ] Night in towns: soft light pools under street lamps, some building windows lit, evening tint that is clearly different from day
+- [ ] Dresco: moving street traffic (taxi, van, green and black cars), a proper gate from Route 102, more purposeful people
+- [ ] Battle backgrounds of our own: gym, city, forest, space, night (gym fights still use the plain striped one)
+- [ ] Map audit, one map at a time with pictures: layering, stairs, rails, doors, seams, collision
+- [ ] Pokemon audit: eyes, outlines, shiny, icons, position and following for all 30 of ours
+
+## Neon City
+- [ ] Arcade: playable ship game with high scores, one-time prizes, safe exit
+- [ ] Pokemon Center, Mart, Cosmic shop, market stalls that sell
+- [ ] Gym (pink roof), battle arena, delivery jobs, karaoke bar, hotel
+
+## Chapter 2 groundwork (alternate home world and space)
+- [ ] South road from Evermere Lakeside: next route and town
+- [ ] Rival who shows up along the way; phone calls from Mom and the Professor; side quests in the log
 - [ ] Verdant Expanse second map and what the drone found
 - [ ] First clear villain encounter, without revealing who leads them
-- [ ] Rift Pocket mission: seal the lake fracture
-
-## 3. World depth
-- [ ] Side quests in the mission log, phone calls from Mom and the Professor
-- [ ] Dresco street traffic and a proper city gate from Route 102
-- [ ] Our own region map and star map in place of Hoenn
-- [ ] Cosmic variants and our own Pokemon in the wild, with a habitat list
-- [ ] Nebulane interiors
-
-## 4. Polish players notice
-- [ ] Battle backgrounds for each place (city, space, forest, night)
-- [ ] Evolution scene background
-- [ ] Difficulty choice, battle speed option, quality of life settings
-- [ ] Boss battle intros for gym leaders and Omnexion moments
-- [ ] Secrets: hidden rooms, rare spawns at night, items off the path
-- [ ] Clean out leftover Hoenn text and maps the player can reach
+- [ ] Region map and star map in place of Hoenn
+- [ ] Secrets: hidden rooms, night-only spawns; clean out reachable Hoenn text
