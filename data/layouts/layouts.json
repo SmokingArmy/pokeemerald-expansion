@@ -9598,6 +9598,17 @@
       "border_filepath": "data/layouts/DrescoCity_Gate/border.bin",
       "blockdata_filepath": "data/layouts/DrescoCity_Gate/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_GYM",
+      "name": "NeonCity_Gym_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_NeonGym",
+      "secondary_tileset": "gTileset_NeonGymB",
+      "border_filepath": "data/layouts/NeonCity_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

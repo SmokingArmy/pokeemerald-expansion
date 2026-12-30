@@ -788,6 +788,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_SPACE_NEBULA;
     if (gMapHeader.mapLayoutId == LAYOUT_DRESCO_CITY_GYM)
         return BATTLE_ENVIRONMENT_DRESCO_GYM;
+    if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_GYM)
+        return BATTLE_ENVIRONMENT_NEON_GYM;
 
     if (ShouldUseFishingEnvironmentInBattle())
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);

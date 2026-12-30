@@ -867,6 +867,12 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
+// Neon City Gym, in the slots of the unreachable Mauville Gym
+#define TRAINER_NEON_AXEL             TRAINER_KIRK
+#define TRAINER_NEON_NILO             TRAINER_SHAWN
+#define TRAINER_NEON_CORAL            TRAINER_BEN
+#define TRAINER_NEON_LEADER           TRAINER_VIVIAN
+
 #define TRAINER_DRESCO_JETT           858
 #define TRAINER_DRESCO_RHEA           859
 #define TRAINER_DRESCO_STEEL_LEADER   860

@@ -841,18 +841,17 @@
       "elevation": 0,
       "dest_map": "MAP_NEON_CITY_ARCADE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 32,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_NEON_CITY_GYM",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 32,
-      "y": 13,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NeonCity_Gym"
-    },
     {
       "type": "sign",
       "x": 21,

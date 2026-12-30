@@ -374,6 +374,28 @@ const struct Tileset gTileset_DrescoGateB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NeonGym =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NeonGym,
+    .palettes = gTilesetPalettes_NeonGym,
+    .metatiles = gMetatiles_NeonGym,
+    .metatileAttributes = gMetatileAttributes_NeonGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NeonGymB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NeonGymB,
+    .palettes = gTilesetPalettes_NeonGymB,
+    .metatiles = gMetatiles_NeonGymB,
+    .metatileAttributes = gMetatileAttributes_NeonGymB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

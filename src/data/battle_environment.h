@@ -689,6 +689,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_DrescoGym,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_NEON_GYM] =
+    {
+        .name = _("Neon Gym"),
+        .naturePower = MOVE_THUNDERBOLT,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_ELECTRIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(NeonGym),
+        .background = ENVIRONMENT_BACKGROUND(NeonGym),
+        .palette = gBattleEnvironmentPalette_NeonGym,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
 
     [BATTLE_ENVIRONMENT_SPACE_ORBIT] =
     {

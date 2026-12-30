@@ -92,7 +92,7 @@
 #define FLAG_MISSION_COSMIC_DONE  0x46
 #define FLAG_COSMIC_REWARD_1  0x47
 #define FLAG_COSMIC_REWARD_2  0x48
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
+#define FLAG_NEON_TM_RECEIVED 0x49
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag
 #define FLAG_UNUSED_0x04C    0x4C // Unused Flag

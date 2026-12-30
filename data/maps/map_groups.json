@@ -155,7 +155,8 @@
     "NeonCity_PokemonCenter",
     "NeonCity_Mart",
     "NeonCity_Arcade",
-    "DrescoCity_Gate"
+    "DrescoCity_Gate",
+    "NeonCity_Gym"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

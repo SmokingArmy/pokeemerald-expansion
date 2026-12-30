@@ -133,6 +133,11 @@ const u16 gBattleEnvironmentPalette_DrescoGym[] = INCGFX_U16("graphics/battle_en
 const u32 gBattleEnvironmentTilemap_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/map.bin", ".smolTM");
 const u32 gBattleEnvironmentAnimTiles_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/anim_map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_NeonGym[] = INCGFX_U32("graphics/battle_environment/neon_gym/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_NeonGym[] = INCGFX_U16("graphics/battle_environment/neon_gym/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_NeonGym[] = INCGFX_U32("graphics/battle_environment/neon_gym/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_NeonGym[] = INCGFX_U32("graphics/battle_environment/neon_gym/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_NeonGym[] = INCGFX_U32("graphics/battle_environment/neon_gym/anim_map.bin", ".smolTM");
 
 const u32 gBattleEnvironmentTiles_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_SpaceAsteroids[] = INCGFX_U16("graphics/battle_environment/space_asteroids/palette.pal", ".gbapal");

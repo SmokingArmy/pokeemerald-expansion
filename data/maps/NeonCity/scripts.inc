@@ -362,8 +362,8 @@ NeonCity_TextMusic:
 	.string "is on.$"
 
 NeonCity_TextGym:
-	.string "The GYM LEADER is out training.\p"
-	.string "Come back when the gate is open.$"
+	.string "ZIVA is back, and the GYM is open!\p"
+	.string "Mind the gates of light inside.$"
 
 NeonCity_TextGymFan:
 	.string "Look at that pink roof! You can see\n"

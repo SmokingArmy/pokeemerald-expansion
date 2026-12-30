@@ -21,14 +21,16 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 
 ## Next: living world and quality (user's milestone, 29 Dec)
 - [x] Lit windows at night in Evermere, Bellin, the lakeside and the old man's house
-- [ ] Dresco: a proper gate house from Route 102 (building on the route, room inside, city side), more purposeful people
+- [x] Dresco: gate house from Route 102 (building on the route, hall inside, city side); roadworks close the old edge
+- [ ] Dresco: more purposeful people
 - [ ] Battle backgrounds: Dresco street, Neon City
 - [ ] Map audit, one map at a time with pictures: layering, stairs, rails, doors, seams, collision
 
-- [ ] Cosmic Forms, second set: 6 more, from creatures already in the game (comparison sheet first, the user approves before anything goes in)
+- [ ] Cosmic Forms, second set: 6 more, from creatures already in the game (Stardrake, Eclume, Astromi, Galarel, Pulsli, Quasarc; sheet sent 30 Dec, docs/cosmic_forms/comparison_2.png, WAITING FOR APPROVAL)
 
 ## Neon City
-- [ ] Gym (pink roof), battle arena, delivery jobs, karaoke bar, hotel
+- [x] Gym: Ziva, three trainers, light gates, Neon Badge, own battle background
+- [ ] Battle arena, delivery jobs, karaoke bar, hotel
 
 ## Chapter 2 groundwork (alternate home world and space)
 - [ ] South road from Evermere Lakeside: next route and town

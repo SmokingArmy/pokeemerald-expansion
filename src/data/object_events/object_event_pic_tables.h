@@ -308,6 +308,10 @@ static const struct SpriteFrameImage sPicTable_Beauty[] = {
     overworld_ascending_frames(gObjectEventPic_Beauty, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_NeonLeader[] = {
+    overworld_ascending_frames(gObjectEventPic_NeonLeader, 4, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_MultiverseRacer[] = {
     overworld_ascending_frames(gObjectEventPic_MultiverseRacer, 4, 4),
 };
