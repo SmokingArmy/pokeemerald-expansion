@@ -8948,6 +8948,36 @@ Cry_Astroray::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/astroray.bin"
 .endif
+	.align 2
+Cry_Stardrake::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/stardrake.bin"
+.endif
+	.align 2
+Cry_Eclume::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/eclume.bin"
+.endif
+	.align 2
+Cry_Astromi::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/astromi.bin"
+.endif
+	.align 2
+Cry_Galarel::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/galarel.bin"
+.endif
+	.align 2
+Cry_Pulsli::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/pulsli.bin"
+.endif
+	.align 2
+Cry_Quasarc::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/quasarc.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

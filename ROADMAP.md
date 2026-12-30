@@ -26,11 +26,12 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [ ] Battle backgrounds: Dresco street, Neon City
 - [ ] Map audit, one map at a time with pictures: layering, stairs, rails, doors, seams, collision
 
-- [ ] Cosmic Forms, second set: 6 more, from creatures already in the game (Stardrake, Eclume, Astromi, Galarel, Pulsli, Quasarc; sheet sent 30 Dec, docs/cosmic_forms/comparison_2.png, WAITING FOR APPROVAL)
+- [x] Cosmic Forms, second set (approved 30 Dec): Stardrake, Eclume, Astromi/Galarel, Pulsli/Quasarc; all 12 count for Cosmic Research
 
 ## Neon City
 - [x] Gym: Ziva, three trainers, light gates, Neon Badge, own battle background
-- [ ] Battle arena, delivery jobs, karaoke bar, hotel
+- [x] Battle Arena (Novice, Pro, Star after the Neon Badge), Sky Delivery rounds with a clock
+- [ ] Karaoke bar, hotel
 
 ## Chapter 2 groundwork (alternate home world and space)
 - [ ] South road from Evermere Lakeside: next route and town

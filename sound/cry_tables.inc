@@ -2594,6 +2594,12 @@ gCryTable::
 	cry Cry_Riftcairn
 	cry Cry_Driftray
 	cry Cry_Astroray
+	cry Cry_Stardrake
+	cry Cry_Eclume
+	cry Cry_Astromi
+	cry Cry_Galarel
+	cry Cry_Pulsli
+	cry Cry_Quasarc
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5192,4 +5198,10 @@ gCryTable_Reverse::
 	cry_reverse Cry_Riftcairn
 	cry_reverse Cry_Driftray
 	cry_reverse Cry_Astroray
+	cry_reverse Cry_Stardrake
+	cry_reverse Cry_Eclume
+	cry_reverse Cry_Astromi
+	cry_reverse Cry_Galarel
+	cry_reverse Cry_Pulsli
+	cry_reverse Cry_Quasarc
 .endif @ P_CRIES_ENABLED

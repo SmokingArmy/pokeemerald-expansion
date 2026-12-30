@@ -4,7 +4,7 @@ Hx=lambda s:[int(s[i:i+2],16)//8*8 for i in(0,2,4)]
 # slots: 1 line 2 dark 3 mid 4 light 5 shine | 6 void 7 white | 8 9 10 energy dark/mid/bright | 11 12 13 crystal dark/mid/light | 14 15 own
 class C:
     def __init__(s,n,m):
-        a,_=ld(n);s.src=a;s.z=np.zeros((64,64),int)
+        a=ld(n)[0] if isinstance(n,str) else n;s.src=a;s.z=np.zeros((64,64),int)
         for k,v in m.items():s.z[a==k]=v
         miss=set(np.unique(a))-set(m)-{0};assert not miss,(n,miss)
     def px(s,v,*pts):

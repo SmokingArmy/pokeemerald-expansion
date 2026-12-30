@@ -9,7 +9,8 @@ NeonArena_OnTransition:
 NeonArena_Desk::
 	lock
 	faceplayer
-	msgbox NeonArena_TextWelcome, MSGBOX_DEFAULT
+	message NeonArena_TextWelcome
+	waitmessage
 	goto_if_unset FLAG_BADGE02_GET, NeonArena_ChooseTwo
 	dynmultichoice 16, 1, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, NeonArena_OptNovice, NeonArena_OptPro, NeonArena_OptStar, NeonArena_OptNo
 	switch VAR_RESULT
@@ -174,7 +175,7 @@ NeonArena_STAR:
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, NeonArena_Lost
 	cleartrainerflag TRAINER_ARENA_STAR_2
 	call NeonArena_RivalOut
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_COOLTRAINER_M
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ARENA_STAR
 	call NeonArena_RivalIn
 	msgbox NeonArena_TextSTAR3, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_ARENA_STAR_3, NeonArena_TextSTAR3Lose

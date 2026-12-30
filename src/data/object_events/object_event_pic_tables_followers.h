@@ -111,6 +111,24 @@ static const struct SpriteFrameImage sPicTable_Driftray[] = {
 static const struct SpriteFrameImage sPicTable_Astroray[] = {
     overworld_ascending_frames(gObjectEventPic_Astroray, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Stardrake[] = {
+    overworld_ascending_frames(gObjectEventPic_Stardrake, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Eclume[] = {
+    overworld_ascending_frames(gObjectEventPic_Eclume, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Astromi[] = {
+    overworld_ascending_frames(gObjectEventPic_Astromi, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Galarel[] = {
+    overworld_ascending_frames(gObjectEventPic_Galarel, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Pulsli[] = {
+    overworld_ascending_frames(gObjectEventPic_Pulsli, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Quasarc[] = {
+    overworld_ascending_frames(gObjectEventPic_Quasarc, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Cubilume[] = {
     overworld_ascending_frames(gObjectEventPic_Cubilume, 4, 4),
 };
