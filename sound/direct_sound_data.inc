@@ -8888,6 +8888,66 @@ Cry_Voltaris::
 .if TESTING == FALSE
 	.incbin "sound/direct_sound_samples/cries/voltaris.bin"
 .endif
+	.align 2
+Cry_Skitwren::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/skitwren.bin"
+.endif
+	.align 2
+Cry_Novawren::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/novawren.bin"
+.endif
+	.align 2
+Cry_Capclaw::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/capclaw.bin"
+.endif
+	.align 2
+Cry_Nebclaw::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/nebclaw.bin"
+.endif
+	.align 2
+Cry_Gecurl::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/gecurl.bin"
+.endif
+	.align 2
+Cry_Starcurl::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/starcurl.bin"
+.endif
+	.align 2
+Cry_Thistlop::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/thistlop.bin"
+.endif
+	.align 2
+Cry_Voidlop::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/voidlop.bin"
+.endif
+	.align 2
+Cry_Cairnlet::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/cairnlet.bin"
+.endif
+	.align 2
+Cry_Riftcairn::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/riftcairn.bin"
+.endif
+	.align 2
+Cry_Driftray::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/driftray.bin"
+.endif
+	.align 2
+Cry_Astroray::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/astroray.bin"
+.endif
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

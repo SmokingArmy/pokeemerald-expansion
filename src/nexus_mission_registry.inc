@@ -35,4 +35,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Visit HQ, then Evermere Lake."),
         .reward = COMPOUND_STRING("Evermere restored"),
     },
+    {
+        .id = 5, .category = NX_MISSION_SIDE,
+        .acceptedFlag = FLAG_MISSION_COSMIC_ACTIVE, .completedFlag = FLAG_MISSION_COSMIC_DONE,
+        .progressVar = VAR_COSMIC_RESEARCH, .target = 6,
+        .title = COMPOUND_STRING("COSMIC RESEARCH"),
+        .description = COMPOUND_STRING("Rift energy changes wild POKéMON."),
+        .objective = COMPOUND_STRING("Catch 6 kinds of COSMIC FORMS."),
+        .reward = COMPOUND_STRING("Rare items from HQ"),
+    },
 };

@@ -162,8 +162,85 @@ NebulaneHQ_End:
 	releaseall
 	end
 
+@ Cosmic research. VAR_COSMIC_RESEARCH counts the kinds caught (src/pokedex.c); rewards at 1, 3 and 6.
 NebulaneHQ_Tech1::
-	msgbox NebulaneHQ_TextTech1, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_Tech1Plain
+	goto_if_set FLAG_MISSION_COSMIC_DONE, NebulaneHQ_CosmicAfter
+	goto_if_set FLAG_MISSION_COSMIC_ACTIVE, NebulaneHQ_CosmicCheck
+	msgbox NebulaneHQ_TextCosmic1, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextCosmic2, MSGBOX_DEFAULT
+	closemessage
+	playfanfare MUS_OBTAIN_ITEM
+	setflag FLAG_MISSION_COSMIC_ACTIVE
+	msgbox NebulaneHQ_TextCosmicMission, MSGBOX_DEFAULT
+	waitfanfare
+	closemessage
+NebulaneHQ_CosmicCheck:
+	goto_if_unset FLAG_COSMIC_REWARD_1, NebulaneHQ_CosmicFirst
+	goto_if_unset FLAG_COSMIC_REWARD_2, NebulaneHQ_CosmicThird
+	goto_if_lt VAR_COSMIC_RESEARCH, 6, NebulaneHQ_CosmicWait
+	msgbox NebulaneHQ_TextSix1, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox NebulaneHQ_TextSix2, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextSix3, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_LIFE_ORB
+	goto_if_eq VAR_RESULT, FALSE, NebulaneHQ_CosmicFull
+	setflag FLAG_MISSION_COSMIC_DONE
+	release
+	end
+NebulaneHQ_CosmicFirst:
+	goto_if_lt VAR_COSMIC_RESEARCH, 1, NebulaneHQ_CosmicWait
+	msgbox NebulaneHQ_TextOne1, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextOne2, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_DUSK_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, NebulaneHQ_CosmicFull
+	closemessage
+	setflag FLAG_COSMIC_REWARD_1
+	goto NebulaneHQ_CosmicCheck
+NebulaneHQ_CosmicThird:
+	goto_if_lt VAR_COSMIC_RESEARCH, 3, NebulaneHQ_CosmicWait
+	msgbox NebulaneHQ_TextThree1, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextThree2, MSGBOX_DEFAULT
+	closemessage
+	giveitem ITEM_MOON_STONE
+	goto_if_eq VAR_RESULT, FALSE, NebulaneHQ_CosmicFull
+	closemessage
+	setflag FLAG_COSMIC_REWARD_2
+	goto NebulaneHQ_CosmicCheck
+NebulaneHQ_CosmicWait:
+	buffernumberstring STR_VAR_1, VAR_COSMIC_RESEARCH
+	msgbox NebulaneHQ_TextCosmicWait, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_CosmicFull:
+	msgbox NebulaneHQ_TextCosmicFull, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_CosmicAfter:
+	msgbox NebulaneHQ_TextCosmicAfter, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_Tech1Plain:
+	msgbox NebulaneHQ_TextTech1, MSGBOX_DEFAULT
+	release
+	end
+
+NebulaneHQ_Starcurl::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_STARCURL, CRY_MODE_NORMAL
+	msgbox NebulaneHQ_TextStarcurl, MSGBOX_DEFAULT
+	waitmoncry
+	release
 	end
 NebulaneHQ_Tech2::
 	msgbox NebulaneHQ_TextTech2, MSGBOX_NPC
@@ -282,6 +359,62 @@ NebulaneHQ_TextReminder:
 NebulaneHQ_TextPortal:
 	.string "The ring is locked. A note says:\n"
 	.string "“Closed for good. Take the ship.”$"
+NebulaneHQ_TextCosmic1:
+	.string "This STARCURL came in through the\n"
+	.string "ring gate last night, all alone.\p"
+	.string "It used to be a GECURL, the green\n"
+	.string "kind that naps in trees. Look at it\l"
+	.string "now!$"
+NebulaneHQ_TextCosmic2:
+	.string "PROFESSOR: It isn't sick. It lived\n"
+	.string "beside a rift, and its body changed.\p"
+	.string "I call them COSMIC FORMS. Please\n"
+	.string "catch the ones you meet for us.$"
+NebulaneHQ_TextCosmicMission:
+	.string "New mission: COSMIC RESEARCH$"
+NebulaneHQ_TextCosmicWait:
+	.string "Kinds of COSMIC FORMS on record: {STR_VAR_1}\p"
+	.string "Try the GALAXY ROUTE, and any place\n"
+	.string "where a rift has been open.$"
+NebulaneHQ_TextOne1:
+	.string "You caught one! Let me take a\n"
+	.string "reading… Its heart beats in time\l"
+	.string "with the rifts.$"
+NebulaneHQ_TextOne2:
+	.string "PROFESSOR: Yet it still knows its\n"
+	.string "old home and its old friends.\p"
+	.string "The rift changes the body. It does\n"
+	.string "not change who they are.$"
+NebulaneHQ_TextThree1:
+	.string "Three kinds! Each changed in its own\n"
+	.string "way. A wing, a shell, a tail…$"
+NebulaneHQ_TextThree2:
+	.string "PROFESSOR: The energy looks for what\n"
+	.string "they do best, and opens it wider.\p"
+	.string "Every flock has a few now. A month\n"
+	.string "ago there were none.$"
+NebulaneHQ_TextSix1:
+	.string "All six are on record! I laid the\n"
+	.string "places on one map, and…$"
+NebulaneHQ_TextSix2:
+	.string "PROFESSOR: That's a straight line.\p"
+	.string "Rifts tear at random. They don't\n"
+	.string "walk from world to world.$"
+NebulaneHQ_TextSix3:
+	.string "PROFESSOR: Let's keep this between\n"
+	.string "us until I'm sure.\p"
+	.string "You've done wonderful work. Take\n"
+	.string "this with you.$"
+NebulaneHQ_TextCosmicFull:
+	.string "Your BAG is full. I'll keep your\n"
+	.string "reward right here.$"
+NebulaneHQ_TextCosmicAfter:
+	.string "The PROFESSOR checks that line on\n"
+	.string "the map every night.$"
+NebulaneHQ_TextStarcurl:
+	.string "STARCURL: Kyuru?\p"
+	.string "The pieces of its tail drift after\n"
+	.string "it, one by one.$"
 NebulaneHQ_TextTech1:
 	.string "The walls lose a little strength\n"
 	.string "every day. We chart it from here.$"

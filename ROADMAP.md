@@ -16,6 +16,8 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [x] Battle backgrounds: Evermere, gym, rift, lake (day, evening, night)
 - [x] Neon City: Pokemon Center, Mart with Cosmic Counter, Arcade with STAR PILOT and prizes, three market stalls that sell
 - [x] Pokemon audit: all 29 of ours have clean frames, shiny, icon, overworld, cry, learnset. Kindrake is a rare find in Verdant Expanse
+- [x] Cosmic Forms, first set (approved 30 Dec): Skitwren/Novawren, Capclaw/Nebclaw, Gecurl/Starcurl, Thistlop/Voidlop, Cairnlet/Riftcairn, Driftray/Astroray, with habitats and the Cosmic Research mission at Nebulane HQ
+- [x] Verdant Expanse battle background (day, evening, night)
 
 ## Next: living world and quality (user's milestone, 29 Dec)
 - [ ] Lit windows at night in Evermere and Bellin
@@ -23,7 +25,7 @@ Never redesign approved assets (opening, dialogue, starters, lab, Nexus Device, 
 - [ ] Battle backgrounds: Dresco street, Neon City
 - [ ] Map audit, one map at a time with pictures: layering, stairs, rails, doors, seams, collision
 
-- [ ] Cosmic Forms (docs/cosmic_forms): WAIT for the user's yes on comparison_1.png, then back sprites, icons, overworld, 6 more species, habitats, story
+- [ ] Cosmic Forms, second set: 6 more, from creatures already in the game (comparison sheet first, the user approves before anything goes in)
 
 ## Neon City
 - [ ] Gym (pink roof), battle arena, delivery jobs, karaoke bar, hotel

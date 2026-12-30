@@ -634,6 +634,47 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_EvermereLakeNight,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_VERDANT] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Verdant),
+        .background = ENVIRONMENT_BACKGROUND(Verdant),
+        .palette = gBattleEnvironmentPalette_Verdant,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_VERDANT_EVENING] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Verdant),
+        .background = ENVIRONMENT_BACKGROUND(Verdant),
+        .palette = gBattleEnvironmentPalette_VerdantEvening,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_VERDANT_NIGHT] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Verdant),
+        .background = ENVIRONMENT_BACKGROUND(Verdant),
+        .palette = gBattleEnvironmentPalette_VerdantNight,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
 
     [BATTLE_ENVIRONMENT_DRESCO_GYM] =
     {

@@ -796,6 +796,14 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 
+    if (gMapHeader.regionMapSectionId == MAPSEC_VERDANT_EXPANSE && !MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
+    {
+        if (gTimeOfDay == TIME_EVENING || (gTimeOfDay == TIME_NIGHT
+         && gTimeBlend.startBlend.blendColor != gTimeBlend.endBlend.blendColor && gTimeBlend.weight > 128))
+            return BATTLE_ENVIRONMENT_VERDANT_EVENING;
+        return gTimeOfDay == TIME_NIGHT ? BATTLE_ENVIRONMENT_VERDANT_NIGHT : BATTLE_ENVIRONMENT_VERDANT;
+    }
+
     // Evermere, Bellin and the routes around them
     if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors)
     {

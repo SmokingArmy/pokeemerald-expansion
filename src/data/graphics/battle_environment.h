@@ -120,6 +120,13 @@ const u32 gBattleEnvironmentAnimTiles_EvermereLake[] = INCGFX_U32("graphics/batt
 const u32 gBattleEnvironmentAnimTilemap_EvermereLake[] = INCGFX_U32("graphics/battle_environment/evermere_lake/anim_map.bin", ".smolTM");
 const u16 gBattleEnvironmentPalette_EvermereLakeEvening[] = INCGFX_U16("graphics/battle_environment/evermere_lake/evening.pal", ".gbapal");
 const u16 gBattleEnvironmentPalette_EvermereLakeNight[] = INCGFX_U16("graphics/battle_environment/evermere_lake/night.pal", ".gbapal");
+const u32 gBattleEnvironmentTiles_Verdant[] = INCGFX_U32("graphics/battle_environment/verdant/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_Verdant[] = INCGFX_U16("graphics/battle_environment/verdant/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_Verdant[] = INCGFX_U32("graphics/battle_environment/verdant/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_Verdant[] = INCGFX_U32("graphics/battle_environment/verdant/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_Verdant[] = INCGFX_U32("graphics/battle_environment/verdant/anim_map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_VerdantEvening[] = INCGFX_U16("graphics/battle_environment/verdant/evening.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_VerdantNight[] = INCGFX_U16("graphics/battle_environment/verdant/night.pal", ".gbapal");
 
 const u32 gBattleEnvironmentTiles_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_DrescoGym[] = INCGFX_U16("graphics/battle_environment/dresco_gym/palette.pal", ".gbapal");

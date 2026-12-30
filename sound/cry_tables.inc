@@ -2582,6 +2582,18 @@ gCryTable::
 	cry Cry_Fizli
 	cry Cry_Arcore
 	cry Cry_Voltaris
+	cry Cry_Skitwren
+	cry Cry_Novawren
+	cry Cry_Capclaw
+	cry Cry_Nebclaw
+	cry Cry_Gecurl
+	cry Cry_Starcurl
+	cry Cry_Thistlop
+	cry Cry_Voidlop
+	cry Cry_Cairnlet
+	cry Cry_Riftcairn
+	cry Cry_Driftray
+	cry Cry_Astroray
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5168,4 +5180,16 @@ gCryTable_Reverse::
 	cry_reverse Cry_Fizli
 	cry_reverse Cry_Arcore
 	cry_reverse Cry_Voltaris
+	cry_reverse Cry_Skitwren
+	cry_reverse Cry_Novawren
+	cry_reverse Cry_Capclaw
+	cry_reverse Cry_Nebclaw
+	cry_reverse Cry_Gecurl
+	cry_reverse Cry_Starcurl
+	cry_reverse Cry_Thistlop
+	cry_reverse Cry_Voidlop
+	cry_reverse Cry_Cairnlet
+	cry_reverse Cry_Riftcairn
+	cry_reverse Cry_Driftray
+	cry_reverse Cry_Astroray
 .endif @ P_CRIES_ENABLED

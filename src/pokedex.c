@@ -4493,6 +4493,21 @@ static u8* ConvertMeasurementToMetricString(u32 num, u32* index)
 
 STATIC_ASSERT(NATIONAL_DEX_COUNT <= (NUM_DEX_FLAG_BYTES + NUM_DEX_FLAG_EXTRA_BYTES) * 8, PokedexFlagsFitInSave);
 
+// How many kinds of Cosmic Pokemon the player has caught, for the research at Nebulane HQ
+static void UpdateCosmicResearch(void)
+{
+    static const u16 sCosmicForms[] =
+    {
+        NATIONAL_DEX_NOVAWREN, NATIONAL_DEX_NEBCLAW, NATIONAL_DEX_STARCURL,
+        NATIONAL_DEX_VOIDLOP, NATIONAL_DEX_RIFTCAIRN, NATIONAL_DEX_ASTRORAY,
+    };
+    u32 count = 0;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sCosmicForms); i++)
+        count += GetSetPokedexFlag(sCosmicForms[i], FLAG_GET_CAUGHT) != 0;
+    VarSet(VAR_COSMIC_RESEARCH, count);
+}
+
 s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 {
     u32 index, bit, mask;
@@ -4525,6 +4540,7 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
         break;
     case FLAG_SET_CAUGHT:
         caught[index] |= mask;
+        UpdateCosmicResearch();
         break;
     }
 
