@@ -119,20 +119,6 @@ static u32 PartOfColor(s32 r, s32 g, s32 b, u32 gender)
     return PLAYER_COLOR_COUNT;
 }
 
-// Battle pictures have their colours in fixed places: hoodie and hair share one gray there
-static u32 PartOfTrainerPicColor(u32 i)
-{
-    if (i >= 2 && i <= 4)
-        return PLAYER_COLOR_HAIR;
-    if (i >= 6 && i <= 8)
-        return PLAYER_COLOR_JACKET;
-    if (i >= 9 && i <= 11)
-        return PLAYER_COLOR_TRIM;
-    if (i >= 12 && i <= 14)
-        return PLAYER_COLOR_SKIN;
-    return PLAYER_COLOR_COUNT;
-}
-
 // The palette in the player's colours. Use it right away: the next call overwrites it.
 const u16 *RecolorPlayerPalette(const u16 *palette, u32 gender)
 {
@@ -142,8 +128,7 @@ const u16 *RecolorPlayerPalette(const u16 *palette, u32 gender)
     for (u32 i = 1; i < 16; i++)
     {
         s32 r = GET_R(palette[i]), g = GET_G(palette[i]), b = GET_B(palette[i]);
-        bool32 isTrainerPic = (palette == gTrainerPalette_Brendan || palette == gTrainerPalette_May);
-        u32 part = isTrainerPic ? PartOfTrainerPicColor(i) : PartOfColor(r, g, b, gender);
+        u32 part = PartOfColor(r, g, b, gender);
         u32 choice = part < PLAYER_COLOR_COUNT ? GetPlayerColor(part) : 0;
 
         sPalette[i] = palette[i];
