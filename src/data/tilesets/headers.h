@@ -154,6 +154,61 @@ const struct Tileset gTileset_SignalPlatform =
     .callback = InitTilesetAnim_SignalPlatform,
 };
 
+const struct Tileset gTileset_RiverRoad =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RiverRoad,
+    .palettes = gTilesetPalettes_RiverRoad,
+    .metatiles = gMetatiles_RiverRoad,
+    .metatileAttributes = gMetatileAttributes_RiverRoad,
+    .callback = InitTilesetAnim_RiverRoad,
+};
+
+const struct Tileset gTileset_WillowmereFields =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WillowmereFields,
+    .palettes = gTilesetPalettes_WillowmereFields,
+    .metatiles = gMetatiles_WillowmereFields,
+    .metatileAttributes = gMetatileAttributes_WillowmereFields,
+    .callback = InitTilesetAnim_Willowmere,
+};
+
+const struct Tileset gTileset_WillowmereVillage =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WillowmereVillage,
+    .palettes = gTilesetPalettes_WillowmereVillage,
+    .metatiles = gMetatiles_WillowmereVillage,
+    .metatileAttributes = gMetatileAttributes_WillowmereVillage,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BloomGym =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BloomGym,
+    .palettes = gTilesetPalettes_BloomGym,
+    .metatiles = gMetatiles_BloomGym,
+    .metatileAttributes = gMetatileAttributes_BloomGym,
+    .callback = InitTilesetAnim_BloomGym,
+};
+
+const struct Tileset gTileset_BloomGymB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BloomGymB,
+    .palettes = gTilesetPalettes_BloomGymB,
+    .metatiles = gMetatiles_BloomGymB,
+    .metatileAttributes = gMetatileAttributes_BloomGymB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

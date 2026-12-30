@@ -634,6 +634,90 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_EvermereLakeNight,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+
+    [BATTLE_ENVIRONMENT_VALLEY] =
+    {
+        .name = _("Valley"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereMeadow),
+        .background = ENVIRONMENT_BACKGROUND(EvermereMeadow),
+        .palette = gBattleEnvironmentPalette_ValleyDay,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_VALLEY_EVENING] =
+    {
+        .name = _("Valley"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereMeadow),
+        .background = ENVIRONMENT_BACKGROUND(EvermereMeadow),
+        .palette = gBattleEnvironmentPalette_ValleyEvening,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_VALLEY_NIGHT] =
+    {
+        .name = _("Valley"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereMeadow),
+        .background = ENVIRONMENT_BACKGROUND(EvermereMeadow),
+        .palette = gBattleEnvironmentPalette_ValleyNight,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_VALLEY_LAKE] =
+    {
+        .name = _("Valley"),
+        .naturePower = MOVE_SURF,
+        .secretPowerAnimation = gBattleAnimMove_Surf,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereLake),
+        .background = ENVIRONMENT_BACKGROUND(EvermereLake),
+        .palette = gBattleEnvironmentPalette_ValleyLakeDay,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_VALLEY_LAKE_EVENING] =
+    {
+        .name = _("Valley"),
+        .naturePower = MOVE_SURF,
+        .secretPowerAnimation = gBattleAnimMove_Surf,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereLake),
+        .background = ENVIRONMENT_BACKGROUND(EvermereLake),
+        .palette = gBattleEnvironmentPalette_ValleyLakeEvening,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_VALLEY_LAKE_NIGHT] =
+    {
+        .name = _("Valley"),
+        .naturePower = MOVE_SURF,
+        .secretPowerAnimation = gBattleAnimMove_Surf,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereLake),
+        .background = ENVIRONMENT_BACKGROUND(EvermereLake),
+        .palette = gBattleEnvironmentPalette_ValleyLakeNight,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_VERDANT] =
     {
         .name = _("Evermere"),
@@ -700,6 +784,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .entry = ENVIRONMENT_ENTRY(NeonGym),
         .background = ENVIRONMENT_BACKGROUND(NeonGym),
         .palette = gBattleEnvironmentPalette_NeonGym,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+    [BATTLE_ENVIRONMENT_BLOOM_GYM] =
+    {
+        .name = _("Bloom Gym"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(BloomGym),
+        .background = ENVIRONMENT_BACKGROUND(BloomGym),
+        .palette = gBattleEnvironmentPalette_BloomGym,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
     [BATTLE_ENVIRONMENT_TIDE_GYM] =

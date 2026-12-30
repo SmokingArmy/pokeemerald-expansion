@@ -762,6 +762,13 @@ static void CB2_EndMarowakBattle(void)
     }
 }
 
+// Willowmere, and the river road from the middle of the bridge on
+bool32 IsValleyGrassAt(s32 x)
+{
+    return gMapHeader.regionMapSectionId == MAPSEC_WILLOWMERE
+        || (gMapHeader.mapLayoutId == LAYOUT_RIVER_ROAD && x - MAP_OFFSET >= 30);
+}
+
 enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 {
     u16 tileBehavior;
@@ -790,6 +797,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_DRESCO_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_GYM || gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_ARENA)
         return BATTLE_ENVIRONMENT_NEON_GYM;
+    if (gMapHeader.mapLayoutId == LAYOUT_WILLOWMERE_GYM)
+        return BATTLE_ENVIRONMENT_BLOOM_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_TIDEHAVEN_GYM)
         return BATTLE_ENVIRONMENT_TIDE_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_GLIMMER_CAVE)
@@ -814,8 +823,27 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return gTimeOfDay == TIME_NIGHT ? BATTLE_ENVIRONMENT_VERDANT_NIGHT : BATTLE_ENVIRONMENT_VERDANT;
     }
 
+    // The farm country behind the river has grass of its own
+    if (IsValleyGrassAt(x))
+    {
+        bool32 water = MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING);
+
+        switch (gTimeOfDay)
+        {
+        case TIME_NIGHT:
+            // The first half hour of the night still has the sunset's light
+            if (gTimeBlend.startBlend.blendColor != gTimeBlend.endBlend.blendColor && gTimeBlend.weight > 128)
+                return water ? BATTLE_ENVIRONMENT_VALLEY_LAKE_EVENING : BATTLE_ENVIRONMENT_VALLEY_EVENING;
+            return water ? BATTLE_ENVIRONMENT_VALLEY_LAKE_NIGHT : BATTLE_ENVIRONMENT_VALLEY_NIGHT;
+        case TIME_EVENING:
+            return water ? BATTLE_ENVIRONMENT_VALLEY_LAKE_EVENING : BATTLE_ENVIRONMENT_VALLEY_EVENING;
+        default:
+            return water ? BATTLE_ENVIRONMENT_VALLEY_LAKE : BATTLE_ENVIRONMENT_VALLEY;
+        }
+    }
+
     // Evermere, Bellin and the routes around them
-    if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors || gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereAutumn || gMapHeader.regionMapSectionId == MAPSEC_TIDEHAVEN || gMapHeader.regionMapSectionId == MAPSEC_OLDALE_TOWN)
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors || gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereAutumn || gMapHeader.regionMapSectionId == MAPSEC_TIDEHAVEN || gMapHeader.regionMapSectionId == MAPSEC_WILLOWMERE || gMapHeader.regionMapSectionId == MAPSEC_OLDALE_TOWN)
     {
         bool32 water = MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING);
 

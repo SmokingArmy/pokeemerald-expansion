@@ -23,6 +23,11 @@
       "map": "MAP_TIDEHAVEN",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_RIVER_ROAD",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -221,6 +226,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CoastRoute_Friend",
       "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_ROUTE103_RANGER",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER",
+      "x": 48,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CoastRoute_Ranger",
+      "flag": "0"
     }
   ],
   "warp_events": [],
@@ -278,6 +297,60 @@
       "var": "VAR_FRIEND_STATE",
       "var_value": "0",
       "script": "CoastRoute_Friend33"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_RIVER_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_RiverGate"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_RIVER_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_RiverGate"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_RIVER_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_RiverGate"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_RIVER_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_RiverGate"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_RIVER_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_RiverGate"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_RIVER_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_RiverGate"
     }
   ],
   "bg_events": [
@@ -328,6 +401,14 @@
       "elevation": 3,
       "item": "ITEM_GREAT_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_104_POKE_BALL"
+    },
+    {
+      "type": "sign",
+      "x": 38,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "CoastRoute_SignEast"
     }
   ]
 }

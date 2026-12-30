@@ -174,7 +174,17 @@
     "SignalPlatform",
     "DrescoCity_PokemonCenter",
     "DrescoCity_PokemonCenter_2F",
-    "DrescoCity_Mart"
+    "DrescoCity_Mart",
+    "Willowmere_Gym",
+    "RiverRoad",
+    "Willowmere",
+    "Willowmere_PokemonCenter",
+    "Willowmere_PokemonCenter_2F",
+    "Willowmere_Mart",
+    "Willowmere_Cabin",
+    "Willowmere_Farmhouse",
+    "Willowmere_Barn",
+    "Willowmere_Mill"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

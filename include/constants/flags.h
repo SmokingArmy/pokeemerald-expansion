@@ -680,27 +680,27 @@
 #define FLAG_CALL_COSMIC  0x271 // Nexus call heard
 #define FLAG_CALL_FRIEND  0x272 // Nexus call heard
 #define FLAG_CALL_MOM_BADGE  0x273 // Nexus call heard
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
+#define FLAG_MISSION_SURVEYOR_ACTIVE  0x274 // Chapter 3
+#define FLAG_MISSION_SURVEYOR_DONE  0x275 // Chapter 3
+#define FLAG_MISSION_TRAIL_ACTIVE  0x276 // Chapter 3
+#define FLAG_MISSION_TRAIL_DONE  0x277 // Chapter 3
+#define FLAG_TRAIL_BOWL_1  0x278 // Chapter 3
+#define FLAG_TRAIL_BOWL_2  0x279 // Chapter 3
+#define FLAG_TRAIL_BOWL_3  0x27A // Chapter 3
+#define FLAG_TRAIL_BOWL_4  0x27B // Chapter 3
+#define FLAG_ITEM_RIVER_ROAD_1  0x27C // Chapter 3
+#define FLAG_ITEM_RIVER_ROAD_2  0x27D // Chapter 3
+#define FLAG_ITEM_RIVER_ROAD_3  0x27E // Chapter 3
+#define FLAG_ITEM_RIVER_ROAD_4  0x27F // Chapter 3
+#define FLAG_ITEM_WILLOWMERE_1  0x280 // Chapter 3
+#define FLAG_ITEM_WILLOWMERE_2  0x281 // Chapter 3
+#define FLAG_ITEM_BLOOM_GYM  0x282 // Chapter 3
+#define FLAG_BLOOM_TM_RECEIVED  0x283 // Chapter 3
+#define FLAG_WILLOWMERE_BREAD  0x284 // Chapter 3
+#define FLAG_WILLOWMERE_SEEDS  0x285 // Chapter 3
+#define FLAG_ORCHARD_THANKS  0x286 // Chapter 3
+#define FLAG_MISSION_ROOTS_ACTIVE  0x287 // Chapter 3
+#define FLAG_MISSION_ROOTS_DONE  0x288 // Chapter 3
 #define FLAG_UNUSED_0x289  0x289 // Unused Flag
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag
 #define FLAG_MISSION_LUNCH_ACTIVE  0x28B // Dresco lunch run

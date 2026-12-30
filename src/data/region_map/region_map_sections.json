@@ -155,10 +155,10 @@
     {
       "id": "MAPSEC_ROUTE_104",
       "name": "ROUTE 104",
-      "x": 0,
-      "y": 7,
-      "width": 1,
-      "height": 3
+      "x": 9,
+      "y": 10,
+      "width": 3,
+      "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_105",
@@ -1692,6 +1692,14 @@
       "name": "SIGNAL PLATFORM",
       "x": 8,
       "y": 14,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_WILLOWMERE",
+      "name": "WILLOWMERE",
+      "x": 12,
+      "y": 10,
       "width": 1,
       "height": 1
     }

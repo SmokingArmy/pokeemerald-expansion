@@ -3,7 +3,7 @@ import re,json,sys;sys.path.insert(0,'/home/claude/w/wmap')
 from draw import *
 R='/home/claude/repo/';RG='graphics/pokenav/region_map/';DX='graphics/pokedex/'
 import region;from region import home,PLACES as ALL,NEXT as SOON
-NOTYET=('ROUTE_104','WILLOWMERE')                       # on the picture, but the map itself is not built
+NOTYET=()
 HOME={k:v for k,v in ALL.items() if k not in NOTYET}
 h,L,kk,road,sw=home();h=fit(h);s=fit(star())
 def write(a,pngs,blank):

@@ -33,6 +33,16 @@ const u16 gMetatiles_TideGymB[] = INCBIN_U16("data/tilesets/secondary/tide_gym_b
 const u16 gMetatileAttributes_TideGymB[] = INCBIN_U16("data/tilesets/secondary/tide_gym_b/metatile_attributes.bin");
 const u16 gMetatiles_SignalPlatform[] = INCBIN_U16("data/tilesets/secondary/signal_platform/metatiles.bin");
 const u16 gMetatileAttributes_SignalPlatform[] = INCBIN_U16("data/tilesets/secondary/signal_platform/metatile_attributes.bin");
+const u16 gMetatiles_RiverRoad[] = INCBIN_U16("data/tilesets/secondary/river_road/metatiles.bin");
+const u16 gMetatileAttributes_RiverRoad[] = INCBIN_U16("data/tilesets/secondary/river_road/metatile_attributes.bin");
+const u16 gMetatiles_WillowmereFields[] = INCBIN_U16("data/tilesets/primary/willowmere_fields/metatiles.bin");
+const u16 gMetatileAttributes_WillowmereFields[] = INCBIN_U16("data/tilesets/primary/willowmere_fields/metatile_attributes.bin");
+const u16 gMetatiles_WillowmereVillage[] = INCBIN_U16("data/tilesets/secondary/willowmere_village/metatiles.bin");
+const u16 gMetatileAttributes_WillowmereVillage[] = INCBIN_U16("data/tilesets/secondary/willowmere_village/metatile_attributes.bin");
+const u16 gMetatiles_BloomGym[] = INCBIN_U16("data/tilesets/primary/bloom_gym/metatiles.bin");
+const u16 gMetatileAttributes_BloomGym[] = INCBIN_U16("data/tilesets/primary/bloom_gym/metatile_attributes.bin");
+const u16 gMetatiles_BloomGymB[] = INCBIN_U16("data/tilesets/secondary/bloom_gym_b/metatiles.bin");
+const u16 gMetatileAttributes_BloomGymB[] = INCBIN_U16("data/tilesets/secondary/bloom_gym_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

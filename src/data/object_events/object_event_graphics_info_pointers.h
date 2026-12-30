@@ -47,6 +47,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Beauty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseProfessor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseRacer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeonLeader;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BloomLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TideLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ArenaStar;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scientist1;
@@ -455,6 +456,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BEAUTY] =                   &gObjectEventGraphicsInfo_Beauty,
     [OBJ_EVENT_GFX_MULTIVERSE_PROFESSOR] =     &gObjectEventGraphicsInfo_MultiverseProfessor,
     [OBJ_EVENT_GFX_NEON_LEADER] =              &gObjectEventGraphicsInfo_NeonLeader,
+    [OBJ_EVENT_GFX_BLOOM_LEADER] =              &gObjectEventGraphicsInfo_BloomLeader,
     [OBJ_EVENT_GFX_TIDE_LEADER] =              &gObjectEventGraphicsInfo_TideLeader,
     [OBJ_EVENT_GFX_ARENA_STAR] =              &gObjectEventGraphicsInfo_ArenaStar,
     [OBJ_EVENT_GFX_MULTIVERSE_RACER] =         &gObjectEventGraphicsInfo_MultiverseRacer,

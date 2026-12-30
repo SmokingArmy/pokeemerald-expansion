@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_setup.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -431,6 +432,28 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 #define sCurrentMap  data[5]
 #define sObjectMoved data[7]
 
+// Where the grass has other colours, the blades around your feet have them too
+#define TAG_VALLEY_GRASS 0x1A7F
+static const u16 sValleyGrassPalette[] = INCGFX_U16("graphics/field_effects/palettes/valley_grass.pal", ".gbapal");
+
+static void SetGrassColors(struct Sprite *sprite, s32 x)
+{
+    static const struct SpritePalette palette = {sValleyGrassPalette, TAG_VALLEY_GRASS};
+    u32 slot;
+
+    if (!IsValleyGrassAt(x))
+        return;
+    slot = IndexOfSpritePaletteTag(TAG_VALLEY_GRASS);
+    if (slot == 0xFF)
+    {
+        slot = LoadSpritePalette(&palette);
+        if (slot == 0xFF)
+            return;
+        UpdateSpritePaletteWithWeather(slot, FALSE);
+    }
+    sprite->oam.paletteNum = slot;
+}
+
 u32 FldEff_TallGrass(void)
 {
     u8 spriteId;
@@ -449,6 +472,7 @@ u32 FldEff_TallGrass(void)
         sprite->sMapNum = gFieldEffectArguments[4]; // Also sLocalId
         sprite->sMapGroup = gFieldEffectArguments[5];
         sprite->sCurrentMap = gFieldEffectArguments[6];
+        SetGrassColors(sprite, gFieldEffectArguments[0]);
 
         if (gFieldEffectArguments[7])
             SeekSpriteAnim(sprite, 4); // Skip to end of anim
@@ -502,6 +526,7 @@ void UpdateTallGrassFieldEffect(struct Sprite *sprite)
 u32 FldEff_JumpTallGrass(void)
 {
     u8 spriteId;
+    s32 mapX = gFieldEffectArguments[0];
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 12);
     spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_JUMP_TALL_GRASS], gFieldEffectArguments[0], gFieldEffectArguments[1], 0);
@@ -512,6 +537,7 @@ u32 FldEff_JumpTallGrass(void)
         sprite->oam.priority = gFieldEffectArguments[3];
         sprite->sJumpElevation = gFieldEffectArguments[2];
         sprite->sJumpFldEff = FLDEFF_JUMP_TALL_GRASS;
+        SetGrassColors(sprite, mapX);
     }
     return 0;
 }

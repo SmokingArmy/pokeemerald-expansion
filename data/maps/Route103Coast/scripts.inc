@@ -408,3 +408,64 @@ CoastRoute_Friend_Bye:
 	.string "Your team is all patched up. And\n"
 	.string "take these, for the road.$"
 
+@ ---- the way to the river road
+CoastRoute_SignEast::
+	msgbox CoastRoute_SignEast_Text, MSGBOX_SIGN
+	end
+
+CoastRoute_SignEast_Text:
+	.string "{RIGHT_ARROW} RIVER ROAD, WILLOWMERE\n"
+	.string "{DOWN_ARROW} LONG BEACH, TIDEHAVEN$"
+
+CoastRoute_RiverGate::
+	lockall
+	applymovement LOCALID_ROUTE103_RANGER, Common_Movement_FacePlayer
+	waitmovement 0
+	goto_if_ge VAR_SIGNAL_STATE, 6, CoastRoute_RiverOpen
+	msgbox CoastRoute_Ranger_Closed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, CoastRoute_StepBack
+	waitmovement 0
+	releaseall
+	end
+
+CoastRoute_RiverOpen:
+	msgbox CoastRoute_Ranger_Open, MSGBOX_DEFAULT
+	setvar VAR_RIVER_STATE, 1
+	releaseall
+	end
+
+CoastRoute_StepBack:
+	walk_left
+	step_end
+
+CoastRoute_Ranger::
+	lock
+	faceplayer
+	goto_if_ge VAR_RIVER_STATE, 1, CoastRoute_RangerAfter
+	goto_if_ge VAR_SIGNAL_STATE, 6, CoastRoute_RiverOpen
+	msgbox CoastRoute_Ranger_Closed, MSGBOX_DEFAULT
+	release
+	end
+CoastRoute_RangerAfter:
+	msgbox CoastRoute_Ranger_After, MSGBOX_DEFAULT
+	release
+	end
+
+CoastRoute_Ranger_Closed:
+	.string "Whoa there! The bridge up ahead is\n"
+	.string "being repaired. No way across.\p"
+	.string "Give us a few days. It is an old\n"
+	.string "bridge, and we want it older.$"
+
+CoastRoute_Ranger_Open:
+	.string "Good timing! The bridge is done. You\n"
+	.string "can walk to WILLOWMERE again.\p"
+	.string "Someone your age is camping on the\n"
+	.string "far side. Say hi from me.$"
+
+CoastRoute_Ranger_After:
+	.string "Follow the road over the bridge.\n"
+	.string "You will smell WILLOWMERE before you\l"
+	.string "see it. Fresh bread and hay.$"
+

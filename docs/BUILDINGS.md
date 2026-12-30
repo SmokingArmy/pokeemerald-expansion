@@ -5,6 +5,11 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Bellin (autumn, own tilesets bellin_harvest): orange round-gable house (B 1920,1394, mirrored), blue gable, brown hip roof, stone tower; Center and Mart from sheet A
 - Dresco, Neon City: city blocks of their own
 - Tidehaven: green log house (B 861,1246), red wave roof (B 1392,1245), pink gable (B 1760,1393), teal slant roof (B 992,1544), Center (B 929,1112), Mart (B 660,1104); from sheet A: harbor office, lighthouse, blue Gym
+- River road: tent (B 463,2118), white stone bridge (B 16,1034)
+- Willowmere: orange brick cabin (B 2083,1388), classic red Center (B 562,1090), dark blue Mart (B 1024,1112), long red-tiled barn (B 861,1390), big orange farmhouse (B 1449,1524); drawn for this town: mill, greenhouse Gym
+
+# Grass: every region has its own
+- Evermere, Routes 102 and 103: cool green. Bellin and Route 101: autumn. Willowmere valley (from the river on): golden green (docs/build_scripts/river, GOLD in core.py)
 
 # Every home-world map has its own look, one landmark, one thing to do, something that moves
 - Evermere: lake, landing and round hut; fishing challenge; swimming Pokemon and birds
@@ -12,3 +17,5 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Tidehaven: harbor, lighthouse; the lost lens; birds and dock people
 - Route 102: rock face, waterfall, Glimmer Cave behind it; a Pokemon asleep between the crystals; moving water, breathing crystals
 - Signal Platform: old radar station on stilts, the turning antenna; three buoys to light from the hoverboard; fog that lifts, singing stone
+- River road: white bridge where the grass changes, willow island; the camp where you can rest; river, campfire
+- Willowmere: ledge with the turning mill, quilt of fields; the apple trail for three hungry Pokemon; mill sails

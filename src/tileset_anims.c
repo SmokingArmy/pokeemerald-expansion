@@ -772,6 +772,58 @@ void InitTilesetAnim_SignalPlatform(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_SignalPlatform;
 }
 
+// Willowmere: the sails of the mill. build_scripts/river/inst.py writes mill.bin.
+#define MILL_TILES 88
+#define MILL_FIRST_TILE 152
+static const u16 sTilesetAnims_Mill[] = INCBIN_U16("data/tilesets/primary/willowmere_fields/anim/mill.bin");
+
+static void TilesetAnim_Willowmere(u16 timer)
+{
+    if (timer % 9 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Mill + (timer / 9) % 6 * MILL_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(MILL_FIRST_TILE)), MILL_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_Willowmere(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 54;
+    sPrimaryTilesetAnimCallback = TilesetAnim_Willowmere;
+}
+
+// Willowmere Gym: the basin and the falls behind the leader. build_scripts/bgym/inst.py writes water.bin.
+#define BLOOM_GYM_TILES 16
+static const u16 sTilesetAnims_BloomGym[] = INCBIN_U16("data/tilesets/primary/bloom_gym/anim/water.bin");
+
+static void TilesetAnim_BloomGym(u16 timer)
+{
+    if (timer % 12 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_BloomGym + (timer / 12) % 8 * BLOOM_GYM_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), BLOOM_GYM_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_BloomGym(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 192;
+    sPrimaryTilesetAnimCallback = TilesetAnim_BloomGym;
+}
+
+// River road: the campfire. build_scripts/river/inst.py writes fire.bin.
+#define CAMPFIRE_FIRST_TILE 966
+static const u16 sTilesetAnims_Campfire[] = INCBIN_U16("data/tilesets/secondary/river_road/anim/fire.bin");
+
+static void TilesetAnim_RiverRoad(u16 timer)
+{
+    if (timer % 8 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Campfire + (timer / 8) % 4 * 6 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(CAMPFIRE_FIRST_TILE)), 6 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_RiverRoad(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 32;
+    sSecondaryTilesetAnimCallback = TilesetAnim_RiverRoad;
+}
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

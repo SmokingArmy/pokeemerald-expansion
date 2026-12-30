@@ -9675,6 +9675,39 @@
       "border_filepath": "data/layouts/SignalPlatform/border.bin",
       "blockdata_filepath": "data/layouts/SignalPlatform/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RIVER_ROAD",
+      "name": "RiverRoad_Layout",
+      "width": 72,
+      "height": 46,
+      "primary_tileset": "gTileset_EvermereOutdoors",
+      "secondary_tileset": "gTileset_RiverRoad",
+      "border_filepath": "data/layouts/RiverRoad/border.bin",
+      "blockdata_filepath": "data/layouts/RiverRoad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WILLOWMERE",
+      "name": "Willowmere_Layout",
+      "width": 75,
+      "height": 56,
+      "primary_tileset": "gTileset_WillowmereFields",
+      "secondary_tileset": "gTileset_WillowmereVillage",
+      "border_filepath": "data/layouts/Willowmere/border.bin",
+      "blockdata_filepath": "data/layouts/Willowmere/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WILLOWMERE_GYM",
+      "name": "Willowmere_Gym_Layout",
+      "width": 17,
+      "height": 24,
+      "primary_tileset": "gTileset_BloomGym",
+      "secondary_tileset": "gTileset_BloomGymB",
+      "border_filepath": "data/layouts/Willowmere_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Willowmere_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

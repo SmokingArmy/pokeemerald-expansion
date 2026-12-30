@@ -379,6 +379,16 @@
       "respawn_npc": "LOCALID_DRESCO_CITY_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_WILLOWMERE",
+      "map": "MAP_WILLOWMERE",
+      "x": 22,
+      "y": 26,
+      "respawn_map": "MAP_WILLOWMERE_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_WILLOWMERE_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }
