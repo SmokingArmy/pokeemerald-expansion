@@ -951,6 +951,26 @@ void InitTilesetAnim_Meridian(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_Meridian;
 }
 
+// Meridian Museum: the star globe turns, the star stone glows. docs/build_scripts/museum
+static const u16 sTilesetAnims_MuseumGlobe[] = INCBIN_U16("data/tilesets/primary/meridian_museum/anim/0.bin");
+static const u16 sTilesetAnims_MuseumStone[] = INCBIN_U16("data/tilesets/primary/meridian_museum/anim/1.bin");
+
+static void TilesetAnim_MeridianMuseum(u16 timer)
+{
+    if (timer % 16 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_MuseumGlobe + (timer / 16) % 8 * 48 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 48 * TILE_SIZE_4BPP);
+    if (timer % 16 == 8)
+        AppendTilesetAnimToBuffer(sTilesetAnims_MuseumStone + (timer / 16) % 8 * 42 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(49)), 42 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_MeridianMuseum(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 128;
+    sPrimaryTilesetAnimCallback = TilesetAnim_MeridianMuseum;
+}
+// end of the museum
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

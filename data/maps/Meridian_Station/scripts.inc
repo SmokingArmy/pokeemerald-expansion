@@ -1,5 +1,31 @@
 Meridian_Station_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, MeriStation_OnTransition
 	.byte 0
+
+MeriStation_OnTransition:
+	setflag FLAG_TEMP_13
+	call_if_eq VAR_MERIDIAN_STATE, 2, MeriStation_CrateHere
+	end
+
+MeriStation_CrateHere:
+	clearflag FLAG_TEMP_13
+	return
+
+MeriStation_Crate::
+	lockall
+	msgbox MeriStation_Crate_Text, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	removeobject LOCALID_STATION_CRATE
+	setvar VAR_MERIDIAN_STATE, 3
+	playfanfare MUS_OBTAIN_ITEM
+	message MeriStation_Crate_Got
+	waitmessage
+	waitfanfare
+	closemessage
+	msgbox MeriStation_Crate_Clerk, MSGBOX_DEFAULT
+	releaseall
+	end
 
 MeriStation_Clerk::
 	lock
@@ -23,6 +49,20 @@ MeriStation_ClerkNo:
 	msgbox MeriStation_Clerk_No, MSGBOX_DEFAULT
 	release
 	end
+
+MeriStation_Crate_Text:
+	.string "A long, flat crate. “MERIDIAN MUSEUM.\n"
+	.string "THIS SIDE UP.” It is lying on its\l"
+	.string "side. It hums, very softly.$"
+
+MeriStation_Crate_Got:
+	.string "{PLAYER} picked up the CRATE!$"
+
+MeriStation_Crate_Clerk:
+	.string "CLERK: Oh good, you are taking it! It\n"
+	.string "sang all night. In harmony.\p"
+	.string "Tell the young man his lunch is still\n"
+	.string "here. Well, half of it.$"
 
 MeriStation_Clerk_Ask:
 	.string "CENTRAL STATION, good day! You\n"

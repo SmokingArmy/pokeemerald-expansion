@@ -9829,6 +9829,17 @@
       "border_filepath": "data/layouts/Meridian/border.bin",
       "blockdata_filepath": "data/layouts/Meridian/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN_MUSEUM",
+      "name": "MeridianMuseum_Layout",
+      "width": 24,
+      "height": 19,
+      "primary_tileset": "gTileset_MeridianMuseum",
+      "secondary_tileset": "gTileset_MeridianMuseumB",
+      "border_filepath": "data/layouts/MeridianMuseum/border.bin",
+      "blockdata_filepath": "data/layouts/MeridianMuseum/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -996,6 +996,8 @@ static void SpriteCB_Tram(struct Sprite *sprite)
         break;
     }
     SetObjectSubpriorityByElevation(3, sprite, 1);
+    if (sprite->subpriority > 2)
+        sprite->subpriority -= 2; // the picture is tall: sort it by its wheels, not by its middle
 }
 
 static bool32 IsInsideTram(struct Sprite *tram, s32 x, s32 feet)

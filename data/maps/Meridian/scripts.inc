@@ -6,7 +6,70 @@ Meridian_OnTransition:
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
 	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
+	setflag FLAG_TEMP_13
+	call_if_le VAR_MERIDIAN_STATE, 3, Meridian_Waiting
 	end
+
+Meridian_Waiting:
+	clearflag FLAG_TEMP_13
+	return
+
+Meridian_Curator::
+	lock
+	faceplayer
+	goto_if_eq VAR_MERIDIAN_STATE, 3, Meridian_CuratorTakes
+	goto_if_eq VAR_MERIDIAN_STATE, 2, Meridian_CuratorWaits
+	msgbox Meridian_Curator_1, MSGBOX_DEFAULT
+	msgbox Meridian_Curator_2, MSGBOX_DEFAULT
+	setvar VAR_MERIDIAN_STATE, 2
+	setflag FLAG_MISSION_MUSEUM_ACTIVE
+	release
+	end
+Meridian_CuratorWaits:
+	msgbox Meridian_Curator_2, MSGBOX_DEFAULT
+	release
+	end
+Meridian_CuratorTakes:
+	msgbox Meridian_Curator_3, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_M_ROCK_THROW
+	delay 40
+	playse SE_M_ROCK_THROW
+	delay 40
+	playse SE_DOOR
+	delay 50
+	setvar VAR_MERIDIAN_STATE, 4
+	removeobject LOCALID_MERIDIAN_CURATOR
+	removeobject LOCALID_MERIDIAN_FRIEND
+	setflag FLAG_TEMP_13
+	fadescreen FADE_FROM_BLACK
+	msgbox Meridian_Curator_4, MSGBOX_DEFAULT
+	release
+	end
+
+Meridian_Curator_1:
+	.string "CURATOR: We open today! We SHOULD\n"
+	.string "open. But the last crate is missing.\p"
+	.string "Old tales about POKéMON from the\n"
+	.string "stars, and the biggest painting of\l"
+	.string "them all is not here!$"
+
+Meridian_Curator_2:
+	.string "CURATOR: My assistant left it at\n"
+	.string "CENTRAL STATION. He forgot his lunch\l"
+	.string "there, too.\p"
+	.string "Take TRAM 5 over there, will you? I\n"
+	.string "cannot leave this door.$"
+
+Meridian_Curator_3:
+	.string "CURATOR: The crate! It still hums!\n"
+	.string "Quick, everybody, help me carry!$"
+
+Meridian_Curator_4:
+	.string "The big door stands open. The first\n"
+	.string "guests are already going in.\p"
+	.string "Your friend was the very first.$"
 
 Meridian_TramEast::
 	lockall
@@ -261,7 +324,7 @@ Meridian_Friend_1:
 
 Meridian_Friend_2:
 	.string "The MUSEUM is the last name on Dad's\n"
-	.string "list. But look at the door!\p"
+	.string "list. And look at that door!\p"
 	.string "They are putting up a new exhibit. It\n"
 	.string "opens soon, and I am not moving.\p"
 	.string "You go look around. Ride the tram!$"
@@ -364,17 +427,6 @@ Meridian_Statue_Text:
 	.string "museum. Nobody knows who made them.\p"
 	.string "At night I say good evening to them.\n"
 	.string "Just in case.$"
-
-Meridian_Curator::
-	msgbox Meridian_Curator_Text, MSGBOX_NPC
-	end
-
-Meridian_Curator_Text:
-	.string "We are closed for a few more days.\n"
-	.string "A new exhibit: old tales about\l"
-	.string "POKéMON that came from the stars.\p"
-	.string "Some of the crates are three hundred\n"
-	.string "years old. They hum.$"
 
 Meridian_Gym::
 	msgbox Meridian_Gym_Text, MSGBOX_NPC
@@ -533,15 +585,6 @@ Meridian_MINCCINO_Text:
 Meridian_SWANNA::
 Meridian_DUCKLETT::
 	end
-
-Meridian_Museum::
-	msgbox Meridian_Museum_Text, MSGBOX_SIGN
-	end
-
-Meridian_Museum_Text:
-	.string "MERIDIAN MUSEUM\p"
-	.string "“Closed while we unpack. Please do\n"
-	.string "not feed the statues.”$"
 
 Meridian_GymDoor::
 	msgbox Meridian_GymDoor_Text, MSGBOX_SIGN

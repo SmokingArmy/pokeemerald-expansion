@@ -111,4 +111,12 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Bring 4 geodes to PIM on ROUTE 105."),
         .reward = COMPOUND_STRING("Whatever is inside"),
     },
+    {
+        .id = 14, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_MUSEUM_ACTIVE, .completedFlag = FLAG_MISSION_MUSEUM_DONE,
+        .title = COMPOUND_STRING("THE LAST CRATE"),
+        .description = COMPOUND_STRING("MERIDIAN: an exhibit with no star."),
+        .objective = COMPOUND_STRING("Ask for a crate at the station."),
+        .reward = COMPOUND_STRING("A look at an old painting"),
+    },
 };

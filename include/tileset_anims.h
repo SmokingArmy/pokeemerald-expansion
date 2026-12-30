@@ -31,6 +31,7 @@ void InitTilesetAnim_VerdantExpanse(void);
 void InitTilesetAnim_EvermereRoute(void);
 void InitTilesetAnim_GlimmerCave(void);
 void InitTilesetAnim_TideGym(void);
+void InitTilesetAnim_MeridianMuseum(void);
 void InitTilesetAnim_EmberlineTunnel(void);
 void InitTilesetAnim_EmberlineOldLab(void);
 void InitTilesetAnim_EmberGym(void);

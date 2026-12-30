@@ -71,6 +71,10 @@ const u16 gMetatiles_Meridian[] = INCBIN_U16("data/tilesets/primary/meridian/met
 const u16 gMetatileAttributes_Meridian[] = INCBIN_U16("data/tilesets/primary/meridian/metatile_attributes.bin");
 const u16 gMetatiles_MeridianB[] = INCBIN_U16("data/tilesets/secondary/meridian_b/metatiles.bin");
 const u16 gMetatileAttributes_MeridianB[] = INCBIN_U16("data/tilesets/secondary/meridian_b/metatile_attributes.bin");
+const u16 gMetatiles_MeridianMuseum[] = INCBIN_U16("data/tilesets/primary/meridian_museum/metatiles.bin");
+const u16 gMetatileAttributes_MeridianMuseum[] = INCBIN_U16("data/tilesets/primary/meridian_museum/metatile_attributes.bin");
+const u16 gMetatiles_MeridianMuseumB[] = INCBIN_U16("data/tilesets/secondary/meridian_museum_b/metatiles.bin");
+const u16 gMetatileAttributes_MeridianMuseumB[] = INCBIN_U16("data/tilesets/secondary/meridian_museum_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

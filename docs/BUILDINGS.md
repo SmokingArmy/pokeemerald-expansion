@@ -9,6 +9,8 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Emberline: domed Center (B 572,1808), wooden Mart (B 716,1820), foundry Gym (A 1516,2226), dark brick inn (B 2104,2050), bell tower (B 1556,2004), row house (A 2281,3222), station (B 1138,2040); drawn for this town: chimneys, noodle stand, braziers, iron walkways
 - Willowmere: orange brick cabin (B 2083,1388), classic red Center (B 562,1090), dark blue Mart (B 1024,1112), long red-tiled barn (B 861,1390), big orange farmhouse (B 1449,1524); drawn for this town: mill, greenhouse Gym
 
+- Meridian City: row houses in three shapes and five paints (A 2760+, 2630+), Central Station (B 1296,1806), Center (B 1278,1100), Mart (B 1376,1118), sandstone museum (B 1885,2000), white observatory (B 12,2058); drawn for this town: astronomical clock tower, tram, tram stops, cafe tables, bridges, city wall
+
 # Grass: every region has its own
 - src/region_grass.c changes the greens while you walk: Evermere as drawn, Route 101 to Bellin autumn, Route 102 deep forest, Route 103 to Tidehaven sea mint. The valley of Willowmere has its own tilesets (docs/build_scripts/river)
 
@@ -21,6 +23,7 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - River road: white bridge where the grass changes, willow island; the camp where you can rest; river, campfire
 - Emberline: a town in a crater, lava lake with the Gym on an island, three lava falls; the Falls Walk and the noodle stand; lava, flames, sparks, fire birds, fire Pokemon in the streets
 - Willowmere: ledge with the turning mill, quilt of fields; the apple trail for three hungry Pokemon; mill sails
+- Meridian City: old stone city on a river inside its wall, the astronomical clock whose hands turn; ride the tram across town, the museum with the painting of the six doors; trams, river, clock, swans
 
 ## Roads in town
 Routes keep the sand road. Inside a town the road changes, at least nine cells away from the next map, so the borders still match.
@@ -31,6 +34,7 @@ Routes keep the sand road. Inside a town the road changes, at least nine cells a
 | Bellin | brick in a herringbone |
 | Tidehaven | grey harbor paving; sand by the beach and the lighthouse |
 | Willowmere | trodden farm earth |
+| Meridian City | pale herringbone stone, grey cobbles with tram rails, stone bridges |
 | Emberline Gym | casting hall over lava, conveyor belts, furnaces (drawn for it) |
 | Emberline | blue-grey slate, iron walkways over the lava |
 
@@ -39,3 +43,5 @@ Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brow
 `docs/build_scripts/paths/paths.py` cuts the surfaces from the tile sheet and swaps them into the finished maps.
 
 - Service tunnel and old laboratory under Emberline: drawn for them (docs/build_scripts/tunnel)
+- Meridian Museum: drawn for it (docs/build_scripts/museum)
+- Map numbers are signed bytes: gMapGroup_TownsAndRoutes is nearly full, new maps of the eastern home world go into gMapGroup_HomeEast

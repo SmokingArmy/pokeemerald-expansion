@@ -737,8 +737,8 @@
 #define FLAG_ITEM_TUNNEL_3  0x2AA // Chapter 4
 #define FLAG_RAIL_GIFT  0x2AB // Chapter 4
 #define FLAG_MERIDIAN_FLOWER  0x2AC // Chapter 5
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
+#define FLAG_MISSION_MUSEUM_ACTIVE  0x2AD // Chapter 5
+#define FLAG_MISSION_MUSEUM_DONE  0x2AE // Chapter 5
 #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
 #define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag

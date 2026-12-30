@@ -677,6 +677,48 @@ const u16 ALIGNED(4) gTilesetPalettes_MeridianB[][16] =
     INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_MeridianMuseum[] = INCGFX_U32("data/tilesets/primary/meridian_museum/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_MeridianMuseum[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian_museum/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MeridianMuseumB[] = INCGFX_U32("data/tilesets/secondary/meridian_museum_b/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_MeridianMuseumB[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_museum_b/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_EvermereOutdoors[] = INCGFX_U32("data/tilesets/primary/evermere_outdoors/tiles.png", ".4bpp");
 const u16 ALIGNED(4) gTilesetPalettes_EvermereOutdoors[][16] =
 {

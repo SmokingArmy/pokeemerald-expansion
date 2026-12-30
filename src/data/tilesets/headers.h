@@ -363,6 +363,28 @@ const struct Tileset gTileset_MeridianB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_MeridianMuseum =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_MeridianMuseum,
+    .palettes = gTilesetPalettes_MeridianMuseum,
+    .metatiles = gMetatiles_MeridianMuseum,
+    .metatileAttributes = gMetatileAttributes_MeridianMuseum,
+    .callback = InitTilesetAnim_MeridianMuseum,
+};
+
+const struct Tileset gTileset_MeridianMuseumB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MeridianMuseumB,
+    .palettes = gTilesetPalettes_MeridianMuseumB,
+    .metatiles = gMetatiles_MeridianMuseumB,
+    .metatileAttributes = gMetatileAttributes_MeridianMuseumB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,
