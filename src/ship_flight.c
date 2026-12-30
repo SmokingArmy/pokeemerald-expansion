@@ -43,6 +43,7 @@
 #define TAG_SHIP_SIDE 0x530A
 #define TAG_SHADOW    0x530B
 #define TAG_FLAME_PAL 0x530C
+#define TAG_BOLT      0x530D
 
 #define COURSE_SPRITES 14
 #define SPARK_SPRITES  12
@@ -58,6 +59,9 @@
 #define START_X        44
 #define START_Y        168
 #define LAND_RANGE     50
+
+#define ARCADE_BOLTS   5
+#define ARCADE_SHIELDS 3
 
 enum { SCENE_LAUNCH, SCENE_LEAVE, SCENE_WARP, SCENE_SPACE, SCENE_ENTER, SCENE_LAND };
 enum { COURSE_ORB, COURSE_ROCK_A, COURSE_ROCK_B };
@@ -114,6 +118,15 @@ struct ShipFlight
     u8 alienSprites[ALIEN_SPRITES];
     u8 planetSprites[2];
     u8 targetSprites[4];
+    bool8 arcade;       // the STAR PILOT cabinet: no end, rocks to shoot, three shields
+    u8 shields;
+    u8 fireDelay;
+    u8 scoreDrawn;
+    u16 score;
+    u16 gameOver;       // frames since the last shield went
+    s32 nextSpawn;
+    struct { s32 distance; s8 offset; u8 kind; u8 rows; } arcadeObjects[COURSE_SPRITES];
+    u8 boltSprites[ARCADE_BOLTS];
     bool8 demo;         // part of the opening: flies itself, no panels, any key ends it
     bool8 demoSkip;
     u32 demoEnd;
@@ -162,6 +175,7 @@ static const u32 sShip_Gfx[] = INCGFX_U32("graphics/ship_flight/ship.png", ".4bp
 static const u16 sShip_Pal[] = INCGFX_U16("graphics/ship_flight/ship.pal", ".gbapal");
 static const u32 sFire_Gfx[] = INCGFX_U32("graphics/ship_flight/fire.png", ".4bpp");
 static const u32 sOrb_Gfx[] = INCGFX_U32("graphics/ship_flight/orb.png", ".4bpp");
+static const u32 sBolt_Gfx[] = INCGFX_U32("graphics/ship_flight/bolt.png", ".4bpp");
 static const u32 sSpark_Gfx[] = INCGFX_U32("graphics/ship_flight/spark.png", ".4bpp");
 static const u32 sTarget_Gfx[] = INCGFX_U32("graphics/ship_flight/target.png", ".4bpp");
 static const u32 sRock_Gfx[] = INCGFX_U32("graphics/ship_flight/asteroid.png", ".4bpp");
@@ -344,6 +358,7 @@ static const struct SpriteSheet sSheets_Warp[] =
 {
     {sOrb_Gfx, sizeof(sOrb_Gfx), TAG_ORB},
     {sRock_Gfx, sizeof(sRock_Gfx), TAG_ROCK},
+    {sBolt_Gfx, sizeof(sBolt_Gfx), TAG_BOLT},
     {}
 };
 
@@ -784,6 +799,11 @@ static s32 TunnelCentre(s32 distance)
     s32 amount = 256;
     s32 bend;
 
+    if (sFlight->arcade)
+    {
+        amount = min(384, max(0, distance - 300) / 8);
+        return 120 + (Sin((distance >> 3) & 0xFF, 22) + Sin((distance * 3 >> 5) & 0xFF, 8)) * amount / 256;
+    }
     if (distance < 300)
         return 120;
     if (distance < 700)
@@ -793,6 +813,8 @@ static s32 TunnelCentre(s32 distance)
     bend = Sin((distance >> 3) & 0xFF, 22) + Sin((distance * 3 >> 5) & 0xFF, 8);
     return 120 + bend * amount / 256;
 }
+
+static void InitArcade(void);
 
 static void InitWarpScene(void)
 {
@@ -821,8 +843,11 @@ static void InitWarpScene(void)
     sFlight->scale = 0x100;
     sFlight->barWidth = 0xFF;
     DrawPanel(WIN_LEFT);
-    DrawProgress();
-    DrawOrbCount();
+    if (!sFlight->arcade)
+    {
+        DrawProgress();
+        DrawOrbCount();
+    }
     DrawPanel(WIN_BOTTOM);
     AddTextPrinterParameterized4(WIN_BOTTOM, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, sText_Steer, 192), 1, 0, 0, sTextColor_White, TEXT_SKIP_DRAW, sText_Steer);
     CopyWindowToVram(WIN_BOTTOM, COPYWIN_GFX);
@@ -830,6 +855,8 @@ static void InitWarpScene(void)
     PutWindowTilemap(WIN_RIGHT);
     PutWindowTilemap(WIN_BOTTOM);
     sFlight->hintShown = TRUE;
+    if (sFlight->arcade)
+        InitArcade();
     if (sFlight->demo)
     {
         // Straight into the bends, at full speed
@@ -864,6 +891,240 @@ static void HitSomething(s32 push)
     sFlight->vx = push;
     PlaySE(SE_BANG);
     SpawnSparks(sFlight->x >> 8, (sFlight->y >> 8) - 12, 6);
+}
+
+// ---- the STAR PILOT cabinet ----
+
+static const u8 sText_ArcadeHelp[] = _("{A_BUTTON}: Fire     {B_BUTTON}: Boost");
+static const u8 sText_ArcadeOver[] = _("GAME OVER   Score {STR_VAR_1}   Best {STR_VAR_2}");
+static const u8 sText_ArcadeRecord[] = _("NEW RECORD!   Score {STR_VAR_1}");
+
+static void DrawShields(void)
+{
+    DrawPanel(WIN_LEFT);
+    for (u32 i = 0; i < ARCADE_SHIELDS; i++)
+        FillWindowPixelRect(WIN_LEFT, PIXEL_FILL(i < sFlight->shields ? 2 : 5), 10 + i * 20, 5, 16, 6);
+    for (u32 i = 0; i < sFlight->shields; i++)
+        FillWindowPixelRect(WIN_LEFT, PIXEL_FILL(3), 11 + i * 20, 6, 14, 1);
+    CopyWindowToVram(WIN_LEFT, COPYWIN_GFX);
+}
+
+static void DrawScore(void)
+{
+    DrawPanel(WIN_RIGHT);
+    ConvertIntToDecimalStringN(gStringVar1, sFlight->score, STR_CONV_MODE_LEADING_ZEROS, 5);
+    AddTextPrinterParameterized4(WIN_RIGHT, FONT_NORMAL, 13, 1, 0, 0, sTextColor_White, TEXT_SKIP_DRAW, gStringVar1);
+    CopyWindowToVram(WIN_RIGHT, COPYWIN_GFX);
+}
+
+static void AddScore(u32 points)
+{
+    // Every 2000 points mend a shield
+    if (sFlight->shields < ARCADE_SHIELDS && (sFlight->score + points) / 2000 != sFlight->score / 2000)
+    {
+        sFlight->shields++;
+        DrawShields();
+        PlaySE(SE_USE_ITEM);
+    }
+    sFlight->score = min(sFlight->score + points, 60000);
+    sFlight->scoreDrawn = FALSE;
+}
+
+static void InitArcade(void)
+{
+    sFlight->shields = ARCADE_SHIELDS;
+    sFlight->nextSpawn = 420;
+    for (u32 i = 0; i < ARCADE_BOLTS; i++)
+    {
+        sFlight->boltSprites[i] = AddSprite(TAG_BOLT, TAG_SHIP, &sOam_16x16, 0, 0, 3);
+        gSprites[sFlight->boltSprites[i]].invisible = TRUE;
+    }
+    DrawShields();
+    DrawScore();
+    DrawPanel(WIN_BOTTOM);
+    AddTextPrinterParameterized4(WIN_BOTTOM, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, sText_ArcadeHelp, 192), 1, 0, 0, sTextColor_White, TEXT_SKIP_DRAW, sText_ArcadeHelp);
+    CopyWindowToVram(WIN_BOTTOM, COPYWIN_GFX);
+}
+
+static void ArcadeGameOver(void)
+{
+    const u8 *text = sText_ArcadeOver;
+    u32 best = VarGet(VAR_ARCADE_BEST);
+
+    sFlight->gameOver = 1;
+    PlaySE(SE_BANG);
+    SpawnSparks(sFlight->x >> 8, sFlight->y >> 8, SPARK_SPRITES);
+    if (sFlight->score > best)
+    {
+        VarSet(VAR_ARCADE_BEST, sFlight->score);
+        best = sFlight->score;
+        text = sText_ArcadeRecord;
+    }
+    ConvertIntToDecimalStringN(gStringVar1, sFlight->score, STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(gStringVar2, best, STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringExpandPlaceholders(gStringVar4, text);
+    DrawPanel(WIN_BOTTOM);
+    AddTextPrinterParameterized4(WIN_BOTTOM, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, gStringVar4, 192), 1, 0, 0, sTextColor_White, TEXT_SKIP_DRAW, gStringVar4);
+    CopyWindowToVram(WIN_BOTTOM, COPYWIN_GFX);
+    PutWindowTilemap(WIN_BOTTOM);
+    ScheduleBgCopyTilemapToVram(0);
+}
+
+static void RemoveArcadeObject(u32 i)
+{
+    struct Sprite *sprite = &gSprites[sFlight->courseSprites[i]];
+
+    sprite->oam.affineMode = ST_OAM_AFFINE_OFF; // the matrix is shared
+    DestroySprite(sprite);
+    sFlight->courseSprites[i] = SPRITE_NONE;
+}
+
+static void SpawnArcadeObject(s32 distance, s32 offset, u32 kind)
+{
+    for (u32 slot = 0; slot < COURSE_SPRITES; slot++)
+    {
+        if (sFlight->courseSprites[slot] != SPRITE_NONE)
+            continue;
+        sFlight->arcadeObjects[slot].distance = distance;
+        sFlight->arcadeObjects[slot].offset = offset;
+        sFlight->arcadeObjects[slot].kind = kind;
+        if (kind == COURSE_ORB)
+        {
+            sFlight->courseSprites[slot] = AddSprite(TAG_ORB, TAG_SHIP, &sOam_16x16, 0, -32, 4);
+        }
+        else
+        {
+            sFlight->courseSprites[slot] = AddSprite(TAG_ROCK, TAG_ROCK, &sOam_32x32, 0, -32, 5);
+            UseMatrix(sFlight->courseSprites[slot], kind == COURSE_ROCK_A ? MATRIX_ROCK_A : MATRIX_ROCK_B, ST_OAM_AFFINE_NORMAL);
+        }
+        return;
+    }
+}
+
+static void UpdateArcade(void)
+{
+    s32 distance = sFlight->distance >> 8;
+    s32 shipX = sFlight->x >> 8;
+    s32 shipY = sFlight->y >> 8;
+
+    // A wave every so often, closer together the further you get
+    if (distance + 190 > sFlight->nextSpawn)
+    {
+        s32 at = sFlight->nextSpawn;
+        s32 lane = (s32)(Random() % 101) - 50;
+
+        if (Random() % 4 == 0)
+        {
+            for (u32 i = 0; i < 4; i++)
+                SpawnArcadeObject(at + i * 26, lane, COURSE_ORB);
+        }
+        else
+        {
+            SpawnArcadeObject(at, lane, Random() % 2 ? COURSE_ROCK_A : COURSE_ROCK_B);
+            if (distance > 4000 && (distance > 14000 || Random() % 3 == 0))
+                SpawnArcadeObject(at + 20, lane > 0 ? lane - 55 : lane + 55, COURSE_ROCK_A);
+        }
+        sFlight->nextSpawn += max(46, 170 - distance / 110);
+    }
+
+    // Fire
+    if (sFlight->fireDelay)
+        sFlight->fireDelay--;
+    if (JOY_HELD(A_BUTTON) && sFlight->fireDelay == 0 && !sFlight->gameOver)
+    {
+        for (u32 i = 0; i < ARCADE_BOLTS; i++)
+        {
+            struct Sprite *bolt = &gSprites[sFlight->boltSprites[i]];
+
+            if (!bolt->invisible)
+                continue;
+            bolt->invisible = FALSE;
+            bolt->x = shipX;
+            bolt->y = shipY - 34;
+            sFlight->fireDelay = 14;
+            PlaySE(SE_M_LOCK_ON);
+            break;
+        }
+    }
+    for (u32 i = 0; i < ARCADE_BOLTS; i++)
+    {
+        struct Sprite *bolt = &gSprites[sFlight->boltSprites[i]];
+
+        if (bolt->invisible)
+            continue;
+        bolt->y -= 6;
+        if (bolt->y < 8)
+            bolt->invisible = TRUE;
+    }
+
+    for (u32 i = 0; i < COURSE_SPRITES; i++)
+    {
+        struct Sprite *sprite;
+        bool32 rock = sFlight->arcadeObjects[i].kind != COURSE_ORB;
+        s32 dx, dy;
+
+        if (sFlight->courseSprites[i] == SPRITE_NONE)
+            continue;
+        sprite = &gSprites[sFlight->courseSprites[i]];
+        sprite->x = TunnelCentre(sFlight->arcadeObjects[i].distance) + sFlight->arcadeObjects[i].offset;
+        sprite->y = DISPLAY_HEIGHT - (sFlight->arcadeObjects[i].distance - distance);
+        dx = abs(sprite->x - shipX);
+        dy = abs(sprite->y - shipY);
+        if (sprite->y > DISPLAY_HEIGHT + 20)
+        {
+            RemoveArcadeObject(i);
+            continue;
+        }
+        if (sFlight->gameOver)
+            continue;
+        if (!rock && dx < 30 && dy < 26)
+        {
+            PlaySE(SE_PIN);
+            SpawnSparks(sprite->x, sprite->y, 4);
+            RemoveArcadeObject(i);
+            AddScore(20);
+            continue;
+        }
+        if (rock)
+        {
+            for (u32 j = 0; j < ARCADE_BOLTS; j++)
+            {
+                struct Sprite *bolt = &gSprites[sFlight->boltSprites[j]];
+
+                if (!bolt->invisible && sprite->y > 0 && abs(bolt->x - sprite->x) < 19 && abs(bolt->y - sprite->y) < 18)
+                {
+                    bolt->invisible = TRUE;
+                    PlaySE(SE_M_ROCK_THROW);
+                    SpawnSparks(sprite->x, sprite->y, 7);
+                    RemoveArcadeObject(i);
+                    AddScore(50);
+                    break;
+                }
+            }
+            if (sFlight->courseSprites[i] != SPRITE_NONE && !sFlight->invulnerable && dx + dy < 34 && dx < 26 && dy < 24)
+            {
+                HitSomething(sprite->x < shipX ? 0x180 : -0x180);
+                sFlight->shields--;
+                DrawShields();
+                if (sFlight->shields == 0)
+                    ArcadeGameOver();
+            }
+        }
+    }
+    if (!sFlight->gameOver && sFlight->timer % 30 == 0)
+        AddScore(sFlight->boosting ? 4 : 2);
+    if (!sFlight->scoreDrawn && sFlight->timer % 4 == 0)
+    {
+        DrawScore();
+        sFlight->scoreDrawn = TRUE;
+    }
+
+    if (!sFlight->gameOver && JOY_NEW(START_BUTTON))
+        ArcadeGameOver();
+    else if (sFlight->gameOver != 0 && sFlight->gameOver < 60)
+        sFlight->gameOver++;
+    else if (sFlight->gameOver >= 60 && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON))
+        sFlight->leaving = TRUE;
 }
 
 static void UpdateCourse(void)
@@ -987,9 +1248,13 @@ static void UpdateWarpScene(void)
     else
     {
         topSpeed = 0x2C0;
-        if (JOY_HELD(B_BUTTON))
+        if (sFlight->arcade)
+            topSpeed += min(0x500, (sFlight->distance >> 8) / 24); // it gets faster
+        if (sFlight->gameOver)
+            topSpeed = 0x100;
+        else if (JOY_HELD(B_BUTTON))
         {
-            topSpeed = 0x500;
+            topSpeed = sFlight->arcade ? topSpeed + 0x140 : 0x500;
             sFlight->boosting = TRUE;
             if (JOY_NEW(B_BUTTON))
                 PlaySE(SE_M_SKY_UPPERCUT);
@@ -1012,7 +1277,7 @@ static void UpdateWarpScene(void)
             targetY = 0x1C0;
         if (sFlight->timer < 50)
             targetY = -0x1C0; // flies itself in from below
-        if (sFlight->timer >= 50 && targetX == 0 && !sFlight->demo)
+        if (sFlight->timer >= 50 && targetX == 0 && !sFlight->demo && !sFlight->arcade)
             targetX = AutoPilot();
         // Quick to answer, and quick to stop when the D-pad is let go
         sFlight->vx = Approach(sFlight->vx, targetX, 0x58);
@@ -1031,16 +1296,16 @@ static void UpdateWarpScene(void)
         if (sFlight->x < (centre - TUNNEL_HALF) << 8)
         {
             sFlight->x = (centre - TUNNEL_HALF) << 8;
-            if (!sFlight->invulnerable && !sFlight->demo)
+            if (!sFlight->invulnerable && !sFlight->demo && !sFlight->arcade)
                 HitSomething(0x300);
         }
         else if (sFlight->x > (centre + TUNNEL_HALF) << 8)
         {
             sFlight->x = (centre + TUNNEL_HALF) << 8;
-            if (!sFlight->invulnerable && !sFlight->demo)
+            if (!sFlight->invulnerable && !sFlight->demo && !sFlight->arcade)
                 HitSomething(-0x300);
         }
-        if ((sFlight->distance >> 8) >= SHIP_WARP_LENGTH - 60)
+        if (!sFlight->arcade && (sFlight->distance >> 8) >= SHIP_WARP_LENGTH - 60)
         {
             sFlight->landing = TRUE;
             PlaySE(SE_M_HYPER_BEAM);
@@ -1051,17 +1316,25 @@ static void UpdateWarpScene(void)
         sFlight->invulnerable--;
     if (sFlight->shake)
         sFlight->shake--;
-    if (sFlight->hintShown && !sFlight->demo && sFlight->timer > 220)
+    if (sFlight->hintShown && !sFlight->demo && sFlight->timer > 220 && !sFlight->gameOver)
     {
         ClearWindowTilemap(WIN_BOTTOM);
         ScheduleBgCopyTilemapToVram(0);
         sFlight->hintShown = FALSE;
     }
-    UpdateCourse();
+    if (sFlight->arcade)
+        UpdateArcade();
+    else
+        UpdateCourse();
     UpdateSparks();
-    if (!sFlight->demo)
+    if (!sFlight->demo && !sFlight->arcade)
         DrawProgress();
     PlaceShip(sFlight->x >> 8, sFlight->y >> 8);
+    if (sFlight->gameOver)
+    {
+        gSprites[sFlight->shipSprites[0]].invisible = TRUE;
+        gSprites[sFlight->fireSprites[0]].invisible = gSprites[sFlight->fireSprites[1]].invisible = TRUE;
+    }
     FillTunnelBend();
 }
 
@@ -1400,7 +1673,7 @@ static void CloseFlight(void)
     SetVBlankCallback(NULL);
     ScanlineEffect_Stop();
     if (!sFlight->demo)
-        gSpecialVar_Result = sFlight->orbs;
+        gSpecialVar_Result = sFlight->arcade ? sFlight->score : sFlight->orbs;
     ResetSpriteData();
     FreeAllSpritePalettes();
     FreeAllWindowBuffers();
@@ -1683,4 +1956,29 @@ void Script_FlyShip(void)
     FadeOutBGM(1);
     FadeScreen(FADE_TO_BLACK, 0);
     CreateTask(Task_StartFromField, 0);
+}
+
+// ---- the arcade cabinet ----
+
+static void Task_StartArcade(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        DestroyTask(taskId);
+        StartShipFlight(CB2_ReturnToFieldContinueScriptPlayMapMusic, SHIP_AT_NEBULANE, SHIP_AT_NEON_CITY, FALSE);
+        if (sFlight == NULL)
+            return;
+        sFlight->arcade = TRUE;
+        sFlight->scene = sFlight->firstScene = sFlight->lastScene = SCENE_WARP;
+    }
+}
+
+// callnative Script_StarPilot, then waitstate. VAR_RESULT comes back holding the score; the best is kept in VAR_ARCADE_BEST.
+void Script_StarPilot(void)
+{
+    LockPlayerFieldControls();
+    FadeOutBGM(1);
+    FadeScreen(FADE_TO_BLACK, 0);
+    CreateTask(Task_StartArcade, 0);
 }

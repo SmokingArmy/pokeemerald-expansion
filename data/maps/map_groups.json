@@ -151,7 +151,10 @@
     "NeonCity_Port",
     "DrescoCity_Hangar",
     "DrescoCity_Gym",
-    "EvermereRiftPocket"
+    "EvermereRiftPocket",
+    "NeonCity_PokemonCenter",
+    "NeonCity_Mart",
+    "NeonCity_Arcade"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

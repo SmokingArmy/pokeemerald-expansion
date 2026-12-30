@@ -3,20 +3,68 @@ NeonCity_MapScripts::
 	.byte 0
 
 NeonCity_Noodles::
-	msgbox NeonCity_TextNoodles, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox NeonCity_TextNoodles, MSGBOX_DEFAULT
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart NeonCity_NoodlesItems
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
 	end
 
+	.align 2
+NeonCity_NoodlesItems:
+	.2byte ITEM_LAVA_COOKIE
+	.2byte ITEM_FRESH_WATER
+	.2byte ITEM_SODA_POP
+	.2byte ITEM_LEMONADE
+	pokemartlistend
+
 NeonCity_Stones::
-	msgbox NeonCity_TextStones, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox NeonCity_TextStones, MSGBOX_DEFAULT
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart NeonCity_StonesItems
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
 	end
+
+	.align 2
+NeonCity_StonesItems:
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_LEAF_STONE
+	.2byte ITEM_ICE_STONE
+	pokemartlistend
 
 NeonCity_Junk::
 	msgbox NeonCity_TextJunk, MSGBOX_NPC
 	end
 
 NeonCity_Berries::
-	msgbox NeonCity_TextBerries, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox NeonCity_TextBerries, MSGBOX_DEFAULT
+	message gText_HowMayIServeYou
+	waitmessage
+	pokemart NeonCity_BerriesItems
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
 	end
+
+	.align 2
+NeonCity_BerriesItems:
+	.2byte ITEM_ORAN_BERRY
+	.2byte ITEM_CHERI_BERRY
+	.2byte ITEM_PECHA_BERRY
+	.2byte ITEM_RAWST_BERRY
+	.2byte ITEM_ASPEAR_BERRY
+	.2byte ITEM_CHESTO_BERRY
+	pokemartlistend
 
 NeonCity_Glow::
 	msgbox NeonCity_TextGlow, MSGBOX_NPC
@@ -256,9 +304,9 @@ NeonCity_TextKaraoke:
 	.string "since yesterday.$"
 
 NeonCity_TextCosmic:
-	.string "The shop with the star sells Pokémon\n"
-	.string "from other worlds!\p"
-	.string "I'm waiting for it to open.$"
+	.string "The MART by the south market has a\n"
+	.string "COSMIC COUNTER!\p"
+	.string "Everything there fell from the sky.$"
 
 NeonCity_TextEater:
 	.string "Noodles after midnight just taste\n"
@@ -282,8 +330,8 @@ NeonCity_TextArcade:
 	.string "New high score! …Almost.$"
 
 NeonCity_TextArcade2:
-	.string "There's a game where you fly your own\n"
-	.string "ship!$"
+	.string "STAR PILOT lets you fly your own\n"
+	.string "ship! Go in and try it!$"
 
 
 NeonCity_TextRacer:

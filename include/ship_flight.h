@@ -20,5 +20,7 @@ extern const u16 gShipSpace_Pal[];
 void StartShipFlight(MainCallback exitCallback, u32 origin, u32 destination, bool32 withPads);
 void StartShipDemo(MainCallback exitCallback, u32 endFrame);
 void Script_FlyShip(void);
+void Script_StarPilot(void);
+
 
 #endif // GUARD_SHIP_FLIGHT_H

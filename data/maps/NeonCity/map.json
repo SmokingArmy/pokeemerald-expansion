@@ -820,6 +820,27 @@
       "elevation": 0,
       "dest_map": "MAP_NEON_CITY_PORT",
       "dest_warp_id": "4"
+    },
+    {
+      "x": 18,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_NEON_CITY_POKEMON_CENTER",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 41,
+      "y": 52,
+      "elevation": 0,
+      "dest_map": "MAP_NEON_CITY_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 42,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_NEON_CITY_ARCADE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
@@ -890,14 +911,6 @@
     },
     {
       "type": "sign",
-      "x": 42,
-      "y": 27,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NeonCity_ArcadeDoor"
-    },
-    {
-      "type": "sign",
       "x": 49,
       "y": 27,
       "elevation": 0,
@@ -935,22 +948,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "NeonCity_MusicDoor"
-    },
-    {
-      "type": "sign",
-      "x": 18,
-      "y": 52,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NeonCity_CenterDoor"
-    },
-    {
-      "type": "sign",
-      "x": 41,
-      "y": 52,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NeonCity_MartDoor"
     },
     {
       "type": "sign",

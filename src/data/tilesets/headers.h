@@ -330,6 +330,28 @@ const struct Tileset gTileset_DrescoGymB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NeonRooms =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NeonRooms,
+    .palettes = gTilesetPalettes_NeonRooms,
+    .metatiles = gMetatiles_NeonRooms,
+    .metatileAttributes = gMetatileAttributes_NeonRooms,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NeonRoomsB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NeonRoomsB,
+    .palettes = gTilesetPalettes_NeonRoomsB,
+    .metatiles = gMetatiles_NeonRoomsB,
+    .metatileAttributes = gMetatileAttributes_NeonRoomsB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

@@ -349,6 +349,16 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_NEON_CITY",
+      "map": "MAP_NEON_CITY",
+      "x": 18,
+      "y": 53,
+      "respawn_map": "MAP_NEON_CITY_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_NEON_CITY_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

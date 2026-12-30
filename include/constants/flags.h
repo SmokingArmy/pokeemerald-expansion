@@ -80,9 +80,9 @@
 #define FLAG_RACE_WON_ROOKIE  0x3A
 #define FLAG_RACE_WON_STREET  0x3B
 #define FLAG_RACE_WON_NEON  0x3C
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_ARCADE_PRIZE_1  0x3D
+#define FLAG_ARCADE_PRIZE_2  0x3E
+#define FLAG_ARCADE_PRIZE_3  0x3F
 #define FLAG_ITEM_GALAXY_ROUTE_1 0x40
 #define FLAG_ITEM_GALAXY_ROUTE_2 0x41
 #define FLAG_ITEM_GALAXY_ROUTE_3 0x42

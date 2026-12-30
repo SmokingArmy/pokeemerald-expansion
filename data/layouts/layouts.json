@@ -9554,6 +9554,39 @@
       "border_filepath": "data/layouts/EvermereRiftPocket/border.bin",
       "blockdata_filepath": "data/layouts/EvermereRiftPocket/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_POKEMON_CENTER",
+      "name": "NeonCity_PokemonCenter_Layout",
+      "width": 14,
+      "height": 10,
+      "primary_tileset": "gTileset_NeonRooms",
+      "secondary_tileset": "gTileset_NeonRoomsB",
+      "border_filepath": "data/layouts/NeonCity_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_PokemonCenter/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_MART",
+      "name": "NeonCity_Mart_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_NeonRooms",
+      "secondary_tileset": "gTileset_NeonRoomsB",
+      "border_filepath": "data/layouts/NeonCity_Mart/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Mart/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_ARCADE",
+      "name": "NeonCity_Arcade_Layout",
+      "width": 17,
+      "height": 12,
+      "primary_tileset": "gTileset_NeonRooms",
+      "secondary_tileset": "gTileset_NeonRoomsB",
+      "border_filepath": "data/layouts/NeonCity_Arcade/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Arcade/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
