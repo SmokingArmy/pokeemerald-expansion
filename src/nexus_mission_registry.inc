@@ -195,7 +195,7 @@ static const struct NexusMission sNexusMissions[] = {
         .title = COMPOUND_STRING("HOT NOODLES"),
         .description = COMPOUND_STRING("Hot soup. A long way. Run!"),
         .objective = COMPOUND_STRING("Hurry to the man at the tunnel."),
-        .reward = COMPOUND_STRING("Free noodles, and a bit of fire"),
+        .reward = COMPOUND_STRING("Cookies, and a bit of fire"),
     },
     {
         .id = 22, .category = NX_MISSION_SIDE,
