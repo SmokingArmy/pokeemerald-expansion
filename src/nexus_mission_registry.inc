@@ -216,4 +216,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Catch the 3 thieves of BELLIN."),
         .reward = COMPOUND_STRING("Something dark and stylish"),
     },
+    {
+        .id = 24, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_SILVER_ACTIVE, .completedFlag = FLAG_MISSION_SILVER_DONE,
+        .giver = COMPOUND_STRING("The PROFESSOR"), .place = COMPOUND_STRING("NEBULANE BASE"),
+        .title = COMPOUND_STRING("THE DOOR WITH THE RAIN"),
+        .description = COMPOUND_STRING("The right door sounds like rain."),
+        .objective = COMPOUND_STRING("See the PROFESSOR at the BASE."),
+        .reward = COMPOUND_STRING("The other half of an address"),
+    },
 };

@@ -49,6 +49,7 @@
 #include "constants/battle.h"
 #include "constants/event_objects.h"
 #include "blue_world.h"
+#include "silver_world.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/mauville_old_man.h"
@@ -687,6 +688,16 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NeonLeader,            OBJ_EVENT_PAL_TAG_NEON_LEADER},
     {gObjectEventPal_StarLeader,            OBJ_EVENT_PAL_TAG_STAR_LEADER},
     {gObjectEventPal_KantoRed,            OBJ_EVENT_PAL_TAG_KANTO_RED},
+    {gObjectEventPal_SilverFisher, OBJ_EVENT_PAL_TAG_SILVER_FISHER},
+    {gObjectEventPal_SilverGran, OBJ_EVENT_PAL_TAG_SILVER_GRAN},
+    {gObjectEventPal_SilverKid, OBJ_EVENT_PAL_TAG_SILVER_KID},
+    {gObjectEventPal_SilverGirl, OBJ_EVENT_PAL_TAG_SILVER_GIRL},
+    {gObjectEventPal_SilverNurse, OBJ_EVENT_PAL_TAG_SILVER_NURSE},
+    {gObjectEventPal_SilverGrunt, OBJ_EVENT_PAL_TAG_SILVER_GRUNT},
+    {gObjectEventPal_SilverCape, OBJ_EVENT_PAL_TAG_SILVER_CAPE},
+    {gObjectEventPal_SilverMast, OBJ_EVENT_PAL_TAG_SILVER_MAST},
+    {gObjectEventPal_SilverRope, OBJ_EVENT_PAL_TAG_SILVER_ROPE},
+    {gObjectEventPal_SilverGyarados, OBJ_EVENT_PAL_TAG_SILVER_GYARADOS},
     {gObjectEventPal_BlueBoy, OBJ_EVENT_PAL_TAG_BLUE_BOY},
     {gObjectEventPal_BlueKid, OBJ_EVENT_PAL_TAG_BLUE_KID},
     {gObjectEventPal_BlueGirl, OBJ_EVENT_PAL_TAG_BLUE_GIRL},
@@ -9009,6 +9020,12 @@ bool8 MovementAction_FaceOriginalDirection_Step0(struct ObjectEvent *objectEvent
 
 bool8 MovementAction_NurseJoyBowDown_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
+    if (InOldWorld()) // the nurses there are small and have no bow
+    {
+        SetStepAnimHandleAlternation(objectEvent, sprite, GetFaceDirectionAnimNum(DIR_SOUTH));
+        sprite->sActionFuncId = 1;
+        return TRUE;
+    }
     StartSpriteAnimInDirection(objectEvent, sprite, DIR_SOUTH, ANIM_NURSE_BOW);
     return FALSE;
 }

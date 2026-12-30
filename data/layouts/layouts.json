@@ -10066,6 +10066,39 @@
       "border_filepath": "data/layouts/SkybreakIsles/border.bin",
       "blockdata_filepath": "data/layouts/SkybreakIsles/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SILVER_LAKE",
+      "name": "SilverLake_Layout",
+      "width": 40,
+      "height": 44,
+      "primary_tileset": "gTileset_SilverLake",
+      "secondary_tileset": "gTileset_SilverLakeB",
+      "border_filepath": "data/layouts/SilverLake/border.bin",
+      "blockdata_filepath": "data/layouts/SilverLake/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SILVER_CENTER",
+      "name": "SilverCenter_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_SilverCenter",
+      "secondary_tileset": "gTileset_SilverCenterB",
+      "border_filepath": "data/layouts/SilverCenter/border.bin",
+      "blockdata_filepath": "data/layouts/SilverCenter/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SILVER_HUT",
+      "name": "SilverHut_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_SilverHut",
+      "secondary_tileset": "gTileset_SilverHutB",
+      "border_filepath": "data/layouts/SilverHut/border.bin",
+      "blockdata_filepath": "data/layouts/SilverHut/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

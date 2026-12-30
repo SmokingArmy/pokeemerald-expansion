@@ -1294,19 +1294,19 @@
 #define FLAG_ITEM_JET_2  0x4D8 // Side quests and landing rings
 #define FLAG_JET_RUFFLET  0x4D9 // Side quests and landing rings
 #define FLAG_JET_CHARCADET  0x4DA // Side quests and landing rings
-#define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
-#define FLAG_UNUSED_0x4DC                                           0x4DC // Unused Flag
-#define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag
-#define FLAG_UNUSED_0x4DE                                           0x4DE // Unused Flag
-#define FLAG_UNUSED_0x4DF                                           0x4DF // Unused Flag
-#define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
-#define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
-#define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag
-#define FLAG_UNUSED_0x4E3                                           0x4E3 // Unused Flag
-#define FLAG_UNUSED_0x4E4                                           0x4E4 // Unused Flag
-#define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag
-#define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
-#define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
+#define FLAG_SILVER_MAST_1  0x4DB // Lake village
+#define FLAG_SILVER_MAST_2  0x4DC // Lake village
+#define FLAG_SILVER_MAST_3  0x4DD // Lake village
+#define FLAG_HIDE_SILVER_GYARADOS  0x4DE // Lake village
+#define FLAG_CALL_SILVER  0x4DF // Lake village
+#define FLAG_MISSION_SILVER_ACTIVE  0x4E0 // Lake village
+#define FLAG_MISSION_SILVER_DONE  0x4E1 // Lake village
+#define FLAG_SILVER_ADDRESS  0x4E2 // Lake village
+#define FLAG_ITEM_SILVER_1  0x4E3 // Lake village
+#define FLAG_ITEM_SILVER_2  0x4E4 // Lake village
+#define FLAG_HIDE_SILVER_CAPE  0x4E5 // Lake village
+#define FLAG_HIDE_SILVER_GRUNTS  0x4E6 // Lake village
+#define FLAG_SILVER_SCARF  0x4E7 // Lake village
 #define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
 #define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
 #define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag

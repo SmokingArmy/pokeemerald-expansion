@@ -49,6 +49,16 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseR
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeonLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StarLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoRed;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverFisher;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverGran;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverKid;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverNurse;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverGrunt;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverCape;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverMast;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverRope;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverGyarados;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bottle;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JetPackMale;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JetPackFemale;
@@ -484,6 +494,16 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_JET_PACK_FEMALE] =        &gObjectEventGraphicsInfo_JetPackFemale,
     [OBJ_EVENT_GFX_BOTTLE] =                 &gObjectEventGraphicsInfo_Bottle,
     [OBJ_EVENT_GFX_KANTO_RED] =              &gObjectEventGraphicsInfo_KantoRed,
+    [OBJ_EVENT_GFX_SILVER_FISHER] = &gObjectEventGraphicsInfo_SilverFisher,
+    [OBJ_EVENT_GFX_SILVER_GRAN] = &gObjectEventGraphicsInfo_SilverGran,
+    [OBJ_EVENT_GFX_SILVER_KID] = &gObjectEventGraphicsInfo_SilverKid,
+    [OBJ_EVENT_GFX_SILVER_GIRL] = &gObjectEventGraphicsInfo_SilverGirl,
+    [OBJ_EVENT_GFX_SILVER_NURSE] = &gObjectEventGraphicsInfo_SilverNurse,
+    [OBJ_EVENT_GFX_SILVER_GRUNT] = &gObjectEventGraphicsInfo_SilverGrunt,
+    [OBJ_EVENT_GFX_SILVER_CAPE] = &gObjectEventGraphicsInfo_SilverCape,
+    [OBJ_EVENT_GFX_SILVER_MAST] = &gObjectEventGraphicsInfo_SilverMast,
+    [OBJ_EVENT_GFX_SILVER_ROPE] = &gObjectEventGraphicsInfo_SilverRope,
+    [OBJ_EVENT_GFX_SILVER_GYARADOS] = &gObjectEventGraphicsInfo_SilverGyarados,
     [OBJ_EVENT_GFX_BLUE_BOY] = &gObjectEventGraphicsInfo_BlueBoy,
     [OBJ_EVENT_GFX_BLUE_KID] = &gObjectEventGraphicsInfo_BlueKid,
     [OBJ_EVENT_GFX_BLUE_GIRL] = &gObjectEventGraphicsInfo_BlueGirl,

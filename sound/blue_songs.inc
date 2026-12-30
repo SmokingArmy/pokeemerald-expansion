@@ -1380,3 +1380,1338 @@ mus_blue_color::
 	.4byte BlueChipVoices, BlueColor0, BlueColor1, BlueColor2, BlueColor3
 	.align 2
 
+@ The lake village: in the rain, and after it
+SilverRain0:
+	.byte KEYSH, 0
+	.byte TEMPO, 46
+	.byte VOICE, 1, VOL, 82, PAN, c_v-22
+SilverRain0Loop:
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 60, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 60, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 58, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 58, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 57, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 57, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 60, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 60, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 58, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 58, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 62, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 57, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 57, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 63, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte GOTO
+	.4byte SilverRain0Loop
+	.byte FINE
+	.align 2
+SilverRain1:
+	.byte KEYSH, 0
+	.byte VOICE, 0, VOL, 72, PAN, c_v+18
+SilverRain1Loop:
+	.byte N44, 74, 100
+	.byte W48
+	.byte N22, 72, 100
+	.byte W24
+	.byte N22, 69, 100
+	.byte W24
+	.byte N22, 67, 100
+	.byte W24
+	.byte N68, 69, 100
+	.byte W72
+	.byte N44, 72, 100
+	.byte W48
+	.byte N22, 74, 100
+	.byte W24
+	.byte N22, 75, 100
+	.byte W24
+	.byte N90, 74, 100
+	.byte W96
+	.byte N32, 77, 100
+	.byte W36
+	.byte N11, 75, 100
+	.byte W12
+	.byte N22, 74, 100
+	.byte W24
+	.byte N22, 72, 100
+	.byte W24
+	.byte N44, 70, 100
+	.byte W48
+	.byte N44, 74, 100
+	.byte W48
+	.byte N68, 69, 100
+	.byte W72
+	.byte N11, 70, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N22, 67, 100
+	.byte W24
+	.byte N68, 69, 100
+	.byte W72
+	.byte N44, 79, 100
+	.byte W48
+	.byte N22, 77, 100
+	.byte W24
+	.byte N22, 74, 100
+	.byte W24
+	.byte N22, 72, 100
+	.byte W24
+	.byte N68, 74, 100
+	.byte W72
+	.byte N22, 75, 100
+	.byte W24
+	.byte N22, 74, 100
+	.byte W24
+	.byte N22, 72, 100
+	.byte W24
+	.byte N22, 69, 100
+	.byte W24
+	.byte N90, 67, 100
+	.byte W96
+	.byte N22, 70, 100
+	.byte W24
+	.byte N22, 72, 100
+	.byte W24
+	.byte N22, 74, 100
+	.byte W24
+	.byte N22, 77, 100
+	.byte W24
+	.byte N44, 75, 100
+	.byte W48
+	.byte N44, 74, 100
+	.byte W48
+	.byte N96, 69, 100
+	.byte W96
+	.byte W48
+	.byte W48
+	.byte GOTO
+	.4byte SilverRain1Loop
+	.byte FINE
+	.align 2
+SilverRain2:
+	.byte KEYSH, 0
+	.byte VOICE, 2, VOL, 108, PAN, c_v+0
+SilverRain2Loop:
+	.byte N66, 38, 100
+	.byte W72
+	.byte N22, 38, 100
+	.byte W24
+	.byte N66, 38, 100
+	.byte W72
+	.byte N22, 45, 100
+	.byte W24
+	.byte N66, 36, 100
+	.byte W72
+	.byte N22, 36, 100
+	.byte W24
+	.byte N66, 36, 100
+	.byte W72
+	.byte N22, 43, 100
+	.byte W24
+	.byte N66, 34, 100
+	.byte W72
+	.byte N22, 34, 100
+	.byte W24
+	.byte N66, 34, 100
+	.byte W72
+	.byte N22, 41, 100
+	.byte W24
+	.byte N66, 33, 100
+	.byte W72
+	.byte N22, 33, 100
+	.byte W24
+	.byte N44, 33, 100
+	.byte W48
+	.byte N44, 36, 100
+	.byte W48
+	.byte N66, 38, 100
+	.byte W72
+	.byte N22, 38, 100
+	.byte W24
+	.byte N66, 38, 100
+	.byte W72
+	.byte N22, 45, 100
+	.byte W24
+	.byte N66, 36, 100
+	.byte W72
+	.byte N22, 36, 100
+	.byte W24
+	.byte N66, 36, 100
+	.byte W72
+	.byte N22, 43, 100
+	.byte W24
+	.byte N66, 34, 100
+	.byte W72
+	.byte N22, 34, 100
+	.byte W24
+	.byte N66, 34, 100
+	.byte W72
+	.byte N22, 41, 100
+	.byte W24
+	.byte N66, 33, 100
+	.byte W72
+	.byte N22, 33, 100
+	.byte W24
+	.byte N44, 33, 100
+	.byte W48
+	.byte N44, 36, 100
+	.byte W48
+	.byte GOTO
+	.4byte SilverRain2Loop
+	.byte FINE
+	.align 2
+SilverRain3:
+	.byte KEYSH, 0
+	.byte VOICE, 3, VOL, 24, PAN, c_v+0
+SilverRain3Loop:
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte GOTO
+	.4byte SilverRain3Loop
+	.byte FINE
+	.align 2
+mus_silver_rain::
+	.byte 4, 0, 10, 0
+	.4byte BlueChipVoices, SilverRain0, SilverRain1, SilverRain2, SilverRain3
+	.align 2
+
+SilverSun0:
+	.byte KEYSH, 0
+	.byte TEMPO, 63
+	.byte VOICE, 1, VOL, 70, PAN, c_v-22
+SilverSun0Loop:
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 55, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 57, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 55, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 57, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 55, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 57, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 55, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 67, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 57, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte GOTO
+	.4byte SilverSun0Loop
+	.byte FINE
+	.align 2
+SilverSun1:
+	.byte KEYSH, 0
+	.byte VOICE, 0, VOL, 84, PAN, c_v+16
+SilverSun1Loop:
+	.byte N21, 81, 100
+	.byte W24
+	.byte N21, 78, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 76, 100
+	.byte W24
+	.byte N60, 78, 100
+	.byte W72
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 71, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N30, 79, 100
+	.byte W36
+	.byte N10, 78, 100
+	.byte W12
+	.byte N84, 76, 100
+	.byte W96
+	.byte N21, 73, 100
+	.byte W24
+	.byte N21, 76, 100
+	.byte W24
+	.byte N21, 81, 100
+	.byte W24
+	.byte N21, 79, 100
+	.byte W24
+	.byte N42, 78, 100
+	.byte W48
+	.byte N21, 76, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 71, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 76, 100
+	.byte W24
+	.byte N21, 73, 100
+	.byte W24
+	.byte N60, 74, 100
+	.byte W72
+	.byte W24
+	.byte N21, 81, 100
+	.byte W24
+	.byte N21, 78, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 76, 100
+	.byte W24
+	.byte N60, 78, 100
+	.byte W72
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 71, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N30, 79, 100
+	.byte W36
+	.byte N10, 78, 100
+	.byte W12
+	.byte N84, 76, 100
+	.byte W96
+	.byte N21, 73, 100
+	.byte W24
+	.byte N21, 76, 100
+	.byte W24
+	.byte N21, 81, 100
+	.byte W24
+	.byte N21, 79, 100
+	.byte W24
+	.byte N42, 78, 100
+	.byte W48
+	.byte N21, 76, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 71, 100
+	.byte W24
+	.byte N21, 74, 100
+	.byte W24
+	.byte N21, 76, 100
+	.byte W24
+	.byte N21, 73, 100
+	.byte W24
+	.byte N60, 74, 100
+	.byte W72
+	.byte W24
+	.byte GOTO
+	.4byte SilverSun1Loop
+	.byte FINE
+	.align 2
+SilverSun2:
+	.byte KEYSH, 0
+	.byte VOICE, 2, VOL, 108, PAN, c_v+0
+SilverSun2Loop:
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 43, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 47, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 49, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 42, 100
+	.byte W24
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 43, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 47, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 49, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 42, 100
+	.byte W24
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 43, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 47, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 49, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 42, 100
+	.byte W24
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 43, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 47, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 49, 100
+	.byte W24
+	.byte N18, 52, 100
+	.byte W24
+	.byte N18, 38, 100
+	.byte W24
+	.byte N18, 45, 100
+	.byte W24
+	.byte N18, 50, 100
+	.byte W24
+	.byte N18, 42, 100
+	.byte W24
+	.byte GOTO
+	.4byte SilverSun2Loop
+	.byte FINE
+	.align 2
+SilverSun3:
+	.byte KEYSH, 0
+	.byte VOICE, 3, VOL, 36, PAN, c_v+0
+SilverSun3Loop:
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte GOTO
+	.4byte SilverSun3Loop
+	.byte FINE
+	.align 2
+mus_silver_sun::
+	.byte 4, 0, 10, 0
+	.4byte BlueChipVoices, SilverSun0, SilverSun1, SilverSun2, SilverSun3
+	.align 2
+

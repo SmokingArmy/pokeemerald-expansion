@@ -7,6 +7,8 @@ NebulaneBase_HQ_MapScripts::
 NebulaneHQ_OnFrame:
 	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
 	map_script_2 VAR_KANTO_STATE, 5, KantoHQ_Back
+	map_script_2 VAR_SILVER_STATE, 9, SilverHQ_Dialling
+	map_script_2 VAR_SILVER_STATE, 7, SilverHQ_Back
 	map_script_2 VAR_BLUE_STATE, 9, BlueHQ_Dialling
 	map_script_2 VAR_BLUE_STATE, 7, BlueHQ_Back
 	map_script_2 VAR_KANTO_STATE, 7, KantoHQ_Dialling
@@ -599,6 +601,8 @@ NebulaneHQ_TextChapterDone:
 
 @ ---- the jump to Kanto: the professor dials half an address, and something answers
 KantoHQ_Check:
+	goto_if_eq VAR_SILVER_STATE, 1, SilverHQ_Dial
+	goto_if_eq VAR_SILVER_STATE, 8, SilverHQ_After
 	goto_if_eq VAR_BLUE_STATE, 1, BlueHQ_Dial
 	goto_if_eq VAR_BLUE_STATE, 8, BlueHQ_After
 	goto_if_le VAR_KANTO_STATE, 1, KantoHQ_Dial
@@ -630,6 +634,8 @@ KantoHQ_Dial:
 KantoHQ_OnTransition:
 	call_if_eq VAR_KANTO_STATE, 7, KantoHQ_AtTheRing
 	call_if_eq VAR_BLUE_STATE, 9, KantoHQ_AtTheRing
+	call_if_eq VAR_SILVER_STATE, 9, KantoHQ_AtTheRing
+	call_if_eq VAR_SILVER_STATE, 7, KantoHQ_AtTheRing
 	call_if_eq VAR_BLUE_STATE, 7, KantoHQ_AtTheRing
 	call_if_eq VAR_KANTO_STATE, 5, KantoHQ_AtTheRing
 	end
@@ -962,4 +968,152 @@ BlueHQ_9:
 	.string "PROFESSOR: One door left. Rain on a\n"
 	.string "lake, day and night.\p"
 	.string "I bought a thicker rope and an umbrella.$"
+
+@ ---- the third door: a lake village in the rain
+SilverHQ_After:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox SilverHQ_9, MSGBOX_DEFAULT
+	release
+	end
+
+SilverHQ_Dial:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox SilverHQ_0, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, KantoHQ_Later
+	hidemugshot
+	closemessage
+	lockall
+	setvar VAR_SILVER_STATE, 9
+	warp MAP_NEBULANE_BASE_HQ, 21, 7
+	waitstate
+	releaseall
+	end
+
+SilverHQ_Dialling:
+	lockall
+	setvar VAR_SILVER_STATE, 1
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement LOCALID_PLAYER
+	delay 30
+	mugshot MUGSHOT_PROFESSOR
+	msgbox SilverHQ_1, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadeoutbgm 1
+	playse SE_CLICK
+	delay 20
+	playse SE_CLICK
+	delay 30
+	playbgm MUS_SILVER_RAIN, FALSE
+	delay 90
+	playse SE_M_THUNDERBOLT2
+	special PortalFlash
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	playse SE_WARP_IN
+	delay 60
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox SilverHQ_2, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement LOCALID_PLAYER
+	playse SE_M_HYPER_BEAM2
+	special RiftPull
+	playse SE_WARP_OUT
+	special RiftSaveHealLocation
+	setvar VAR_SILVER_STATE, 2
+	fadescreen FADE_TO_WHITE
+	delay 30
+	setvar VAR_0x8004, MAP_SILVER_LAKE
+	setvar VAR_0x8005, 19
+	setvar VAR_0x8006, 35
+	special RiftFall
+	releaseall
+	end
+
+SilverHQ_Back:
+	lockall
+	setvar VAR_SILVER_STATE, 8
+	special RiftRestoreHealLocation
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	delay 60
+	playse SE_WARP_OUT
+	special RiftClose
+	delay 40
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement LOCALID_PLAYER
+	mugshot MUGSHOT_PROFESSOR
+	msgbox SilverHQ_3, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox SilverHQ_4, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox SilverHQ_5, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox SilverHQ_6, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox SilverHQ_7, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox SilverHQ_8, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setflag FLAG_MISSION_SILVER_DONE
+	fadedefaultbgm
+	releaseall
+	end
+
+SilverHQ_0:
+	.string "PROFESSOR: There you are! Listen. Rain\n"
+	.string "on a lake. Three buckets are full.\p"
+	.string "This rope is as thick as my arm. I tied\n"
+	.string "it myself. With a book about knots.\l"
+	.string "Shall we?$"
+
+SilverHQ_1:
+	.string "PROFESSOR: If the knot holds, just pull\n"
+	.string "on the rope when you want to go home.$"
+
+SilverHQ_2:
+	.string "PROFESSOR: The knot holds! It holds!\n"
+	.string "The umbrella does not! Good luck!$"
+
+SilverHQ_3:
+	.string "PROFESSOR: The knot! It held! You are\n"
+	.string "soaked, and you are smiling. Tell me!$"
+
+SilverHQ_4:
+	.string "He was there. He left the rest for us.\n"
+	.string "One, nine, nine, nine.$"
+
+SilverHQ_5:
+	.string "PROFESSOR: Seven, seven, zero, dash,\n"
+	.string "three, one, nine, nine, nine…\p"
+	.string "That is it. That is a WHOLE address.\n"
+	.string "I have to sit down.$"
+
+SilverHQ_6:
+	.string "PROFESSOR: I had somebody on the line\n"
+	.string "the whole time. I hope that is okay.$"
+
+SilverHQ_7:
+	.string "{PLAYER}! I heard it! I wrote it on my\n"
+	.string "hand. On both hands!\p"
+	.string "We know where he is. We really know\n"
+	.string "where he is.$"
+
+SilverHQ_8:
+	.string "PROFESSOR: The ring is burned through.\n"
+	.string "Give me a little time to repair it.\p"
+	.string "And then we go and bring him home. All\n"
+	.string "of us.$"
+
+SilverHQ_9:
+	.string "PROFESSOR: 770-31999. I have written it\n"
+	.string "on every wall. Let me fix the ring,\l"
+	.string "and then we will dial it.$"
 

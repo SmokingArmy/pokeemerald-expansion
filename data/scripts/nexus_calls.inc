@@ -258,3 +258,29 @@ NexusCall_Sky_1:
 	.string "Your friend's father always lost the\n"
 	.string "other three. Please go and look.$"
 
+NexusCall_Silver::
+	lockall
+	setflag FLAG_CALL_SILVER
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Silver_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Silver_1, MSGBOX_DEFAULT
+	setvar VAR_SILVER_STATE, 1
+	setflag FLAG_MISSION_SILVER_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Silver_0:
+	.string "PROFESSOR: {PLAYER}! The logbook said:\n"
+	.string "the right door sounds like rain.\p"
+	.string "I am sitting in front of the last door\n"
+	.string "with an umbrella. Inside the house!$"
+
+NexusCall_Silver_1:
+	.string "PROFESSOR: It is the right one. I am\n"
+	.string "almost sure. Rather sure.\p"
+	.string "Come to the control room, and bring\n"
+	.string "something for wet hair.$"
+

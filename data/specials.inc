@@ -332,6 +332,7 @@ gSpecials::
 	def_special EndPortalStorm
 	def_special PortalFlash
 	def_special SkyStormBreak
+	def_special SilverCloudsOpen, waitstate=1
 	def_special JetPadTakeOff
 	def_special JetPadLand
 	def_special RiftOpen

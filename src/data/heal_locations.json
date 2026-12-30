@@ -439,6 +439,16 @@
       "respawn_npc": "LOCALID_BLUE_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_SILVER_LAKE",
+      "map": "MAP_SILVER_LAKE",
+      "x": 8,
+      "y": 29,
+      "respawn_map": "MAP_SILVER_CENTER",
+      "respawn_npc": "LOCALID_SILVER_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

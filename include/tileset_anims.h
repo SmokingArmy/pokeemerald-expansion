@@ -32,6 +32,7 @@ void InitTilesetAnim_EvermereRoute(void);
 void InitTilesetAnim_GlimmerCave(void);
 void InitTilesetAnim_TideGym(void);
 void InitTilesetAnim_Thalassa(void);
+void InitTilesetAnim_SilverLake(void);
 void InitTilesetAnim_SkybreakEdge(void);
 void InitTilesetAnim_SkybreakIsles(void);
 void InitTilesetAnim_BlueTown(void);

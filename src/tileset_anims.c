@@ -1,4 +1,5 @@
 #include "global.h"
+#include "silver_world.h"
 #include "portal_storm.h"
 #include "graphics.h"
 #include "palette.h"
@@ -1179,6 +1180,24 @@ void InitTilesetAnim_SkybreakIsles(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_SkybreakIsles;
 }
 // end of the sky
+
+// The lake village: drops on the water, and small waves once the rain is over
+static const u16 sTilesetAnims_SilverRain[] = INCBIN_U16("data/tilesets/primary/silver_lake/anim/rain.bin");
+static const u16 sTilesetAnims_SilverCalm[] = INCBIN_U16("data/tilesets/primary/silver_lake/anim/calm.bin");
+
+static void TilesetAnim_SilverLake(u16 timer)
+{
+    if (timer % 8 == 0)
+        AppendTilesetAnimToBuffer((IsSilverRain() ? sTilesetAnims_SilverRain : sTilesetAnims_SilverCalm) + (timer / 8) % 8 * 16 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 16 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_SilverLake(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 64;
+    sPrimaryTilesetAnimCallback = TilesetAnim_SilverLake;
+}
+// end of the lake village
 
 void InitTilesetAnim_General(void)
 {

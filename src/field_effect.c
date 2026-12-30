@@ -1,6 +1,7 @@
 #include "global.h"
 #include "sky_world.h"
 #include "blue_world.h"
+#include "silver_world.h"
 #include "bike.h"
 #include "data.h"
 #include "decompress.h"
@@ -1139,7 +1140,7 @@ bool8 FldEff_PokecenterHeal(void)
     task->tFirstBallY = 36;
     task->tMonitorX = 124;
     task->tMonitorY = 24;
-    if (InBlueWorld()) // the machine there has no lights in colour
+    if (InOldWorld()) // the machine there has no lights in colour
         task->tFirstBallX = task->tMonitorX = -64;
     return FALSE;
 }

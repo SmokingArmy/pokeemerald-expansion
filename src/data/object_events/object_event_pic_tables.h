@@ -352,6 +352,36 @@ static const struct SpriteFrameImage sPicTable_Bottle[] = {
 static const struct SpriteFrameImage sPicTable_KantoRed[] = {
     overworld_ascending_frames(gObjectEventPic_KantoRed, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_SilverFisher[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverFisher, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverGran[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverGran, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverKid[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverKid, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverGirl[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverGirl, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverNurse[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverNurse, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverGrunt[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverGrunt, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverCape[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverCape, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverMast[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverMast, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverRope[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverRope, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_SilverGyarados[] = {
+    overworld_ascending_frames(gObjectEventPic_SilverGyarados, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_BlueBoy[] = {
     overworld_ascending_frames(gObjectEventPic_BlueBoy, 2, 2),
 };

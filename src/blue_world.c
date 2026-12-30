@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "bg.h"
 #include "blue_world.h"
+#include "silver_world.h"
 #include "event_data.h"
 #include "main.h"
 #include "overworld.h"
@@ -67,6 +68,8 @@ const u16 *BlueWorld_Shades(const u16 *palette, u16 *buffer, u32 count)
 
 const u16 *BlueWorld_BattlePalette(const u16 *palette, u16 *buffer, bool32 enemy)
 {
+    if (enemy && InSilverWorld())
+        return SilverWorld_FourColors(palette, buffer);
     if (!enemy || !InBlueWorld())
         return palette;
     return BlueWorld_Shades(palette, buffer, 16);
@@ -75,13 +78,22 @@ const u16 *BlueWorld_BattlePalette(const u16 *palette, u16 *buffer, bool32 enemy
 // Battles there happen on an empty screen
 void BlueWorld_BlankBattleBg(void)
 {
+    if (InSilverWorld())
+        FillPalette(RGB_WHITE, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
     if (InBlueWorld())
         FillPalette(sShades[0], BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
 }
 
+// Paper, ink and the soft shadow of the letters, like sBox_Pal
+static const u16 sSilverBox_Pal[16] =
+{
+    RGB(0, 31, 0), RGB(31, 31, 31), RGB(3, 2, 3), RGB(24, 23, 22), RGB(13, 12, 13), RGB(3, 2, 3), RGB(24, 23, 22), RGB(31, 31, 31), RGB(13, 12, 13),
+    RGB(3, 2, 3), RGB(3, 2, 3), RGB(3, 2, 3), RGB(3, 2, 3), RGB(3, 2, 3), RGB(3, 2, 3), RGB(3, 2, 3),
+};
+
 static bool32 InTheField(void)
 {
-    return InBlueWorld() && !gMain.inBattle && gMain.callback2 == CB2_Overworld;
+    return InOldWorld() && !gMain.inBattle && gMain.callback2 == CB2_Overworld;
 }
 
 bool32 BlueWorld_LoadMessageBox(u32 bg, u16 tile, u8 paletteOffset)
@@ -89,7 +101,7 @@ bool32 BlueWorld_LoadMessageBox(u32 bg, u16 tile, u8 paletteOffset)
     if (!InTheField())
         return FALSE;
     LoadBgTiles(bg, sBox_Gfx, 0x1C0, tile);
-    LoadPalette(sBox_Pal, paletteOffset, PLTT_SIZE_4BPP);
+    LoadPalette(InSilverWorld() ? sSilverBox_Pal : sBox_Pal, paletteOffset, PLTT_SIZE_4BPP);
     return TRUE;
 }
 
@@ -98,6 +110,6 @@ bool32 BlueWorld_LoadWindow(u32 bg, u16 tile, u8 paletteOffset)
     if (!InTheField())
         return FALSE;
     LoadBgTiles(bg, sWindow_Gfx, 0x120, tile);
-    LoadPalette(sBox_Pal, paletteOffset, PLTT_SIZE_4BPP);
+    LoadPalette(InSilverWorld() ? sSilverBox_Pal : sBox_Pal, paletteOffset, PLTT_SIZE_4BPP);
     return TRUE;
 }

@@ -627,6 +627,8 @@ gSongTable::
 	song mus_blue_town, MUSIC_PLAYER_BGM, 0
 	song mus_blue_tower, MUSIC_PLAYER_BGM, 0
 	song mus_blue_color, MUSIC_PLAYER_BGM, 0
+	song mus_silver_rain, MUSIC_PLAYER_BGM, 0
+	song mus_silver_sun, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "sky_world.h"
+#include "silver_world.h"
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "fieldmap.h"
@@ -1053,6 +1054,7 @@ void LoadMapTilesetPalettes(struct MapLayout const *mapLayout)
     {
         LoadPrimaryTilesetPalette(mapLayout, FALSE);
         LoadSecondaryTilesetPalette(mapLayout, FALSE);
+        SilverWorld_SetLight();
     }
 }
 

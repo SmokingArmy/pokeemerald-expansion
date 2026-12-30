@@ -79,7 +79,8 @@
     "gMapGroup_Thalassa",
     "gMapGroup_Kanto",
     "gMapGroup_Blue",
-    "gMapGroup_Sky"
+    "gMapGroup_Sky",
+    "gMapGroup_Silver"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1272,5 +1273,10 @@
   "gMapGroup_Sky": [
     "SkybreakEdge",
     "SkybreakIsles"
+  ],
+  "gMapGroup_Silver": [
+    "SilverLake",
+    "SilverCenter",
+    "SilverHut"
   ]
 }

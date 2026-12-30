@@ -1,5 +1,6 @@
 #include "global.h"
 #include "blue_world.h"
+#include "silver_world.h"
 #include "event_data.h"
 #include "field_player_avatar.h"
 #include "nexus_calls.h"
@@ -31,6 +32,7 @@ extern const u8 NexusCall_Thalassa[];
 extern const u8 NexusCall_Kanto[];
 extern const u8 NexusCall_Blue[];
 extern const u8 NexusCall_Sky[];
+extern const u8 NexusCall_Silver[];
 
 static EWRAM_DATA u16 sSteps = 0;
 static EWRAM_DATA bool8 sCalled = FALSE;
@@ -83,6 +85,11 @@ static bool32 Ready_Blue(void)
         && gMapHeader.regionMapSectionId != MAPSEC_SKYBREAK && gMapHeader.regionMapSectionId != MAPSEC_VERDANT_EXPANSE;
 }
 
+static bool32 Ready_Silver(void)
+{
+    return VarGet(VAR_BLUE_STATE) == 8 && VarGet(VAR_SILVER_STATE) == 0 && gMapHeader.regionMapSectionId != MAPSEC_NEBULANE_BASE;
+}
+
 // Between the first jump and the second
 static bool32 Ready_Sky(void)
 {
@@ -91,6 +98,7 @@ static bool32 Ready_Sky(void)
 
 static const struct NexusCall sNexusCalls[] =
 {
+    {FLAG_CALL_SILVER,         Ready_Silver,   NexusCall_Silver},
     {FLAG_CALL_SKY,            Ready_Sky,      NexusCall_Sky},
     {FLAG_CALL_BLUE,           Ready_Blue,     NexusCall_Blue},
     {FLAG_CALL_KANTO,          Ready_Kanto,    NexusCall_Kanto},
@@ -110,7 +118,7 @@ bool32 TryStartNexusCall(void)
 
     if (VarGet(VAR_KANTO_STATE) == 6 && VarGet(VAR_BLUE_WAIT) < STEPS_BEFORE_BLUE)
         VarSet(VAR_BLUE_WAIT, VarGet(VAR_BLUE_WAIT) + 1);
-    if (InBlueWorld() || gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_SAFFRON)) // no signal in another universe
+    if (InOldWorld() || gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_SAFFRON)) // no signal in another universe
         return FALSE;
     if (!FlagGet(FLAG_NEXUS_DEVICE) || !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ON_FOOT)
      || !IsMapTypeOutdoors(gMapHeader.mapType) || VarGet(VAR_NEON_DELIVERY) != 0)

@@ -11,6 +11,7 @@
 #include "menu.h"
 #include "text_window.h"
 #include "blue_world.h"
+#include "silver_world.h"
 #include "window.h"
 #include "script.h"
 
@@ -45,7 +46,7 @@ static bool32 InPortalStorm(void)
 static bool32 CanClaim(void)
 {
     u16 cnt = GetGpuReg(REG_OFFSET_BLDCNT);
-    return !InBlueWorld() && (gMain.callback2 == CB2_Overworld || gMain.callback2 == CB2_OverworldBasic)
+    return !InOldWorld() && (gMain.callback2 == CB2_Overworld || gMain.callback2 == CB2_OverworldBasic)
         && !gMsgIsSignPost && (ClearWeather() || InPortalStorm())
         && (GetGpuReg(REG_OFFSET_DISPCNT) & (DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJ_1D_MAP)) == (DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJ_1D_MAP)
         && GetGpuReg(REG_OFFSET_WIN0H) == WIN_RANGE(0, 255)

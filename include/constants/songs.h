@@ -557,6 +557,8 @@
 #define MUS_BLUE_TOWN 618 // the four-shade world
 #define MUS_BLUE_TOWER 619
 #define MUS_BLUE_COLOR 620
+#define MUS_SILVER_RAIN 621 // the lake village
+#define MUS_SILVER_SUN 622
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "sky_world.h"
 #include "blue_world.h"
+#include "silver_world.h"
 #include "bike.h"
 #include "outfit_menu.h"
 #include "overworld.h"
@@ -1588,7 +1589,7 @@ bool8 IsMapTypeOutdoors(enum MapType mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(enum MapType mapType)
 {
-    if (InBlueWorld() || gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_SAFFRON)) // another universe: no way home but the rift, and no signal
+    if (InOldWorld() || gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_SAFFRON)) // another universe: no way home but the rift, and no signal
         return FALSE;
     if (mapType == MAP_TYPE_ROUTE
      || mapType == MAP_TYPE_TOWN

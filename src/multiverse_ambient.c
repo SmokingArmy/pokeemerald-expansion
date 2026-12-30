@@ -11,6 +11,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "quest_signs.h"
+#include "silver_world.h"
 #include "jet_pads.h"
 #include "random.h"
 #include "rtc.h"
@@ -1486,6 +1487,76 @@ void SkyStormBreak(void)
 #undef sWhich
 #undef sFlash
 
+// ---------------------------------------------------------------- the lake village
+
+#define TAG_OLD_RAIN  0x5342
+#define TAG_OLD_RADIO 0x5343
+#define OLD_DROPS 30
+
+static const u32 sOldRain_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/old_rain.png", ".4bpp");
+static const u32 sOldRadio_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/old_radio.png", ".4bpp", "-mwidth 2 -mheight 2");
+static const u16 sOldRain_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/old_rain.pal", ".gbapal");
+static const struct OamData sOam_OldDrop = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1};
+static const struct OamData sOam_OldRadio = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 0};
+
+// data[0]: frames until it lands, below 0 a splash
+static void SpriteCB_OldDrop(struct Sprite *sprite)
+{
+    if (--sprite->data[0] > 0)
+    {
+        sprite->y += 7;
+        sprite->x -= 3;
+        return;
+    }
+    sprite->oam.tileNum = sprite->sBase + 1;
+    if (sprite->data[0] < -5)
+        DestroySprite(sprite);
+}
+
+// data[0]: signal shown, data[1]: beep clock
+static void SpriteCB_OldRadio(struct Sprite *sprite)
+{
+    static const u8 sBeeps[] = {100, 70, 44, 26, 13};
+    struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+    u32 signal = GetSilverSignal();
+
+    if (signal > 4)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->invisible = ArePlayerFieldControlsLocked();
+    sprite->x = player->x + player->x2 + 14;
+    sprite->y = player->y + player->y2 - 18;
+    sprite->oam.tileNum = sprite->sBase + signal * 4;
+    if (!sprite->invisible && ++sprite->data[1] >= sBeeps[signal])
+    {
+        sprite->data[1] = 0;
+        if (signal != 0)
+            PlaySE(SE_CLICK);
+    }
+}
+
+static void UpdateLakeVillage(void)
+{
+    u32 palette;
+
+    if (!IsSilverRain())
+        return;
+    palette = LoadPal(sOldRain_Pal, TAG_OLD_RAIN);
+    if (palette == 0xFF)
+        return;
+    if (LoadGfx(sOldRain_Gfx, sizeof(sOldRain_Gfx), TAG_OLD_RAIN) && HasRoom(1, 0) && CountSprites(SpriteCB_OldDrop) < OLD_DROPS)
+    {
+        struct Sprite *drop = CreateAmbientSprite(&sOam_OldDrop, TAG_OLD_RAIN, palette, SpriteCB_OldDrop, Random() % (DISPLAY_WIDTH + 40), Random() % 100 - 20, 0);
+
+        if (drop != NULL)
+            drop->data[0] = 5 + Random() % 9;
+    }
+    if (GetSilverSignal() <= 4 && LoadGfx(sOldRadio_Gfx, sizeof(sOldRadio_Gfx), TAG_OLD_RADIO) && CountSprites(SpriteCB_OldRadio) == 0)
+        CreateAmbientSprite(&sOam_OldRadio, TAG_OLD_RADIO, palette, SpriteCB_OldRadio, 120, 60, 0);
+}
+
 void UpdateMapAmbience(void)
 {
     u32 section = gMapHeader.regionMapSectionId;
@@ -1504,6 +1575,8 @@ void UpdateMapAmbience(void)
     sAmbientClock++;
     if (sAmbientClock % 16 == 5)
         UpdateQuestSigns();
+    if (gMapHeader.mapLayoutId == LAYOUT_SILVER_LAKE)
+        UpdateLakeVillage();
     if (sAmbientClock % 16 == 9)
         UpdateJetPads();
     if (gMapHeader.mapLayoutId == LAYOUT_SKYBREAK_ISLES)
