@@ -113,6 +113,13 @@ const u32 gBattleEnvironmentAnimTiles_EvermereMeadow[] = INCGFX_U32("graphics/ba
 const u32 gBattleEnvironmentAnimTilemap_EvermereMeadow[] = INCGFX_U32("graphics/battle_environment/evermere_meadow/anim_map.bin", ".smolTM");
 const u16 gBattleEnvironmentPalette_EvermereEvening[] = INCGFX_U16("graphics/battle_environment/evermere_meadow/evening.pal", ".gbapal");
 const u16 gBattleEnvironmentPalette_EvermereNight[] = INCGFX_U16("graphics/battle_environment/evermere_meadow/night.pal", ".gbapal");
+const u32 gBattleEnvironmentTiles_EvermereLake[] = INCGFX_U32("graphics/battle_environment/evermere_lake/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_EvermereLake[] = INCGFX_U16("graphics/battle_environment/evermere_lake/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_EvermereLake[] = INCGFX_U32("graphics/battle_environment/evermere_lake/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_EvermereLake[] = INCGFX_U32("graphics/battle_environment/evermere_lake/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_EvermereLake[] = INCGFX_U32("graphics/battle_environment/evermere_lake/anim_map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_EvermereLakeEvening[] = INCGFX_U16("graphics/battle_environment/evermere_lake/evening.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_EvermereLakeNight[] = INCGFX_U16("graphics/battle_environment/evermere_lake/night.pal", ".gbapal");
 
 const u32 gBattleEnvironmentTiles_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_DrescoGym[] = INCGFX_U16("graphics/battle_environment/dresco_gym/palette.pal", ".gbapal");

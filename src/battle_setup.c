@@ -797,20 +797,21 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 
     // Evermere, Bellin and the routes around them
-    if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors
-     && !MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors)
     {
+        bool32 water = MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING);
+
         switch (gTimeOfDay)
         {
         case TIME_NIGHT:
             // The first half hour of the night still has the sunset's light
             if (gTimeBlend.startBlend.blendColor != gTimeBlend.endBlend.blendColor && gTimeBlend.weight > 128)
-                return BATTLE_ENVIRONMENT_EVERMERE_EVENING;
-            return BATTLE_ENVIRONMENT_EVERMERE_NIGHT;
+                return water ? BATTLE_ENVIRONMENT_EVERMERE_LAKE_EVENING : BATTLE_ENVIRONMENT_EVERMERE_EVENING;
+            return water ? BATTLE_ENVIRONMENT_EVERMERE_LAKE_NIGHT : BATTLE_ENVIRONMENT_EVERMERE_NIGHT;
         case TIME_EVENING:
-            return BATTLE_ENVIRONMENT_EVERMERE_EVENING;
+            return water ? BATTLE_ENVIRONMENT_EVERMERE_LAKE_EVENING : BATTLE_ENVIRONMENT_EVERMERE_EVENING;
         default:
-            return BATTLE_ENVIRONMENT_EVERMERE;
+            return water ? BATTLE_ENVIRONMENT_EVERMERE_LAKE : BATTLE_ENVIRONMENT_EVERMERE;
         }
     }
 

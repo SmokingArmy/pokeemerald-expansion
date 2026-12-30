@@ -593,6 +593,48 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
 
+    [BATTLE_ENVIRONMENT_EVERMERE_LAKE] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_SURF,
+        .secretPowerAnimation = gBattleAnimMove_Surf,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereLake),
+        .background = ENVIRONMENT_BACKGROUND(EvermereLake),
+        .palette = gBattleEnvironmentPalette_EvermereLake,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_EVERMERE_LAKE_EVENING] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_SURF,
+        .secretPowerAnimation = gBattleAnimMove_Surf,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereLake),
+        .background = ENVIRONMENT_BACKGROUND(EvermereLake),
+        .palette = gBattleEnvironmentPalette_EvermereLakeEvening,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_EVERMERE_LAKE_NIGHT] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_SURF,
+        .secretPowerAnimation = gBattleAnimMove_Surf,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereLake),
+        .background = ENVIRONMENT_BACKGROUND(EvermereLake),
+        .palette = gBattleEnvironmentPalette_EvermereLakeNight,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
     [BATTLE_ENVIRONMENT_DRESCO_GYM] =
     {
         .name = _("Dresco Gym"),
