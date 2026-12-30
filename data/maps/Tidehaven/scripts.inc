@@ -3,6 +3,7 @@ Tidehaven_MapScripts::
 	.byte 0
 
 Tidehaven_OnTransition:
+	call SideQuest_BOTTLEHide
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
 	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
@@ -158,8 +159,12 @@ Tidehaven_Dock_Text:
 	.string "I only push the button.$"
 
 Tidehaven_Lady::
-	msgbox Tidehaven_Lady_Text, MSGBOX_NPC
-	end
+	lock
+	faceplayer
+	goto_if_set FLAG_MISSION_BOTTLE_DONE, Tidehaven_LadyAfter
+	goto_if_set FLAG_BOTTLE_ALL, Tidehaven_LadyTell
+	goto_if_set FLAG_MISSION_BOTTLE_ACTIVE, Tidehaven_LadyWait
+	goto Tidehaven_LadyQuest
 
 Tidehaven_Lady_Text:
 	.string "Sand in my shoes, sand in my bed,\n"
@@ -336,4 +341,146 @@ Tidehaven_Friend_Bye:
 	.string "that ship. You go chase your BADGES.\p"
 	.string "And take this. We'll meet again\n"
 	.string "down the road!$"
+
+@ Side quest: letters from the sea
+SideQuest_BOTTLEHide::
+	goto_if_set FLAG_MISSION_BOTTLE_ACTIVE, SideQuest_Return
+	setflag FLAG_BOTTLE_1
+	setflag FLAG_BOTTLE_2
+	setflag FLAG_BOTTLE_3
+	return
+
+SideQuest_Return::
+	return
+SideQuest_BottleCount::
+	goto_if_unset FLAG_BOTTLE_1, SideQuest_Return
+	goto_if_unset FLAG_BOTTLE_2, SideQuest_Return
+	goto_if_unset FLAG_BOTTLE_3, SideQuest_Return
+	setflag FLAG_BOTTLE_ALL
+	msgbox SideQuest_BottleAll, MSGBOX_DEFAULT
+	return
+
+SideQuest_BottleAll:
+	.string "That was the last bottle. The lady in\n"
+	.string "TIDEHAVEN will want to hear this.$"
+
+SeaBottle_1::
+	lockall
+	msgbox SeaBottle_1_0, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SELECT
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_BOTTLE_1
+	call SideQuest_BottleCount
+	releaseall
+	end
+
+SeaBottle_1_0:
+	.string "A letter in a bottle: Day 3. My boat\n"
+	.string "lost its mast, but not its captain.\p"
+	.string "Whoever finds this: please tell the\n"
+	.string "sea to be quiet. I am trying to sleep.$"
+
+SeaBottle_2::
+	lockall
+	msgbox SeaBottle_2_0, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SELECT
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_BOTTLE_2
+	call SideQuest_BottleCount
+	releaseall
+	end
+
+SeaBottle_2_0:
+	.string "A letter in a bottle: Day 9. An island!\n"
+	.string "It has one palm tree and one WAILMER.\p"
+	.string "The WAILMER is a good listener. I told\n"
+	.string "it about a girl with sand in her shoes.$"
+
+SeaBottle_3::
+	lockall
+	msgbox SeaBottle_3_0, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SELECT
+	removeobject VAR_LAST_TALKED
+	setflag FLAG_BOTTLE_3
+	call SideQuest_BottleCount
+	releaseall
+	end
+
+SeaBottle_3_0:
+	.string "A letter in a bottle: Day 20. A ship!\n"
+	.string "I am coming home, ANA.\p"
+	.string "I will build you a boat. If it sinks,\n"
+	.string "I will build you another one.$"
+
+Tidehaven_LadyQuest:
+	msgbox Tidehaven_Lady_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Tidehaven_LadyNo
+	setflag FLAG_MISSION_BOTTLE_ACTIVE
+	clearflag FLAG_BOTTLE_1
+	clearflag FLAG_BOTTLE_2
+	clearflag FLAG_BOTTLE_3
+	addobject LOCALID_TIDE_BOTTLE_1
+	addobject LOCALID_TIDE_BOTTLE_2
+	playse SE_PIN
+	msgbox Tidehaven_Lady_Yes, MSGBOX_DEFAULT
+	release
+	end
+Tidehaven_LadyNo:
+	msgbox Tidehaven_Lady_No, MSGBOX_DEFAULT
+	release
+	end
+Tidehaven_LadyWait:
+	msgbox Tidehaven_Lady_Wait, MSGBOX_DEFAULT
+	release
+	end
+Tidehaven_LadyTell:
+	msgbox Tidehaven_Lady_Tell, MSGBOX_DEFAULT
+	giveitem ITEM_BIG_PEARL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_MISSION_BOTTLE_DONE
+	giveitem ITEM_DIVE_BALL, 5
+	msgbox Tidehaven_Lady_After, MSGBOX_DEFAULT
+	release
+	end
+Tidehaven_LadyAfter:
+	msgbox Tidehaven_Lady_After, MSGBOX_DEFAULT
+	release
+	end
+
+Tidehaven_Lady_Ask:
+	.string "Sand in my shoes, sand in my soup. I\n"
+	.string "love it here.\p"
+	.string "But look: an old bottle, with half a\n"
+	.string "letter in it! There must be more of\l"
+	.string "them on the beaches. Will you look?$"
+
+Tidehaven_Lady_Yes:
+	.string "Wonderful! Look here, by the\n"
+	.string "lighthouse, and on the long beach of\l"
+	.string "ROUTE 103. Read them for me!$"
+
+Tidehaven_Lady_No:
+	.string "They have waited for so long. They can\n"
+	.string "wait a little more.$"
+
+Tidehaven_Lady_Wait:
+	.string "By the palms, by the lighthouse, and\n"
+	.string "far down the beach of ROUTE 103. The\l"
+	.string "sea likes corners.$"
+
+Tidehaven_Lady_Tell:
+	.string "A captain, a WAILMER, and a girl named\n"
+	.string "ANA with sand in her shoes…\p"
+	.string "ANA was my grandmother. And the old\n"
+	.string "man by the harbor says half of his\l"
+	.string "boats sank. Oh. OH!\p"
+	.string "Those letters were from HIM. Here. I\n"
+	.string "have to run to the harbor!$"
+
+Tidehaven_Lady_After:
+	.string "He is building a boat for me now. I\n"
+	.string "have learned to swim. Just in case.$"
 

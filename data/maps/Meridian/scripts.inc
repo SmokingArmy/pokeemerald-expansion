@@ -490,6 +490,8 @@ Meridian_FURFROU_Text:
 Meridian_PIDOVE::
 	lock
 	faceplayer
+	setvar VAR_0x8005, 2
+	call Meridian_Voice
 	playmoncry SPECIES_PIDOVE, CRY_MODE_NORMAL
 	msgbox Meridian_PIDOVE_Text, MSGBOX_DEFAULT
 	waitmoncry
@@ -526,6 +528,8 @@ Meridian_ESPURR_Text:
 Meridian_NATU::
 	lock
 	faceplayer
+	setvar VAR_0x8005, 0
+	call Meridian_Voice
 	playmoncry SPECIES_NATU, CRY_MODE_NORMAL
 	msgbox Meridian_NATU_Text, MSGBOX_DEFAULT
 	waitmoncry
@@ -538,6 +542,8 @@ Meridian_NATU_Text:
 Meridian_HERDIER::
 	lock
 	faceplayer
+	setvar VAR_0x8005, 1
+	call Meridian_Voice
 	playmoncry SPECIES_HERDIER, CRY_MODE_NORMAL
 	msgbox Meridian_HERDIER_Text, MSGBOX_DEFAULT
 	waitmoncry
@@ -562,6 +568,8 @@ Meridian_GLAMEOW_Text:
 Meridian_CHATOT::
 	lock
 	faceplayer
+	setvar VAR_0x8005, 3
+	call Meridian_Voice
 	playmoncry SPECIES_CHATOT, CRY_MODE_NORMAL
 	msgbox Meridian_CHATOT_Text, MSGBOX_DEFAULT
 	waitmoncry
@@ -613,4 +621,117 @@ Meridian_Stone_Text:
 	.string "A stone guard. Something is carved\n"
 	.string "into its foot, too worn to read.\p"
 	.string "It looks a little like a star.$"
+
+@ Side quest: four voices, one after the other
+Meridian_Ludo::
+	lock
+	faceplayer
+	goto_if_set FLAG_MISSION_SONG_DONE, Meridian_LudoAfter
+	goto_if_set FLAG_SONG_ALL, Meridian_LudoThanks
+	goto_if_set FLAG_MISSION_SONG_ACTIVE, Meridian_LudoVerse
+	msgbox Meridian_Ludo_0, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Meridian_LudoNo
+	setflag FLAG_MISSION_SONG_ACTIVE
+Meridian_LudoVerse:
+	msgbox Meridian_Ludo_1, MSGBOX_DEFAULT
+	msgbox Meridian_Ludo_2, MSGBOX_DEFAULT
+	release
+	end
+Meridian_LudoNo:
+	msgbox Meridian_Ludo_No, MSGBOX_DEFAULT
+	release
+	end
+Meridian_LudoThanks:
+	msgbox Meridian_Ludo_3, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_NATU, CRY_MODE_NORMAL
+	waitmoncry
+	playmoncry SPECIES_HERDIER, CRY_MODE_NORMAL
+	waitmoncry
+	playmoncry SPECIES_PIDOVE, CRY_MODE_NORMAL
+	waitmoncry
+	playmoncry SPECIES_CHATOT, CRY_MODE_NORMAL
+	waitmoncry
+	msgbox Meridian_Ludo_4, MSGBOX_DEFAULT
+	giveitem ITEM_METRONOME
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_MISSION_SONG_DONE
+	addmoney 3000
+	playse SE_SHOP
+Meridian_LudoAfter:
+	msgbox Meridian_Ludo_5, MSGBOX_DEFAULT
+	release
+	end
+
+@ VAR_0x8005: who sings
+Meridian_Voice:
+	goto_if_unset FLAG_MISSION_SONG_ACTIVE, Meridian_VoiceEnd
+	goto_if_set FLAG_SONG_ALL, Meridian_VoiceEnd
+	goto_if_ne VAR_TEMP_D, VAR_0x8005, Meridian_VoiceWrong
+	addvar VAR_TEMP_D, 1
+	playse SE_PIN
+	goto_if_eq VAR_TEMP_D, 4, Meridian_VoiceAll
+	buffernumberstring STR_VAR_1, VAR_TEMP_D
+	msgbox Meridian_Voice_Right, MSGBOX_DEFAULT
+	return
+Meridian_VoiceAll:
+	setflag FLAG_SONG_ALL
+	msgbox Meridian_Voice_All, MSGBOX_DEFAULT
+	return
+Meridian_VoiceWrong:
+	goto_if_eq VAR_TEMP_D, 0, Meridian_VoiceEnd
+	setvar VAR_TEMP_D, 0
+	playse SE_FAILURE
+	msgbox Meridian_Voice_Wrong, MSGBOX_DEFAULT
+Meridian_VoiceEnd:
+	return
+
+Meridian_Ludo_0:
+	.string "LUDO: I am writing the song of this\n"
+	.string "city! It has a melody, a beat, and no\l"
+	.string "singers. The band quit.\p"
+	.string "But the city is full of voices. Could\n"
+	.string "you record four of them for me?$"
+
+Meridian_Ludo_1:
+	.string "LUDO: The order matters! It goes like\n"
+	.string "this:\p"
+	.string "“First, the one who sees tomorrow.\n"
+	.string "Then the drum on four legs.”$"
+
+Meridian_Ludo_2:
+	.string "LUDO: “Third, the grey one, waiting for\n"
+	.string "crumbs. And last of all, the one who\l"
+	.string "steals every word.”\p"
+	.string "Mix them up, and we start again from\n"
+	.string "the top.$"
+
+Meridian_Ludo_No:
+	.string "LUDO: Then I will hum. Hmm. Hmmmm.\n"
+	.string "Terrible.$"
+
+Meridian_Ludo_3:
+	.string "LUDO: You have all four? Quick, let me\n"
+	.string "hear!$"
+
+Meridian_Ludo_4:
+	.string "LUDO: …I am crying. Are you crying? It\n"
+	.string "is a hit! Here, my old METRONOME, and\l"
+	.string "your share of the concert.$"
+
+Meridian_Ludo_5:
+	.string "LUDO: Next, an opera. I only need nine\n"
+	.string "SNORLAX.$"
+
+Meridian_Voice_Right:
+	.string "The NEXUS DEVICE records the voice.\n"
+	.string "Voices so far: {STR_VAR_1}$"
+
+Meridian_Voice_All:
+	.string "The fourth voice! That is the whole\n"
+	.string "song. LUDO will be happy.$"
+
+Meridian_Voice_Wrong:
+	.string "That does not fit the verse. The song\n"
+	.string "starts again from the top.$"
 

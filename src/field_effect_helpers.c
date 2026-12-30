@@ -1,5 +1,5 @@
 #include "global.h"
-#include "sky_world.h"
+#include "jet_pads.h"
 #include "battle_setup.h"
 #include "region_grass.h"
 #include "event_object_movement.h"
@@ -1241,14 +1241,14 @@ u32 FldEff_SurfBlob(void)
     u8 spriteId;
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEndUnchecked(InSkyMap() ? &gFieldEffectObjectTemplate_JetFlame : gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
+    spriteId = CreateSpriteAtEndUnchecked(IsJetPackOut() ? &gFieldEffectObjectTemplate_JetFlame : gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
         // The hoverboard glows in the colour of the character riding it
-        if (InSkyMap())
+        if (IsJetPackOut())
             sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_JET_FLAME);
         else if (gSaveBlock2Ptr->playerGender == FEMALE)
         {

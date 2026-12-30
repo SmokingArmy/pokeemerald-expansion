@@ -3,6 +3,7 @@ Route103Coast_MapScripts::
 	.byte 0
 
 CoastRoute_OnTransition:
+	call SideQuest_BOTTLEHide
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
 	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy

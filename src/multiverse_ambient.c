@@ -11,6 +11,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "quest_signs.h"
+#include "jet_pads.h"
 #include "random.h"
 #include "rtc.h"
 #include "script.h"
@@ -1503,6 +1504,8 @@ void UpdateMapAmbience(void)
     sAmbientClock++;
     if (sAmbientClock % 16 == 5)
         UpdateQuestSigns();
+    if (sAmbientClock % 16 == 9)
+        UpdateJetPads();
     if (gMapHeader.mapLayoutId == LAYOUT_SKYBREAK_ISLES)
     {
         sAmbientClockLong++;

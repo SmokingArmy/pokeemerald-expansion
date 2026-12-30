@@ -18,7 +18,7 @@ static bool8 MissionValid(const struct NexusMission *m)
     return m && m->id && m->category < NX_MISSION_COMPLETE
         && MissionFlagValid(m->acceptedFlag) && MissionFlagValid(m->completedFlag)
         && m->acceptedFlag != m->completedFlag && m->title && m->description && m->objective && m->reward
-        && ((!m->progressVar && !m->target) || (MissionVarValid(m->progressVar) && m->target));
+        && ((!m->progressVar && !m->target) || (m->target && (MissionVarValid(m->progressVar) || MissionFlagValid(m->progressFlag))));
 }
 u8 NexusMissionState(const struct NexusMission *m)
 {
@@ -33,6 +33,13 @@ u16 NexusMissionProgress(const struct NexusMission *m)
     u16 v;
     if (state == NX_MISSION_HIDDEN || !m->target) return 0;
     if (state == NX_MISSION_DONE) return m->target;
+    if (m->progressFlag)
+    {
+        u16 i;
+        for (i = 0, v = 0; i < m->target; i++)
+            v += FlagGet(m->progressFlag + i) != 0;
+        return v;
+    }
     v = VarGet(m->progressVar);
     return v > m->target ? m->target : v;
 }

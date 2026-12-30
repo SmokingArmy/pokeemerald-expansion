@@ -514,3 +514,81 @@ MountainRoad_Passenger_After:
 	.string "The train is back! And now I want to\n"
 	.string "know how my book ends. Again.$"
 
+@ The landing rings (src/jet_pads.c)
+JetPad_EventScript_Fly::
+	lockall
+	msgbox JetPad_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, JetPad_No
+	closemessage
+	hidefollower
+	special JetPadTakeOff
+	delay 12
+	applymovement LOCALID_PLAYER, gJetPadPath
+	waitmovement LOCALID_PLAYER
+	delay 6
+	special JetPadLand
+JetPad_No:
+	releaseall
+	end
+JetPad_EventScript_NoPack::
+	msgbox JetPad_Look, MSGBOX_SIGN
+	end
+
+JetPad_Ask:
+	.string "The steel ring hums. Fly to the other\n"
+	.string "ring with the JET PACK?$"
+
+JetPad_Look:
+	.string "A steel ring in the ground, humming\n"
+	.string "quietly. An arrow on it points straight\l"
+	.string "up the cliff.$"
+
+JetLedge_Rufflet::
+	lock
+	faceplayer
+	playmoncry SPECIES_RUFFLET, CRY_MODE_NORMAL
+	msgbox JetLedge_Rufflet_0, MSGBOX_YESNO
+	waitmoncry
+	goto_if_eq VAR_RESULT, NO, JetLedge_RuffletNo
+	givemon SPECIES_RUFFLET, 40, ITEM_SHARP_BEAK
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, JetLedge_RuffletFull
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox JetLedge_Rufflet_1, MSGBOX_DEFAULT
+	waitfanfare
+	removeobject LOCALID_LEDGE_RUFFLET
+	setflag FLAG_JET_RUFFLET
+	release
+	end
+JetLedge_RuffletFull:
+	msgbox JetLedge_Rufflet_2, MSGBOX_DEFAULT
+JetLedge_RuffletNo:
+	release
+	end
+
+JetLedge_Rufflet_0:
+	.string "A RUFFLET, all alone up here. It looks\n"
+	.string "at your JET PACK with shining eyes.\p"
+	.string "It wants to come with you. Take it\n"
+	.string "along?$"
+
+JetLedge_Rufflet_1:
+	.string "RUFFLET joined you! It already sits on\n"
+	.string "the engine.$"
+
+JetLedge_Rufflet_2:
+	.string "There is no room for it. It decides to\n"
+	.string "wait here.$"
+
+JetLedge_Painter::
+	msgbox JetLedge_Painter_0, MSGBOX_NPC
+	end
+JetLedge_Item1::
+	finditem ITEM_RARE_CANDY
+	end
+
+JetLedge_Painter_0:
+	.string "I climbed up here to paint the train\n"
+	.string "from above. It took me two days.\p"
+	.string "You took two SECONDS. I will paint that\n"
+	.string "instead.$"
+

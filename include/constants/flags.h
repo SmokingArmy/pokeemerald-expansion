@@ -1273,27 +1273,27 @@
 #define FLAG_SKY_FIRST_LOOK  0x4C3 // Skybreak
 #define FLAG_SKY_GUARD_DONE  0x4C4 // Skybreak
 #define FLAG_SKY_TIN_ITEM  0x4C5 // Skybreak
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
-#define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
-#define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
-#define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag
-#define FLAG_UNUSED_0x4D6                                           0x4D6 // Unused Flag
-#define FLAG_UNUSED_0x4D7                                           0x4D7 // Unused Flag
-#define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
-#define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
-#define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag
+#define FLAG_MISSION_BOTTLE_ACTIVE  0x4C6 // Side quests and landing rings
+#define FLAG_MISSION_BOTTLE_DONE  0x4C7 // Side quests and landing rings
+#define FLAG_BOTTLE_1  0x4C8 // Side quests and landing rings
+#define FLAG_BOTTLE_2  0x4C9 // Side quests and landing rings
+#define FLAG_BOTTLE_3  0x4CA // Side quests and landing rings
+#define FLAG_BOTTLE_ALL  0x4CB // Side quests and landing rings
+#define FLAG_MISSION_NOODLE_ACTIVE  0x4CC // Side quests and landing rings
+#define FLAG_MISSION_NOODLE_DONE  0x4CD // Side quests and landing rings
+#define FLAG_MISSION_SONG_ACTIVE  0x4CE // Side quests and landing rings
+#define FLAG_MISSION_SONG_DONE  0x4CF // Side quests and landing rings
+#define FLAG_SONG_ALL  0x4D0 // Side quests and landing rings
+#define FLAG_MISSION_CROW_ACTIVE  0x4D1 // Side quests and landing rings
+#define FLAG_MISSION_CROW_DONE  0x4D2 // Side quests and landing rings
+#define FLAG_CROW_1  0x4D3 // Side quests and landing rings
+#define FLAG_CROW_2  0x4D4 // Side quests and landing rings
+#define FLAG_CROW_3  0x4D5 // Side quests and landing rings
+#define FLAG_CROW_ALL  0x4D6 // Side quests and landing rings
+#define FLAG_ITEM_JET_1  0x4D7 // Side quests and landing rings
+#define FLAG_ITEM_JET_2  0x4D8 // Side quests and landing rings
+#define FLAG_JET_RUFFLET  0x4D9 // Side quests and landing rings
+#define FLAG_JET_CHARCADET  0x4DA // Side quests and landing rings
 #define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
 #define FLAG_UNUSED_0x4DC                                           0x4DC // Unused Flag
 #define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag

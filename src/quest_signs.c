@@ -32,6 +32,10 @@ extern const u8 Willowmere_Farmer[];
 extern const u8 MountainRoad_Pim[];
 extern const u8 NebulaneHQ_Tech1[];
 extern const u8 VerdantExpanse_Surveyor[];
+extern const u8 Tidehaven_Lady[];
+extern const u8 Emberline_Cook[];
+extern const u8 Meridian_Ludo[];
+extern const u8 Harvest_Farmer[];
 
 static const struct QuestGiver sQuestGivers[] =
 {
@@ -40,6 +44,10 @@ static const struct QuestGiver sQuestGivers[] =
     {MountainRoad_Pim,        FLAG_MISSION_GEODE_ACTIVE,  FLAG_MISSION_GEODE_DONE,    0,                       0},
     {NebulaneHQ_Tech1,        FLAG_MISSION_COSMIC_ACTIVE, FLAG_MISSION_COSMIC_DONE,   VAR_COSMIC_RESEARCH,     6},
     {VerdantExpanse_Surveyor, 0,                          FLAG_VERDANT_DRONE_REWARD,  FLAG_VERDANT_DRONE_GONE, 0},
+    {Tidehaven_Lady,          FLAG_MISSION_BOTTLE_ACTIVE, FLAG_MISSION_BOTTLE_DONE,   FLAG_BOTTLE_ALL,         0},
+    {Emberline_Cook,          FLAG_MISSION_NOODLE_ACTIVE, FLAG_MISSION_NOODLE_DONE,   0,                       0},
+    {Meridian_Ludo,           FLAG_MISSION_SONG_ACTIVE,   FLAG_MISSION_SONG_DONE,     FLAG_SONG_ALL,           0},
+    {Harvest_Farmer,          FLAG_MISSION_CROW_ACTIVE,   FLAG_MISSION_CROW_DONE,     FLAG_CROW_ALL,           0},
 };
 
 static const u32 sQuestSign_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/quest_sign.png", ".4bpp", "-mwidth 2 -mheight 2");

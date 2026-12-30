@@ -1,5 +1,6 @@
 #include "global.h"
 #include "sky_world.h"
+#include "jet_pads.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -705,6 +706,10 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
     if (OnStep_DexNavSearch())
         return TRUE;
     if (TryCrossSkyEdge())
+        return TRUE;
+    if (TryStartJetPadScript())
+        return TRUE;
+    if (TryCoolNoodles())
         return TRUE;
     if (TryStartNexusCall())
         return TRUE;

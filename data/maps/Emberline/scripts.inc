@@ -51,6 +51,10 @@ Emberline_FriendAfter:
 Emberline_Cook::
 	lock
 	faceplayer
+	goto_if_set FLAG_MISSION_NOODLE_DONE, Emberline_CookOrder
+	goto_if_set FLAG_MISSION_NOODLE_ACTIVE, Emberline_CookAgain
+	goto Emberline_CookQuest
+Emberline_CookOrder:
 	msgbox Emberline_Cook_Ask, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Emberline_CookNo
 	checkmoney 300
@@ -279,7 +283,11 @@ Emberline_Cook_Poor:
 	.string "free to look at, though.$"
 
 Emberline_Welcome::
-	msgbox Emberline_Welcome_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ne VAR_TEMP_E, 0, Emberline_WelcomeNoodles
+	msgbox Emberline_Welcome_Text, MSGBOX_DEFAULT
+	release
 	end
 
 Emberline_Welcome_Text:
@@ -513,4 +521,121 @@ Emberline_Bell_Text:
 Emberline_Bell_After:
 	.string "DID YOU HEAR HER? What a voice!\p"
 	.string "Sorry. My ears are still ringing.$"
+
+@ Side quest: hot noodles
+Emberline_CookQuest:
+	msgbox Emberline_Noodle_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Emberline_CookOrder
+	setflag FLAG_MISSION_NOODLE_ACTIVE
+Emberline_NoodleGo:
+	setvar VAR_TEMP_E, 105
+	playse SE_SELECT
+	msgbox Emberline_Noodle_Go, MSGBOX_DEFAULT
+	release
+	end
+Emberline_CookAgain:
+	goto_if_ne VAR_TEMP_E, 0, Emberline_NoodleRun
+	msgbox Emberline_Noodle_Again, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Emberline_NoodleGo
+	goto Emberline_CookOrder
+Emberline_NoodleRun:
+	msgbox Emberline_Noodle_Run, MSGBOX_DEFAULT
+	release
+	end
+
+Emberline_NoodleCold::
+	lockall
+	playse SE_FAILURE
+	msgbox Emberline_Noodle_Cold, MSGBOX_DEFAULT
+	releaseall
+	end
+Emberline_NoodleHalf::
+	lockall
+	msgbox Emberline_Noodle_Half, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Emberline_WelcomeNoodles:
+	setvar VAR_TEMP_E, 0
+	msgbox Emberline_Noodle_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_CHARCOAL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	giveitem ITEM_LAVA_COOKIE, 3
+	setflag FLAG_MISSION_NOODLE_DONE
+	msgbox Emberline_Noodle_After, MSGBOX_DEFAULT
+	release
+	end
+
+Emberline_Noodle_Ask:
+	.string "COOK: You there, you look quick! The\n"
+	.string "man at the tunnel in the west has\l"
+	.string "ordered soup, and my legs are tired.\p"
+	.string "It must be HOT when it gets there. Will\n"
+	.string "you run?$"
+
+Emberline_Noodle_Go:
+	.string "{PLAYER} got a bowl of hot noodles!\p"
+	.string "COOK: Past the bridge and up to the\n"
+	.string "tunnel! If you dawdle, it gets cold!$"
+
+Emberline_Noodle_Again:
+	.string "COOK: Cold? No problem. I have more\n"
+	.string "soup than the mountain has lava.\p"
+	.string "Another try?$"
+
+Emberline_Noodle_Run:
+	.string "COOK: Why are you still HERE? Go, go,\n"
+	.string "go!$"
+
+Emberline_Noodle_Cold:
+	.string "The noodles have gone cold…\p"
+	.string "The COOK surely has another bowl.$"
+
+Emberline_Noodle_Half:
+	.string "The bowl still steams, but only a\n"
+	.string "little. Hurry!$"
+
+Emberline_Noodle_Thanks:
+	.string "For me? Still HOT? Nobody has ever\n"
+	.string "managed that!\p"
+	.string "Take this. I dig it out of the tunnel\n"
+	.string "all day long.$"
+
+Emberline_Noodle_After:
+	.string "Slurp. Best soup in the crater.$"
+
+JetLedge_Charcadet::
+	lock
+	faceplayer
+	playmoncry SPECIES_CHARCADET, CRY_MODE_ENCOUNTER
+	msgbox JetLedge_Charcadet_0, MSGBOX_YESNO
+	waitmoncry
+	goto_if_eq VAR_RESULT, NO, JetLedge_CharcadetNo
+	closemessage
+	setwildbattle SPECIES_CHARCADET, 42
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, JetLedge_CharcadetNo
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JetLedge_CharcadetNo
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, JetLedge_CharcadetNo
+	removeobject LOCALID_LEDGE_CHARCADET
+	setflag FLAG_JET_CHARCADET
+	release
+	end
+JetLedge_CharcadetNo:
+	msgbox JetLedge_Charcadet_1, MSGBOX_DEFAULT
+	release
+	end
+JetLedge_Item2::
+	finditem ITEM_FIRE_STONE
+	end
+
+JetLedge_Charcadet_0:
+	.string "Between the lava falls stands a small\n"
+	.string "CHARCADET. It guards nothing at all,\l"
+	.string "but it does so very seriously.\p"
+	.string "Challenge it?$"
+
+JetLedge_Charcadet_1:
+	.string "CHARCADET goes back to its post.$"
 

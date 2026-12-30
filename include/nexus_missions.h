@@ -8,6 +8,7 @@ enum { NX_MISSION_HIDDEN, NX_MISSION_ACTIVE, NX_MISSION_DONE };
 struct NexusMission
 {
     u16 id, acceptedFlag, completedFlag, progressVar, target;
+    u16 progressFlag; // instead of progressVar: the first of "target" flags in a row
     u8 category;
     const u8 *title, *description, *objective, *reward;
     const u8 *giver, *place; // who asked, and where to go

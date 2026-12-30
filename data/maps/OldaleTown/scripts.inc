@@ -3,6 +3,7 @@ OldaleTown_MapScripts::
 	.byte 0
 
 OldaleTown_OnTransition:
+	call SideQuest_CROWHide
 	call Harvest_Setup
 	call Common_EventScript_SetupRivalGfxId
 	setflag FLAG_VISITED_OLDALE_TOWN
@@ -686,13 +687,24 @@ Harvest_Rustle_Text:
 	.string "The leaf pile rustles…$"
 
 Harvest_Farmer::
-	msgbox Harvest_Farmer_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_MISSION_CROW_DONE, Harvest_FarmerAfter
+	goto_if_set FLAG_CROW_ALL, Harvest_FarmerThanks
+	goto_if_set FLAG_MISSION_CROW_ACTIVE, Harvest_FarmerWait
+	msgbox Harvest_Farmer_Text, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Harvest_FarmerYes
+	msgbox Harvest_Farmer_No, MSGBOX_DEFAULT
+	release
 	end
 
 Harvest_Farmer_Text:
 	.string "It is always autumn in BELLIN.\n"
 	.string "Nobody knows why.\p"
-	.string "Good for the wheat, so I don't ask.$"
+	.string "Good for the wheat, so I don't ask.\p"
+	.string "But this morning three MURKROW took\n"
+	.string "three pumpkin pies! From my window!\l"
+	.string "Will you get them back?$"
 
 Harvest_Picnic::
 	msgbox Harvest_Picnic_Text, MSGBOX_NPC
@@ -759,4 +771,150 @@ Harvest_StallSweet_Items:
 
 Harvest_StallSweet_Text:
 	.string "Warm cakes and cold milk!$"
+
+@ Side quest: pie thieves
+SideQuest_CROWHide::
+	goto_if_set FLAG_MISSION_CROW_ACTIVE, SideQuest_Return
+	setflag FLAG_CROW_1
+	setflag FLAG_CROW_2
+	setflag FLAG_CROW_3
+	return
+
+PieCrow_1::
+	lock
+	faceplayer
+	playmoncry SPECIES_MURKROW, CRY_MODE_ENCOUNTER
+	msgbox PieCrow_1_0, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setwildbattle SPECIES_MURKROW, 9
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, PieCrow_Laughs
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PieCrow_Laughs
+	removeobject LOCALID_BELLIN_CROW_1
+	setflag FLAG_CROW_1
+	goto PieCrow_Count
+
+PieCrow_1_0:
+	.string "A MURKROW with crumbs on its beak. It\n"
+	.string "looks at you, then at the pie.$"
+
+PieCrow_2::
+	lock
+	faceplayer
+	playmoncry SPECIES_MURKROW, CRY_MODE_ENCOUNTER
+	msgbox PieCrow_2_0, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setwildbattle SPECIES_MURKROW, 9
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, PieCrow_Laughs
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PieCrow_Laughs
+	removeobject LOCALID_BELLIN_CROW_2
+	setflag FLAG_CROW_2
+	goto PieCrow_Count
+
+PieCrow_2_0:
+	.string "This MURKROW wears a pie tin as a hat.\n"
+	.string "It thinks nobody can see it.$"
+
+PieCrow_3::
+	lock
+	faceplayer
+	playmoncry SPECIES_MURKROW, CRY_MODE_ENCOUNTER
+	msgbox PieCrow_3_0, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setwildbattle SPECIES_MURKROW, 9
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, PieCrow_Laughs
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, PieCrow_Laughs
+	removeobject LOCALID_BELLIN_CROW_3
+	setflag FLAG_CROW_3
+	goto PieCrow_Count
+
+PieCrow_3_0:
+	.string "A very round MURKROW. It cannot fly\n"
+	.string "right now. It can still be angry!$"
+
+PieCrow_Laughs:
+	msgbox PieCrow_Laughs_0, MSGBOX_DEFAULT
+	release
+	end
+PieCrow_Count:
+	playse SE_SELECT
+	msgbox PieCrow_Back, MSGBOX_DEFAULT
+	goto_if_unset FLAG_CROW_1, PieCrow_End
+	goto_if_unset FLAG_CROW_2, PieCrow_End
+	goto_if_unset FLAG_CROW_3, PieCrow_End
+	setflag FLAG_CROW_ALL
+	msgbox PieCrow_All, MSGBOX_DEFAULT
+PieCrow_End:
+	release
+	end
+
+Harvest_FarmerYes:
+	setflag FLAG_MISSION_CROW_ACTIVE
+	clearflag FLAG_CROW_1
+	clearflag FLAG_CROW_2
+	clearflag FLAG_CROW_3
+	addobject LOCALID_BELLIN_CROW_1
+	addobject LOCALID_BELLIN_CROW_2
+	addobject LOCALID_BELLIN_CROW_3
+	playse SE_PIN
+	msgbox Harvest_Farmer_Yes, MSGBOX_DEFAULT
+	release
+	end
+Harvest_FarmerWait:
+	msgbox Harvest_Farmer_Wait, MSGBOX_DEFAULT
+	release
+	end
+Harvest_FarmerThanks:
+	msgbox Harvest_Farmer_Thanks, MSGBOX_DEFAULT
+	giveitem ITEM_BLACK_GLASSES
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_MISSION_CROW_DONE
+	giveitem ITEM_MOOMOO_MILK, 3
+Harvest_FarmerAfter:
+	msgbox Harvest_Farmer_After, MSGBOX_DEFAULT
+	release
+	end
+
+PieCrow_Laughs_0:
+	.string "MURKROW laughs and stays where it is.$"
+
+PieCrow_Back:
+	.string "You got one pumpkin pie back! It is\n"
+	.string "only a little bit pecked.$"
+
+PieCrow_All:
+	.string "That was the last pie. Back to the\n"
+	.string "farmer!$"
+
+Harvest_Farmer_Yes:
+	.string "They flew off in three directions. One\n"
+	.string "west, one up to the blue house, one\l"
+	.string "past the wood pile in the east.\p"
+	.string "Black feathers, big appetite.$"
+
+Harvest_Farmer_No:
+	.string "Then no pie this year. The wheat looks\n"
+	.string "nice, at least.$"
+
+Harvest_Farmer_Wait:
+	.string "Any pie yet? West of the big path, at\n"
+	.string "the blue house, and by the wood pile.$"
+
+Harvest_Farmer_Thanks:
+	.string "My pies! Well, most of my pies. One of\n"
+	.string "those rascals dropped these. Very\l"
+	.string "stylish. You should have them.$"
+
+Harvest_Farmer_After:
+	.string "It is always autumn in BELLIN. Nobody\n"
+	.string "knows why. Good for the pies, so I do\l"
+	.string "not ask.$"
 

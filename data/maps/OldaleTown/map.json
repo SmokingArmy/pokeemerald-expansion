@@ -236,6 +236,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Harvest_Mon5",
       "flag": "FLAG_TEMP_1E"
+    },
+    {
+      "local_id": "LOCALID_BELLIN_CROW_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MURKROW)",
+      "x": 5,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PieCrow_1",
+      "flag": "FLAG_CROW_1"
+    },
+    {
+      "local_id": "LOCALID_BELLIN_CROW_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MURKROW)",
+      "x": 15,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PieCrow_2",
+      "flag": "FLAG_CROW_2"
+    },
+    {
+      "local_id": "LOCALID_BELLIN_CROW_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MURKROW)",
+      "x": 43,
+      "y": 29,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PieCrow_3",
+      "flag": "FLAG_CROW_3"
     }
   ],
   "warp_events": [
