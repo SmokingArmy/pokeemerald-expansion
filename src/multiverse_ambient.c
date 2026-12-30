@@ -45,6 +45,7 @@
 #define TAG_LEAF        0x2E5A // tiles and palette
 #define TAG_EMBER       0x2E5B // tiles; the palette keeps its glow at night
 #define TAG_EMBER_PAL (TAG_EMBER | BLEND_IMMUNE_FLAG)
+#define TAG_TRAM        0x2E5C // tiles and palette
 #define TAG_STREET_PAL (TAG_STREET_GLOW | BLEND_IMMUNE_FLAG)
 
 static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
@@ -60,6 +61,8 @@ static const u32 sPidgeyShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/a
 static const u32 sPidgeottoShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeotto.png", ".4bpp");
 static const u32 sPidgeotShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeot.png", ".4bpp");
 static const u32 sNoctowlShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_noctowl.png", ".4bpp");
+static const u32 sTram_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/tram.png", ".4bpp");
+static const u16 sTram_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/tram.pal", ".gbapal");
 static const u32 sStreetCars_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/street_cars.png", ".4bpp", "-mwidth 8 -mheight 4");
 static const u16 sStreetCars_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/street_cars.pal", ".gbapal");
 static const u32 sLightPool_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/light_pool.png", ".4bpp");
@@ -528,6 +531,9 @@ static bool32 IsInsideCar(struct Sprite *car, s32 x, s32 feet)
     return abs(x - ScreenX(car)) < 36 && abs(feet - (ScreenY(car) + 15)) < 13;
 }
 
+static void SpriteCB_Tram(struct Sprite *sprite);
+static bool32 IsInsideTram(struct Sprite *tram, s32 x, s32 feet);
+
 // Cars are solid. Anyone who already stands in one (it can't happen on purpose) may still walk out.
 bool32 IsStreetCarAt(s16 x, s16 y)
 {
@@ -535,7 +541,7 @@ bool32 IsStreetCarAt(s16 x, s16 y)
     struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
     s32 screenX, feet;
 
-    if (gMapHeader.regionMapSectionId != MAPSEC_DRESCO_CITY)
+    if (gMapHeader.regionMapSectionId != MAPSEC_DRESCO_CITY && gMapHeader.regionMapSectionId != MAPSEC_MERIDIAN)
         return FALSE;
     screenX = ScreenX(sprite);
     feet = ScreenY(sprite) - sprite->centerToCornerVecY;
@@ -543,6 +549,9 @@ bool32 IsStreetCarAt(s16 x, s16 y)
     {
         if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_StreetCar && !IsInsideCar(&gSprites[i], screenX, feet)
          && IsInsideCar(&gSprites[i], screenX + (x - player->currentCoords.x) * 16, feet + (y - player->currentCoords.y) * 16))
+            return TRUE;
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Tram && !IsInsideTram(&gSprites[i], screenX, feet)
+         && IsInsideTram(&gSprites[i], screenX + (x - player->currentCoords.x) * 16, feet + (y - player->currentCoords.y) * 16))
             return TRUE;
     }
     return FALSE;
@@ -921,6 +930,170 @@ static void UpdateEmbers(void)
     }
 }
 
+// ---------------------------------------------------------------- trams in Meridian City
+
+#define TRAM_TRACKS  2
+#define TRAM_FEET    31 // from the middle of the picture down to the wheels
+#define sRide        data[4] // 0 ordinary tram, 1 comes to the stop, 2 carries the player, 3 leaves
+
+static EWRAM_DATA u8 sTramTimer = 0;
+// Where the wheels touch: the upper track goes west, the lower one east
+static const s16 sTramRails[TRAM_TRACKS] = {559, 591};
+static const struct OamData sOamTram = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 2};
+
+static bool32 IsTramBlocked(struct Sprite *tram, s32 x, s32 feet)
+{
+    s32 ahead = (x - ScreenX(tram)) * tram->sCarDir;
+
+    return ahead > 0 && ahead < 46 && abs(feet - (ScreenY(tram) + TRAM_FEET)) < 14;
+}
+
+static void SpriteCB_Tram(struct Sprite *sprite)
+{
+    s32 x = ScreenX(sprite), left;
+    bool32 stop = FALSE;
+    struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+
+    switch (sprite->sRide)
+    {
+    case 1: // rolls up to the player and brakes
+        left = (ScreenX(player) - x) * sprite->sCarDir;
+        if (left > 40)
+            sprite->x += sprite->sCarDir * 3;
+        else if (left > 0)
+            sprite->x += sprite->sCarDir * (left > 16 ? 2 : 1);
+        break;
+    case 2: // on board: the hidden player walks, the tram is always where the player is
+        sprite->x = player->x + player->centerToCornerVecX * 0;
+        sprite->y2 = (++sprite->data[0] % 20) == 0 ? -1 : 0;
+        break;
+    default:
+        if (x < -44 || x > DISPLAY_WIDTH + 44 || ScreenY(sprite) < -40 || ScreenY(sprite) > DISPLAY_HEIGHT + 40)
+        {
+            DestroySprite(sprite);
+            return;
+        }
+        for (u32 i = 0; i < OBJECT_EVENTS_COUNT && !stop && sprite->sRide == 0; i++)
+        {
+            if (gObjectEvents[i].active && !gObjectEvents[i].invisible)
+            {
+                struct Sprite *other = &gSprites[gObjectEvents[i].spriteId];
+
+                stop = IsTramBlocked(sprite, ScreenX(other), ScreenY(other) - other->centerToCornerVecY);
+            }
+        }
+        if (stop)
+        {
+            if (++sprite->sCarWait == 90 && !ArePlayerFieldControlsLocked() && IsTramBlocked(sprite, ScreenX(player), ScreenY(player) + 16))
+                PlaySE(SE_BIKE_BELL);
+        }
+        else
+        {
+            sprite->sCarWait = 0;
+            sprite->x += sprite->sCarDir * (1 + (++sprite->data[0] & 1));
+            sprite->y2 = (sprite->data[0] % 24) == 0 ? -1 : 0;
+        }
+        break;
+    }
+    SetObjectSubpriorityByElevation(3, sprite, 1);
+}
+
+static bool32 IsInsideTram(struct Sprite *tram, s32 x, s32 feet)
+{
+    return abs(x - ScreenX(tram)) < 38 && abs(feet - (ScreenY(tram) + TRAM_FEET)) < 14;
+}
+
+static struct Sprite *CreateTram(u32 track, s32 x, s32 y)
+{
+    u32 palette = LoadPal(sTram_Pal, TAG_TRAM);
+    struct Sprite *sprite;
+
+    if (palette == 0xFF || !LoadGfx(sTram_Gfx, sizeof(sTram_Gfx), TAG_TRAM))
+        return NULL;
+    sprite = CreateAmbientSprite(&sOamTram, TAG_TRAM, palette, SpriteCB_Tram, x, y, 100);
+    if (sprite == NULL)
+        return NULL;
+    sprite->oam.priority = 2;
+    sprite->sCarDir = track ? 1 : -1;
+    sprite->sCarLane = track;
+    sprite->hFlip = !track;
+    sprite->oam.matrixNum = track ? 0 : ST_OAM_HFLIP;
+    return sprite;
+}
+
+static s32 TramScreenY(u32 track)
+{
+    s16 originX, originY;
+
+    SetSpritePosToMapCoords(MAP_OFFSET, MAP_OFFSET, &originX, &originY);
+    return originY + sTramRails[track] - TRAM_FEET + gSpriteCoordOffsetY;
+}
+
+static struct Sprite *FindRide(void)
+{
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Tram && gSprites[i].sRide != 0)
+            return &gSprites[i];
+    return NULL;
+}
+
+static void UpdateTrams(void)
+{
+    s32 track, x, y;
+
+    if (sTramTimer != 0)
+    {
+        sTramTimer--;
+        return;
+    }
+    sTramTimer = 120 + Random() % 110;
+    track = Random() % TRAM_TRACKS;
+    y = TramScreenY(track);
+    x = track ? -40 : DISPLAY_WIDTH + 40;
+    if (y < -30 || y > DISPLAY_HEIGHT + 30 || FindRide() != NULL)
+        return;
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Tram && gSprites[i].sCarLane == track)
+            return; // one on each track is enough
+    if (HasRoom(1, 0))
+        CreateTram(track, x, y);
+}
+
+// Script side. VAR_0x8004: 0 west, 1 east
+void Tram_Call(void)
+{
+    u32 track = gSpecialVar_0x8004;
+    struct Sprite *sprite;
+
+    for (u32 i = 0; i < MAX_SPRITES; i++) // nobody stands in the way of this one
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Tram)
+            gSprites[i].sRide = 3;
+    sprite = CreateTram(track, track ? -40 : DISPLAY_WIDTH + 40, TramScreenY(track));
+    if (sprite != NULL)
+        sprite->sRide = 1;
+}
+
+void Tram_Board(void)
+{
+    struct Sprite *sprite;
+
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+    {
+        sprite = &gSprites[i];
+        if (sprite->inUse && sprite->callback == SpriteCB_Tram && sprite->sRide == 1)
+            sprite->sRide = 2;
+    }
+}
+
+void Tram_Leave(void)
+{
+    struct Sprite *sprite = FindRide();
+
+    if (sprite != NULL)
+        sprite->sRide = 3;
+    sTramTimer = 200;
+}
+
 // Runs every frame in the overworld
 // Lamps illuminate only after sunset. A small, palette-immune overlay keeps
 // the bulb readable while preserving the native lamp, pole and map palette.
@@ -953,6 +1126,7 @@ static void UpdateStreetLights(void)
     case MAP_ROUTE102: lights = sStreetLights_Route2; count = ARRAY_COUNT(sStreetLights_Route2); break;
     case MAP_TIDEHAVEN: lights = sStreetLights_Tidehaven; count = ARRAY_COUNT(sStreetLights_Tidehaven) - (VarGet(VAR_TIDEHAVEN_BEACON) < 3); break; // the last one is the lighthouse
     case MAP_EVERMERE_LAKESIDE: lights = sStreetLights_Lakeside; count = ARRAY_COUNT(sStreetLights_Lakeside); break;
+    case MAP_MERIDIAN: lights = sStreetLights_Meridian; count = ARRAY_COUNT(sStreetLights_Meridian); break;
     case MAP_EMBERLINE: lights = sStreetLights_Emberline; count = ARRAY_COUNT(sStreetLights_Emberline); break;
     default: return;
     }
@@ -992,10 +1166,10 @@ static void UpdateStreetLights(void)
         sprite->data[1] = i;
         sprite->data[2] = gSaveBlock1Ptr->location.mapGroup;
         sprite->data[3] = gSaveBlock1Ptr->location.mapNum;
-        // and the light it throws on the pavement
-        if (!(lights == sStreetLights_Tidehaven && i == ARRAY_COUNT(sStreetLights_Tidehaven) - 1) && HasRoom(1, 0) && LoadGfx(sLightPool_Gfx, sizeof(sLightPool_Gfx), TAG_STREET_POOL))
+        // and the light it throws on the pavement; the lamps of Meridian have two bulbs and one pool
+        if (!(lights == sStreetLights_Meridian && i % 2) && !(lights == sStreetLights_Tidehaven && i == ARRAY_COUNT(sStreetLights_Tidehaven) - 1) && HasRoom(1, 0) && LoadGfx(sLightPool_Gfx, sizeof(sLightPool_Gfx), TAG_STREET_POOL))
         {
-            sprite = CreateAmbientSprite(&sOamPool, TAG_STREET_POOL, palette, SpriteCB_StreetGlow, x, y + (lights == sStreetLights_Dresco ? 19 : 29), 254);
+            sprite = CreateAmbientSprite(&sOamPool, TAG_STREET_POOL, palette, SpriteCB_StreetGlow, x + (lights == sStreetLights_Meridian ? 14 : 0), y + (lights == sStreetLights_Dresco ? 19 : 29), 254);
             if (sprite != NULL)
             {
                 sprite->data[1] = i | 0x100;
@@ -1050,6 +1224,8 @@ void UpdateMapAmbience(void)
         UpdateEmbers();
     if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DRESCO_CITY) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DRESCO_CITY))
         UpdateStreetTraffic();
+    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MERIDIAN) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MERIDIAN))
+        UpdateTrams();
     switch (GetCurrentWeather())
     {
     case WEATHER_FOG_HORIZONTAL:

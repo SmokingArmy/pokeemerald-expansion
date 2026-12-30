@@ -935,6 +935,22 @@ void InitTilesetAnim_EmberlineOldLab(void)
 }
 // end of the tunnel
 
+// Meridian: written by docs/build_scripts/mount
+static const u16 sTilesetAnims_Meridian[] = INCBIN_U16("data/tilesets/primary/meridian/anim/water_clock.bin");
+
+static void TilesetAnim_Meridian(u16 timer)
+{
+    if (timer % 12 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Meridian + (timer / 12) % 8 * 52 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(5)), 52 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_Meridian(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 96;
+    sPrimaryTilesetAnimCallback = TilesetAnim_Meridian;
+}
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

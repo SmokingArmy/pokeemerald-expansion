@@ -9818,6 +9818,17 @@
       "border_filepath": "data/layouts/EmberlineOldLab/border.bin",
       "blockdata_filepath": "data/layouts/EmberlineOldLab/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN",
+      "name": "Meridian_Layout",
+      "width": 96,
+      "height": 72,
+      "primary_tileset": "gTileset_Meridian",
+      "secondary_tileset": "gTileset_MeridianB",
+      "border_filepath": "data/layouts/Meridian/border.bin",
+      "blockdata_filepath": "data/layouts/Meridian/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

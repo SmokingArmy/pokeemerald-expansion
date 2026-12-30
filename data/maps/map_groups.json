@@ -74,7 +74,8 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_HomeEast"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1224,5 +1225,15 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_HomeEast": [
+    "Meridian",
+    "Meridian_Station",
+    "Meridian_PokemonCenter",
+    "Meridian_PokemonCenter_2F",
+    "Meridian_Mart",
+    "Meridian_FlowerShop",
+    "Meridian_Apartment",
+    "Meridian_Club"
   ]
 }

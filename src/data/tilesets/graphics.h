@@ -635,6 +635,48 @@ const u16 ALIGNED(4) gTilesetPalettes_EmberlineOldLabB[][16] =
     INCGFX_U16("data/tilesets/secondary/emberline_old_lab_b/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Meridian[] = INCGFX_U32("data/tilesets/primary/meridian/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_Meridian[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/meridian/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MeridianB[] = INCGFX_U32("data/tilesets/secondary/meridian_b/tiles.png", ".4bpp");
+const u16 ALIGNED(4) gTilesetPalettes_MeridianB[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/meridian_b/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_EvermereOutdoors[] = INCGFX_U32("data/tilesets/primary/evermere_outdoors/tiles.png", ".4bpp");
 const u16 ALIGNED(4) gTilesetPalettes_EvermereOutdoors[][16] =
 {

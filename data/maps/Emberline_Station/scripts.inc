@@ -8,7 +8,12 @@ EmberStation_OnTransition:
 	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
 	setflag FLAG_TEMP_12
 	call_if_ge VAR_MOUNTAIN_STATE, 6, EmberStation_FriendHere
+	call_if_ge VAR_MERIDIAN_STATE, 1, EmberStation_FriendGone
 	end
+
+EmberStation_FriendGone:
+	setflag FLAG_TEMP_12
+	return
 
 EmberStation_FriendHere:
 	clearflag FLAG_TEMP_12
@@ -66,8 +71,29 @@ EmberStation_Board_Text:
 	.string "18:05  Somebody drew a sad face.$"
 
 EmberStation_Ride:
-	msgbox EmberStation_Clerk_After, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EmberStation_RideNo
+	message EmberStation_Clerk_After
+	waitmessage
+	dynmultichoice 16, 2, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, EmberStation_OptMeridian, EmberStation_OptRoute, EmberStation_OptNo
+	switch VAR_RESULT
+	case 0, EmberStation_RideEast
+	case 1, EmberStation_RideRoute
+	goto EmberStation_RideNo
+EmberStation_RideEast:
+	setvar VAR_MERIDIAN_STATE, 1
+	msgbox EmberStation_Clerk_East, MSGBOX_DEFAULT
+	closemessage
+	playse SE_RG_SS_ANNE_HORN
+	delay 60
+	fadescreen FADE_TO_BLACK
+	playse SE_TRUCK_MOVE
+	delay 90
+	playse SE_TRUCK_STOP
+	delay 60
+	warpsilent MAP_MERIDIAN_STATION, 6, 8
+	waitstate
+	release
+	end
+EmberStation_RideRoute:
 	msgbox EmberStation_Clerk_Go, MSGBOX_DEFAULT
 	closemessage
 	playse SE_RG_SS_ANNE_HORN
@@ -94,8 +120,8 @@ EmberStation_Clerk_Text:
 
 EmberStation_Clerk_After:
 	.string "You ride for free, chief's orders!\p"
-	.string "The next train goes to ROUTE 105, down\n"
-	.string "by the hot spring. Hop on?$"
+	.string "And the long line is open. Where do\n"
+	.string "you want to go?$"
 
 EmberStation_Clerk_Go:
 	.string "All aboard!$"
@@ -133,7 +159,7 @@ EmberStation_Woman_After:
 EmberStation_Board_Now:
 	.string "EMBERLINE STATION, DEPARTURES\n"
 	.string "ROUTE 105  On time\p"
-	.string "MERIDIAN  Coming soon\n"
+	.string "MERIDIAN  On time\n"
 	.string "Somebody turned the sad face around.$"
 
 EmberStation_Friend::
@@ -155,6 +181,19 @@ EmberStation_Friend_2:
 	.string "I read everything. There is one more\n"
 	.string "name on his list: a museum in the big\l"
 	.string "city in the east.\p"
-	.string "As soon as that line opens, I am on\n"
-	.string "the first train. You too, right?$"
+	.string "It is the next train out. Ask at the\n"
+	.string "counter! I will save you a window.$"
+
+EmberStation_OptMeridian:
+	.string "MERIDIAN CITY$"
+
+EmberStation_OptRoute:
+	.string "ROUTE 105$"
+
+EmberStation_OptNo:
+	.string "Stay here$"
+
+EmberStation_Clerk_East:
+	.string "The long line! Over nine bridges and\n"
+	.string "through the hills. All aboard!$"
 

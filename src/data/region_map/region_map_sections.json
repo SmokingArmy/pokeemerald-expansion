@@ -1718,6 +1718,14 @@
       "y": 8,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_MERIDIAN",
+      "name": "MERIDIAN CITY",
+      "x": 18,
+      "y": 8,
+      "width": 2,
+      "height": 1
     }
   ]
 }

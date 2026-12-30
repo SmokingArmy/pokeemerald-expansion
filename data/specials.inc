@@ -644,3 +644,6 @@ gSpecials::
 	def_special NeonDelivery_Start
 	def_special NeonDelivery_HandOver
 	def_special NeonDelivery_Pay
+	def_special Tram_Call
+	def_special Tram_Board
+	def_special Tram_Leave

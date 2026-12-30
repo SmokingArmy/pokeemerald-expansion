@@ -341,6 +341,28 @@ const struct Tileset gTileset_EmberlineOldLabB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Meridian =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Meridian,
+    .palettes = gTilesetPalettes_Meridian,
+    .metatiles = gMetatiles_Meridian,
+    .metatileAttributes = gMetatileAttributes_Meridian,
+    .callback = InitTilesetAnim_Meridian,
+};
+
+const struct Tileset gTileset_MeridianB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MeridianB,
+    .palettes = gTilesetPalettes_MeridianB,
+    .metatiles = gMetatiles_MeridianB,
+    .metatileAttributes = gMetatileAttributes_MeridianB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

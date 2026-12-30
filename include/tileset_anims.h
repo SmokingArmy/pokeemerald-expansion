@@ -35,6 +35,7 @@ void InitTilesetAnim_EmberlineTunnel(void);
 void InitTilesetAnim_EmberlineOldLab(void);
 void InitTilesetAnim_EmberGym(void);
 void InitTilesetAnim_Willowmere(void);
+void InitTilesetAnim_Meridian(void);
 void InitTilesetAnim_Emberline(void);
 void InitTilesetAnim_CrystalCavern(void);
 void InitTilesetAnim_MountainRoad(void);

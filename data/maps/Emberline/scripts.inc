@@ -493,8 +493,8 @@ Emberline_Chief_Relay2:
 
 Emberline_Chief_After:
 	.string "ILSE: Trains run to ROUTE 105 again.\n"
-	.string "The long line to the east follows as\l"
-	.string "soon as we checked every bridge.$"
+	.string "And the long line goes all the way to\l"
+	.string "MERIDIAN CITY. Every bridge checked!$"
 
 Emberline_Chief_Full:
 	.string "ILSE: Your BAG is full! Come back when\n"

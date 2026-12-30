@@ -399,6 +399,16 @@
       "respawn_npc": "LOCALID_EMBERLINE_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_MERIDIAN",
+      "map": "MAP_MERIDIAN",
+      "x": 23,
+      "y": 26,
+      "respawn_map": "MAP_MERIDIAN_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_MERIDIAN_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }
