@@ -1,6 +1,9 @@
 from kit import *
 _f=lambda x,y:B(x,y,x+16,y+16,trim=0)
 CL_={(i,j):_f(544+i*16,512+j*16) for i in range(3) for j in range(4)}   # cliff: 3 across, top/side/face/foot
+MID=[]
+for i_ in range(3):                                      # rock between rim and foot of a high wall: the foot without its shade
+    a_,m_=CL_[i_,3];b_,n_=CL_[i_,2];a2=np.concatenate([b_[9:],a_[:9]]);m2=np.concatenate([n_[9:],m_[:9]]);MID.append((a2,m2))
 STEP=[_f(576,576),_f(576,592)]
 TAN=CL_[1,1][0]
 rs=np.random.RandomState(4);_n=nd.gaussian_filter(rs.rand(16,16),1.5,mode='wrap');NOI=(_n-_n.min())/(_n.max()-_n.min())-.5
@@ -32,18 +35,18 @@ def ground(k,v,tex,p,dark,under,name=''):              # ragged ground of one ki
             if not all(q):a[rim(m)]=dark;a[~m]=under[~m]
             k.draw(0,x*16,y*16,(a,np.ones((16,16),bool)),p,name=name);k.busy[y,x]=0;out.add((x,y))
     return out
-def level(k,T,p,stairs=(),solidtop=1):                 # a plateau: T marks the cells of its top; the rock face is two cells high
+def level(k,T,p,stairs=(),solidtop=1,h=2):                 # a plateau: T marks the cells of its top; the rock face is two cells high
     H,W=T.shape;g=lambda x,y:bool(T[min(max(y,0),H-1),min(max(x,0),W-1)]);st={(x+i,y+1+j) for x,y,n in stairs for i in range(n) for j in(0,1)};face={}
     for y in range(H):
         for x in range(W):
             if T[y,x]:continue
-            for r in(1,2):
+            for r in range(1,h+1):
                 if y-r>=0 and T[y-r,x] and all(not T[y-r+q,x] for q in range(1,r+1)):face[x,y]=r
     for (x,y),r in face.items():
         if (x,y) in st:
             k.draw(1,x*16,y*16,STEP[r-1],p);k.col[y,x]=0;k.busy[y,x]=1;continue
         l=(x-1,y) in face or g(x-1,y);R_=(x+1,y) in face or g(x+1,y);i=1 if l and R_ or (not l and not R_) else 0 if not l else 2
-        k.draw(1,x*16,y*16,CL_[i,1+r],p);k.col[y,x]=1;k.busy[y,x]=1
+        k.draw(1,x*16,y*16,CL_[i,2 if r==1 else 3] if r==1 or r==h else MID[i],p);k.col[y,x]=1;k.busy[y,x]=1
     for y,x in np.argwhere(T):
         n,s_,w,e=g(x,y-1),g(x,y+1),g(x-1,y),g(x+1,y);c=None
         if not n and not w:c=0,0
@@ -52,7 +55,10 @@ def level(k,T,p,stairs=(),solidtop=1):                 # a plateau: T marks the 
         elif not w:c=0,1
         elif not e:c=2,1
         if c:
-            k.draw(1,x*16,y*16,CL_[c],p);k.col[y,x]=1 if c[1]==0 or c[0]!=1 else 0;k.busy[y,x]=1
+            a,m=CL_[c]
+            if c[1]==1 and face.get((x-1 if c[0]==0 else x+1,y))==1:   # the wall grows out of the rim, it does not start with a square stub
+                a=a.copy();m=m.copy();dk=(np.abs(a.astype(int)-TAN.astype(int)).sum(2)>60)|~m;yy,xx=np.mgrid[:16,:16];q=xx if c[0]==0 else 15-xx;z=dk&(yy<11-q*.9);a[z]=TAN[z];m[z]=1
+            k.draw(1,x*16,y*16,(a,m),p);k.col[y,x]=1 if c[1]==0 or c[0]!=1 else 0;k.busy[y,x]=1
         else:
             for dx,i in((-1,0),(1,2)):                 # the notch where two edges meet
                 if not g(x+dx,y-1):

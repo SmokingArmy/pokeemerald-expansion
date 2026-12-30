@@ -36,6 +36,15 @@ class Kit:
         if not z.any():return 0
         for f,v in((0,z),(1024,z[:,::-1]),(2048,z[::-1]),(3072,z[::-1,::-1])):
             if v.tobytes() in s.seen:return s.seen[v.tobytes()]|f|p<<12
+        if getattr(s,'tol',0):                         # near enough to a picture we have: water edges
+            L=s.wt=getattr(s,'wt',[]);
+            if L:
+                n_=(np.stack([q for q,_ in L])!=z).sum((1,2));i=int(n_.argmin())
+                if n_[i]<=s.tol:return L[i][1]|p<<12
+            if s.free:
+                k=s.free.pop(0);s.T[k]=z;s.seen[z.tobytes()]=k
+                for f,v in((0,z),(1024,z[:,::-1]),(2048,z[::-1]),(3072,z[::-1,::-1])):L.append((v.copy(),k|f))
+                return k|p<<12
         if not s.free:s.over=getattr(s,'over',0)+1;return 1|p<<12
         k=s.free.pop(0);s.T[k]=z;s.seen[z.tobytes()]=k;return k|p<<12
     def reserve(s,n,lo=1):                             # a run of tiles for something that moves
@@ -63,7 +72,7 @@ class Kit:
         if l==1 and s.px(o).any() and not s.L[2,ty,tx]:s.conf.append((tx//2,ty//2,why,'up'));return s.put(2,ty,tx,e,why)
         s.conf.append((tx//2,ty//2,why,o>>12,e>>12));s.L[l,ty,tx]=e
     def draw(s,l,x,y,art,p,over=0,solid=None,name=''):  # x,y in pixels; over: that many pixel rows from the top go above people
-        a,m=art
+        n0_=len(s.free);s.use_=getattr(s,'use_',{});a,m=art
         if y<0:a,m=a[-y:],m[-y:];over+=min(0,y)*1;y=0;over=max(0,over)
         if x<0:a,m=a[:,-x:],m[:,-x:];x=0
         if not m.any():return set()
@@ -78,7 +87,7 @@ class Kit:
                 n=R[cy*16:cy*16+16,cx*16:cx*16+16].sum()
                 if n:s.busy[cy,cx]=1;cells.add((cx,cy))
                 if solid and n>solid and cy*16+8>=y+over:s.col[cy,cx]=1
-        return cells
+        s.use_[name or p]=s.use_.get(name or p,0)+n0_-len(s.free);return cells
     def finish(s):
         d=np.zeros((s.h,s.w),int)
         for y in range(s.h):

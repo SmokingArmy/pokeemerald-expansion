@@ -846,7 +846,7 @@ static const u16 sTilesetAnims_MountainRoad[] = INCBIN_U16("data/tilesets/primar
 static void TilesetAnim_MountainRoad(u16 timer)
 {
     if (timer % 9 == 0)
-        AppendTilesetAnimToBuffer(sTilesetAnims_MountainRoad + (timer / 9) % 6 * 8 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(935)), 8 * TILE_SIZE_4BPP);
+        AppendTilesetAnimToBuffer(sTilesetAnims_MountainRoad + (timer / 9) % 6 * 8 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(513)), 8 * TILE_SIZE_4BPP);
 }
 
 void InitTilesetAnim_MountainRoad(void)

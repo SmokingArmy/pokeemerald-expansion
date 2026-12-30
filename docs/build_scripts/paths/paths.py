@@ -55,6 +55,7 @@ import glob
 MJ=[]
 for f in glob.glob(R+'data/maps/*/map.json'):
     q=json.load(open(f));p=f[:-8]+'scripts.inc';MJ.append((q['name'],q['layout'],{int(v) for v in re.findall(r'setmetatile [^,]+, [^,]+, (\d+)',open(p,errors='ignore').read()) if int(v)<1024} if os.path.exists(p) else set()))
+TOL=16
 def run(n):
     t=T[n];l=LL[t['lay']];pn,sn=l['primary_tileset'][9:],l['secondary_tileset'][9:];pd,sd=ts(pn),ts(sn);W_,H_=l['width'],l['height']
     if n=='Tidehaven':W_,H_=68,56
@@ -100,21 +101,32 @@ def run(n):
         if not z.any():return 0
         for f,v in((0,z),(1024,z[:,::-1]),(2048,z[::-1]),(3072,z[::-1,::-1])):
             if v.tobytes() in made:return made[v.tobytes()]|f|8<<12
+        if n=='Tidehaven' and made:
+            for f,v in((0,z),(1024,z[:,::-1]),(2048,z[::-1]),(3072,z[::-1,::-1])):
+                for b_,k_ in made.items():
+                    o_=np.frombuffer(b_,np.uint8).reshape(8,8)
+                    if not v.all() and not o_.all() and ((o_>0)!=(v>0)).sum()<=6 and (o_!=v).sum()<=TOL+8:return k_|f|8<<12
         k=free.pop(0);TI[k//512][k%512]=z;made[z.tobytes()]=k;stat[0]+=1;return k|8<<12
     def skin(e,q):
         z=px(e);o=z>0;tex=ix[q//2*8:q//2*8+8,q%2*8:q%2*8+8];r=np.where(o,tex,0)
         if not o.all():
             g=np.pad(o,1,mode='edge');near=~(g[:-2,1:-1]&g[2:,1:-1]&g[1:-1,:-2]&g[1:-1,2:]);r[o&near]=15
         return put(r.astype(np.uint8))
-    # broken edge of the paving: stones lie loose in the sand
-    y,x=np.mgrid[:16,:16];lo=(((x//4*7+y//3*5+(x//4)*(y//3)*3)%8)<4)
-    def loose(q):return put(np.where(lo,ix,0)[q//2*8:q//2*8+8,q%2*8:q%2*8+8].astype(np.uint8))
+    # broken edge of the paving: whole near the town, single stones further out
+    rq=np.random.RandomState(5);TH=rq.permutation(np.linspace(.06,.94,30)).reshape(5,6)
+    def loose(q,vert=1,flip=0):                         # vert: the town lies above or below; flip: above, or to the left
+        Y,X=np.mgrid[:16,:16];u=(Y if vert else X)+.5;u=16-u if flip else u;c=TH[Y//4%5,(X+(Y//4%2)*2)//4%6] if vert else TH[X//4%5,(Y+(X//4%2)*2)//4%6];m=(u/16)**1.15>c;m[:1 if 0 else 0]=0
+        z=np.where(m,ix,0);g=np.pad(m,1,mode='edge');near=m&~(g[:-2,1:-1]&g[2:,1:-1]&g[1:-1,:-2]&g[1:-1,2:]);z[near&(np.add.outer(np.arange(16),np.arange(16))%3>0)]=10+int(cc.sum(1).argmin());return put(z[q//2*8:q//2*8+8,q%2*8:q%2*8+8].astype(np.uint8))
     # trodden earth has no stones to scatter: its rim wanders into the sand from the right, with crumbs in front
     YY,XX=np.mgrid[:32,:16];rim=8+3.2*np.sin(YY/32*2*np.pi)+2.2*np.sin(YY/32*6*np.pi+1)+1.2*np.sin(YY/32*10*np.pi+2);earth=XX>=rim
     for a,b in((3,2),(7,5),(2,13),(5,19),(8,24),(1,27),(4,30)):earth[b:b+2,a:a+2]=True
     lip=earth&~np.pad(earth,((0,0),(1,0)),mode='edge')[:,:-1]
     def crumb(q,y,m=1):
         t=np.where(earth,np.tile(ix,(2,1)),0);t[lip]=10+int(cc.sum(1).argmin());return put((t[y%2*16:][:16][q//2*8:q//2*8+8,q%2*8:q%2*8+8]*m).astype(np.uint8))
+    def WAY(x,y):
+        for dx,dy,w in((0,1,(1,0)),(0,-1,(1,1)),(1,0,(0,0)),(-1,0,(0,1))):
+            if region(n,x+dx,y+dy):return w
+        return (1,0)
     bl={}
     def newblock(e,a):
         k=(tuple(e),a)
@@ -131,7 +143,7 @@ def run(n):
                 f=[skin(v,k%4) if k in hit else v for k,v in enumerate(e)]
                 if n=='Evermere' and e[7]==394 and e[3]>>12==8:z=px(f[3]);f[3]=put(np.where(z>0,z,15).astype(np.uint8))
             elif any(region(n,x+a,y+b) for a in(-1,0,1) for b in(-1,0,1)) and all(full(i)) and not any(e[8:]):
-                f=e[4:8]+[crumb(k,y) if n=='Willowmere' else loose(k) for k in range(4)]+[0]*4
+                f=e[4:8]+[crumb(k,y) if n=='Willowmere' else loose(k,*WAY(x,y)) for k in range(4)]+[0]*4
             elif n=='Willowmere' and x==9 and 24<=y<=31 and not any(e[8:]):
                 f=e[:8]+[crumb(k,y,px(e[4+k])>0) if path(e[4+k]) else 0 for k in range(4)]
             else:continue
@@ -165,6 +177,35 @@ def run(n):
                         if x==28:z[:,:8]=w
                         else:z[:,8:]=w[:,::-1]
                     cellput(x,y,z)
+    if n=='Evermere':
+        for y,fl_ in((12,0),(46,1)):
+            for x in(28,29,30):
+                i=int(d0[y,x])&1023;e=[int(v) for v in ME[i//512][i%512]];ov=[loose(q,1,fl_) for q in range(4)]
+                sand=[path(e[4+q]) and px(e[4+q]).all() for q in range(4)]
+                if any(e[8:]):continue
+                f=[e[4+q] if sand[q] else e[q] for q in range(4)]+[ov[q] if sand[q] else e[4+q] for q in range(4)]+[0]*4;d[y,x]=newblock(f,int(AT[i//512][i%512]))|(int(d0[y,x])&~1023)
+    if n=='Tidehaven':                                  # bands of pale slabs: around the fountain, along the street and the quay
+        z=np.full((8,8),1);z[7]=3;z[:,7]=3;z[6,1:6]=2;z[1:6,6]=2;slab=put(z.astype(np.uint8));z=z.copy();z[2,2]=3;z[3,3]=dk;z[4,3]=3;z[4,4]=dk;z[5,5]=3;worn=put(z.astype(np.uint8));ln=set()
+        cx,cy=65,51                                      # middle of the fountain, in halves of a cell
+        for ty in range(26,72):
+            for tx in range(24,112):
+                dx,dy=abs(tx+.5-cx),abs(ty+.5-cy);o=max(dx,dy,(dx+dy)*.72)
+                if 7.4<=o<8.4:ln.add((tx,ty))
+                if ty in(36,41) and 28<=tx<108:ln.add((tx,ty))
+                if ty==66 and 42<=tx<102:ln.add((tx,ty))
+                if tx in(40,45) and (28<=ty<36 or 42<=ty<62):ln.add((tx,ty))
+                if tx in(103,106) and 42<=ty<48:ln.add((tx,ty))
+        cl={}
+        for tx,ty in ln:cl.setdefault((tx//2,ty//2),[]).append((ty%2)*2+tx%2)
+        for (x,y),qs in cl.items():
+            if not region(n,x,y):continue
+            i=int(d[y,x])&1023;e=[int(v) for v in ME[i//512][i%512]];ch=0
+            for q in qs:
+                for L in(1,0):
+                    v=e[L*4+q]
+                    if v&1023 and v>>12==8 and px(v).all() and (v&1023) in set(made.values()) and not(L==0 and e[4+q]):
+                        e[L*4+q]=worn if (x*7+y*3+q)%11==0 else slab;ch=1
+            if ch:d[y,x]=newblock(e,int(AT[i//512][i%512]))|(int(d0[y,x])&~1023)
     if n=='Willowmere':
         gp=np.array([[int(v) for v in q.split()] for q in git(pd+'/palettes/01.pal').decode().replace('\r','').split('\n')[3:19]]);green=[i for i in range(1,16) if gp[i][1]>gp[i][0]];br=[i for i in range(1,16) if gp[i][0]>gp[i][2]+24 and gp[i][0]>=gp[i][1]+16];print('greens',[(i,gp[i].tolist()) for i in green],'browns',[(i,gp[i].tolist()) for i in br])
         br=sorted(br,key=lambda i:gp[i].sum());mk={};mp_={g_:min(br,key=lambda i:abs(gp[i].sum()-gp[g_].sum()*.8)) for g_ in green}

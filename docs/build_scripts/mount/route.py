@@ -56,10 +56,13 @@ def vent():
     i=Image.new('RGBA',(16,16),(0,0,0,0));d=ImageDraw.Draw(i);c=[C('e0b888'),C('c09060'),C('986840'),C('603820'),C('281810')]
     d.ellipse((0,4,15,14),fill=c[3]);d.ellipse((1,4,14,12),fill=c[1]);d.ellipse((2,4,13,9),fill=c[0]);d.ellipse((4,5,11,9),fill=c[4]);return rgba(i)
 ART['vent']=vent()
-for a in('station',):                                   # left half mirrored, so the tiles count once
-    q,m=ART[a];w=m.shape[1];q=q.copy();m=m.copy();q[:,w-w//2:]=q[:,:w//2][:,::-1];m[:,w-w//2:]=m[:,:w//2][:,::-1];ART[a]=(q,m)
+for a in('station','engine','pineD','pineL','pineS'):                                   # left half mirrored, so the tiles count once
+    q,m=ART[a];w=m.shape[1]
+    if w%2:q=q[:,:-1];m=m[:,:-1];w-=1
+    q=q.copy();m=m.copy();q[:,w-w//2:]=q[:,:w//2][:,::-1];m[:,w-w//2:]=m[:,:w//2][:,::-1];ART[a]=(q,m)
 LPX=np.zeros((16,16,3),np.uint8)
 for q_ in range(4):LPX[q_//2*8:q_//2*8+8,q_%2*8:q_%2*8+8]=k.pal[11][k.px(LAWN[q_])]
+exec(open('camp.py').read())
 k.colors(P_ROCK,[CL_[c] for c in CL_]+STEP+[ART[a] for a in('r1','r2','r3','r4','r5','r6','vent')],fix=[tuple(c) for c in np.unique(LPX.reshape(-1,3),axis=0)[:4]])
 k.colors(P_PINE,[ART[a] for a in('pineD','pineL','pineS')]);k.colors(P_ENG,[ART[a] for a in('engine','dozer')]);k.colors(P_STAT,[ART['station'],slab(2,3)]);k.colors(P_WOOD,[ART[a] for a in('railH','railV','tun','log','stump','barrel','barrel2','crate','bar','buffer','dead')]);k.colors(P_GREY,[ART[a] for a in('spA','spB','bo','cave','tunR')])
 WAT=[C(h) for h in('2f8f98','48b0b0','70ccc4','a8e4d8','e0f8f0','f8f8f8','c8e8e8','a0c8d0','306878')];k.colors(P_WAT,[(np.array(WAT*2,np.uint8)[None],np.ones((1,18),bool))])
@@ -68,21 +71,21 @@ wob=lambda t,a=1.0,s=0:a*(np.sin(t*.55+s)+.6*np.sin(t*1.13+s*2.1))
 T1=np.zeros((H,W),bool);T2=T1.copy()
 def shape(T,rows,top=0):                                # (first column, last column, last row of the top)
     for a,b,r in rows:T[top:r+1,a:b+1]=1
-shape(T1,[(22,26,9),(27,30,12),(31,37,13),(38,43,11),(44,48,31),(49,52,29),(53,59,32),(60,66,30),(67,75,28)]);shape(T2,[(28,31,2),(32,38,4),(39,42,3),(43,52,4),(53,57,3),(58,62,4),(63,75,11),(72,75,25)])
+shape(T1,[(22,26,9),(27,30,12),(31,37,13),(38,43,11),(44,48,31),(49,52,29),(53,59,32),(60,66,30),(67,75,28)]);shape(T2,[(28,31,1),(32,38,3),(39,42,2),(43,52,3),(53,57,2),(58,62,3),(63,75,10),(72,75,23)]);T3=np.zeros((H,W),bool);shape(T3,[(63,66,2),(67,71,4),(72,75,6)])
 T1|=T2
 F=lambda T,x:int(np.nonzero(T[:,x])[0].max())
 sx=33;sb=F(T1,sx);s2x=55;sb2=F(T1,s2x)
 print('stairs',sx,sb,s2x,sb2)
 road=along([(-3,23.5),(9,23.5),(14,24),(19,26),(25,26.2),(30,23),(34.4,20),(34.5,sb+4)],1.5);rd2=along([(20,26),(22,31),(27,36),(35,40),(44,42.5),(52,42),(56.5,sb2+4)],1.05)
 rv=verts(W,H,lambda x,y:(22<=y<=25 if x<=10 else road(x,y) or rd2(x,y)));rv[:sb+4]=0;rv=smooth(rv)
-lawnT=0
+lawnT=0;PATCH=[(58.5,42.6,5.2,2.4),(63,44.6,2.6,1.4),(29.5,38.0,2.4,1.6),(44.6,36.2,2.2,1.3),(46.8,37.6,2.0,1.2),(69.8,43.4,1.7,1.4),(68.2,44.8,1.6,1.1),(36.5,45.2,2.0,1.3)]
 low=nd.distance_transform_edt(~T1);
-rk=lambda x,y:(x>12 and low[min(y,H-1),min(x,W-1)]<2.6+wob(x+y,.9)) or x>27+wob(y,1.6)+2*np.sin(y*.9) and y<34+wob(x,1.2) and x<48 or T1[min(y,H-1),min(x,W-1)]
-EL=[(57.5,18.6,4.6,2.4),(27,4.6,2.6,2.6),(37.6,8.6,3.6,1.9),(47.6,27.6,2.3,2.8),(63.6,28.0,3.4,1.7),(51.6,24.2,2.4,2.0)]
+rk=lambda x,y:(x>12 and low[min(y,H-1),min(x,W-1)]<2.6+wob(x+y,.9)) or x>27+wob(y,1.6)+2*np.sin(y*.9) and y<34+wob(x,1.2) and x<48 or any(((x-a)/c)**2+((y-b)/d)**2+.2*np.sin(x*1.9+a)+.18*np.sin(y*2.3+b)<1 for a,b,c,d in PATCH) or T1[min(y,H-1),min(x,W-1)]
+EL=[(58,18.6,6.0,3.4),(27,4.8,3.2,3.4),(37.6,8.6,3.6,1.9),(47.9,27.6,2.8,3.2),(63.6,28.0,3.4,1.7),(51.6,24.2,2.4,2.0)]
 lawnT=lambda x,y:any(((x-a)/c)**2+((y-b)/d)**2+.18*np.sin(x*2.1+a)+.15*np.sin(y*1.9+b)<1 for a,b,c,d in EL)
 RK=smooth(verts(W,H,lambda x,y:rk(x,y) and not lawnT(x,y)));RK[:,:11]=0
 ground(k,RK,TAN,P_ROCK,C('a87850'),LPX)
-F1=level(k,T1,P_ROCK,[(sx,sb,3),(s2x,sb2,3)]);F2=level(k,T2,P_ROCK)
+F1=level(k,T1,P_ROCK,[(sx,sb,3),(s2x,sb2,3)]);F2=level(k,T2,P_ROCK,h=3);F3=level(k,T3,P_ROCK)
 KEY=lambda x,y:''.join('P' if rv[c] else 'g' for c in((y,x),(y,x+1),(y+1,x),(y+1,x+1)))
 for y in range(H):                                      # the farm road runs on
     for x in range(9,W):
@@ -108,9 +111,9 @@ def put(n,x,y,p,dx=0,dy=0,over=0,solid=40,layer=1):return k.draw(layer,x*16+dx,y
 def tk(x0,y0,x1,y1):k.busy[max(0,y0):y1+1,max(0,x0):x1+1]=1
 RS=np.random.RandomState(11)
 exec(open('things.py').read())
-k.block[:,:9]=LANE;k.finish()
+print(sorted(k.use_.items(),key=lambda v:-v[1]));k.block[:,:9]=LANE;k.finish()
 for y in range(H):
     for x in range(9):k.d[y,x]=LANE[y,x]|(0 if 21<=y<=25 else 1)<<10|3<<12
-k.d[:6,:28]|=1<<10;k.show('/tmp/fr/mr.png',walk=int(os.environ.get('WALK','0')))
+k.d[:6,:28]|=1<<10;k.d[46:]|=1<<10;k.d[32:,70:]|=1<<10;k.show('/tmp/fr/mr.png',walk=int(os.environ.get('WALK','0')))
 
 if __name__=='__main__':import pickle;pickle.dump(dict(k=k,FR=FR,ST0=ST0,SPR=SPR,VENTS=VENTS),open('route.pkl','wb'))
