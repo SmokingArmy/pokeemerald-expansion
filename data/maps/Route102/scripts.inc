@@ -131,3 +131,15 @@ Route102_Movement_StepBack:
 Route102_Text_RoadClosed:
 	.string "The road to DRESCO CITY is being\n"
 	.string "rebuilt. Everyone is using the GATE.$"
+
+Route102_FallsGirl::
+	msgbox Route102_FallsGirl_Text, MSGBOX_NPC
+	end
+
+Route102_FallsGirl_Text:
+	.string "Pretty, right? I come here to draw.\p"
+	.string "At dusk, a blue light shines through\n"
+	.string "the water. Rocks do not do that…\p"
+	.string "The stones go right up to it. I keep\n"
+	.string "telling myself I will look tomorrow.$"
+

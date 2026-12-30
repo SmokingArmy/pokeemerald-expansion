@@ -90,6 +90,12 @@ def town2():
     keepout=[(16,22,18,25),(14,31,17,33),(41,27,43,30),(44,20,46,23),(5,24,7,27),(28,14,30,17),(9,10,14,16),(30,10,36,18),(28,23,35,29),(9,23,14,28),(9,31,14,36),(35,21,40,27),(21,18,28,25),(26,29,45,39)]
     tr=[q for q in U if not any(a<=q[0]+1 and q[0]<=c and b<=q[1]+1 and q[1]-1<=d for a,b,c,d in keepout)]
     tr+=[(44,31),(46,32),(44,37),(46,38),(46,34),(15,12),(28,12)];tr=[q for i,q in enumerate(tr) if not any(abs(q[0]-r[0])<2 and abs(q[1]-r[1])<2 for r in tr[:i])]
+    # the woods at both sides: staggered rows without gaps, and an uneven edge
+    ed_=np.random.RandomState(21);tr=[q for q in tr if not(9<q[1]<40 and (q[0]<7 or q[0]>41))];bl=lambda x,y:any(a<=x+1 and x<=c and b<=y+1 and y-1<=d for a,b,c,d in keepout+[(7,30,9,32),(38,20,41,22)])
+    for r_,y in enumerate(range(10,39,2)):
+        o_=r_%2;li=4+int(round(1.4*np.sin(y*.55)+ed_.rand()*1.2));ri=43-int(round(1.5*np.sin(y*.47+1)+ed_.rand()*1.2))
+        for x in range(-1+o_,50,2):
+            if (x+1<=li or x>=ri) and not bl(x,y):tr.append((x,y))
     rnd=np.random.RandomState(5)
     for x,y in tr:
         t.tree((x,y))

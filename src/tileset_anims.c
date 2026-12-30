@@ -10,6 +10,7 @@
 #include "tilesets.h"
 
 #include "event_data.h"
+#include "constants/rgb.h"
 #include "constants/vars.h"
 #include "constants/maps.h"
 #include "constants/layouts.h"
@@ -699,6 +700,43 @@ void InitTilesetAnim_Evermere(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_Evermere;
 }
 #endif
+
+// Route 102: the waterfall in front of Glimmer Cave. build_scripts/r102/inst102.py writes falls.bin.
+#define ROUTE102_FALLS_TILE 591
+#define ROUTE102_FALLS_TILES 12
+static const u16 sTilesetAnims_Route102Falls[] = INCBIN_U16("data/tilesets/secondary/evermere_route/anim/falls.bin");
+
+static void TilesetAnim_EvermereRoute(u16 timer)
+{
+    if (timer % 6 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Route102Falls + (timer / 6) % 8 * ROUTE102_FALLS_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(ROUTE102_FALLS_TILE)), ROUTE102_FALLS_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_EvermereRoute(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 240;
+    sSecondaryTilesetAnimCallback = TilesetAnim_EvermereRoute;
+}
+
+// Glimmer Cave: the crystals breathe slowly
+static void TilesetAnim_GlimmerCave(u16 timer)
+{
+    static const u8 sPulse[16] = {0, 0, 1, 2, 3, 4, 5, 6, 6, 6, 5, 4, 3, 2, 1, 0};
+    u32 level;
+
+    if (gPaletteFade.active || timer % 8 != 0)
+        return;
+    level = sPulse[(timer / 8) % 16];
+    BlendPalettes(1 << 3, level, RGB(26, 31, 31));
+}
+
+void InitTilesetAnim_GlimmerCave(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 128;
+    sPrimaryTilesetAnimCallback = TilesetAnim_GlimmerCave;
+}
 
 void InitTilesetAnim_General(void)
 {

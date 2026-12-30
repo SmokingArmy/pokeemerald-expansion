@@ -182,7 +182,7 @@
       "name": "Route101_Layout",
       "width": 43,
       "height": 49,
-      "primary_tileset": "gTileset_EvermereOutdoors",
+      "primary_tileset": "gTileset_EvermereAutumn",
       "secondary_tileset": "gTileset_EvermereTown",
       "border_filepath": "data/layouts/Route101/border.bin",
       "blockdata_filepath": "data/layouts/Route101/map.bin",
@@ -193,7 +193,7 @@
       "name": "Route102_Layout",
       "width": 77,
       "height": 45,
-      "primary_tileset": "gTileset_EvermereOutdoors",
+      "primary_tileset": "gTileset_EvermereAutumn",
       "secondary_tileset": "gTileset_EvermereRoute",
       "border_filepath": "data/layouts/Route102/border.bin",
       "blockdata_filepath": "data/layouts/Route102/map.bin",
@@ -9641,6 +9641,17 @@
       "secondary_tileset": "gTileset_EvermereCoast",
       "border_filepath": "data/layouts/Tidehaven/border.bin",
       "blockdata_filepath": "data/layouts/Tidehaven/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GLIMMER_CAVE",
+      "name": "GlimmerCave_Layout",
+      "width": 26,
+      "height": 24,
+      "primary_tileset": "gTileset_GlimmerCave",
+      "secondary_tileset": "gTileset_EvermereTown",
+      "border_filepath": "data/layouts/GlimmerCave/border.bin",
+      "blockdata_filepath": "data/layouts/GlimmerCave/map.bin",
       "layout_version": "emerald"
     }
   ]

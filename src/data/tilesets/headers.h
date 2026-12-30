@@ -99,6 +99,28 @@ const struct Tileset gTileset_BellinHarvestB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_EvermereAutumn =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EvermereAutumn,
+    .palettes = gTilesetPalettes_EvermereAutumn,
+    .metatiles = gMetatiles_EvermereAutumn,
+    .metatileAttributes = gMetatileAttributes_EvermereAutumn,
+    .callback = InitTilesetAnim_Evermere,
+};
+
+const struct Tileset gTileset_GlimmerCave =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_GlimmerCave,
+    .palettes = gTilesetPalettes_GlimmerCave,
+    .metatiles = gMetatiles_GlimmerCave,
+    .metatileAttributes = gMetatileAttributes_GlimmerCave,
+    .callback = InitTilesetAnim_GlimmerCave,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,
@@ -491,7 +513,7 @@ const struct Tileset gTileset_EvermereRoute =
     .palettes = gTilesetPalettes_EvermereRoute,
     .metatiles = gMetatiles_EvermereRoute,
     .metatileAttributes = gMetatileAttributes_EvermereRoute,
-    .callback = NULL,
+    .callback = InitTilesetAnim_EvermereRoute,
 };
 
 const struct Tileset gTileset_EvermereInterior =

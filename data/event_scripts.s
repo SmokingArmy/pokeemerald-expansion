@@ -1752,6 +1752,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Tidehaven_Mart/scripts.inc"
 	.include "data/maps/Tidehaven_PokemonCenter/scripts.inc"
 	.include "data/maps/Tidehaven/scripts.inc"
+	.include "data/maps/GlimmerCave/scripts.inc"
 	.include "data/maps/Route103Coast/scripts.inc"
 	.include "data/maps/NeonCity_Gym/scripts.inc"
 	.include "data/maps/DrescoCity_Gate/scripts.inc"

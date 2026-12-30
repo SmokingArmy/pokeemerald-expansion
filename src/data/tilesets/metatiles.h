@@ -23,6 +23,10 @@ const u16 gMetatiles_BellinHarvest[] = INCBIN_U16("data/tilesets/primary/bellin_
 const u16 gMetatileAttributes_BellinHarvest[] = INCBIN_U16("data/tilesets/primary/bellin_harvest/metatile_attributes.bin");
 const u16 gMetatiles_BellinHarvestB[] = INCBIN_U16("data/tilesets/secondary/bellin_harvest_b/metatiles.bin");
 const u16 gMetatileAttributes_BellinHarvestB[] = INCBIN_U16("data/tilesets/secondary/bellin_harvest_b/metatile_attributes.bin");
+const u16 gMetatiles_EvermereAutumn[] = INCBIN_U16("data/tilesets/primary/evermere_autumn/metatiles.bin");
+const u16 gMetatileAttributes_EvermereAutumn[] = INCBIN_U16("data/tilesets/primary/evermere_autumn/metatile_attributes.bin");
+const u16 gMetatiles_GlimmerCave[] = INCBIN_U16("data/tilesets/primary/glimmer_cave/metatiles.bin");
+const u16 gMetatileAttributes_GlimmerCave[] = INCBIN_U16("data/tilesets/primary/glimmer_cave/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 
