@@ -84,6 +84,7 @@
 #include "constants/abilities.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
+#include "constants/heal_locations.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
@@ -2203,6 +2204,15 @@ void CB2_ContinueSavedGame(void)
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
     GiveOutfitBoxIfMissing(); // saves made before the outfit system
+    // Saves from before the new bedroom would wake up inside its wall
+    if (gSaveBlock1Ptr->lastHealLocation.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
+     && gSaveBlock1Ptr->lastHealLocation.x == 4 && gSaveBlock1Ptr->lastHealLocation.y == 2)
+    {
+        if (gSaveBlock1Ptr->lastHealLocation.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F))
+            SetLastHealLocationWarp(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
+        else if (gSaveBlock1Ptr->lastHealLocation.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F))
+            SetLastHealLocationWarp(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F);
+    }
     InitMatchCallCounters();
     if (UseContinueGameWarp() == TRUE)
     {

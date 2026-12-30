@@ -51,8 +51,9 @@ static bool32 CanClaim(void)
         && GetGpuReg(REG_OFFSET_WIN0V) == WIN_RANGE(0, 255)
         && GetGpuReg(REG_OFFSET_WIN1H) == WIN_RANGE(255, 255)
         && GetGpuReg(REG_OFFSET_WIN1V) == WIN_RANGE(255, 255)
-        && (GetGpuReg(REG_OFFSET_WININ) & 0x3F) == (WININ_WIN0_BG_ALL | WININ_WIN0_OBJ)
-        && cnt == (BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ | BLDCNT_EFFECT_BLEND)
+        && (GetGpuReg(REG_OFFSET_WININ) & 0x1F) == (WININ_WIN0_BG_ALL | WININ_WIN0_OBJ)
+        && (cnt == (BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ | BLDCNT_EFFECT_BLEND)
+         || (cnt & BLDCNT_EFFECT_DARKEN) == BLDCNT_EFFECT_NONE) // nobody is blending, as after a fade in a script
         && IndexOfSpritePaletteTag(NEXUS_PAL_TAG) == 0xFF
         && IndexOfSpritePaletteTag(TAG_NONE) != 0xFF;
 }

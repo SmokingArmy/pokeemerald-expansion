@@ -803,6 +803,9 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         switch (gTimeOfDay)
         {
         case TIME_NIGHT:
+            // The first half hour of the night still has the sunset's light
+            if (gTimeBlend.startBlend.blendColor != gTimeBlend.endBlend.blendColor && gTimeBlend.weight > 128)
+                return BATTLE_ENVIRONMENT_EVERMERE_EVENING;
             return BATTLE_ENVIRONMENT_EVERMERE_NIGHT;
         case TIME_EVENING:
             return BATTLE_ENVIRONMENT_EVERMERE_EVENING;

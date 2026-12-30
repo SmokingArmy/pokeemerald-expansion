@@ -507,11 +507,13 @@ NeonRace_TextWelcome:
 NeonRace_TextRulesLong:
 	.string "Hold A to go and steer with LEFT\n"
 	.string "and RIGHT. Bends pull you out!\p"
-	.string "Yellow pads give you a boost.\p"
+	.string "Yellow pads give you a boost.\n"
+	.string "Tuck in behind a rider to catch\l"
+	.string "their slipstream!\p"
 	.string "Green cells store one. Press B to\n"
 	.string "use it. You can carry three.\p"
-	.string "Dodge the barriers, and press\n"
-	.string "START if you want to stop.$"
+	.string "No tricks, no walls. The fastest\n"
+	.string "rider wins. START stops the race.$"
 
 NeonRace_TextAsk:
 	.string "Which race are you riding?$"

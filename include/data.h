@@ -1,6 +1,7 @@
 #ifndef GUARD_DATA_H
 #define GUARD_DATA_H
 
+#include "player_colors.h"
 #include "constants/moves.h"
 #include "constants/trainers.h"
 #include "constants/battle.h"
@@ -393,7 +394,7 @@ static inline const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
 
 static inline const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)
 {
-    return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->paletteData;
+    return RecolorTrainerPicPalette(gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->paletteData);
 }
 
 static inline const struct Coords16 GetTrainerFrontPicMugshotCoords(enum TrainerPicID trainerPic)
@@ -423,7 +424,7 @@ static inline const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPic
 
 static inline const u16 *GetTrainerBackPicPalette(enum TrainerPicID trainerPic)
 {
-    return gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->paletteData;
+    return RecolorTrainerPicPalette(gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->paletteData);
 }
 
 #endif // GUARD_DATA_H

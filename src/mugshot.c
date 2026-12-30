@@ -3,6 +3,7 @@
 #include "gpu_regs.h"
 #include "mugshot.h"
 #include "palette.h"
+#include "player_colors.h"
 #include "script.h"
 #include "sprite.h"
 #include "constants/rgb.h"
@@ -177,6 +178,13 @@ static const u32 *GetMugshotImage(u32 who, u32 expression)
     return sMugshots[who].images[expression];
 }
 
+static const u16 *GetMugshotPalette(u32 who)
+{
+    if (who == (gSaveBlock2Ptr->playerGender == MALE ? MUGSHOT_BOY : MUGSHOT_GIRL))
+        return RecolorPlayerPalette(sMugshots[who].palette, gSaveBlock2Ptr->playerGender);
+    return sMugshots[who].palette;
+}
+
 static bool32 LoadPart(const u32 *gfx, u32 size, u16 tileTag, const u16 *pal, u16 palTag)
 {
     if (GetSpriteTileStartByTag(tileTag) == 0xFFFF)
@@ -221,7 +229,7 @@ u8 CreateMugshot(u32 who, u32 expression, s16 x, s16 y)
     tag = TAG_MUGSHOT + who;
 
     // Better no portrait than a broken one if the map has used up its sprite memory.
-    if (!LoadPart(GetMugshotImage(who, expression), MUGSHOT_SIZE, tag, sMugshots[who].palette, tag))
+    if (!LoadPart(GetMugshotImage(who, expression), MUGSHOT_SIZE, tag, GetMugshotPalette(who), tag))
     {
         FreePart(tag, tag);
         return MAX_SPRITES;
@@ -276,9 +284,9 @@ void SetMugshotDimmed(u8 spriteId, bool32 dimmed)
         return;
     slot = sprite->oam.paletteNum;
     if (dimmed)
-        LoadDimmedPalette(sMugshots[sprite->sWho].palette, slot);
+        LoadDimmedPalette(GetMugshotPalette(sprite->sWho), slot);
     else
-        LoadPalette(sMugshots[sprite->sWho].palette, OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+        LoadPalette(GetMugshotPalette(sprite->sWho), OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
 
     if (sprite->sFrameId == MAX_SPRITES)
         return;

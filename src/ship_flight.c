@@ -50,7 +50,7 @@
 #define METEOR_SPRITES 5
 #define ALIEN_SPRITES  3
 
-#define TUNNEL_HALF    62   // how far the ship's centre may drift from the middle of the tunnel
+#define TUNNEL_HALF    74   // how far the ship's centre may drift from the middle of the tunnel
 #define SPACE_WIDTH    520
 #define SPACE_HEIGHT   240
 #define GOAL_X         430
@@ -790,7 +790,7 @@ static s32 TunnelCentre(s32 distance)
         amount = (distance - 300) * 256 / 400;
     if (distance > SHIP_WARP_LENGTH - 400)
         amount = max(0, (SHIP_WARP_LENGTH - distance) * 256 / 400);
-    bend = Sin((distance >> 2) & 0xFF, 24) + Sin((distance * 3 >> 4) & 0xFF, 12);
+    bend = Sin((distance >> 3) & 0xFF, 22) + Sin((distance * 3 >> 5) & 0xFF, 8);
     return 120 + bend * amount / 256;
 }
 
@@ -858,9 +858,9 @@ static void FillTunnelBend(void)
 
 static void HitSomething(s32 push)
 {
-    sFlight->invulnerable = 60;
-    sFlight->shake = 18;
-    sFlight->speed = 0x120;
+    sFlight->invulnerable = 90;
+    sFlight->shake = 10;
+    sFlight->speed = 0x1C0;
     sFlight->vx = push;
     PlaySE(SE_BANG);
     SpawnSparks(sFlight->x >> 8, (sFlight->y >> 8) - 12, 6);
@@ -961,6 +961,14 @@ static s32 DemoSteering(void)
     return 0;
 }
 
+// Hands off the D-pad, the ship follows the tunnel by itself
+static s32 AutoPilot(void)
+{
+    s32 aim = TunnelCentre((sFlight->distance >> 8) + DISPLAY_HEIGHT - (sFlight->y >> 8) + 24) - (sFlight->x >> 8);
+
+    return abs(aim) < 20 ? 0 : Clamp(aim * 8, -0x140, 0x140);
+}
+
 static void UpdateWarpScene(void)
 {
     s32 centre, topSpeed, targetX = 0, targetY = 0;
@@ -993,9 +1001,9 @@ static void UpdateWarpScene(void)
             targetX = DemoSteering();
         }
         else if (JOY_HELD(DPAD_LEFT))
-            targetX = -0x2A0;
+            targetX = -0x220;
         else if (JOY_HELD(DPAD_RIGHT))
-            targetX = 0x2A0;
+            targetX = 0x220;
         if (sFlight->demo)
             ;
         else if (JOY_HELD(DPAD_UP))
@@ -1004,8 +1012,11 @@ static void UpdateWarpScene(void)
             targetY = 0x1C0;
         if (sFlight->timer < 50)
             targetY = -0x1C0; // flies itself in from below
-        sFlight->vx = Approach(sFlight->vx, targetX, 0x38);
-        sFlight->vy = Approach(sFlight->vy, targetY, 0x30);
+        if (sFlight->timer >= 50 && targetX == 0 && !sFlight->demo)
+            targetX = AutoPilot();
+        // Quick to answer, and quick to stop when the D-pad is let go
+        sFlight->vx = Approach(sFlight->vx, targetX, 0x58);
+        sFlight->vy = Approach(sFlight->vy, targetY, 0x48);
     }
     sFlight->speed = Approach(sFlight->speed, topSpeed, sFlight->landing ? 0x20 : 0x0C);
     sFlight->distance += sFlight->speed;
@@ -1199,8 +1210,8 @@ static void UpdateSpaceScene(void)
             }
             SteerShip(targetX, targetY);
         }
-        sFlight->vx = Approach(sFlight->vx, targetX, 0x18);
-        sFlight->vy = Approach(sFlight->vy, targetY, 0x18);
+        sFlight->vx = Approach(sFlight->vx, targetX, 0x34);
+        sFlight->vy = Approach(sFlight->vy, targetY, 0x34);
         sFlight->x = Clamp(sFlight->x + sFlight->vx, 34 << 8, (SPACE_WIDTH - 34) << 8);
         sFlight->y = Clamp(sFlight->y + sFlight->vy, 30 << 8, (SPACE_HEIGHT - 72) << 8);
         // A little lean while it drifts sideways; the diagonal views are drawn leaning already

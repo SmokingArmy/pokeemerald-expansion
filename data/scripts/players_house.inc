@@ -666,3 +666,21 @@ EvermereBedroom_Bookcase::
 EvermereBedroom_TextBooks:
 	.string "Books about POKéMON and distant\n"
 	.string "worlds fill the shelves.$"
+
+@ The mirror by the TV: pick an outfit and its colours
+EvermereBedroom_Mirror::
+	lockall
+	msgbox EvermereBedroom_TextMirror, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EvermereBedroom_MirrorEnd
+	closemessage
+	fadescreen FADE_TO_BLACK
+	callnative Script_OpenWardrobe
+	waitstate
+EvermereBedroom_MirrorEnd:
+	closemessage
+	releaseall
+	end
+
+EvermereBedroom_TextMirror:
+	.string "It's your mirror.\n"
+	.string "Change your look?$"

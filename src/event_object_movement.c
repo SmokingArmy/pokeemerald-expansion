@@ -28,6 +28,7 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "palette.h"
+#include "player_colors.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "pokeball.h"
@@ -189,6 +190,7 @@ static void SpawnObjectEventOnReturnToField(u8, s16, s16);
 static void SetPlayerAvatarObjectEventIdAndObjectId(u8, u8);
 static u8 UpdateSpritePalette(const struct SpritePalette *spritePalette, struct Sprite *sprite);
 static void ResetObjectEventFldEffData(struct ObjectEvent *);
+static bool32 IsPlayerPalette(u16 tag);
 static u8 LoadSpritePaletteIfTagExists(const struct SpritePalette *);
 static u8 FindObjectEventPaletteIndexByTag(u16);
 static bool8 ObjectEventDoesElevationMatch(struct ObjectEvent *, u8);
@@ -680,6 +682,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NexusCapeMale,         OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE},
     {gObjectEventPal_NexusCapeFemale,       OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE},
     {gObjectEventPal_MultiverseProfessor,   OBJ_EVENT_PAL_TAG_MULTIVERSE_PROFESSOR},
+    {gObjectEventPal_MultiverseRacer,       OBJ_EVENT_PAL_TAG_MULTIVERSE_RACER},
     {sVanillaReactionPalette,               OBJ_EVENT_PAL_TAG_VANILLA_REACTION},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
@@ -3248,6 +3251,13 @@ static void SetPlayerAvatarObjectEventIdAndObjectId(u8 objectEventId, u8 spriteI
 // Update sprite's palette, freeing old palette if necessary
 static u8 UpdateSpritePalette(const struct SpritePalette *spritePalette, struct Sprite *sprite)
 {
+    struct SpritePalette own = *spritePalette;
+
+    if (IsPlayerPalette(own.tag))
+    {
+        own.data = RecolorPlayerPalette(own.data, gSaveBlock2Ptr->playerGender);
+        spritePalette = &own;
+    }
     // Free palette if otherwise unused
     sprite->inUse = FALSE;
     FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
@@ -3489,18 +3499,49 @@ void FreeAndReserveObjectSpritePalettes(void)
     gReservedSpritePaletteCount = OBJ_PALSLOT_COUNT;
 }
 
+// The player's palettes, in the colours picked in the Outfit Box
+static bool32 IsPlayerPalette(u16 tag)
+{
+    if (gSaveBlock2Ptr->playerGender == MALE)
+        return (tag >= OBJ_EVENT_PAL_TAG_MV_MALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_MALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE;
+    return (tag >= OBJ_EVENT_PAL_TAG_MV_FEMALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_FEMALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE;
+}
+
+static const u16 *GetObjectEventPaletteData(u32 index)
+{
+    if (IsPlayerPalette(sObjectEventSpritePalettes[index].tag))
+        return RecolorPlayerPalette(sObjectEventSpritePalettes[index].data, gSaveBlock2Ptr->playerGender);
+    return sObjectEventSpritePalettes[index].data;
+}
+
+void RefreshPlayerObjectPalettes(void)
+{
+    for (u32 i = 0; sObjectEventSpritePalettes[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
+    {
+        u32 slot;
+
+        if (!IsPlayerPalette(sObjectEventSpritePalettes[i].tag))
+            continue;
+        slot = IndexOfSpritePaletteTag(sObjectEventSpritePalettes[i].tag);
+        if (slot != 0xFF)
+            LoadPalette(GetObjectEventPaletteData(i), OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+    }
+}
+
 u8 LoadObjectEventPalette(u16 paletteTag)
 {
     u16 i = FindObjectEventPaletteIndexByTag(paletteTag);
     if (i == 0xFF)
         return i;
-    return LoadSpritePaletteIfTagExists(&sObjectEventSpritePalettes[i]);
+    struct SpritePalette palette = sObjectEventSpritePalettes[i];
+    palette.data = GetObjectEventPaletteData(i);
+    return LoadSpritePaletteIfTagExists(&palette);
 }
 
 u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
 {
     u32 i = FindObjectEventPaletteIndexByTag(originalTag);
-    const struct SpritePalette palette = {sObjectEventSpritePalettes[i].data, copyTag};
+    const struct SpritePalette palette = {GetObjectEventPaletteData(i), copyTag};
     return LoadSpritePalette(&palette);
 }
 
@@ -3545,7 +3586,7 @@ void PatchObjectPalette(u16 paletteTag, u8 paletteSlot)
     // paletteTag is assumed to exist in sObjectEventSpritePalettes
     u8 paletteIndex = FindObjectEventPaletteIndexByTag(paletteTag);
 
-    LoadPalette(sObjectEventSpritePalettes[paletteIndex].data, OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
+    LoadPalette(GetObjectEventPaletteData(paletteIndex), OBJ_PLTT_ID(paletteSlot), PLTT_SIZE_4BPP);
 }
 
 void PatchObjectPaletteRange(const u16 *paletteTags, u8 minSlot, u8 maxSlot)

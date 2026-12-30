@@ -15,10 +15,14 @@
 #include "menu.h"
 #include "menu_helpers.h"
 #include "outfit_menu.h"
+#include "overworld.h"
+#include "script.h"
 #include "palette.h"
+#include "player_colors.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
+#include "string_util.h"
 #include "task.h"
 #include "text.h"
 #include "window.h"
@@ -59,6 +63,7 @@ struct OutfitMenu
     u8 backdropTilemap[BG_SCREEN_SIZE];
     u8 selected;
     u8 top;
+    u8 colorPart;
     u8 previewSpriteIds[PREVIEW_COUNT];
     u8 iconSpriteIds[VISIBLE_ROWS];
     u8 cursorSpriteId;
@@ -98,6 +103,8 @@ static const struct Outfit sOutfits[OUTFIT_COUNT] =
 };
 
 static const u8 sText_Wearing[] = _("Now wearing this outfit!");
+static const u8 sText_NextPart[] = _("SELECT: Next");
+static const u8 sText_ColorLine[] = _("{LEFT_ARROW} {STR_VAR_1}: {STR_VAR_2} {RIGHT_ARROW}");
 
 static const u32 sFrame_Gfx[] = INCGFX_U32("graphics/outfit_menu/main.png", ".4bpp");
 static const u16 sFrame_Pal[] = INCGFX_U16("graphics/outfit_menu/main.png", ".gbapal");
@@ -195,6 +202,15 @@ static void PrintOutfitText(const u8 *description)
 {
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
     AddTextPrinterParameterized4(0, FONT_NORMAL, 4, 0, 0, 0, sTextColors, 0, sOutfits[sOutfitMenu->selected].name);
+    AddTextPrinterParameterized4(0, FONT_SMALL, 184 - 4 - GetStringWidth(FONT_SMALL, sText_NextPart, 0), 1, 0, 0, sTextColors, 0, sText_NextPart);
+    if (description == NULL)
+    {
+        // The colour being changed
+        StringCopy(gStringVar1, GetPlayerColorPartName(sOutfitMenu->colorPart));
+        StringCopy(gStringVar2, GetPlayerColorName(sOutfitMenu->colorPart));
+        StringExpandPlaceholders(gStringVar4, sText_ColorLine);
+        description = gStringVar4;
+    }
     AddTextPrinterParameterized4(0, FONT_NORMAL, 4, 16, 0, 0, sTextColors, 0, description);
     CopyWindowToVram(0, COPYWIN_FULL);
 }
@@ -295,7 +311,7 @@ static void MoveSelection(s32 delta)
     DestroyPreviews();
     CreatePreviews();
     UpdateListMarkers();
-    PrintOutfitText(sOutfits[sOutfitMenu->selected].description);
+    PrintOutfitText(NULL);
     PlaySE(SE_SELECT);
 }
 
@@ -336,6 +352,19 @@ static void Task_HandleInput(u8 taskId)
     else if (JOY_NEW(DPAD_DOWN))
     {
         MoveSelection(1);
+    }
+    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON))
+    {
+        ChangePlayerColor(sOutfitMenu->colorPart, JOY_NEW(DPAD_LEFT | L_BUTTON) ? -1 : 1);
+        RefreshPlayerObjectPalettes();
+        PrintOutfitText(NULL);
+        PlaySE(SE_SELECT);
+    }
+    else if (JOY_NEW(SELECT_BUTTON))
+    {
+        sOutfitMenu->colorPart = (sOutfitMenu->colorPart + 1) % PLAYER_COLOR_COUNT;
+        PrintOutfitText(NULL);
+        PlaySE(SE_SELECT);
     }
     else if (JOY_NEW(A_BUTTON))
     {
@@ -408,7 +437,7 @@ static void CB2_InitOutfitMenu(void)
         DeactivateAllTextPrinters();
         PutWindowTilemap(0);
         ScheduleBgCopyTilemapToVram(BG_TEXT);
-        PrintOutfitText(sOutfits[sOutfitMenu->selected].description);
+        PrintOutfitText(NULL);
         gMain.state++;
         break;
     case 3:
@@ -448,4 +477,11 @@ void OpenOutfitMenu(MainCallback exitCallback)
     if (sOutfitMenu->selected >= VISIBLE_ROWS)
         sOutfitMenu->top = sOutfitMenu->selected - VISIBLE_ROWS + 1;
     SetMainCallback2(CB2_InitOutfitMenu);
+}
+
+// The wardrobe in the bedroom: fade out in the script first, then this and waitstate
+void Script_OpenWardrobe(struct ScriptContext *ctx)
+{
+    CleanupOverworldWindowsAndTilemaps();
+    OpenOutfitMenu(CB2_ReturnToFieldContinueScript);
 }

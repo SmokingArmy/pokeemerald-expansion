@@ -11,6 +11,7 @@
 #include "menu_helpers.h"
 #include "overworld.h"
 #include "palette.h"
+#include "player_colors.h"
 #include "random.h"
 #include "scanline_effect.h"
 #include "script.h"
@@ -54,6 +55,7 @@
 #define EDGE         84
 #define TOP_SPEED    0x1300
 #define BOOST_SPEED  0x1B00
+#define SLIPSTREAM   0x300
 #define BOOST_TIME   70
 #define MAX_CELLS    3
 
@@ -191,28 +193,24 @@ static const s8 sCurves[CURVE_COUNT] =
 
 static const struct TrackObject sObjects[] =
 {
-    { 1600, -56, KIND_CELL},    { 1760, -56, KIND_CELL},    { 2300,  52, KIND_PAD},
-    { 3300,   0, KIND_BARRIER}, { 4100, -50, KIND_PAD},     { 4900,  56, KIND_CELL},
-    { 5300, -20, KIND_BARRIER}, { 5320,  30, KIND_BARRIER}, { 6300,   0, KIND_PAD},
-    { 7000,  58, KIND_BARRIER}, { 7700, -58, KIND_CELL},    { 8300, -10, KIND_BARRIER},
-    { 9000,  50, KIND_PAD},     {10000, -60, KIND_BARRIER}, {10010,  60, KIND_BARRIER},
-    {10700,   0, KIND_CELL},    {11600, -52, KIND_PAD},     {12500,  20, KIND_BARRIER},
-    {13300,  56, KIND_CELL},    {14000, -30, KIND_BARRIER}, {14700,  48, KIND_PAD},
-    {15600,   0, KIND_BARRIER}, {16500, -56, KIND_CELL},    {17100,  56, KIND_CELL},
-    {17600,   0, KIND_PAD},     {17900,   0, KIND_PAD},     {19000, -46, KIND_BARRIER},
-    {19700,  46, KIND_BARRIER}, {20400, -46, KIND_BARRIER}, {21200,  54, KIND_CELL},
-    {22000, -54, KIND_PAD},     {22900,  10, KIND_BARRIER}, {23700,  54, KIND_PAD},
-    {24600, -54, KIND_CELL},    {25300,  54, KIND_BARRIER}, {25310,   0, KIND_BARRIER},
-    {26100, -50, KIND_PAD},     {27200,  30, KIND_BARRIER}, {28000, -30, KIND_BARRIER},
-    {28800,  54, KIND_CELL},    {29500,   0, KIND_PAD},     {30600, -56, KIND_BARRIER},
-    {30610,  56, KIND_BARRIER}, {32700,   0, KIND_BANNER},
+    { 1600, -56, KIND_CELL}, { 2300,  52, KIND_PAD}, { 3300, -20, KIND_PAD},
+    { 4100, -50, KIND_PAD}, { 4900,  56, KIND_CELL}, { 6300,   0, KIND_PAD},
+    { 7000,  40, KIND_PAD}, { 7700, -58, KIND_CELL}, { 9000,  50, KIND_PAD},
+    {10000, -44, KIND_PAD}, {10700,   0, KIND_CELL}, {11600, -52, KIND_PAD},
+    {12500,  20, KIND_PAD}, {13300,  56, KIND_CELL}, {14000, -30, KIND_PAD},
+    {14700,  48, KIND_PAD}, {16500, -56, KIND_CELL}, {17600,   0, KIND_PAD},
+    {17900,   0, KIND_PAD}, {19000,  46, KIND_PAD}, {20400, -46, KIND_PAD},
+    {21200,  54, KIND_CELL}, {22000, -54, KIND_PAD}, {23700,  54, KIND_PAD},
+    {24600, -54, KIND_CELL}, {26100, -50, KIND_PAD}, {27200,  30, KIND_PAD},
+    {28800,  54, KIND_CELL}, {29500,   0, KIND_PAD}, {31400, -40, KIND_PAD},
+    {32700,   0, KIND_BANNER},
 };
 
 static const u16 sRivalSpeeds[][RIVALS] =
 {
-    [RACE_CLASS_ROOKIE] = {0x1380, 0x12C0, 0x11C0},
-    [RACE_CLASS_STREET] = {0x14C0, 0x1400, 0x1300},
-    [RACE_CLASS_NEON]   = {0x15E0, 0x1540, 0x1440},
+    [RACE_CLASS_ROOKIE] = {0x1640, 0x1580, 0x14A0},
+    [RACE_CLASS_STREET] = {0x1780, 0x16C0, 0x15C0},
+    [RACE_CLASS_NEON]   = {0x18A0, 0x17E0, 0x16C0},
 };
 
 static const struct BgTemplate sBgTemplates[] =
@@ -752,10 +750,10 @@ static void UpdateRivals(void)
         if (sRace->state != STATE_COUNTDOWN)
         {
             // Nobody gets away for good, and nobody is left behind for good
-            if (ahead > 700)
+            if (ahead > 500)
                 top -= top / 7;
             else if (ahead < -300)
-                top += top / 8;
+                top += top / 14;
             if (rival->boost != 0)
             {
                 rival->boost--;
@@ -804,6 +802,18 @@ static void UpdateRivals(void)
     }
 }
 
+static bool32 InSlipstream(void)
+{
+    for (u32 i = 0; i < RIVALS; i++)
+    {
+        s32 ahead = (sRace->rivals[i].distance - sRace->distance) >> 8;
+
+        if (ahead > 26 && ahead < 420 && abs((sRace->rivals[i].x - sRace->x) >> 8) < 22)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void UpdatePlayer(void)
 {
     struct Sprite *sprite = &gSprites[sRace->riderSprites[0]];
@@ -816,6 +826,13 @@ static void UpdatePlayer(void)
     {
         if (JOY_HELD(A_BUTTON))
             top = TOP_SPEED;
+        if (top != 0 && InSlipstream())
+        {
+            // Tucked in behind a rival: free speed, until you have to pull out and pass
+            top += SLIPSTREAM;
+            if (sRace->timer % 8 == 0)
+                SpawnSparks(sprite->x, sprite->y + 20, 1);
+        }
         if (JOY_NEW(B_BUTTON | R_BUTTON) && sRace->cells != 0 && sRace->boost == 0)
         {
             sRace->cells--;
@@ -823,9 +840,9 @@ static void UpdatePlayer(void)
             StartBoost();
         }
         if (JOY_HELD(DPAD_LEFT))
-            steer = -0x2C0;
+            steer = -0x340;
         else if (JOY_HELD(DPAD_RIGHT))
-            steer = 0x2C0;
+            steer = 0x340;
     }
     else if (sRace->state >= STATE_FINISHED)
     {
@@ -848,10 +865,10 @@ static void UpdatePlayer(void)
         sRace->railSound--;
 
     sRace->distance += sRace->speed;
-    sRace->vx = Approach(sRace->vx, steer * min(speed + 4, 19) / 19, 0x40);
+    sRace->vx = Approach(sRace->vx, steer * min(speed + 4, 19) / 19, 0x5C);
     sRace->x += sRace->vx;
     if (sRace->state == STATE_RACING)
-        sRace->x -= (curve * speed * 2) >> CURVE_SHIFT;
+        sRace->x -= (curve * speed * 5 / 4) >> CURVE_SHIFT; // a gentle pull to the outside
     if (abs(sRace->x) > EDGE * 256)
     {
         // Grinding along the rail
@@ -1028,7 +1045,7 @@ static void InitRace(void)
     static const s8 sGridLanes[RIVALS] = {-52, 52, -8};
 
     LoadSpriteSheet(&sSheet_Player[gSaveBlock2Ptr->playerGender]);
-    LoadSpritePalette(&sPalette_Player[gSaveBlock2Ptr->playerGender]);
+    LoadSpritePalette(&(struct SpritePalette){RecolorPlayerPalette(sPalette_Player[gSaveBlock2Ptr->playerGender].data, gSaveBlock2Ptr->playerGender), TAG_RIDER});
     LoadSpriteSheets(sSheets);
     LoadSpritePalettes(sPalettes);
     for (u32 i = 0; i < MATRIX_COUNT; i++)
