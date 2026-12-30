@@ -13,7 +13,7 @@ void MultiverseHud_Read(struct MultiverseHudData *out)
 {
     u32 slot;
     *out = (struct MultiverseHudData){0};
-    out->mapUnlocked = CheckBagHasItem(ITEM_TOWN_MAP, 1);
+    out->mapUnlocked = TRUE; // the device has the map built in
     RtcCalcLocalTime();
     out->hours = gLocalTime.hours;
     out->minutes = gLocalTime.minutes;

@@ -5,17 +5,16 @@
 EWRAM_DATA static u8 sNexusNavRegion=0,sNexusNavX=0,sNexusNavY=0;
 EWRAM_DATA static u8 sNexusNavPlayerRegion=0,sNexusNavPlayerX=0,sNexusNavPlayerY=0;
 EWRAM_DATA static bool8 sNexusNavPositionValid=FALSE;
-static const u8 sNexusNavHoenn[] = _("HOENN");
-static const u8 sNexusNavKanto[] = _("KANTO");
+static const u8 sNexusNavHoenn[] = _("HOME WORLD");
+static const u8 sNexusNavKanto[] = _("STAR CHART");
 static const u8 sNexusNavSevii123[] = _("SEVII 1 2 3");
 static const u8 sNexusNavSevii45[] = _("SEVII 4 5");
 static const u8 sNexusNavSevii67[] = _("SEVII 6 7");
 static const u8 *const sNexusNavRegions[]={sNexusNavHoenn,sNexusNavKanto,sNexusNavSevii123,sNexusNavSevii45,sNexusNavSevii67};
 static const u8 sNexusNavUnknown[] = _("NO MAP RECORD");
-static const u8 sNexusNavControls[] = _("LR REGION A ZOOM L+A HOME SEL MAP");
-static const u8 sNexusNavControlsNoMap[] = _("LR REGION A ZOOM L+A HOME B BACK");
-static const u8 sNexusNavZoomLabel[] = _("8PX B BACK");
-static const u8 sNexusNavOverviewLabel[] = _("5PX B BACK");
+static const u8 sNexusNavControls[] = _("LR PAGE A ZOOM L+A HOME SEL MAP");
+static const u8 sNexusNavZoomLabel[] = _("B BACK");
+static const u8 sNexusNavOverviewLabel[] = _("B BACK");
 EWRAM_DATA static bool8 sNexusNavZoom=FALSE;
 EWRAM_DATA static u8 sNexusNavRadarColumn=0; // Reset to 0xFF in NexusNavDraw.
 EWRAM_DATA static u8 sNexusNavOriginX=0,sNexusNavOriginY=0;
@@ -28,8 +27,9 @@ static bool8 NexusNavCycleRegion(bool8 backward)
         if(MultiverseHud_CanBrowseRegion(region))
         {
             sNexusNavRegion=region;
-            sNexusNavX=region==sNexusNavPlayerRegion && sNexusNavPositionValid?sNexusNavPlayerX:NEXUS_NAV_W/2;
-            sNexusNavY=region==sNexusNavPlayerRegion && sNexusNavPositionValid?sNexusNavPlayerY:NEXUS_NAV_H/2;
+            // Another page starts on Evermere, or on the home world among the stars
+            sNexusNavX=region==sNexusNavPlayerRegion && sNexusNavPositionValid?sNexusNavPlayerX:region==REGION_MAP_KANTO?3:12;
+            sNexusNavY=region==sNexusNavPlayerRegion && sNexusNavPositionValid?sNexusNavPlayerY:region==REGION_MAP_KANTO?10:9;
             return TRUE;
         }
     }
@@ -164,7 +164,7 @@ static bool8 NexusNavDraw(void)
     if(NexusKnownMapSection(section) && MultiverseHud_MapSectionVisible(section))GetMapNameGeneric(name,section);
     else StringCopy(name,sNexusNavUnknown);
     NexusPageTextRole(48,126,name,34,TRUE);
-    NexusPageTextRole(48,139,CheckBagHasItem(ITEM_TOWN_MAP,1)?sNexusNavControls:sNexusNavControlsNoMap,35,TRUE);
+    NexusPageTextRole(48,139,sNexusNavControls,35,TRUE);
     if(sNexusPageOverflow){FREE_AND_SET_NULL(sNexusPageTiles);return FALSE;}
     MvCopy16(sNexusPageTiles,(void *)BG_CHAR_ADDR(2),sNexusPageCount*32);
     NexusLoadOverlayPalette();NexusNavSelectionPalette(sMvNexusLogoTick);NexusNavRadarPalette();MvDrawMap();
@@ -187,8 +187,8 @@ static void NexusNavOpen(void)
         sNexusNavRegion=i;
     }
     if(sNexusNavPlayerX>=NEXUS_NAV_W || sNexusNavPlayerY>=NEXUS_NAV_H)sNexusNavPositionValid=FALSE;
-    sNexusNavX=sNexusNavPositionValid?sNexusNavPlayerX:NEXUS_NAV_W/2;
-    sNexusNavY=sNexusNavPositionValid?sNexusNavPlayerY:NEXUS_NAV_H/2;
+    sNexusNavX=sNexusNavPositionValid?sNexusNavPlayerX:12;
+    sNexusNavY=sNexusNavPositionValid?sNexusNavPlayerY:9;
     for(i=0;i<MV_ICON_COUNT;i++)if(sMvIconSprites[i]<MAX_SPRITES)gSprites[sMvIconSprites[i]].invisible=TRUE;
     for(i=0;i<8;i++)if(sMvHudSprites[i]<MAX_SPRITES)gSprites[sMvHudSprites[i]].invisible=TRUE;
     if(!NexusNavDraw())MvSystemFallback();
@@ -204,8 +204,6 @@ static bool8 NexusNavInput(void)
     {sMvNavPage=FALSE;MvSystemReturn();if(sMvActive&&JOY_NEW(START_BUTTON))sMvClosing=TRUE;return FALSE;}
     if(JOY_NEW(SELECT_BUTTON))
     {
-        // Preserve the actual Town Map item restriction for the legacy shortcut.
-        if(!CheckBagHasItem(ITEM_TOWN_MAP,1)){PlaySE(SE_FAILURE);return FALSE;}
         MvClose();ScriptContext_SetupScript(EventScript_RegionMap);return TRUE;
     }
     if(JOY_NEW(A_BUTTON) && JOY_HELD(L_BUTTON))

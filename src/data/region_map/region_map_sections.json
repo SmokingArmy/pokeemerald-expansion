@@ -3,16 +3,16 @@
     {
       "id": "MAPSEC_LITTLEROOT_TOWN",
       "name": "EVERMERE TOWN",
-      "x": 4,
-      "y": 11,
+      "x": 12,
+      "y": 9,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_OLDALE_TOWN",
       "name": "BELLIN TOWN",
-      "x": 4,
-      "y": 9,
+      "x": 12,
+      "y": 6,
       "width": 1,
       "height": 1
     },
@@ -59,9 +59,9 @@
     {
       "id": "MAPSEC_PETALBURG_CITY",
       "name": "PETALBURG CITY",
-      "x": 1,
-      "y": 9,
-      "width": 1,
+      "x": 9,
+      "y": 5,
+      "width": 2,
       "height": 1
     },
     {
@@ -131,26 +131,26 @@
     {
       "id": "MAPSEC_ROUTE_101",
       "name": "ROUTE 101",
-      "x": 4,
-      "y": 10,
+      "x": 12,
+      "y": 7,
       "width": 1,
-      "height": 1
+      "height": 2
     },
     {
       "id": "MAPSEC_ROUTE_102",
       "name": "ROUTE 102",
-      "x": 2,
-      "y": 9,
+      "x": 11,
+      "y": 5,
       "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_103",
       "name": "ROUTE 103",
-      "x": 4,
-      "y": 8,
-      "width": 4,
-      "height": 1
+      "x": 12,
+      "y": 10,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_ROUTE_104",
@@ -799,10 +799,10 @@
     },
     {
       "id": "MAPSEC_ROUTE_1",
-      "name": "ROUTE 1",
-      "x": 4,
-      "y": 9,
-      "width": 1,
+      "name": "HOME WORLD",
+      "x": 3,
+      "y": 10,
+      "width": 2,
       "height": 2
     },
     {
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_MANSION",
-      "name": "POK\u00e9MON MANSION",
+      "name": "POKéMON MANSION",
       "x": 4,
       "y": 14,
       "width": 1,
@@ -1088,7 +1088,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_LEAGUE",
-      "name": "POK\u00e9MON LEAGUE",
+      "name": "POKéMON LEAGUE",
       "x": 2,
       "y": 3,
       "width": 1,
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "MAPSEC_POKEMON_TOWER",
-      "name": "POK\u00e9MON TOWER",
+      "name": "POKéMON TOWER",
       "x": 18,
       "y": 6,
       "width": 1,
@@ -1633,15 +1633,27 @@
     },
     {
       "id": "MAPSEC_DRESCO_CITY",
-      "name": "DRESCO CITY"
+      "name": "DRESCO CITY",
+      "x": 9,
+      "y": 5,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_GALAXY_ROUTE",
-      "name": "GALAXY ROUTE"
+      "name": "GALAXY ROUTE",
+      "x": 6,
+      "y": 8,
+      "width": 4,
+      "height": 2
     },
     {
       "id": "MAPSEC_NEBULANE_BASE",
-      "name": "NEBULANE BASE"
+      "name": "NEBULANE BASE",
+      "x": 12,
+      "y": 5,
+      "width": 2,
+      "height": 2
     },
     {
       "id": "MAPSEC_CORRUPTED_WORLD",
@@ -1653,15 +1665,27 @@
     },
     {
       "id": "MAPSEC_NEON_CITY",
-      "name": "NEON CITY"
+      "name": "NEON CITY",
+      "x": 20,
+      "y": 3,
+      "width": 2,
+      "height": 2
     },
     {
       "id": "MAPSEC_TIDEHAVEN",
-      "name": "TIDEHAVEN"
+      "name": "TIDEHAVEN",
+      "x": 12,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_GLIMMER_CAVE",
-      "name": "GLIMMER CAVE"
+      "name": "GLIMMER CAVE",
+      "x": 12,
+      "y": 4,
+      "width": 1,
+      "height": 1
     }
   ]
 }

@@ -544,7 +544,7 @@ static bool8 MvAvailable(u8 slot)
     u8 i;
     if (slot >= MV_ICON_COUNT) return FALSE;
     if (slot == 2) return TRUE; // Empty mission ledger available before story content.
-    if (slot == 4) return CheckBagHasItem(ITEM_TOWN_MAP, 1) || FlagGet(FLAG_SYS_POKENAV_GET);
+    if (slot == 4) return TRUE; // the device has the map built in
     for (i = 0; i < sNumStartMenuActions; i++)
         if (sCurrentStartMenuActions[i] == sMvActions[slot])
             return TRUE;
@@ -1230,7 +1230,6 @@ static bool8 MvHudOpen(void)
     MultiverseHud_Read(&sMvHud);
     sMvHudTileCount=0;
     for(i=0;i<8;i++) sMvHudSprites[i]=MAX_SPRITES;
-    if (!MvMiniMapOpen()) { sNexusReject=50; return FALSE; }
     MvHudLocation(sMvHud.location);
     txt[0]=CHAR_0+sMvHud.hours/10; txt[1]=CHAR_0+sMvHud.hours%10; txt[2]=CHAR_COLON;
     txt[3]=CHAR_0+sMvHud.minutes/10; txt[4]=CHAR_0+sMvHud.minutes%10; txt[5]=EOS;
@@ -1244,7 +1243,7 @@ static bool8 MvHudOpen(void)
         if(!slot->species) continue;
         tiles=MultiverseHud_GetPartyPortrait(slot,&palette);
         // Compact display of native artwork; keep its original palette.
-        if(tiles==NULL) { sNexusReject=51; return FALSE; }
+        if(tiles==NULL) continue;
         if (slot->species == SPECIES_OMNEXION && !slot->isEgg)
         {
             MvCopy16(sNxOmnexionHudIcon, partyTiles, sizeof(partyTiles));
@@ -1253,7 +1252,8 @@ static bool8 MvHudOpen(void)
         }
         else
             MvFitPartyIcon(tiles,partyTiles);
-        if(!MvHudSprite(i,partyTiles,palette,x,76)) { sNexusReject=52+i; return FALSE; }
+        // Crowded scene, no colours left: this picture stays away, the menu opens all the same
+        MvHudSprite(i,partyTiles,palette,x,76);
         if(!slot->isEgg)
         {
             u8 fill = slot->maxHp ? min(10, (slot->hp * 10u + slot->maxHp - 1) / slot->maxHp) : 0;
@@ -1263,7 +1263,8 @@ static bool8 MvHudOpen(void)
         }
     }
     // One palette/OBJ for both counters, replacing the previous first-item OBJ.
-    if (!MvHudSprite(6,gNexusCounterIcons,gNexusCounterPalette,202,16)) { sNexusReject=58; return FALSE; }
+    MvHudSprite(6,gNexusCounterIcons,gNexusCounterPalette,202,16);
+    MvMiniMapOpen(); // last, so it only takes colours nothing else needs
     MvHudCount(193,sMvHud.ballCount);
     MvHudCount(218,sMvHud.potionCount);
     MvHudCode();

@@ -123,7 +123,7 @@ static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
 static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
 static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map.pal", ".gbapal");
-static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
+static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
@@ -296,7 +296,7 @@ static const u16 sFlyTargetIcons_Pal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sFlyTargetIcons_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/fly_target_icons.png", ".4bpp.smol");
 
 static const u16 ALIGNED(4) sPokedexAreaMap_Pal[] = INCGFX_U16("graphics/pokedex/region_map.pal", ".gbapal");
-static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol", "-num_tiles 232 -Wnum_tiles");
+static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol");
 static const u32 sPokedexAreaMap_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map.bin", ".smolTM");
 
 static const u16 ALIGNED(4) sPokedexAreaMapKanto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_kanto.pal", ".gbapal");
@@ -1162,8 +1162,24 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
     }
 }
 
+// Everything out in space is on the star chart, which took over the Kanto page
+static bool32 IsStarChartSection(u32 mapSecId)
+{
+    switch (mapSecId)
+    {
+    case MAPSEC_GALAXY_ROUTE:
+    case MAPSEC_NEBULANE_BASE:
+    case MAPSEC_NEON_CITY:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
+    if (IsStarChartSection(mapSecId))
+        return REGION_MAP_KANTO;
     switch (GetRegionForSectionId(mapSecId))
     {
     case REGION_KANTO:
@@ -1193,6 +1209,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    if (IsStarChartSection(gMapHeader.regionMapSectionId))
+        return sRegionMapSections_Kanto[y][x];
 
     switch (GetCurrentRegion())
     {
@@ -1556,16 +1575,9 @@ mapsec_u16_t MultiverseHud_GetMapSection(u8 region,u8 x,u8 y)
 }
 bool8 MultiverseHud_CanBrowseRegion(u8 region)
 {
-    u8 x,y;
-    if(region>REGION_MAP_SEVII67)return FALSE;
-    if(region==GetRegionMapType(gMapHeader.regionMapSectionId))return TRUE;
-    // No future region spoilers: require a native visited-city flag in that region.
-    for(y=0;y<MAP_HEIGHT;y++)for(x=0;x<MAP_WIDTH;x++)
-    {
-        mapsec_u16_t section=MultiverseHud_GetMapSection(region,x,y);
-        if(section<MAPSEC_NONE && GetMapsecType(section)==MAPSECTYPE_CITY_CANFLY)return TRUE;
-    }
-    return FALSE;
+    // Two pages: the home world, and the star chart that comes with the Nexus Device
+    if(region==REGION_MAP_HOENN)return TRUE;
+    return region==REGION_MAP_KANTO && FlagGet(FLAG_NEXUS_DEVICE);
 }
 bool8 MultiverseHud_MapSectionVisible(mapsec_u16_t section)
 {

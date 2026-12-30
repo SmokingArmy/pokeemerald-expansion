@@ -233,12 +233,11 @@ static void PrintRegionMapSecName(void)
 static void PrintTitleWindowText(void)
 {
     static const u8 FlyPromptText[] = _("{R_BUTTON} FLY");
-    const u8 *region;
-    if (IS_FRLG)
-        region = gText_Kanto;
-    else
-        region = gText_Hoenn;
-    u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NORMAL, region, 0x38);
+    static const u8 sHomeText[] = _("World Map");
+    static const u8 sStarText[] = _("Star Chart");
+    const u8 *region = GetRegionMapType(gMapHeader.regionMapSectionId) == REGION_MAP_KANTO ? sStarText : sHomeText;
+    u32 regionFont = GetFontIdToFit(region, FONT_NORMAL, 0, 0x38);
+    u32 hoennOffset = GetStringCenterAlignXOffset(regionFont, region, 0x38);
     u32 flyOffset = GetStringCenterAlignXOffset(FONT_NORMAL, FlyPromptText, 0x38);
 
     FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(1));
@@ -251,7 +250,7 @@ static void PrintTitleWindowText(void)
     }
     else
     {
-        AddTextPrinterParameterized(WIN_TITLE, FONT_NORMAL, region, hoennOffset, 1, 0, NULL);
+        AddTextPrinterParameterized(WIN_TITLE, regionFont, region, hoennOffset, 1, 0, NULL);
         CopyWindowToVram(WIN_TITLE, COPYWIN_FULL);
     }
 }

@@ -1,0 +1,8 @@
+exec(open('mapw.py').read().split("look('Little")[0])
+look('NebulaneBase',30,40,True);look('LittlerootTown',12,12,True)
+for x,y in((38,9),(60,20),(34,23),(46,47)):b.warp('DrescoCity',x,y,420);snap('d')
+b.warp('LittlerootTown_BrendansHouse_2F',5,4,300);snap('room')
+b.warp('DrescoCity_RedDoor_1F',4,4,300);b.flag(F_('FLAG_NEXUS_DEVICE'),0);b.tap('START',6,60)
+for _ in range(3):b.tap('DOWN',6,20)
+b.tap('A',6,90);snap('save')
+sheet('/tmp/fr/mw.png',c=4)
