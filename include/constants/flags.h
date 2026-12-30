@@ -1222,24 +1222,24 @@
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
 
-#define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
-#define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
-#define FLAG_UNUSED_0x495                                           0x495 // Unused Flag
-#define FLAG_UNUSED_0x496                                           0x496 // Unused Flag
-#define FLAG_UNUSED_0x497                                           0x497 // Unused Flag
-#define FLAG_UNUSED_0x498                                           0x498 // Unused Flag
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
-#define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
-#define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
-#define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
-#define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
+#define FLAG_KANTO_CARD_KEY  0x493 // Jump to Kanto
+#define FLAG_KANTO_5F_DOOR_1  0x494 // Jump to Kanto
+#define FLAG_KANTO_5F_DOOR_2  0x495 // Jump to Kanto
+#define FLAG_KANTO_5F_DOOR_3  0x496 // Jump to Kanto
+#define FLAG_KANTO_11F_DOOR  0x497 // Jump to Kanto
+#define FLAG_HIDE_KANTO_ROCKETS  0x498 // Jump to Kanto
+#define FLAG_HIDE_KANTO_GUARD  0x499 // Jump to Kanto
+#define FLAG_CALL_KANTO  0x49A // Jump to Kanto
+#define FLAG_MISSION_KANTO_ACTIVE  0x49B // Jump to Kanto
+#define FLAG_MISSION_KANTO_DONE  0x49C // Jump to Kanto
+#define FLAG_ITEM_KANTO_1  0x49D // Jump to Kanto
+#define FLAG_ITEM_KANTO_2  0x49E // Jump to Kanto
+#define FLAG_ITEM_KANTO_3  0x49F // Jump to Kanto
+#define FLAG_ITEM_KANTO_4  0x4A0 // Jump to Kanto
+#define FLAG_KANTO_MASTER_BALL  0x4A1 // Jump to Kanto
+#define FLAG_HIDE_KANTO_RED  0x4A2 // Jump to Kanto
+#define FLAG_HIDE_KANTO_CARD_KEY  0x4A3 // Jump to Kanto
+#define FLAG_HIDE_KANTO_RED_LATE  0x4A4 // Jump to Kanto
 #define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
 #define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
 #define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag

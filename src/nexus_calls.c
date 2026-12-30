@@ -27,6 +27,7 @@ extern const u8 NexusCall_Cosmic[];
 extern const u8 NexusCall_Friend[];
 extern const u8 NexusCall_MomBadge[];
 extern const u8 NexusCall_Thalassa[];
+extern const u8 NexusCall_Kanto[];
 
 static EWRAM_DATA u16 sSteps = 0;
 static EWRAM_DATA bool8 sCalled = FALSE;
@@ -66,8 +67,14 @@ static bool32 Ready_Thalassa(void)
     return FlagGet(FLAG_MISSION_SPOT_DONE) && VarGet(VAR_THALASSA_STATE) == 0;
 }
 
+static bool32 Ready_Kanto(void)
+{
+    return VarGet(VAR_THALASSA_STATE) >= 4 && VarGet(VAR_KANTO_STATE) == 0 && gMapHeader.regionMapSectionId != MAPSEC_THALASSA;
+}
+
 static const struct NexusCall sNexusCalls[] =
 {
+    {FLAG_CALL_KANTO,          Ready_Kanto,    NexusCall_Kanto},
     {FLAG_CALL_THALASSA,       Ready_Thalassa, NexusCall_Thalassa},
     {FLAG_CALL_HARBOR,         Ready_Harbor,   NexusCall_Harbor},
     {FLAG_CALL_FRIEND,         Ready_Friend,   NexusCall_Friend},
@@ -82,6 +89,8 @@ bool32 TryStartNexusCall(void)
 {
     u32 i;
 
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_SAFFRON)) // no signal in another universe
+        return FALSE;
     if (!FlagGet(FLAG_NEXUS_DEVICE) || !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ON_FOOT)
      || !IsMapTypeOutdoors(gMapHeader.mapType) || VarGet(VAR_NEON_DELIVERY) != 0)
         return FALSE;

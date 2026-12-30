@@ -135,4 +135,12 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Fly to THALASSA. Find 3 pearls."),
         .reward = COMPOUND_STRING("A voice from far away"),
     },
+    {
+        .id = 17, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_KANTO_ACTIVE, .completedFlag = FLAG_MISSION_KANTO_DONE,
+        .title = COMPOUND_STRING("HALF AN ADDRESS"),
+        .description = COMPOUND_STRING("The PROFESSOR wants to try it."),
+        .objective = COMPOUND_STRING("See the PROFESSOR at the BASE."),
+        .reward = COMPOUND_STRING("Nobody knows yet"),
+    },
 };

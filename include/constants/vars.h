@@ -245,8 +245,8 @@
 #define VAR_GIFT_PICHU_SLOT                              0x40DD
 #define VAR_MERIDIAN_STATE                               0x40DE // Chapter 5: 0 not been there, 1 arrived by train, 2 looks for the crate, 3 has the crate, 4 museum open, 5 saw the painting
 #define VAR_THALASSA_STATE                               0x40DF // Thalassa: 0 no course yet, 1 the ship knows the way, 2 met the keeper, 3 the hall is open, 4 heard the message
-#define VAR_GIFT_UNUSED_3                                0x40E0 // Var is written to, but never read
-#define VAR_GIFT_UNUSED_4                                0x40E1 // Var is written to, but never read
+#define VAR_KANTO_STATE                                  0x40E0 // Jump to Kanto: 0 not yet, 1 the professor called, 2 falls into Saffron, 3 awake there, 4 Team Rocket is gone, 5 on the way home, 6 back; for a moment 7 the ring is dialling, 8 the rift opens at Silph
+#define VAR_KANTO_HOME_HEAL                              0x40E1 // the Pokemon Center at home, while the player is in another universe
 #define VAR_GIFT_UNUSED_5                                0x40E2 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_6                                0x40E3 // Var is written to, but never read
 #define VAR_GIFT_UNUSED_7                                0x40E4 // var is written to, but never read

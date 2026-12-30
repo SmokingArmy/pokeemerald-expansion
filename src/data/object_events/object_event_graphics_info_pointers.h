@@ -48,6 +48,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseP
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseRacer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeonLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StarLeader;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoRed;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EmberLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BloomLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TideLeader;
@@ -461,6 +462,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MULTIVERSE_PROFESSOR] =     &gObjectEventGraphicsInfo_MultiverseProfessor,
     [OBJ_EVENT_GFX_NEON_LEADER] =              &gObjectEventGraphicsInfo_NeonLeader,
     [OBJ_EVENT_GFX_STAR_LEADER] =              &gObjectEventGraphicsInfo_StarLeader,
+    [OBJ_EVENT_GFX_KANTO_RED] =              &gObjectEventGraphicsInfo_KantoRed,
     [OBJ_EVENT_GFX_EMBER_LEADER] =              &gObjectEventGraphicsInfo_EmberLeader,
     [OBJ_EVENT_GFX_BLOOM_LEADER] =              &gObjectEventGraphicsInfo_BloomLeader,
     [OBJ_EVENT_GFX_TIDE_LEADER] =              &gObjectEventGraphicsInfo_TideLeader,
@@ -811,6 +813,15 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DEOXYS_N]                 = &gObjectEventGraphicsInfo_DeoxysN,
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
 #else // the workers with the hard hats for our own world
+    [OBJ_EVENT_GFX_ROCKET_M] =             &gObjectEventGraphicsInfo_RocketM,
+    [OBJ_EVENT_GFX_ROCKET_F] =             &gObjectEventGraphicsInfo_RocketF,
+    [OBJ_EVENT_GFX_GIOVANNI] =             &gObjectEventGraphicsInfo_Giovanni,
+    [OBJ_EVENT_GFX_SCIENTIST] =            &gObjectEventGraphicsInfo_Scientist,
+    [OBJ_EVENT_GFX_NURSE_FRLG] =           &gObjectEventGraphicsInfo_NurseFrlg,
+    [OBJ_EVENT_GFX_YOUNGSTER_FRLG] =       &gObjectEventGraphicsInfo_YoungsterFrlg,
+    [OBJ_EVENT_GFX_LASS_FRLG] =            &gObjectEventGraphicsInfo_LassFrlg,
+    [OBJ_EVENT_GFX_MAN] =                  &gObjectEventGraphicsInfo_Man,
+    [OBJ_EVENT_GFX_OLD_MAN_2] =            &gObjectEventGraphicsInfo_OldMan2,
     [OBJ_EVENT_GFX_WORKER_M] =                 &gObjectEventGraphicsInfo_WorkerM,
     [OBJ_EVENT_GFX_WORKER_F] =                 &gObjectEventGraphicsInfo_WorkerF,
 #endif // IS_FRLG

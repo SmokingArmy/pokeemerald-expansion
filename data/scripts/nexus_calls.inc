@@ -177,3 +177,30 @@ NexusCall_Thalassa_1:
 	.string "trick. It can hold air around you.\p"
 	.string "You will see why. Bring a towel.$"
 
+NexusCall_Kanto::
+	lockall
+	setflag FLAG_CALL_KANTO
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Kanto_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Kanto_1, MSGBOX_DEFAULT
+	setvar VAR_KANTO_STATE, 1
+	setflag FLAG_MISSION_KANTO_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Kanto_0:
+	.string "PROFESSOR: {PLAYER}! I have looked\n"
+	.string "at that half address from every side.\p"
+	.string "No chart knows it. So I thought: why\n"
+	.string "not simply knock and see who opens?$"
+
+NexusCall_Kanto_1:
+	.string "PROFESSOR: The old ring gate in my\n"
+	.string "control room still listens. I would\l"
+	.string "like to dial the half we have.\p"
+	.string "Come over when you can. It is quite\n"
+	.string "safe. I put a chair in front of it.$"
+

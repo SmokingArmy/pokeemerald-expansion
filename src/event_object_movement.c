@@ -685,6 +685,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_MultiverseProfessor,   OBJ_EVENT_PAL_TAG_MULTIVERSE_PROFESSOR},
     {gObjectEventPal_NeonLeader,            OBJ_EVENT_PAL_TAG_NEON_LEADER},
     {gObjectEventPal_StarLeader,            OBJ_EVENT_PAL_TAG_STAR_LEADER},
+    {gObjectEventPal_KantoRed,            OBJ_EVENT_PAL_TAG_KANTO_RED},
     {gObjectEventPal_EmberLeader,            OBJ_EVENT_PAL_TAG_EMBER_LEADER},
     {gObjectEventPal_BloomLeader,            OBJ_EVENT_PAL_TAG_BLOOM_LEADER},
     {gObjectEventPal_TideLeader,            OBJ_EVENT_PAL_TAG_TIDE_LEADER},

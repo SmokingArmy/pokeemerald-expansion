@@ -1,10 +1,13 @@
 @ The professor's control room. VAR_NEBULANE_HQ_STATE: 0 first visit, 1 Nexus Device received.
 NebulaneBase_HQ_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, KantoHQ_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, NebulaneHQ_OnFrame
 	.byte 0
 
 NebulaneHQ_OnFrame:
 	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
+	map_script_2 VAR_KANTO_STATE, 5, KantoHQ_Back
+	map_script_2 VAR_KANTO_STATE, 7, KantoHQ_Dialling
 	.2byte 0
 
 NebulaneHQ_Briefing::
@@ -122,6 +125,7 @@ NebulaneHQ_Professor::
 	lock
 	faceplayer
 	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_GiveAgain
+	call_if_ge VAR_THALASSA_STATE, 4, KantoHQ_Check
 	mugshot MUGSHOT_PROFESSOR
 	goto_if_eq VAR_SIGNAL_STATE, 5, NebulaneHQ_Recording
 	goto_if_eq VAR_SIGNAL_STATE, 6, NebulaneHQ_RecordingAfter
@@ -590,3 +594,218 @@ NebulaneHQ_TextChapterDone:
 	.string "PROFESSOR: Evermere is safe.\n"
 	.string "Go enjoy your journey for a while.\p"
 	.string "I'll call if I find anything new.$"
+
+@ ---- the jump to Kanto: the professor dials half an address, and something answers
+KantoHQ_Check:
+	goto_if_le VAR_KANTO_STATE, 1, KantoHQ_Dial
+	goto_if_eq VAR_KANTO_STATE, 6, KantoHQ_After
+	return
+
+KantoHQ_After:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox KantoHQ_12, MSGBOX_DEFAULT
+	release
+	end
+
+KantoHQ_Dial:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox KantoHQ_0, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, KantoHQ_Later
+	hidemugshot
+	closemessage
+	lockall
+	setvar VAR_KANTO_STATE, 1
+	setflag FLAG_CALL_KANTO
+	setflag FLAG_MISSION_KANTO_ACTIVE
+	setvar VAR_KANTO_STATE, 7
+	warp MAP_NEBULANE_BASE_HQ, 21, 7
+	waitstate
+	releaseall
+	end
+
+KantoHQ_OnTransition:
+	call_if_eq VAR_KANTO_STATE, 7, KantoHQ_AtTheRing
+	call_if_eq VAR_KANTO_STATE, 5, KantoHQ_AtTheRing
+	end
+KantoHQ_AtTheRing:
+	setobjectxyperm 1, 18, 7
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
+KantoHQ_Dialling:
+	lockall
+	setvar VAR_KANTO_STATE, 1
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement LOCALID_PLAYER
+	delay 30
+	mugshot MUGSHOT_PROFESSOR
+	msgbox KantoHQ_1, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadeoutbgm 2
+	playse SE_CLICK
+	delay 24
+	playse SE_CLICK
+	delay 24
+	playse SE_CLICK
+	delay 40
+	playse SE_CLICK
+	delay 30
+	playse SE_POKENAV_ON
+	playbgm MUS_SEALED_CHAMBER, FALSE @ also: a warp cannot start while the music is only paused
+	delay 40
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox KantoHQ_2, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 16
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	playse SE_M_THUNDERBOLT2
+	special PortalFlash
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	playse SE_WARP_IN
+	delay 50
+	applymovement 1, KantoHQ_StepBack
+	waitmovement 1
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox KantoHQ_3, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement LOCALID_PLAYER
+	delay 20
+	playse SE_M_HYPER_BEAM2
+	special RiftPull
+	playse SE_WARP_OUT
+	special RiftSaveHealLocation
+	setvar VAR_KANTO_STATE, 2
+	fadescreen FADE_TO_WHITE
+	delay 30
+	setvar VAR_0x8004, MAP_KANTO_SAFFRON
+	setvar VAR_0x8005, 36
+	setvar VAR_0x8006, 33
+	special RiftFall
+	releaseall
+	end
+
+KantoHQ_Later:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox KantoHQ_4, MSGBOX_DEFAULT
+	release
+	end
+
+KantoHQ_StepBack:
+	lock_facing_direction
+	walk_fast_left
+	unlock_facing_direction
+	step_end
+
+KantoHQ_Back:
+	lockall
+	setvar VAR_KANTO_STATE, 6
+	special RiftRestoreHealLocation
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	delay 60
+	playse SE_WARP_OUT
+	special RiftClose
+	delay 40
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement LOCALID_PLAYER
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox KantoHQ_5, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER
+	msgbox KantoHQ_6, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox KantoHQ_7, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox KantoHQ_8, MSGBOX_DEFAULT
+	msgbox KantoHQ_9, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox KantoHQ_10, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox KantoHQ_11, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setflag FLAG_MISSION_KANTO_DONE
+	fadedefaultbgm
+	releaseall
+	end
+
+KantoHQ_0:
+	.string "PROFESSOR: There you are. The ring is\n"
+	.string "warm and the half address is typed in.\p"
+	.string "We only listen. Nobody goes through.\n"
+	.string "Shall we?$"
+
+KantoHQ_1:
+	.string "PROFESSOR: Seven. Seven. Zero. Dash.\n"
+	.string "Three. And then nothing.\p"
+	.string "Do stand back a little.$"
+
+KantoHQ_2:
+	.string "PROFESSOR: Somebody is answering.\n"
+	.string "It really worked!\p"
+	.string "No, wait. TWO are answering. Three!\n"
+	.string "All at once!$"
+
+KantoHQ_3:
+	.string "PROFESSOR: It opened by itself!\n"
+	.string "{PLAYER}, get away from the ring!$"
+
+KantoHQ_4:
+	.string "PROFESSOR: Of course. The ring has\n"
+	.string "waited for years. It can wait.$"
+
+KantoHQ_5:
+	.string "PROFESSOR: {PLAYER}! You have been\n"
+	.string "gone for eleven minutes!\p"
+	.string "Are you hurt? Where were you?$"
+
+KantoHQ_6:
+	.string "A city called SAFFRON. There was a\n"
+	.string "tower, and a gang all in black.\p"
+	.string "And nobody had ever heard of us.\n"
+	.string "They all thought I was the odd one.$"
+
+KantoHQ_7:
+	.string "PROFESSOR: Eleven minutes here, and\n"
+	.string "you beat a whole crime syndicate?\p"
+	.string "And I was only gone to get a rope.$"
+
+KantoHQ_8:
+	.string "PROFESSOR: Listen. Half an address\n"
+	.string "fits more than one universe. It rings\l"
+	.string "at every door that starts like that.\p"
+	.string "Three doors answered. SAFFRON was one\n"
+	.string "of them. It was not the right one.$"
+
+KantoHQ_9:
+	.string "PROFESSOR: That leaves two. I have\n"
+	.string "locked the ring until I know how to\l"
+	.string "open it without losing you again.$"
+
+KantoHQ_10:
+	.string "A man in that tower knew about the\n"
+	.string "rifts. Somebody had told him.$"
+
+KantoHQ_11:
+	.string "PROFESSOR: …Had he a name?\p"
+	.string "No? Then keep that between us two for\n"
+	.string "now. I do not like it at all.$"
+
+KantoHQ_12:
+	.string "PROFESSOR: Two doors left, and one of\n"
+	.string "them may lead to your friend's dad.\p"
+	.string "I am working on it. With a longer\n"
+	.string "rope this time.$"
+

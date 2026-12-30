@@ -852,7 +852,7 @@ static void UpdateBirds(void)
     if (sSkyBirdTimer == 0)
     {
         u32 roll = Random() % 10;
-        u32 kind = ground ? BIRD_PIDGEY : IsNight() ? BIRD_NOCTOWL : roll < 5 ? BIRD_PIDGEY : roll < 9 ? BIRD_PIDGEOTTO : BIRD_PIDGEOT;
+        u32 kind = ground ? BIRD_PIDGEY : IsNight() ? (gMapHeader.regionMapSectionId == MAPSEC_SAFFRON_CITY ? BIRD_PIDGEOTTO : BIRD_NOCTOWL) : roll < 5 ? BIRD_PIDGEY : roll < 9 ? BIRD_PIDGEOTTO : BIRD_PIDGEOT;
 
         if (gMapHeader.regionMapSectionId == MAPSEC_EMBERLINE) // over the foundry only fire can fly, day and night
             kind = roll < 5 ? BIRD_FLETCHINDER : BIRD_TALONFLAME;

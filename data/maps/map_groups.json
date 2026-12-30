@@ -76,7 +76,8 @@
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
     "gMapGroup_HomeEast",
-    "gMapGroup_Thalassa"
+    "gMapGroup_Thalassa",
+    "gMapGroup_Kanto"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1247,5 +1248,13 @@
     "Thalassa_Home",
     "Thalassa_House",
     "Thalassa_Hall"
+  ],
+  "gMapGroup_Kanto": [
+    "KantoSaffron",
+    "KantoSaffron_PokemonCenter",
+    "KantoSilph_1F",
+    "KantoSilph_5F",
+    "KantoSilph_7F",
+    "KantoSilph_11F"
   ]
 }

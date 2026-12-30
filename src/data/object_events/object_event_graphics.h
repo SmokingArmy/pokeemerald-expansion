@@ -223,12 +223,14 @@ const u32 gObjectEventPic_BlackBelt[] = INCGFX_U32("graphics/object_events/pics/
 const u32 gObjectEventPic_Beauty[] = INCGFX_U32("graphics/object_events/pics/people/beauty.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_NeonLeader[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/neon_leader.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_StarLeader[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/star_leader.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_KantoRed[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/kanto_red.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_EmberLeader[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/ember_leader.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_BloomLeader[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/bloom_leader.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_TideLeader[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/tide_leader.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_ArenaStar[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/arena_star.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_NeonLeader[] = INCGFX_U16("graphics/object_events/palettes/neon_leader.pal", ".gbapal");
 const u16 gObjectEventPal_StarLeader[] = INCGFX_U16("graphics/object_events/palettes/star_leader.pal", ".gbapal");
+const u16 gObjectEventPal_KantoRed[] = INCGFX_U16("graphics/object_events/palettes/kanto_red.pal", ".gbapal");
 const u16 gObjectEventPal_EmberLeader[] = INCGFX_U16("graphics/object_events/palettes/ember_leader.pal", ".gbapal");
 const u16 gObjectEventPal_BloomLeader[] = INCGFX_U16("graphics/object_events/palettes/bloom_leader.pal", ".gbapal");
 const u16 gObjectEventPal_TideLeader[] = INCGFX_U16("graphics/object_events/palettes/tide_leader.pal", ".gbapal");
@@ -767,6 +769,27 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+#if !IS_FRLG // Kanto, for the jumps into another universe
+const u16 gObjectEventPic_RocketM[] = INCGFX_U16("graphics/object_events/pics/people/rocket_m.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_RocketF[] = INCGFX_U16("graphics/object_events/pics/people/rocket_f.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_Giovanni[] = INCGFX_U16("graphics/object_events/pics/people/giovanni.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_Scientist[] = INCGFX_U16("graphics/object_events/pics/people/scientist.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_NurseFrlg[] = INCGFX_U16("graphics/object_events/pics/people/nurse_frlg.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_YoungsterFrlg[] = INCGFX_U16("graphics/object_events/pics/people/youngster_frlg.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_LassFrlg[] = INCGFX_U16("graphics/object_events/pics/people/lass_frlg.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_Man[] = INCGFX_U16("graphics/object_events/pics/people/man.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPic_OldMan2[] = INCGFX_U16("graphics/object_events/pics/people/old_man_2.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+#endif
 
 #if !IS_FRLG // the workers with the hard hats for our own world
 const u16 gObjectEventPic_WorkerM[] = INCGFX_U16("graphics/object_events/pics/people/worker_m.png", ".4bpp", "-mwidth 4 -mheight 4");

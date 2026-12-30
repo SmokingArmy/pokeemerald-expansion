@@ -22,6 +22,7 @@ static EWRAM_DATA bool8 sAllocedBg0TilemapBuffer = FALSE;
 
 static void Task_MapPreviewScreen_FadeIn(u8 taskId);
 
+#if MPS_ENABLE_MAP_PREVIEWS
 static const u8 sViridianForestMapPreviewPalette[] = INCGFX_U8("graphics/map_preview/viridian_forest/tiles.png", ".gbapal");
 static const u8 sViridianForestMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/viridian_forest/tiles.png", ".4bpp.smol");
 static const u8 sViridianForestMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/viridian_forest/tilemap.bin.smolTM");
@@ -86,7 +87,10 @@ static const u8 sAlteringCaveMapPreviewPalette[] = INCGFX_U8("graphics/map_previ
 static const u8 sAlteringCaveMapPreviewTiles[] = INCGFX_U8("graphics/map_preview/altering_cave/tiles.png", ".4bpp.smol");
 static const u8 sAlteringCaveMapPreviewTilemap[] = INCBIN_U8("graphics/map_preview/altering_cave/tilemap.bin.smolTM");
 
+#endif
+
 static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
+#if MPS_ENABLE_MAP_PREVIEWS
     [MPS_VIRIDIAN_FOREST] = {
         .mapsec = MAPSEC_VIRIDIAN_FOREST,
         .type = MPS_TYPE_FADE_IN,
@@ -311,6 +315,7 @@ static const struct MapPreviewScreen sMapPreviewScreenData[MPS_COUNT] = {
         .tilemapptr = sMoneanChamberMapPreviewTilemap,
         .palptr = sMoneanChamberMapPreviewPalette
     }
+#endif
 };
 
 static const struct WindowTemplate sMapNameWindow = {

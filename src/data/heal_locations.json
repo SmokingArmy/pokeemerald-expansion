@@ -419,6 +419,16 @@
       "respawn_npc": "LOCALID_THALASSA_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_KANTO_SAFFRON",
+      "map": "MAP_KANTO_SAFFRON",
+      "x": 24,
+      "y": 39,
+      "respawn_map": "MAP_KANTO_SAFFRON_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_KANTO_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

@@ -331,6 +331,12 @@ gSpecials::
 	def_special StartPortalStorm
 	def_special EndPortalStorm
 	def_special PortalFlash
+	def_special RiftOpen
+	def_special RiftClose
+	def_special RiftPull, waitstate=1
+	def_special RiftFall, waitstate=1
+	def_special RiftSaveHealLocation
+	def_special RiftRestoreHealLocation
 	def_special StartGroudonKyogreBattle
 	def_special BattleSetup_StartLegendaryBattle, waitstate=1
 	def_special StartRegiBattle, waitstate=1

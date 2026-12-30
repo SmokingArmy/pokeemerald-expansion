@@ -314,6 +314,9 @@ static const struct SpriteFrameImage sPicTable_NeonLeader[] = {
 static const struct SpriteFrameImage sPicTable_StarLeader[] = {
     overworld_ascending_frames(gObjectEventPic_StarLeader, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_KantoRed[] = {
+    overworld_ascending_frames(gObjectEventPic_KantoRed, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_EmberLeader[] = {
     overworld_ascending_frames(gObjectEventPic_EmberLeader, 4, 4),
 };
@@ -2339,6 +2342,45 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+#if !IS_FRLG // Kanto, for the jumps into another universe
+static const struct SpriteFrameImage sPicTable_RocketM[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketM, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RocketF[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketF, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Giovanni[] = {
+    overworld_ascending_frames(gObjectEventPic_Giovanni, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Scientist[] = {
+    overworld_ascending_frames(gObjectEventPic_Scientist, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_NurseFrlg[] = {
+    overworld_ascending_frames(gObjectEventPic_NurseFrlg, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_YoungsterFrlg[] = {
+    overworld_ascending_frames(gObjectEventPic_YoungsterFrlg, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_LassFrlg[] = {
+    overworld_ascending_frames(gObjectEventPic_LassFrlg, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Man[] = {
+    overworld_ascending_frames(gObjectEventPic_Man, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_OldMan2[] = {
+    overworld_ascending_frames(gObjectEventPic_OldMan2, 4, 4),
+};
+
+#endif
 
 #if !IS_FRLG // the workers with the hard hats for our own world
 static const struct SpriteFrameImage sPicTable_WorkerM[] = {

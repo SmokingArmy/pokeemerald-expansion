@@ -4941,7 +4941,8 @@
       "secondary_tileset": "gTileset_PokemonCenterFrlg",
       "border_filepath": "data/layouts/PokemonCenter_1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/PokemonCenter_1F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "also_emerald": true
     },
     {
       "id": "LAYOUT_POKEMON_CENTER_2F_FRLG",
@@ -6072,7 +6073,8 @@
       "secondary_tileset": "gTileset_SilphCo",
       "border_filepath": "data/layouts/SilphCo_1F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/SilphCo_1F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "also_emerald": true
     },
     {
       "id": "LAYOUT_SILPH_CO_2F",
@@ -6124,7 +6126,8 @@
       "secondary_tileset": "gTileset_SilphCo",
       "border_filepath": "data/layouts/SilphCo_5F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/SilphCo_5F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "also_emerald": true
     },
     {
       "id": "LAYOUT_SILPH_CO_6F",
@@ -6150,7 +6153,8 @@
       "secondary_tileset": "gTileset_SilphCo",
       "border_filepath": "data/layouts/SilphCo_7F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/SilphCo_7F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "also_emerald": true
     },
     {
       "id": "LAYOUT_SILPH_CO_8F",
@@ -6202,7 +6206,8 @@
       "secondary_tileset": "gTileset_SilphCo",
       "border_filepath": "data/layouts/SilphCo_11F_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/SilphCo_11F_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "also_emerald": true
     },
     {
       "id": "LAYOUT_POKEMON_MANSION_1F",
@@ -7034,7 +7039,8 @@
       "secondary_tileset": "gTileset_SaffronCity",
       "border_filepath": "data/layouts/SaffronCity_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/SaffronCity_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "also_emerald": true
     },
     {
       "id": "LAYOUT_SAFFRON_CITY_NORTH_SOUTH_ENTRANCE",
