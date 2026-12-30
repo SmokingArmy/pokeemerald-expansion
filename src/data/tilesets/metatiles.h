@@ -74,8 +74,14 @@ const u16 gMetatiles_NeonRooms[] = INCBIN_U16("data/tilesets/primary/neon_rooms/
 const u16 gMetatileAttributes_NeonRooms[] = INCBIN_U16("data/tilesets/primary/neon_rooms/metatile_attributes.bin");
 const u16 gMetatiles_NeonRoomsB[] = INCBIN_U16("data/tilesets/secondary/neon_rooms_b/metatiles.bin");
 const u16 gMetatileAttributes_NeonRoomsB[] = INCBIN_U16("data/tilesets/secondary/neon_rooms_b/metatile_attributes.bin");
+const u16 gMetatiles_DrescoGate[] = INCBIN_U16("data/tilesets/primary/dresco_gate/metatiles.bin");
+const u16 gMetatileAttributes_DrescoGate[] = INCBIN_U16("data/tilesets/primary/dresco_gate/metatile_attributes.bin");
+const u16 gMetatiles_DrescoGateB[] = INCBIN_U16("data/tilesets/secondary/dresco_gate_b/metatiles.bin");
+const u16 gMetatileAttributes_DrescoGateB[] = INCBIN_U16("data/tilesets/secondary/dresco_gate_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
+const u16 gMetatiles_EvermereRoute[] = INCBIN_U16("data/tilesets/secondary/evermere_route/metatiles.bin");
+const u16 gMetatileAttributes_EvermereRoute[] = INCBIN_U16("data/tilesets/secondary/evermere_route/metatile_attributes.bin");
 
 const u16 gMetatiles_EvermereInterior[] = INCBIN_U16("data/tilesets/primary/evermere_interior/metatiles.bin");
 const u16 gMetatileAttributes_EvermereInterior[] = INCBIN_U16("data/tilesets/primary/evermere_interior/metatile_attributes.bin");

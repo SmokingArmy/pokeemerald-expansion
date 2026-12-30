@@ -106,7 +106,7 @@ Route102_Text_RouteSignOldale:
 
 Route102_Text_RouteSignPetalburg:
 	.string "ROUTE 102\n"
-	.string "{LEFT_ARROW} DRESCO CITY$"
+	.string "{RIGHT_ARROW} GATE to DRESCO CITY$"
 
 Multiverse102_ToOldale::
 	lockall
@@ -115,9 +115,19 @@ Multiverse102_ToOldale::
 	releaseall
 	end
 
-Multiverse102_ToPetalburg::
+Route102_RoadClosed::
 	lockall
-	warp MAP_DRESCO_CITY, 54, 62
-	waitstate
+	msgbox Route102_Text_RoadClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Route102_Movement_StepBack
+	waitmovement 0
 	releaseall
 	end
+
+Route102_Movement_StepBack:
+	walk_right
+	step_end
+
+Route102_Text_RoadClosed:
+	.string "The road to DRESCO CITY is being\n"
+	.string "rebuilt. Everyone is using the GATE.$"

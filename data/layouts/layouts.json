@@ -194,7 +194,7 @@
       "width": 77,
       "height": 45,
       "primary_tileset": "gTileset_EvermereOutdoors",
-      "secondary_tileset": "gTileset_EvermereTown",
+      "secondary_tileset": "gTileset_EvermereRoute",
       "border_filepath": "data/layouts/Route102/border.bin",
       "blockdata_filepath": "data/layouts/Route102/map.bin",
       "layout_version": "emerald"
@@ -9586,6 +9586,17 @@
       "secondary_tileset": "gTileset_NeonRoomsB",
       "border_filepath": "data/layouts/NeonCity_Arcade/border.bin",
       "blockdata_filepath": "data/layouts/NeonCity_Arcade/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DRESCO_CITY_GATE",
+      "name": "DrescoCity_Gate_Layout",
+      "width": 17,
+      "height": 10,
+      "primary_tileset": "gTileset_DrescoGate",
+      "secondary_tileset": "gTileset_DrescoGateB",
+      "border_filepath": "data/layouts/DrescoCity_Gate/border.bin",
+      "blockdata_filepath": "data/layouts/DrescoCity_Gate/map.bin",
       "layout_version": "emerald"
     }
   ]

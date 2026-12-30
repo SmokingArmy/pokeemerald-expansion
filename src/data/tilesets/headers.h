@@ -352,6 +352,28 @@ const struct Tileset gTileset_NeonRoomsB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_DrescoGate =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_DrescoGate,
+    .palettes = gTilesetPalettes_DrescoGate,
+    .metatiles = gMetatiles_DrescoGate,
+    .metatileAttributes = gMetatileAttributes_DrescoGate,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DrescoGateB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrescoGateB,
+    .palettes = gTilesetPalettes_DrescoGateB,
+    .metatiles = gMetatiles_DrescoGateB,
+    .metatileAttributes = gMetatileAttributes_DrescoGateB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,
@@ -360,6 +382,16 @@ const struct Tileset gTileset_EvermereTown =
     .palettes = gTilesetPalettes_EvermereTown,
     .metatiles = gMetatiles_EvermereTown,
     .metatileAttributes = gMetatileAttributes_EvermereTown,
+    .callback = NULL,
+};
+const struct Tileset gTileset_EvermereRoute =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EvermereRoute,
+    .palettes = gTilesetPalettes_EvermereRoute,
+    .metatiles = gMetatiles_EvermereRoute,
+    .metatileAttributes = gMetatileAttributes_EvermereRoute,
     .callback = NULL,
 };
 

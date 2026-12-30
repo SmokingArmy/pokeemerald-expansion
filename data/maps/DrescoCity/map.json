@@ -153,6 +153,20 @@
       "elevation": 0,
       "dest_map": "MAP_DRESCO_CITY_RED_DOOR_1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 51,
+      "y": 60,
+      "elevation": 0,
+      "dest_map": "MAP_DRESCO_CITY_GATE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 52,
+      "y": 60,
+      "elevation": 0,
+      "dest_map": "MAP_DRESCO_CITY_GATE",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
@@ -163,7 +177,7 @@
       "elevation": 0,
       "var": "VAR_TEMP_7",
       "var_value": "0",
-      "script": "DrescoCity_ToRoute102"
+      "script": "DrescoCity_RoadClosed"
     },
     {
       "type": "trigger",
@@ -172,7 +186,7 @@
       "elevation": 0,
       "var": "VAR_TEMP_7",
       "var_value": "0",
-      "script": "DrescoCity_ToRoute102"
+      "script": "DrescoCity_RoadClosed"
     }
   ],
   "bg_events": [

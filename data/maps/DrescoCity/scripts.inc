@@ -1,12 +1,20 @@
 DrescoCity_MapScripts::
 	.byte 0
 
-DrescoCity_ToRoute102::
+DrescoCity_RoadClosed::
 	lockall
-	warp MAP_ROUTE102, 8, 33
-	waitstate
+	msgbox DrescoCity_Text_RoadClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, DrescoCity_Movement_StepBack
+	waitmovement 0
 	releaseall
 	end
+DrescoCity_Movement_StepBack:
+	walk_left
+	step_end
+DrescoCity_Text_RoadClosed:
+	.string "The road is closed for repairs.\n"
+	.string "ROUTE 102 is through the GATE.$"
 DrescoCity_Npc0::
 	msgbox DrescoCity_TextNpc0, MSGBOX_NPC
 	end
