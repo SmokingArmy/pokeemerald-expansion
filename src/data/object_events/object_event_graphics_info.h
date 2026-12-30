@@ -897,6 +897,23 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeonLeader = {
     .anims = sAnimTable_Standard,
     .images = sPicTable_NeonLeader,
 };
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StarLeader = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_STAR_LEADER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_3,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_StarLeader,
+};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EmberLeader = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_EMBER_LEADER,

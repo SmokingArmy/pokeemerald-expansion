@@ -51,12 +51,28 @@ MeriMuseum_Friend::
 	hidemugshot
 	setvar VAR_MERIDIAN_STATE, 5
 	setflag FLAG_MISSION_MUSEUM_DONE
+	setflag FLAG_MISSION_SPOT_ACTIVE
+	call_if_set FLAG_BADGE06_GET, MeriMuseum_ChartNow
 	release
 	end
+MeriMuseum_ChartNow:
+	setvar VAR_MERIDIAN_STATE, 6
+	return
 MeriMuseum_FriendAfter:
+	goto_if_ge VAR_MERIDIAN_STATE, 6, MeriMuseum_FriendChart
 	call Friend_FaceSet
 	msgbox MeriMuseum_9, MSGBOX_DEFAULT
 	hidemugshot
+	release
+	end
+
+MeriMuseum_FriendChart:
+	call Friend_FaceHappy
+	msgbox MeriMuseum_10, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox MeriMuseum_11, MSGBOX_DEFAULT
+	hidemugshot
+	setflag FLAG_MISSION_SPOT_DONE
 	release
 	end
 
@@ -153,6 +169,18 @@ MeriMuseum_8:
 	.string "the dome.”\p"
 	.string "The dome… The OBSERVATORY! The LEADER\n"
 	.string "there must have known him!$"
+
+MeriMuseum_10:
+	.string "A star chart? From the LEADER? Show\n"
+	.string "me, show me, show me!$"
+
+MeriMuseum_11:
+	.string "That is Dad's hand again. He drew the\n"
+	.string "empty spot, and a line that goes\l"
+	.string "right through it.\p"
+	.string "A line to somewhere. I will send a\n"
+	.string "picture to the PROFESSOR. If anybody\l"
+	.string "can read this, he can.$"
 
 MeriMuseum_9:
 	.string "I am copying every word Dad wrote in\n"

@@ -434,10 +434,11 @@ Meridian_Gym::
 
 Meridian_Gym_Text:
 	.string "I knew you would talk to me.\p"
-	.string "The GYM is up in the OBSERVATORY. The\n"
-	.string "LEADER is watching the sky tonight.\p"
-	.string "Come back in a few days. I know you\n"
-	.string "will.$"
+	.string "The GYM is right here in the\n"
+	.string "OBSERVATORY. The LEADER, VESPER,\l"
+	.string "reads the stars. And people.\p"
+	.string "She already knows your name. I told\n"
+	.string "her. I dreamed it.$"
 
 Meridian_Dome::
 	msgbox Meridian_Dome_Text, MSGBOX_NPC
@@ -585,16 +586,6 @@ Meridian_MINCCINO_Text:
 Meridian_SWANNA::
 Meridian_DUCKLETT::
 	end
-
-Meridian_GymDoor::
-	msgbox Meridian_GymDoor_Text, MSGBOX_SIGN
-	end
-
-Meridian_GymDoor_Text:
-	.string "MERIDIAN CITY POKéMON GYM\n"
-	.string "OBSERVATORY\p"
-	.string "“The LEADER is watching the stars.\n"
-	.string "The GYM opens soon.”$"
 
 Meridian_Tower::
 	msgbox Meridian_Tower_Text, MSGBOX_SIGN

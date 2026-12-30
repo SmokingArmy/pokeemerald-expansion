@@ -935,6 +935,39 @@ void InitTilesetAnim_EmberlineOldLab(void)
 }
 // end of the tunnel
 
+// Meridian: written by docs/build_scripts/mount
+static const u16 sTilesetAnims_Meridian[] = INCBIN_U16("data/tilesets/primary/meridian/anim/water_clock.bin");
+
+static void TilesetAnim_Meridian(u16 timer)
+{
+    if (timer % 12 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Meridian + (timer / 12) % 8 * 52 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(5)), 52 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_Meridian(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 96;
+    sPrimaryTilesetAnimCallback = TilesetAnim_Meridian;
+}
+
+// Observatory Gym: planets go round the brass suns. docs/build_scripts/ogym
+static const u16 sTilesetAnims_StarGym[] = INCBIN_U16("data/tilesets/primary/star_gym/anim/0.bin");
+
+static void TilesetAnim_StarGym(u16 timer)
+{
+    if (timer % 12 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_StarGym + (timer / 12) % 8 * 36 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 36 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_StarGym(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 96;
+    sPrimaryTilesetAnimCallback = TilesetAnim_StarGym;
+}
+// end of the observatory
+
 // Meridian Museum: the star globe turns, the star stone glows. docs/build_scripts/museum
 static const u16 sTilesetAnims_MuseumGlobe[] = INCBIN_U16("data/tilesets/primary/meridian_museum/anim/0.bin");
 static const u16 sTilesetAnims_MuseumStone[] = INCBIN_U16("data/tilesets/primary/meridian_museum/anim/1.bin");
@@ -954,22 +987,6 @@ void InitTilesetAnim_MeridianMuseum(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_MeridianMuseum;
 }
 // end of the museum
-
-// Meridian: written by docs/build_scripts/mount
-static const u16 sTilesetAnims_Meridian[] = INCBIN_U16("data/tilesets/primary/meridian/anim/water_clock.bin");
-
-static void TilesetAnim_Meridian(u16 timer)
-{
-    if (timer % 12 == 0)
-        AppendTilesetAnimToBuffer(sTilesetAnims_Meridian + (timer / 12) % 8 * 52 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(5)), 52 * TILE_SIZE_4BPP);
-}
-
-void InitTilesetAnim_Meridian(void)
-{
-    sPrimaryTilesetAnimCounter = 0;
-    sPrimaryTilesetAnimCounterMax = 96;
-    sPrimaryTilesetAnimCallback = TilesetAnim_Meridian;
-}
 
 void InitTilesetAnim_General(void)
 {

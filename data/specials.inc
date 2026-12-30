@@ -647,3 +647,5 @@ gSpecials::
 	def_special Tram_Call
 	def_special Tram_Board
 	def_special Tram_Leave
+	def_special StarGym_Draw
+	def_special StarGym_Turn

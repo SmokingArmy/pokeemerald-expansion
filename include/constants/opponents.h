@@ -927,6 +927,12 @@
 #define TRAINER_CAVERN_OPAL           TRAINER_BIANCA
 #define TRAINER_CAVERN_RIVET          TRAINER_WILTON_1
 
+// Observatory Gym in Meridian City
+#define TRAINER_STAR_OTIS             TRAINER_PRESTON
+#define TRAINER_STAR_LUNA             TRAINER_HANNAH
+#define TRAINER_STAR_CASPAR           TRAINER_BLAKE
+#define TRAINER_STAR_LEADER           TRAINER_TATE_AND_LIZA_1
+
 // Emberline Gym
 #define TRAINER_EMBER_COBB            TRAINER_KEEGAN
 #define TRAINER_EMBER_ROSA            TRAINER_DANIELLE

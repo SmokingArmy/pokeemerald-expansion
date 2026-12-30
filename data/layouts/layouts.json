@@ -9840,6 +9840,17 @@
       "border_filepath": "data/layouts/MeridianMuseum/border.bin",
       "blockdata_filepath": "data/layouts/MeridianMuseum/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MERIDIAN_GYM",
+      "name": "StarGym_Layout",
+      "width": 19,
+      "height": 29,
+      "primary_tileset": "gTileset_StarGym",
+      "secondary_tileset": "gTileset_StarGymB",
+      "border_filepath": "data/layouts/StarGym/border.bin",
+      "blockdata_filepath": "data/layouts/StarGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

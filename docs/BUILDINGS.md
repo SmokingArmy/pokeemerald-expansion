@@ -45,3 +45,4 @@ Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brow
 - Service tunnel and old laboratory under Emberline: drawn for them (docs/build_scripts/tunnel)
 - Meridian Museum: drawn for it (docs/build_scripts/museum)
 - Map numbers are signed bytes: gMapGroup_TownsAndRoutes is nearly full, new maps of the eastern home world go into gMapGroup_HomeEast
+- Observatory Gym in Meridian: drawn for it (docs/build_scripts/ogym); starlight, mirrors and crystals, code in src/star_gym.c

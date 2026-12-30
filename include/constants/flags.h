@@ -739,10 +739,10 @@
 #define FLAG_MERIDIAN_FLOWER  0x2AC // Chapter 5
 #define FLAG_MISSION_MUSEUM_ACTIVE  0x2AD // Chapter 5
 #define FLAG_MISSION_MUSEUM_DONE  0x2AE // Chapter 5
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
+#define FLAG_STAR_TM_RECEIVED  0x2AF // Chapter 5
+#define FLAG_ITEM_STAR_GYM  0x2B0 // Chapter 5
+#define FLAG_MISSION_SPOT_ACTIVE  0x2B1 // Chapter 5
+#define FLAG_MISSION_SPOT_DONE  0x2B2 // Chapter 5
 #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
 #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
 #define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag

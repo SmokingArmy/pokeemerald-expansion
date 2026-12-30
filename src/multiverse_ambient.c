@@ -990,7 +990,8 @@ static void SpriteCB_Tram(struct Sprite *sprite)
         else
         {
             sprite->sCarWait = 0;
-            sprite->x += sprite->sCarDir * (1 + (++sprite->data[0] & 1));
+            sprite->data[0]++;
+            sprite->x += sprite->sCarDir * (sprite->sRide == 3 ? 3 : 1 + (sprite->data[0] & 1));
             sprite->y2 = (sprite->data[0] % 24) == 0 ? -1 : 0;
         }
         break;

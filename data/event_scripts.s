@@ -1777,6 +1777,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Emberline/scripts.inc"
 	.include "data/maps/Meridian_Club/scripts.inc"
 	.include "data/maps/Meridian_Museum/scripts.inc"
+	.include "data/maps/Meridian_Gym/scripts.inc"
 	.include "data/maps/Meridian_Apartment/scripts.inc"
 	.include "data/maps/Meridian_FlowerShop/scripts.inc"
 	.include "data/maps/Meridian_Mart/scripts.inc"

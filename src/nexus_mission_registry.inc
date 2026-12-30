@@ -119,4 +119,12 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Ask for a crate at the station."),
         .reward = COMPOUND_STRING("A look at an old painting"),
     },
+    {
+        .id = 15, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_SPOT_ACTIVE, .completedFlag = FLAG_MISSION_SPOT_DONE,
+        .title = COMPOUND_STRING("THE EMPTY SPOT"),
+        .description = COMPOUND_STRING("The book says: ask under the dome."),
+        .objective = COMPOUND_STRING("Win the GYM badge of MERIDIAN CITY."),
+        .reward = COMPOUND_STRING("GYM badge and an old star chart"),
+    },
 };
