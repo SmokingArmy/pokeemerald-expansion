@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_world.h"
 #include "data.h"
 #include "main.h"
 #include "battle.h"
@@ -793,6 +794,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     if (gMapHeader.mapLayoutId == LAYOUT_EVERMERE_RIFT_POCKET)
         return BATTLE_ENVIRONMENT_SPACE_NEBULA;
+    if (InSkyMap())
+        return BATTLE_ENVIRONMENT_SKY_ISLES;
     if (gMapHeader.mapLayoutId == LAYOUT_DRESCO_CITY_GYM)
         return BATTLE_ENVIRONMENT_DRESCO_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_GYM || gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_ARENA)

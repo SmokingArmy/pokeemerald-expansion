@@ -649,6 +649,50 @@ const struct Tileset gTileset_BlueTowerTopB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SkybreakEdge =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SkybreakEdge,
+    .palettes = gTilesetPalettes_SkybreakEdge,
+    .metatiles = gMetatiles_SkybreakEdge,
+    .metatileAttributes = gMetatileAttributes_SkybreakEdge,
+    .callback = InitTilesetAnim_SkybreakEdge,
+};
+
+const struct Tileset gTileset_SkybreakEdgeB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SkybreakEdgeB,
+    .palettes = gTilesetPalettes_SkybreakEdgeB,
+    .metatiles = gMetatiles_SkybreakEdgeB,
+    .metatileAttributes = gMetatileAttributes_SkybreakEdgeB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SkybreakIsles =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SkybreakIsles,
+    .palettes = gTilesetPalettes_SkybreakIsles,
+    .metatiles = gMetatiles_SkybreakIsles,
+    .metatileAttributes = gMetatileAttributes_SkybreakIsles,
+    .callback = InitTilesetAnim_SkybreakIsles,
+};
+
+const struct Tileset gTileset_SkybreakIslesB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SkybreakIslesB,
+    .palettes = gTilesetPalettes_SkybreakIslesB,
+    .metatiles = gMetatiles_SkybreakIslesB,
+    .metatileAttributes = gMetatileAttributes_SkybreakIslesB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

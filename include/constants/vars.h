@@ -249,7 +249,7 @@
 #define VAR_KANTO_HOME_HEAL                              0x40E1 // the Pokemon Center at home, while the player is in another universe
 #define VAR_BLUE_STATE                                   0x40E2 // Jump to the four-shade world: 0 not yet, 1 called, 2 falls, 3 awake there, 4 knows about the flowers, 5 the ghost is at peace, 6 the world is in colour, 7 on the way home, 8 back; 9 the ring is dialling
 #define VAR_BLUE_WAIT                                    0x40E3 // steps since Kanto; the professor calls when he has slept on it
-#define VAR_GIFT_UNUSED_7                                0x40E4 // var is written to, but never read
+#define VAR_SKY_STATE                                    0x40E4 // Skybreak: 0 not yet, 1 called, 2 has the jet pack, 3 the four lamps burn and the storm is gone, 4 read the logbook
 #define VAR_GEODE_COUNT                                  0x40E5 // geodes carried to the prospector, 0 to 4
 #define VAR_DAILY_SLOTS                                  0x40E6
 #define VAR_DAILY_WILDS                                  0x40E7

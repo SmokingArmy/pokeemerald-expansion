@@ -10044,6 +10044,28 @@
       "border_filepath": "data/layouts/BlueTowerTop_Color/border.bin",
       "blockdata_filepath": "data/layouts/BlueTowerTop_Color/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYBREAK_EDGE",
+      "name": "SkybreakEdge_Layout",
+      "width": 58,
+      "height": 35,
+      "primary_tileset": "gTileset_SkybreakEdge",
+      "secondary_tileset": "gTileset_SkybreakEdgeB",
+      "border_filepath": "data/layouts/SkybreakEdge/border.bin",
+      "blockdata_filepath": "data/layouts/SkybreakEdge/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SKYBREAK_ISLES",
+      "name": "SkybreakIsles_Layout",
+      "width": 64,
+      "height": 60,
+      "primary_tileset": "gTileset_SkybreakIsles",
+      "secondary_tileset": "gTileset_SkybreakIslesB",
+      "border_filepath": "data/layouts/SkybreakIsles/border.bin",
+      "blockdata_filepath": "data/layouts/SkybreakIsles/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

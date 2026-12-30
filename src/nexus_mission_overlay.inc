@@ -16,6 +16,8 @@ static const u8 sMissionDone[] = _("DONE");
 static const u8 sMissionObjective[] = _("OBJECTIVE");
 static const u8 sMissionReward[] = _("REWARD");
 static const u8 sMissionProgress[] = _("PROGRESS");
+static const u8 sMissionPlace[] = _("WHERE");
+static const u8 sMissionGiver[] = _("FROM");
 static const u8 sMissionOf[] = _("OF");
 static void NexusMissionEmptyArt(void)
 {
@@ -60,10 +62,11 @@ static bool8 NexusMissionDraw(void)
         {
             NexusPageTextRole(52,68,m->title,24,TRUE);
             NexusPageTextRole(52,77,m->description,33,TRUE);
-            NexusPageSection(52,87,sMissionObjective,9);NexusPageTextRole(52,94,m->objective,33,TRUE);
-            NexusPageSection(52,103,sMissionReward,6);NexusPageTextRole(52,110,m->reward,33,TRUE);
-            if(m->target){NexusPageSection(52,120,sMissionProgress,8);NexusPageNumber(90,120,NexusMissionProgress(m),5);NexusPageSection(114,120,sMissionOf,2);NexusPageNumber(126,120,m->target,5);}
-            else NexusPageSection(52,120,NexusMissionState(m)==NX_MISSION_DONE?sMissionDone:sMissionActive,6);
+            NexusPageSection(52,86,sMissionObjective,9);NexusPageTextRole(52,93,m->objective,33,TRUE);
+            if(m->target){NexusPageNumber(116,86,NexusMissionProgress(m),5);NexusPageSection(140,86,sMissionOf,2);NexusPageNumber(152,86,m->target,5);}
+            NexusPageSection(52,103,sMissionPlace,5);NexusPageTextRole(80,102,m->place,25,TRUE);
+            NexusPageSection(52,112,sMissionGiver,4);NexusPageTextRole(80,111,m->giver,25,TRUE);
+            NexusPageSection(52,120,sMissionReward,6);NexusPageTextRole(52,127,m->reward,33,TRUE);
             NexusPageTextRole(49,139,NexusMissionCanTrack()&&NexusMissionState(m)==NX_MISSION_ACTIVE?(NexusMissionTracked()==m->id?sMissionUntrackControls:sMissionTrackControls):sMissionDetailControls,34,TRUE);
         }
         else

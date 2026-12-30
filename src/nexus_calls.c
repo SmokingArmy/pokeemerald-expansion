@@ -30,6 +30,7 @@ extern const u8 NexusCall_MomBadge[];
 extern const u8 NexusCall_Thalassa[];
 extern const u8 NexusCall_Kanto[];
 extern const u8 NexusCall_Blue[];
+extern const u8 NexusCall_Sky[];
 
 static EWRAM_DATA u16 sSteps = 0;
 static EWRAM_DATA bool8 sCalled = FALSE;
@@ -78,11 +79,19 @@ static bool32 Ready_Kanto(void)
 
 static bool32 Ready_Blue(void)
 {
-    return VarGet(VAR_KANTO_STATE) == 6 && VarGet(VAR_BLUE_STATE) == 0 && VarGet(VAR_BLUE_WAIT) >= STEPS_BEFORE_BLUE;
+    return VarGet(VAR_KANTO_STATE) == 6 && VarGet(VAR_BLUE_STATE) == 0 && VarGet(VAR_SKY_STATE) >= 4
+        && gMapHeader.regionMapSectionId != MAPSEC_SKYBREAK && gMapHeader.regionMapSectionId != MAPSEC_VERDANT_EXPANSE;
+}
+
+// Between the first jump and the second
+static bool32 Ready_Sky(void)
+{
+    return VarGet(VAR_KANTO_STATE) == 6 && VarGet(VAR_SKY_STATE) == 0 && gMapHeader.regionMapSectionId != MAPSEC_VERDANT_EXPANSE;
 }
 
 static const struct NexusCall sNexusCalls[] =
 {
+    {FLAG_CALL_SKY,            Ready_Sky,      NexusCall_Sky},
     {FLAG_CALL_BLUE,           Ready_Blue,     NexusCall_Blue},
     {FLAG_CALL_KANTO,          Ready_Kanto,    NexusCall_Kanto},
     {FLAG_CALL_THALASSA,       Ready_Thalassa, NexusCall_Thalassa},

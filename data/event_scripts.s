@@ -1808,6 +1808,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Thalassa_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/Thalassa_PokemonCenter/scripts.inc"
 	.include "data/maps/Thalassa/scripts.inc"
+	.include "data/maps/SkybreakIsles/scripts.inc"
+	.include "data/maps/SkybreakEdge/scripts.inc"
 	.include "data/maps/BlueTowerTop/scripts.inc"
 	.include "data/maps/BlueTower3F/scripts.inc"
 	.include "data/maps/BlueTower2F/scripts.inc"

@@ -230,3 +230,31 @@ NexusCall_Blue_1:
 	.string "It sounds old, and it sounds sad.\n"
 	.string "Come to the control room, will you?$"
 
+NexusCall_Sky::
+	lockall
+	setflag FLAG_CALL_SKY
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Sky_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Sky_1, MSGBOX_DEFAULT
+	setvar VAR_SKY_STATE, 1
+	setflag FLAG_MISSION_SKY_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Sky_0:
+	.string "PROFESSOR: {PLAYER}! News from the\n"
+	.string "VERDANT EXPANSE. The team has cleared\l"
+	.string "the trail to the south.\p"
+	.string "They walked for a day, and then the\n"
+	.string "ground stopped. There is only sky.$"
+
+NexusCall_Sky_1:
+	.string "PROFESSOR: Islands float out there.\n"
+	.string "And on the largest one they saw a\l"
+	.string "camp. An old one, with one tent peg.\p"
+	.string "Your friend's father always lost the\n"
+	.string "other three. Please go and look.$"
+

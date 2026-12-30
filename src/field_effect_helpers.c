@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_world.h"
 #include "battle_setup.h"
 #include "region_grass.h"
 #include "event_object_movement.h"
@@ -1233,20 +1234,23 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #define sPrevY        data[7]
 
 extern const struct SpriteFrameImage gPicTable_HoverboardFemale[];
+extern const struct SpriteTemplate gFieldEffectObjectTemplate_JetFlame;
 
 u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
+    spriteId = CreateSpriteAtEndUnchecked(InSkyMap() ? &gFieldEffectObjectTemplate_JetFlame : gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB], gFieldEffectArguments[0], gFieldEffectArguments[1], 150);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
         sprite->coordOffsetEnabled = TRUE;
         sprite->sPlayerObjId = gFieldEffectArguments[2];
         // The hoverboard glows in the colour of the character riding it
-        if (gSaveBlock2Ptr->playerGender == FEMALE)
+        if (InSkyMap())
+            sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_JET_FLAME);
+        else if (gSaveBlock2Ptr->playerGender == FEMALE)
         {
             sprite->images = gPicTable_HoverboardFemale;
             sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_MV_FEMALE_SURFING);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_world.h"
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "fieldmap.h"
@@ -55,6 +56,8 @@ static inline u16 GetBorderBlockAt(int x, int y)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
 
+    if (InSkyMap())
+        return GetSkyBorderBlock(x, y);
     if (mapLayout->isFrlg)
     {
         s32 xprime;

@@ -1099,6 +1099,87 @@ void InitTilesetAnim_BlueTowerTop(void)
 }
 // end of the four-shade world
 
+// The sky: a sea of clouds, 128x64 pixels, that drifts by one pixel at a time. It is too many
+// pictures to store, so every step is worked out from the one in the tileset.
+#define SKY_FIRST_TILE 1
+#define SKY_WIDTH      16
+#define SKY_HEIGHT     8
+#define SKY_STEP       8 // frames per pixel
+
+extern const u32 gTilesetTiles_SkybreakEdge[];
+extern const u32 gTilesetTiles_SkybreakIsles[];
+static const u16 sTilesetAnims_SkyFall[] = INCBIN_U16("data/tilesets/primary/skybreak_isles/anim/fall.bin");
+static EWRAM_DATA u32 sSkyTiles[SKY_WIDTH * SKY_HEIGHT * TILE_SIZE_4BPP / sizeof(u32)] = {0};
+
+static void DriftSky(const u32 *tiles, u32 pixels, u32 firstRow, u32 rows)
+{
+    u32 shift = (pixels % 8) * 4, skip = pixels / 8;
+
+    tiles += SKY_FIRST_TILE * 8;
+    for (u32 row = firstRow; row < firstRow + rows; row++)
+    {
+        const u32 *src = tiles + row * SKY_WIDTH * 8;
+        u32 *dest = sSkyTiles + row * SKY_WIDTH * 8;
+
+        for (u32 x = 0; x < SKY_WIDTH; x++)
+        {
+            const u32 *a = src + ((x + skip) % SKY_WIDTH) * 8;
+            const u32 *b = src + ((x + skip + 1) % SKY_WIDTH) * 8;
+
+            for (u32 line = 0; line < 8; line++)
+                *dest++ = shift == 0 ? a[line] : (a[line] >> shift) | (b[line] << (32 - shift));
+        }
+    }
+}
+
+static void AnimateSky(const u32 *tiles, u16 timer)
+{
+    u32 pixels = (timer / SKY_STEP) % (SKY_WIDTH * 8);
+
+    switch (timer % SKY_STEP)
+    {
+    case 0:
+        DriftSky(tiles, pixels, 0, 3);
+        break;
+    case 1:
+        DriftSky(tiles, pixels, 3, 3);
+        break;
+    case 2:
+        DriftSky(tiles, pixels, 6, 2);
+        break;
+    case 3:
+        AppendTilesetAnimToBuffer((const u16 *)sSkyTiles, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(SKY_FIRST_TILE)), sizeof(sSkyTiles));
+        break;
+    }
+}
+
+static void TilesetAnim_SkybreakEdge(u16 timer)
+{
+    AnimateSky(gTilesetTiles_SkybreakEdge, timer);
+}
+
+static void TilesetAnim_SkybreakIsles(u16 timer)
+{
+    AnimateSky(gTilesetTiles_SkybreakIsles, timer);
+    if (timer % 6 == 5)
+        AppendTilesetAnimToBuffer(sTilesetAnims_SkyFall + (timer / 6) % 8 * 16 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(129)), 16 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_SkybreakEdge(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 3072;
+    sPrimaryTilesetAnimCallback = TilesetAnim_SkybreakEdge;
+}
+
+void InitTilesetAnim_SkybreakIsles(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 3072;
+    sPrimaryTilesetAnimCallback = TilesetAnim_SkybreakIsles;
+}
+// end of the sky
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

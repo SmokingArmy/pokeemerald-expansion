@@ -1,4 +1,4 @@
-@ The landing meadow on the Verdant Expanse. The trail south is closed until the next map exists.
+@ The landing meadow on the Verdant Expanse. The trail south opens after the call (VAR_SKY_STATE).
 .set LOCALID_VERDANT_DRONE, 3
 
 VerdantExpanse_MapScripts::
@@ -9,6 +9,19 @@ VerdantExpanse_MapScripts::
 
 VerdantExpanse_OnTransition:
 	call_if_ne VAR_SHIP_LOCATION, 1, VerdantExpanse_ShipIsAway
+	call_if_ge VAR_SKY_STATE, 1, VerdantExpanse_TrailIsOpen
+	end
+
+VerdantExpanse_TrailIsOpen:
+	setobjectxyperm LOCALID_VERDANT_RANGER, 22, 46
+	setobjectmovementtype LOCALID_VERDANT_RANGER, MOVEMENT_TYPE_FACE_LEFT
+	return
+
+VerdantExpanse_South::
+	lockall
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_SKYBREAK_EDGE, 28, 5
+	waitstate
 	end
 
 VerdantExpanse_ShipIsAway:
@@ -143,7 +156,11 @@ VerdantExpanse_Drone::
 	end
 
 VerdantExpanse_Ranger::
+	goto_if_ge VAR_SKY_STATE, 1, VerdantExpanse_RangerOpen
 	msgbox VerdantExpanse_TextRanger, MSGBOX_NPC
+	end
+VerdantExpanse_RangerOpen:
+	msgbox VerdantExpanse_TextRangerOpen, MSGBOX_NPC
 	end
 
 VerdantExpanse_Stone::
@@ -206,3 +223,8 @@ VerdantExpanse_TextContainer:
 VerdantExpanse_TextPond:
 	.string "The water glows faintly where the\n"
 	.string "falls hit it.$"
+VerdantExpanse_TextRangerOpen:
+	.string "The trail is clear, all the way down to\n"
+	.string "the end. I mean the END end.\p"
+	.string "Watch your step, and do not run.$"
+

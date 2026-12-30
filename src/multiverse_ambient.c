@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_world.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
@@ -9,6 +10,7 @@
 #include "multiverse_ambient.h"
 #include "overworld.h"
 #include "palette.h"
+#include "quest_signs.h"
 #include "random.h"
 #include "rtc.h"
 #include "script.h"
@@ -1358,6 +1360,131 @@ static void UpdateWater(void)
     }
 }
 
+// ---------------------------------------------------------------- the storm over Skybreak
+
+#define TAG_STORM 0x5332
+#define STORM_PICTURE 64 // tiles
+#define sWhich data[0]
+#define sFlash data[1]
+
+static const u32 sStorm_Gfx[] = INCGFX_U32("graphics/object_events/pics/misc/storm_cloud.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u16 sStorm_Pal[] = INCGFX_U16("graphics/object_events/palettes/storm_cloud.pal", ".gbapal");
+static const struct OamData sOam_Storm = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1};
+// A ring of clouds, in pixels from the corner of the map
+static const s16 sStormSpots[][2] =
+{
+    {554, 695},
+    {486, 695},
+    {524, 675},
+    {618, 675},
+    {422, 675},
+    {451, 662},
+    {596, 659},
+    {370, 637},
+    {670, 637},
+    {392, 624},
+    {653, 618},
+    {703, 586},
+    {337, 586},
+    {359, 567},
+    {683, 560},
+    {715, 528},
+    {325, 528},
+    {357, 503},
+    {681, 496},
+    {337, 470},
+    {703, 470},
+    {387, 444},
+    {648, 439},
+    {370, 419},
+    {670, 419},
+    {444, 403},
+    {589, 400},
+    {516, 387},
+    {422, 381},
+    {618, 381},
+    {486, 361},
+    {554, 361},
+};
+
+static EWRAM_DATA u32 sStormsShown = 0;
+static EWRAM_DATA u16 sStormBreaking = 0;
+
+static void SpriteCB_Storm(struct Sprite *sprite)
+{
+    u32 which = sprite->sWhich;
+    s32 x, y, dx = sStormSpots[which][0] - 520, dy = sStormSpots[which][1] - 528;
+
+    sprite->x2 = Sin((sAmbientClockLong / 2 + which * 40) & 0xFF, 3);
+    sprite->y2 = Cos((sAmbientClockLong / 2 + which * 56) & 0xFF, 2);
+    if (sStormBreaking != 0) // blown away from the island, faster and faster
+    {
+        s32 way = sStormBreaking * sStormBreaking / 24;
+
+        sprite->x2 += dx * way / 200;
+        sprite->y2 += dy * way / 200;
+    }
+    if (sprite->sFlash != 0)
+        sprite->sFlash--;
+    sprite->oam.tileNum = sprite->sBase + (sprite->sFlash % 12 > 5 ? STORM_PICTURE : 0);
+    x = ScreenX(sprite);
+    y = ScreenY(sprite);
+    if (x < -48 || x > DISPLAY_WIDTH + 48 || y < -48 || y > DISPLAY_HEIGHT + 48)
+    {
+        sStormsShown &= ~(1u << which);
+        DestroySprite(sprite);
+    }
+}
+
+static void UpdateStorm(void)
+{
+    s16 originX, originY;
+    u32 palette;
+
+    if (sStormBreaking != 0 && sStormBreaking < 200)
+        sStormBreaking++;
+    if (CountSprites(SpriteCB_Storm) == 0)
+        sStormsShown = 0;
+    if (!IsSkyStormUp() || sStormBreaking != 0)
+        return;
+    palette = LoadPal(sStorm_Pal, TAG_STORM);
+    if (palette == 0xFF || !LoadGfx(sStorm_Gfx, sizeof(sStorm_Gfx), TAG_STORM))
+        return;
+    SetSpritePosToMapCoords(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, &originX, &originY);
+    for (u32 i = 0; i < ARRAY_COUNT(sStormSpots); i++)
+    {
+        s32 x = originX + sStormSpots[i][0] - (gSaveBlock1Ptr->pos.x - MAP_OFFSET) * 16 + gSpriteCoordOffsetX;
+        s32 y = originY + sStormSpots[i][1] - (gSaveBlock1Ptr->pos.y - MAP_OFFSET) * 16 + gSpriteCoordOffsetY;
+
+        if ((sStormsShown & (1u << i)) || x < -44 || x > DISPLAY_WIDTH + 44 || y < -44 || y > DISPLAY_HEIGHT + 44)
+            continue;
+        struct Sprite *sprite = CreateAmbientSprite(&sOam_Storm, TAG_STORM, palette, SpriteCB_Storm, x, y, 20 + i);
+        if (sprite == NULL)
+            return;
+        sprite->sWhich = i;
+        sStormsShown |= 1u << i;
+    }
+    if (Random() % 90 == 0)
+    {
+        u32 which = Random() % ARRAY_COUNT(sStormSpots);
+
+        for (u32 i = 0; i < MAX_SPRITES; i++)
+        {
+            if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Storm && gSprites[i].sWhich == which)
+                gSprites[i].sFlash = 23;
+        }
+    }
+}
+
+// Special: the lamps burn, the wind turns
+void SkyStormBreak(void)
+{
+    sStormBreaking = 1;
+}
+
+#undef sWhich
+#undef sFlash
+
 void UpdateMapAmbience(void)
 {
     u32 section = gMapHeader.regionMapSectionId;
@@ -1374,6 +1501,28 @@ void UpdateMapAmbience(void)
         sGroundBirdTimer = 0;
     }
     sAmbientClock++;
+    if (sAmbientClock % 16 == 5)
+        UpdateQuestSigns();
+    if (gMapHeader.mapLayoutId == LAYOUT_SKYBREAK_ISLES)
+    {
+        sAmbientClockLong++;
+        UpdateStorm();
+    }
+    else
+    {
+        sStormBreaking = 0;
+    }
+    if (sAmbientClock % 16 == 5)
+        UpdateQuestSigns();
+    if (gMapHeader.mapLayoutId == LAYOUT_SKYBREAK_ISLES)
+    {
+        sAmbientClockLong++;
+        UpdateStorm();
+    }
+    else
+    {
+        sStormBreaking = 0;
+    }
 
     if (gMapHeader.mapType == MAP_TYPE_INDOOR)
         return;

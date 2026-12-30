@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_world.h"
 #include "blue_world.h"
 #include "bike.h"
 #include "data.h"
@@ -3345,7 +3346,13 @@ u8 FldEff_UseSurf(void)
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
     gHoverboardRide = gHoverboardLaunch;
     gHoverboardLaunch = FALSE;
-    if (!gHoverboardRide) // the riding music carries on
+    if (InSkyMap()) // the jet pack
+    {
+        gHoverboardRide = FALSE;
+        Overworld_ClearSavedMusic();
+        Overworld_ChangeMusicToDefault();
+    }
+    else if (!gHoverboardRide) // the riding music carries on
     {
         Overworld_ClearSavedMusic();
         Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_SURF : MUS_SURF);
@@ -3385,6 +3392,12 @@ static void SurfFieldEffect_FieldMovePose(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
+        if (InSkyMap())
+        {
+            PlaySE(SE_M_FLAMETHROWER);
+            task->tState += 2;
+            return;
+        }
         if (HasHoverboard())
         {
             // No Pokemon needed: step straight onto the board

@@ -1257,22 +1257,22 @@
 #define FLAG_HIDE_BLUE_GREY  0x4B3 // Four-shade world
 #define FLAG_HIDE_BLUE_COLOR  0x4B4 // Four-shade world
 #define FLAG_HIDE_BLUE_CUB  0x4B5 // Four-shade world
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
+#define FLAG_SKY_LAMP_1  0x4B6 // Skybreak
+#define FLAG_SKY_LAMP_2  0x4B7 // Skybreak
+#define FLAG_SKY_LAMP_3  0x4B8 // Skybreak
+#define FLAG_SKY_LAMP_4  0x4B9 // Skybreak
+#define FLAG_JET_PACK  0x4BA // Skybreak
+#define FLAG_CALL_SKY  0x4BB // Skybreak
+#define FLAG_MISSION_SKY_ACTIVE  0x4BC // Skybreak
+#define FLAG_MISSION_SKY_DONE  0x4BD // Skybreak
+#define FLAG_ITEM_SKY_1  0x4BE // Skybreak
+#define FLAG_ITEM_SKY_2  0x4BF // Skybreak
+#define FLAG_ITEM_SKY_3  0x4C0 // Skybreak
+#define FLAG_ITEM_SKY_4  0x4C1 // Skybreak
+#define FLAG_HIDE_SKY_GUARD  0x4C2 // Skybreak
+#define FLAG_SKY_FIRST_LOOK  0x4C3 // Skybreak
+#define FLAG_SKY_GUARD_DONE  0x4C4 // Skybreak
+#define FLAG_SKY_TIN_ITEM  0x4C5 // Skybreak
 #define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
 #define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
 #define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag

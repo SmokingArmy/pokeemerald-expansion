@@ -245,6 +245,43 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_SurfBlob = {
     .callback = UpdateSurfBlobFieldEffect,
 };
 
+// The flame of the jet pack: down, up, side
+static const struct SpriteFrameImage sPicTable_JetFlame[] = {
+    overworld_ascending_frames(gFieldEffectObjectPic_JetFlame, 8, 4),
+};
+
+#define JET_FLAME(name, first, flip)        \
+static const union AnimCmd name[] =         \
+{                                           \
+    ANIMCMD_FRAME(first, 3, .hFlip = flip),     \
+    ANIMCMD_FRAME(first + 1, 3, .hFlip = flip), \
+    ANIMCMD_FRAME(first + 2, 3, .hFlip = flip), \
+    ANIMCMD_FRAME(first + 1, 3, .hFlip = flip), \
+    ANIMCMD_JUMP(0),                        \
+};
+JET_FLAME(sJetFlameAnim_FaceSouth, 0, FALSE)
+JET_FLAME(sJetFlameAnim_FaceNorth, 3, FALSE)
+JET_FLAME(sJetFlameAnim_FaceWest, 6, FALSE)
+JET_FLAME(sJetFlameAnim_FaceEast, 6, TRUE)
+#undef JET_FLAME
+
+static const union AnimCmd *const sAnimTable_JetFlame[] =
+{
+    sJetFlameAnim_FaceSouth,
+    sJetFlameAnim_FaceNorth,
+    sJetFlameAnim_FaceWest,
+    sJetFlameAnim_FaceEast,
+};
+
+const struct SpriteTemplate gFieldEffectObjectTemplate_JetFlame = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JET_FLAME,
+    .oam = &gObjectEventBaseOam_64x32,
+    .anims = sAnimTable_JetFlame,
+    .images = sPicTable_JetFlame,
+    .callback = UpdateSurfBlobFieldEffect,
+};
+
 static const struct SpriteFrameImage sPicTable_Arrow[] = {
     overworld_ascending_frames(gFieldEffectObjectPic_Arrow, 2, 2),
 };

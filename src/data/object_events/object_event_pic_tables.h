@@ -54,6 +54,37 @@ static const struct SpriteFrameImage sPicTable_MultiverseBrendanSurfing[] = {
     overworld_frame(gObjectEventPic_MultiverseBrendanSurfing, 4, 4, 5),
 };
 
+static const struct SpriteFrameImage sPicTable_JetPackMale[] = {
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 2),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 4),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 2),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 2),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 4),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 4),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 1),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 3),
+    overworld_frame(gObjectEventPic_JetPackMale, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_JetPackFemale[] = {
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 2),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 4),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 0),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 2),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 2),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 4),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 4),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 1),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 3),
+    overworld_frame(gObjectEventPic_JetPackFemale, 4, 4, 5),
+};
+
+
 static const struct SpriteFrameImage sPicTable_MultiverseBrendanFieldMove[] = {
     overworld_ascending_frames(gObjectEventPic_MultiverseBrendanFieldMove, 4, 4),
 };

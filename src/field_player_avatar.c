@@ -1,4 +1,5 @@
 #include "global.h"
+#include "sky_world.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -952,6 +953,8 @@ static enum Collision CheckForPlayerAvatarCollision(enum Direction direction)
     MoveCoords(direction, &x, &y);
     if (IsStreetCarAt(x, y))
         return COLLISION_OBJECT_EVENT;
+    if (IsSkyBlockedAt(x, y))
+        return COLLISION_IMPASSABLE;
     return CheckForObjectEventCollision(playerObjEvent, x, y, direction, MapGridGetMetatileBehaviorAt(x, y));
 }
 
@@ -1590,6 +1593,8 @@ u16 GetRSAvatarGraphicsIdByGender(enum Gender gender)
 
 u16 GetPlayerAvatarGraphicsIdByStateId(u8 state)
 {
+    if (state == PLAYER_AVATAR_STATE_SURFING && InSkyMap())
+        return GetJetPackGraphicsId();
     return ApplyPlayerOutfit(GetPlayerAvatarGraphicsIdByStateIdAndGender(state, gPlayerAvatar.gender));
 }
 
@@ -1615,6 +1620,7 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_NORMAL:
     case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_MACH_BIKE:
     case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_SURFING:
+    case OBJ_EVENT_GFX_JET_PACK_FEMALE:
     case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE:
     case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING:
         return FEMALE;
@@ -1655,6 +1661,8 @@ bool8 IsPlayerFacingSurfableFishableWater(void)
     s16 y = playerObjEvent->currentCoords.y;
 
     MoveCoords(playerObjEvent->facingDirection, &x, &y);
+    if (InSkyMap()) // that is not water
+        return FALSE;
     if (GetCollisionAtCoords(playerObjEvent, x, y, playerObjEvent->facingDirection) == COLLISION_ELEVATION_MISMATCH
      && PlayerGetElevation() == ELEVATION_DEFAULT
      && MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y)))
@@ -1678,6 +1686,8 @@ static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 {
     u8 i;
 
+    if (graphicsId == OBJ_EVENT_GFX_JET_PACK_MALE || graphicsId == OBJ_EVENT_GFX_JET_PACK_FEMALE)
+        return PLAYER_AVATAR_FLAG_SURFING;
     graphicsId = RemovePlayerOutfit(graphicsId);
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
@@ -1692,6 +1702,8 @@ u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
     u8 i;
     u8 flags = gPlayerAvatar.flags;
 
+    if ((flags & PLAYER_AVATAR_FLAG_SURFING) && InSkyMap())
+        return GetJetPackGraphicsId();
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i].playerFlag & flags)

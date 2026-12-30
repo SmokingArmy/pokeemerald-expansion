@@ -32,6 +32,8 @@ void InitTilesetAnim_EvermereRoute(void);
 void InitTilesetAnim_GlimmerCave(void);
 void InitTilesetAnim_TideGym(void);
 void InitTilesetAnim_Thalassa(void);
+void InitTilesetAnim_SkybreakEdge(void);
+void InitTilesetAnim_SkybreakIsles(void);
 void InitTilesetAnim_BlueTown(void);
 void InitTilesetAnim_BlueTowerTop(void);
 bool32 IsThalassaClamOpen(void);

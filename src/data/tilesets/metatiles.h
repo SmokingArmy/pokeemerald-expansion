@@ -123,6 +123,14 @@ const u16 gMetatiles_BlueTowerTop[] = INCBIN_U16("data/tilesets/primary/blue_tow
 const u16 gMetatileAttributes_BlueTowerTop[] = INCBIN_U16("data/tilesets/primary/blue_tower_top/metatile_attributes.bin");
 const u16 gMetatiles_BlueTowerTopB[] = INCBIN_U16("data/tilesets/secondary/blue_tower_top_b/metatiles.bin");
 const u16 gMetatileAttributes_BlueTowerTopB[] = INCBIN_U16("data/tilesets/secondary/blue_tower_top_b/metatile_attributes.bin");
+const u16 gMetatiles_SkybreakEdge[] = INCBIN_U16("data/tilesets/primary/skybreak_edge/metatiles.bin");
+const u16 gMetatileAttributes_SkybreakEdge[] = INCBIN_U16("data/tilesets/primary/skybreak_edge/metatile_attributes.bin");
+const u16 gMetatiles_SkybreakEdgeB[] = INCBIN_U16("data/tilesets/secondary/skybreak_edge_b/metatiles.bin");
+const u16 gMetatileAttributes_SkybreakEdgeB[] = INCBIN_U16("data/tilesets/secondary/skybreak_edge_b/metatile_attributes.bin");
+const u16 gMetatiles_SkybreakIsles[] = INCBIN_U16("data/tilesets/primary/skybreak_isles/metatiles.bin");
+const u16 gMetatileAttributes_SkybreakIsles[] = INCBIN_U16("data/tilesets/primary/skybreak_isles/metatile_attributes.bin");
+const u16 gMetatiles_SkybreakIslesB[] = INCBIN_U16("data/tilesets/secondary/skybreak_isles_b/metatiles.bin");
+const u16 gMetatileAttributes_SkybreakIslesB[] = INCBIN_U16("data/tilesets/secondary/skybreak_isles_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

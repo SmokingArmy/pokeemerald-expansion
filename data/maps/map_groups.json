@@ -78,7 +78,8 @@
     "gMapGroup_HomeEast",
     "gMapGroup_Thalassa",
     "gMapGroup_Kanto",
-    "gMapGroup_Blue"
+    "gMapGroup_Blue",
+    "gMapGroup_Sky"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1267,5 +1268,9 @@
     "BlueTower2F",
     "BlueTower3F",
     "BlueTowerTop"
+  ],
+  "gMapGroup_Sky": [
+    "SkybreakEdge",
+    "SkybreakIsles"
   ]
 }
