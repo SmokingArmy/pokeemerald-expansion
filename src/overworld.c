@@ -47,6 +47,7 @@
 #include "match_call.h"
 #include "menu.h"
 #include "multiverse_ambient.h"
+#include "neon_delivery.h"
 #include "multiverse_effects.h"
 #include "metatile_behavior.h"
 #include "mirage_tower.h"
@@ -1891,6 +1892,7 @@ static void OverworldBasic(void)
     UpdateBigFollowerLayer();
     UpdateFollowerTrail();
     UpdateMapAmbience();
+    NeonDelivery_Update();
     UpdateHoverboardBob();
     BuildOamBuffer();
     UpdatePaletteFade();

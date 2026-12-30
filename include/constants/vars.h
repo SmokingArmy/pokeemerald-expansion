@@ -153,7 +153,7 @@
 #define VAR_ROUTE134_STATE                               0x4081 // Unused Var
 #define VAR_LITTLEROOT_HOUSES_STATE_MAY                  0x4082
 #define VAR_EVERMERE_CHAPTER1                            0x4083 // Evermere intro: 0 home, 1 neighbor, 2 errand, 3 return, 4 starter
-#define VAR_UNUSED_0x4083                                0x4083 // Unused Var
+#define VAR_NEON_DELIVERY                                0x4083 // Sky Delivery job, see src/neon_delivery.c
 #define VAR_BIRCH_LAB_STATE                              0x4084
 #define VAR_PETALBURG_GYM_STATE                          0x4085 // 0-1: Wally tutorial, 2-6: 0-4 badges, 7: Defeated Norman, 8: Rematch Norman
 #define VAR_CONTEST_HALL_STATE                           0x4086

@@ -93,11 +93,11 @@
 #define FLAG_COSMIC_REWARD_1  0x47
 #define FLAG_COSMIC_REWARD_2  0x48
 #define FLAG_NEON_TM_RECEIVED 0x49
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
+#define FLAG_ARENA_PRIZE_1 0x4A
+#define FLAG_ARENA_PRIZE_2 0x4B
+#define FLAG_ARENA_PRIZE_3 0x4C
+#define FLAG_NO_WHITEOUT 0x4D
+#define FLAG_DELIVERY_FIRST_PAY 0x4E
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
 // Scripts

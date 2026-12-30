@@ -873,6 +873,17 @@
 #define TRAINER_NEON_CORAL            TRAINER_BEN
 #define TRAINER_NEON_LEADER           TRAINER_VIVIAN
 
+// Neon City Battle Arena, in the slots of the unreachable Dewford and Rustboro Gyms
+#define TRAINER_ARENA_NOVICE_1        TRAINER_BRENDEN
+#define TRAINER_ARENA_NOVICE_2        TRAINER_LAURA
+#define TRAINER_ARENA_NOVICE_3        TRAINER_LILITH
+#define TRAINER_ARENA_PRO_1           TRAINER_CRISTIAN
+#define TRAINER_ARENA_PRO_2           TRAINER_JOCELYN
+#define TRAINER_ARENA_PRO_3           TRAINER_TAKAO
+#define TRAINER_ARENA_STAR_1          TRAINER_JOSH
+#define TRAINER_ARENA_STAR_2          TRAINER_TOMMY
+#define TRAINER_ARENA_STAR_3          TRAINER_MARC
+
 #define TRAINER_DRESCO_JETT           858
 #define TRAINER_DRESCO_RHEA           859
 #define TRAINER_DRESCO_STEEL_LEADER   860

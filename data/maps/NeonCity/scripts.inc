@@ -99,6 +99,7 @@ NeonCity_Runner::
 	end
 
 NeonCity_Karaoke::
+	goto_if_eq VAR_NEON_DELIVERY, 3, NeonCity_HandOver
 	msgbox NeonCity_TextKaraoke, MSGBOX_NPC
 	end
 
@@ -107,6 +108,7 @@ NeonCity_Cosmic::
 	end
 
 NeonCity_Eater::
+	goto_if_eq VAR_NEON_DELIVERY, 8, NeonCity_HandOver
 	msgbox NeonCity_TextEater, MSGBOX_NPC
 	end
 
@@ -119,6 +121,7 @@ NeonCity_Plaza2::
 	end
 
 NeonCity_Hologram::
+	goto_if_eq VAR_NEON_DELIVERY, 7, NeonCity_HandOver
 	msgbox NeonCity_TextHologram, MSGBOX_NPC
 	end
 
@@ -147,14 +150,75 @@ NeonCity_Arena2::
 	end
 
 NeonCity_Courier::
-	msgbox NeonCity_TextCourier, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_NEON_DELIVERY, 100, NeonCity_CourierPay
+	goto_if_eq VAR_NEON_DELIVERY, 99, NeonCity_CourierLate
+	goto_if_ne VAR_NEON_DELIVERY, 0, NeonCity_CourierBusy
+NeonCity_CourierAsk:
+	msgbox NeonCity_TextCourier, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, NeonCity_CourierNo
+	special NeonDelivery_Start
+	msgbox NeonCity_TextCourierGo, MSGBOX_DEFAULT
+	release
+	end
+
+NeonCity_CourierNo:
+	msgbox NeonCity_TextCourierNo, MSGBOX_DEFAULT
+	release
+	end
+
+NeonCity_CourierBusy:
+	msgbox NeonCity_TextCourierBusy, MSGBOX_DEFAULT
+	release
+	end
+
+NeonCity_CourierLate:
+	setvar VAR_NEON_DELIVERY, 0
+	msgbox NeonCity_TextCourierLate, MSGBOX_DEFAULT
+	goto NeonCity_CourierAsk
+
+NeonCity_CourierPay:
+	special NeonDelivery_Pay
+	playse SE_SHOP
+	msgbox NeonCity_TextCourierPay, MSGBOX_DEFAULT
+	goto_if_set FLAG_DELIVERY_FIRST_PAY, NeonCity_CourierAsk
+	msgbox NeonCity_TextCourierGift, MSGBOX_DEFAULT
+	giveitem ITEM_QUICK_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, NeonCity_CourierEnd
+	setflag FLAG_DELIVERY_FIRST_PAY
+NeonCity_CourierEnd:
+	release
+	end
+
+NeonCity_HandOver::
+	lock
+	faceplayer
+	special NeonDelivery_HandOver
+	playse SE_SUCCESS
+	goto_if_eq VAR_RESULT, 0, NeonCity_HandOverLast
+	msgbox NeonCity_TextHandOver, MSGBOX_DEFAULT
+	release
+	end
+
+NeonCity_HandOverLast:
+	msgbox NeonCity_TextHandOverLast, MSGBOX_DEFAULT
+	release
+	end
+
+NeonDelivery_EventScript_Late::
+	lockall
+	msgbox NeonCity_TextTimeUp, MSGBOX_DEFAULT
+	releaseall
 	end
 
 NeonCity_Tech::
+	goto_if_eq VAR_NEON_DELIVERY, 5, NeonCity_HandOver
 	msgbox NeonCity_TextTech, MSGBOX_NPC
 	end
 
 NeonCity_Music::
+	goto_if_eq VAR_NEON_DELIVERY, 4, NeonCity_HandOver
 	msgbox NeonCity_TextMusic, MSGBOX_NPC
 	end
 
@@ -163,14 +227,17 @@ NeonCity_Gym::
 	end
 
 NeonCity_GymFan::
+	goto_if_eq VAR_NEON_DELIVERY, 6, NeonCity_HandOver
 	msgbox NeonCity_TextGymFan, MSGBOX_NPC
 	end
 
 NeonCity_Hotel::
+	goto_if_eq VAR_NEON_DELIVERY, 1, NeonCity_HandOver
 	msgbox NeonCity_TextHotel, MSGBOX_NPC
 	end
 
 NeonCity_Garden::
+	goto_if_eq VAR_NEON_DELIVERY, 2, NeonCity_HandOver
 	msgbox NeonCity_TextGarden, MSGBOX_NPC
 	end
 
@@ -208,10 +275,6 @@ NeonCity_ArcadeDoor::
 
 NeonCity_RaceDoor::
 	msgbox NeonCity_TextRaceDoor, MSGBOX_SIGN
-	end
-
-NeonCity_ArenaDoor::
-	msgbox NeonCity_TextArenaDoor, MSGBOX_SIGN
 	end
 
 NeonCity_DeliveryDoor::
@@ -349,9 +412,45 @@ NeonCity_TextArena2:
 	.string "platforms away!$"
 
 NeonCity_TextCourier:
-	.string "Packages, packages, packages…\p"
-	.string "We could really use an extra pair of\n"
-	.string "hands and a hoverboard.$"
+	.string "Three parcels, one clock! Want to\n"
+	.string "fly a round for SKY DELIVERY?$"
+
+NeonCity_TextCourierGo:
+	.string "Follow the arrow! First stop:\n"
+	.string "{STR_VAR_1}.$"
+
+NeonCity_TextCourierNo:
+	.string "The parcels aren't going anywhere.\n"
+	.string "That's sort of the problem.$"
+
+NeonCity_TextCourierBusy:
+	.string "The clock's running! Go, go, go!$"
+
+NeonCity_TextCourierLate:
+	.string "The clock beat you, huh? Happens to\n"
+	.string "all of us. No harm done.$"
+
+NeonCity_TextCourierPay:
+	.string "All three delivered! That's ¥{STR_VAR_1}\n"
+	.string "with the bonus for speed.$"
+
+NeonCity_TextCourierGift:
+	.string "Your first round, too! Take these.\n"
+	.string "Fast hands need fast BALLS.$"
+
+NeonCity_TextHandOver:
+	.string "My parcel! Thank you!\p"
+	.string "The next one is for\n"
+	.string "{STR_VAR_1}.$"
+
+NeonCity_TextHandOverLast:
+	.string "My parcel! Thank you!\p"
+	.string "That was the last one. The courier\n"
+	.string "has your pay.$"
+
+NeonCity_TextTimeUp:
+	.string "Time's up! The parcels go back to\n"
+	.string "the courier.$"
 
 NeonCity_TextTech:
 	.string "If a sign is blinking, that's\n"
@@ -418,7 +517,7 @@ NeonCity_TextArenaDoor:
 
 NeonCity_TextDeliveryDoor:
 	.string "SKY DELIVERY\p"
-	.string "“Hiring soon!”$"
+	.string "“Now hiring! Ask the courier.”$"
 
 NeonCity_TextTechDoor:
 	.string "BOLT ELECTRONICS\p"

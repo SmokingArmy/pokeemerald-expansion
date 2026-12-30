@@ -9609,6 +9609,17 @@
       "border_filepath": "data/layouts/NeonCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/NeonCity_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_ARENA",
+      "name": "NeonCity_Arena_Layout",
+      "width": 15,
+      "height": 13,
+      "primary_tileset": "gTileset_NeonArena",
+      "secondary_tileset": "gTileset_NeonArenaB",
+      "border_filepath": "data/layouts/NeonCity_Arena/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Arena/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

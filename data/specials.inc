@@ -641,3 +641,6 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special NeonDelivery_Start
+	def_special NeonDelivery_HandOver
+	def_special NeonDelivery_Pay

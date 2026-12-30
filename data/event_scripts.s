@@ -1741,6 +1741,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/EvermereStarterGrove/scripts.inc"
 	.include "data/maps/EvermereLakeside/scripts.inc"
+	.include "data/maps/NeonCity_Arena/scripts.inc"
 	.include "data/maps/NeonCity_Gym/scripts.inc"
 	.include "data/maps/DrescoCity_Gate/scripts.inc"
 	.include "data/maps/NeonCity_Arcade/scripts.inc"
