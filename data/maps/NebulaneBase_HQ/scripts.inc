@@ -123,12 +123,76 @@ NebulaneHQ_Professor::
 	faceplayer
 	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_GiveAgain
 	mugshot MUGSHOT_PROFESSOR
+	goto_if_eq VAR_SIGNAL_STATE, 5, NebulaneHQ_Recording
+	goto_if_eq VAR_SIGNAL_STATE, 6, NebulaneHQ_RecordingAfter
 	goto_if_eq VAR_EVERMERE_RIFT_STATE, 2, NebulaneHQ_RiftResolved
 	goto_if_set FLAG_MISSION_ANCHOR_DONE, NebulaneHQ_CalibrateRift
 	goto_if_eq VAR_EVERMERE_RIFT_STATE, 1, NebulaneHQ_FractureFound
 	msgbox NebulaneHQ_TextReminder, MSGBOX_DEFAULT
 	release
 	end
+@ The recording from the Signal Platform
+NebulaneHQ_Recording:
+	msgbox NebulaneHQ_TextRec1, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	playse SE_POKENAV_ON
+	delay 60
+	playse SE_POKENAV_OFF
+	delay 20
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox NebulaneHQ_TextRec2, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox NebulaneHQ_TextRec3, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextRec4, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	giveitem ITEM_RARE_CANDY, 2
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setvar VAR_SIGNAL_STATE, 6
+	setflag FLAG_MISSION_RECORDING_DONE
+	playfanfare MUS_LEVEL_UP
+	message NebulaneHQ_TextRecDone
+	waitfanfare
+	waitbuttonpress
+	release
+	end
+NebulaneHQ_RecordingAfter:
+	msgbox NebulaneHQ_TextRecAfter, MSGBOX_DEFAULT
+	release
+	end
+NebulaneHQ_TextRec1:
+	.string "PROFESSOR: You brought it? Let me\n"
+	.string "hear it.$"
+
+NebulaneHQ_TextRec2:
+	.string "PROFESSOR: …I know that voice.\p"
+	.string "He wrote to me, years ago. He said\n"
+	.string "the old relays were listening.\p"
+	.string "I told him it was only noise.$"
+
+NebulaneHQ_TextRec3:
+	.string "{PLAYER}: Then we find him.$"
+
+NebulaneHQ_TextRec4:
+	.string "PROFESSOR: We will. The echo leads up\n"
+	.string "the river, but that road is closed\l"
+	.string "for repairs right now.\p"
+	.string "I will call you when it opens. Rest,\n"
+	.string "train, see the world.\p"
+	.string "Not everything is an emergency. Even\n"
+	.string "up here I forget that sometimes.$"
+
+NebulaneHQ_TextRecDone:
+	.string "Mission complete:\n"
+	.string "A VOICE ON THE LINE$"
+
+NebulaneHQ_TextRecAfter:
+	.string "PROFESSOR: I keep an ear on that\n"
+	.string "signal. When the river road opens,\l"
+	.string "you will be the first to know.$"
+
 NebulaneHQ_FractureFound:
 	msgbox NebulaneHQ_TextFound, MSGBOX_DEFAULT
 	release

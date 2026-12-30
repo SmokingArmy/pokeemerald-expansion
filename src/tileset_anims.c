@@ -755,6 +755,23 @@ void InitTilesetAnim_TideGym(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_TideGym;
 }
 
+// Signal Platform: the antenna turns once the station has power. build_scripts/signal/inst.py writes antenna.bin.
+#define ANTENNA_TILES 56
+static const u16 sTilesetAnims_Antenna[] = INCBIN_U16("data/tilesets/secondary/signal_platform/anim/antenna.bin");
+
+static void TilesetAnim_SignalPlatform(u16 timer)
+{
+    if (timer % 14 == 0 && VarGet(VAR_SIGNAL_STATE) >= 4)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Antenna + (1 + (timer / 14) % 8) * ANTENNA_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 1)), ANTENNA_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_SignalPlatform(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 112;
+    sSecondaryTilesetAnimCallback = TilesetAnim_SignalPlatform;
+}
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

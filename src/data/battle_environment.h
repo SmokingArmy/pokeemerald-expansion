@@ -715,6 +715,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_TideGym,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_SIGNAL_SEA] =
+    {
+        .name = _("Signal Sea"),
+        .naturePower = MOVE_HYDRO_PUMP,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(SignalSea),
+        .background = ENVIRONMENT_BACKGROUND(SignalSea),
+        .palette = gBattleEnvironmentPalette_SignalSea,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_GLIMMER_CAVE] =
     {
         .name = _("Glimmer Cave"),

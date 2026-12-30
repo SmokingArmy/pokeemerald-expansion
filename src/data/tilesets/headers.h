@@ -143,6 +143,17 @@ const struct Tileset gTileset_TideGymB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SignalPlatform =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SignalPlatform,
+    .palettes = gTilesetPalettes_SignalPlatform,
+    .metatiles = gMetatiles_SignalPlatform,
+    .metatileAttributes = gMetatileAttributes_SignalPlatform,
+    .callback = InitTilesetAnim_SignalPlatform,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

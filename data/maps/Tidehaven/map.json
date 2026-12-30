@@ -18,6 +18,11 @@
       "map": "MAP_ROUTE103_COAST",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_SIGNAL_PLATFORM",
+      "offset": 12,
+      "direction": "down"
     }
   ],
   "object_events": [

@@ -1,0 +1,150 @@
+@ Calls on the Nexus Device. src/nexus_calls.c decides when one comes in.
+Nexus_Ring::
+	playse SE_POKENAV_CALL
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	message Nexus_Text_Ring
+	waitmessage
+	delay 30
+	playse SE_POKENAV_CALL
+	delay 50
+	return
+
+Nexus_HangUp::
+	hidemugshot
+	closemessage
+	playse SE_POKENAV_HANG_UP
+	delay 20
+	return
+
+Nexus_Text_Ring:
+	.string "The NEXUS DEVICE is ringing!$"
+
+NexusCall_Harbor::
+	lockall
+	setflag FLAG_CALL_HARBOR
+	call Nexus_Ring
+	msgbox NexusCall_Harbor_0, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Harbor_0:
+	.string "HARBOR OFFICE: Hello? Is this thing\n"
+	.string "working?\p"
+	.string "We have a problem, and you have a\n"
+	.string "TIDE BADGE.\p"
+	.string "Come to the HARBOR OFFICE in\n"
+	.string "TIDEHAVEN and ask for our engineer.$"
+
+NexusCall_MomRoad::
+	lockall
+	setflag FLAG_CALL_MOM_ROAD
+	call Nexus_Ring
+	mugshot MUGSHOT_MOM, MUGSHOT_HAPPY
+	msgbox NexusCall_MomRoad_0, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox NexusCall_MomRoad_1, MSGBOX_DEFAULT
+	mugshot MUGSHOT_MOM
+	msgbox NexusCall_MomRoad_2, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_MomRoad_0:
+	.string "MOM: {PLAYER}! It really is you!\n"
+	.string "This gadget is wonderful.\p"
+	.string "So you are off to the sea? Pack a\n"
+	.string "sweater. It gets windy there.$"
+
+NexusCall_MomRoad_1:
+	.string "{PLAYER}: Yes, Mom.$"
+
+NexusCall_MomRoad_2:
+	.string "MOM: And stop by for dinner once in\n"
+	.string "a while. Your bed is always made.$"
+
+NexusCall_ProfNeon::
+	lockall
+	setflag FLAG_CALL_PROFESSOR_NEON
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_ProfNeon_0, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_ProfNeon_0:
+	.string "PROFESSOR: You landed in NEON CITY?\n"
+	.string "Lucky you.\p"
+	.string "Do not only look for trouble there.\n"
+	.string "Look around. Eat something strange.\p"
+	.string "And try the races. I never got past\n"
+	.string "the first corner.$"
+
+NexusCall_Cosmic::
+	lockall
+	setflag FLAG_CALL_COSMIC
+	call Nexus_Ring
+	msgbox NexusCall_Cosmic_0, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Cosmic_0:
+	.string "HQ LAB: Six kinds of COSMIC FORMS!\n"
+	.string "The whole lab is cheering!\p"
+	.string "Come by the HQ when you can. We put\n"
+	.string "something aside for you.$"
+
+NexusCall_Friend::
+	lockall
+	setflag FLAG_CALL_FRIEND
+	call Nexus_Ring
+	call Friend_FaceHappy
+	msgbox NexusCall_Friend_0, MSGBOX_DEFAULT
+	call Friend_Face
+	msgbox NexusCall_Friend_1, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox NexusCall_Friend_2, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Friend_0:
+	.string "{PLAYER}! Guess who is calling!\p"
+	.string "The harbor gave me one of these too.\n"
+	.string "I pressed every button to find you.$"
+
+NexusCall_Friend_1:
+	.string "I am camping by the river. The road\n"
+	.string "up is still blocked, but the people\l"
+	.string "here know my dad!\p"
+	.string "He fixed their well and left without\n"
+	.string "a word. Typical.$"
+
+NexusCall_Friend_2:
+	.string "Get stronger, okay? I want a real\n"
+	.string "battle when we go up there.$"
+
+NexusCall_MomBadge::
+	lockall
+	setflag FLAG_CALL_MOM_BADGE
+	call Nexus_Ring
+	mugshot MUGSHOT_MOM, MUGSHOT_SURPRISED
+	msgbox NexusCall_MomBadge_0, MSGBOX_DEFAULT
+	mugshot MUGSHOT_MOM, MUGSHOT_HAPPY
+	msgbox NexusCall_MomBadge_1, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_MomBadge_0:
+	.string "MOM: You were on TV!\p"
+	.string "A GYM badge in a city in SPACE!\n"
+	.string "I called the whole street over.$"
+
+NexusCall_MomBadge_1:
+	.string "MOM: They all say you look just like\n"
+	.string "me. I say so too.$"
+

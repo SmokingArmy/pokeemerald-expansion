@@ -5,7 +5,7 @@ from scipy import ndimage as nd
 C=lambda h:np.array([int(h[i:i+2],16) for i in(0,2,4)],np.uint8)
 OX,OY=8,16
 # section: x,y,w,h  (region_map_sections.json gets the same numbers)
-HOME={'DRESCO_CITY':(9,5,2,1),'ROUTE_102':(11,5,2,1),'GLIMMER_CAVE':(12,4,1,1),'OLDALE_TOWN':(12,6,1,1),'ROUTE_101':(12,7,1,2),'LITTLEROOT_TOWN':(12,9,1,1),'ROUTE_103':(12,10,1,2),'TIDEHAVEN':(12,12,1,1)}
+HOME={'DRESCO_CITY':(9,5,2,1),'ROUTE_102':(11,5,2,1),'GLIMMER_CAVE':(12,4,1,1),'OLDALE_TOWN':(12,6,1,1),'ROUTE_101':(12,7,1,2),'LITTLEROOT_TOWN':(12,9,1,1),'ROUTE_103':(12,10,1,2),'TIDEHAVEN':(12,12,1,1),'SIGNAL_PLATFORM':(12,14,1,1)}
 STAR={'ROUTE_1':(3,10,2,2),'GALAXY_ROUTE':(6,8,4,2),'NEBULANE_BASE':(12,5,2,2),'NEON_CITY':(20,3,2,2)}
 def noise(seed,s,shape=(160,240)):
     r=np.random.RandomState(seed).rand(shape[0]//s+3,shape[1]//s+3);z=nd.zoom(r,s,order=3)[:shape[0],:shape[1]];return z-z.mean()
@@ -19,12 +19,13 @@ def home():
     L=f>.45;L=nd.binary_opening(L,iterations=1);l,n=nd.label(L)
     for k in range(1,n+1):
         if (l==k).sum()<26:L[l==k]=False
-    for (x,y,w,h) in HOME.values():L[y*8+OY-1:(y+h)*8+OY+1,x*8+OX-1:(x+w)*8+OX+1]=True
+    for (x,y,w,h) in list(HOME.values())[:-1]:L[y*8+OY-1:(y+h)*8+OY+1,x*8+OX-1:(x+w)*8+OX+1]=True
     hol,n=nd.label(~L)
     for k in range(1,n+1):
         if (hol==k).sum()<60:L[hol==k]=True
     yy,xx=np.mgrid[:160,:240];cx,cy=(xx-OX)/8,(yy-OY)/8
     L&=~((((cx-14.1)/1.0)**2+((cy-9.6)/.62)**2)<1)                  # the lake of Evermere
+    x,y=HOME['SIGNAL_PLATFORM'][:2];L[y*8+OY-3:y*8+OY+11,x*8+OX-4:x*8+OX+12]=False
     d=nd.distance_transform_edt(L);w=nd.distance_transform_edt(~L)
     a=np.zeros((160,240,3),np.uint8);a[:]=C('5a9ee0');a[::4]=C('66aae8')
     a[(w>0)&(w<=5)]=C('78bcf0');a[(w>0)&(w<=2)]=C('a4dcf8')
@@ -78,6 +79,11 @@ RED=('ff8c78','e8402c','a81c1c');BLU=('a8d8ff','4c90e8','2858a8')
 def places_home(a):
     for n,c in(('OLDALE_TOWN',BLU),('LITTLEROOT_TOWN',BLU),('TIDEHAVEN',RED)):dot(a,*HOME[n][:2],1,c)
     dot(a,*HOME['DRESCO_CITY'][:2],2,RED)
+    pf=['..aaaa..','.accccb.','..abba..','...aa...','aaaaaaaa','abbbbbba','aaaaaaaa','.a....a.'];k=dict(a=C('302028'),b=C('a8b8b8'),c=C('ffffff'))
+    x,y=HOME['SIGNAL_PLATFORM'][:2]
+    for j,r in enumerate(pf):
+        for i,ch in enumerate(r):
+            if ch!='.':a[y*8+OY+j,x*8+OX+i]=k[ch]
     cr=['...a....','..aba.a.','..abaaba','.aabcaba','abacbabc','abacbacc','acacbacc','.aaaaaa.'];k=dict(a=C('302028'),b=C('b8f8ff'),c=C('48b8d8'))
     x,y=HOME['GLIMMER_CAVE'][:2]
     for j,r in enumerate(cr):

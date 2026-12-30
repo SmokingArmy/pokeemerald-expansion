@@ -794,6 +794,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_TIDE_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_GLIMMER_CAVE)
         return BATTLE_ENVIRONMENT_GLIMMER_CAVE;
+    if (gMapHeader.mapLayoutId == LAYOUT_SIGNAL_PLATFORM)
+        return BATTLE_ENVIRONMENT_SIGNAL_SEA;
 
     if (ShouldUseFishingEnvironmentInBattle())
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);

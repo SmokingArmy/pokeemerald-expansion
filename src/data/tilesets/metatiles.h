@@ -31,6 +31,8 @@ const u16 gMetatiles_TideGym[] = INCBIN_U16("data/tilesets/primary/tide_gym/meta
 const u16 gMetatileAttributes_TideGym[] = INCBIN_U16("data/tilesets/primary/tide_gym/metatile_attributes.bin");
 const u16 gMetatiles_TideGymB[] = INCBIN_U16("data/tilesets/secondary/tide_gym_b/metatiles.bin");
 const u16 gMetatileAttributes_TideGymB[] = INCBIN_U16("data/tilesets/secondary/tide_gym_b/metatile_attributes.bin");
+const u16 gMetatiles_SignalPlatform[] = INCBIN_U16("data/tilesets/secondary/signal_platform/metatiles.bin");
+const u16 gMetatileAttributes_SignalPlatform[] = INCBIN_U16("data/tilesets/secondary/signal_platform/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

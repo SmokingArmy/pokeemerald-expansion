@@ -9636,7 +9636,7 @@
       "id": "LAYOUT_TIDEHAVEN",
       "name": "Tidehaven_Layout",
       "width": 68,
-      "height": 52,
+      "height": 56,
       "primary_tileset": "gTileset_TidehavenHarbor",
       "secondary_tileset": "gTileset_EvermereCoast",
       "border_filepath": "data/layouts/Tidehaven/border.bin",
@@ -9663,6 +9663,17 @@
       "secondary_tileset": "gTileset_TideGymB",
       "border_filepath": "data/layouts/Tidehaven_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Tidehaven_Gym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SIGNAL_PLATFORM",
+      "name": "SignalPlatform_Layout",
+      "width": 44,
+      "height": 46,
+      "primary_tileset": "gTileset_TidehavenHarbor",
+      "secondary_tileset": "gTileset_SignalPlatform",
+      "border_filepath": "data/layouts/SignalPlatform/border.bin",
+      "blockdata_filepath": "data/layouts/SignalPlatform/map.bin",
       "layout_version": "emerald"
     }
   ]

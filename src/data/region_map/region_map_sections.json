@@ -1686,6 +1686,14 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_SIGNAL_PLATFORM",
+      "name": "SIGNAL PLATFORM",
+      "x": 12,
+      "y": 14,
+      "width": 1,
+      "height": 1
     }
   ]
 }

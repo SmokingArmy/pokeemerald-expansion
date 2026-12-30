@@ -44,4 +44,20 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Catch 6 kinds of COSMIC FORMS."),
         .reward = COMPOUND_STRING("Rare items from HQ"),
     },
+    {
+        .id = 6, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_PLATFORM_ACTIVE, .completedFlag = FLAG_MISSION_PLATFORM_DONE,
+        .title = COMPOUND_STRING("THE SILENT PLATFORM"),
+        .description = COMPOUND_STRING("A crew is stuck south of TIDEHAVEN."),
+        .objective = COMPOUND_STRING("Light 3 buoys. Save the crew."),
+        .reward = COMPOUND_STRING("The harbor's thanks"),
+    },
+    {
+        .id = 7, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_RECORDING_ACTIVE, .completedFlag = FLAG_MISSION_RECORDING_DONE,
+        .title = COMPOUND_STRING("A VOICE ON THE LINE"),
+        .description = COMPOUND_STRING("A father left a message."),
+        .objective = COMPOUND_STRING("Take it to the PROFESSOR at HQ."),
+        .reward = COMPOUND_STRING("A direction"),
+    },
 };

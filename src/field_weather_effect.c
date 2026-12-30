@@ -1413,6 +1413,11 @@ void FogHorizontal_Main(void)
                 CpuCopy16(PortalStorm_FogPalette(), &gPlttBufferFaded[OBJ_PLTT_ID(gWeatherPtr->contrastColorMapSpritePalIndex)], PLTT_SIZE_4BPP);
                 Weather_SetTargetBlendCoeffs(6, 11, 3);
             }
+            else if (gMapHeader.regionMapSectionId == MAPSEC_SIGNAL_PLATFORM)
+            {
+                Weather_SetTargetBlendCoeffs(6, 10, 3); // the way between the rocks has to stay visible
+                UpdateShadowColor(RGB_GRAY);
+            }
             else
             {
                 Weather_SetTargetBlendCoeffs(12, 8, 3);

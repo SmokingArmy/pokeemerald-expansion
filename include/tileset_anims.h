@@ -31,6 +31,7 @@ void InitTilesetAnim_VerdantExpanse(void);
 void InitTilesetAnim_EvermereRoute(void);
 void InitTilesetAnim_GlimmerCave(void);
 void InitTilesetAnim_TideGym(void);
+void InitTilesetAnim_SignalPlatform(void);
 void InitTilesetAnim_Cave(void);
 void InitTilesetAnim_BikeShop(void);
 void InitTilesetAnim_Underwater(void);

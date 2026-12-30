@@ -25,6 +25,7 @@
 #include "link.h"
 #include "match_call.h"
 #include "metatile_behavior.h"
+#include "nexus_calls.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "safari_zone.h"
@@ -699,6 +700,8 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior) && UpdateRepelCounter() == TRUE)
         return TRUE;
     if (OnStep_DexNavSearch())
+        return TRUE;
+    if (TryStartNexusCall())
         return TRUE;
     return FALSE;
 }
