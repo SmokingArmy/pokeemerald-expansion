@@ -353,6 +353,9 @@ const u32 gObjectEventPic_Fossil[] = INCGFX_U32("graphics/object_events/pics/mis
 const u32 gObjectEventPic_SubmarineShadow[] = INCGFX_U32("graphics/object_events/pics/misc/submarine_shadow.png", ".4bpp");
 const u16 gObjectEventPal_SubmarineShadow[] = INCGFX_U16("graphics/object_events/palettes/submarine_shadow.pal", ".gbapal");
 const u32 gObjectEventPic_Truck[] = INCGFX_U32("graphics/object_events/pics/misc/truck.png", ".4bpp");
+const u32 gObjectEventPic_MineCart[] = INCGFX_U32("graphics/object_events/pics/misc/mine_cart.png", ".4bpp");
+const u32 gObjectEventPic_Geode[] = INCGFX_U32("graphics/object_events/pics/misc/geode.png", ".4bpp");
+const u16 gObjectEventPal_Mine[] = INCGFX_U16("graphics/object_events/palettes/mine.pal", ".gbapal");
 const u16 gObjectEventPal_Truck[] = INCGFX_U16("graphics/object_events/palettes/truck.pal", ".gbapal");
 const u16 gObjectEventPal_Vigoroth[] = INCGFX_U16("graphics/object_events/palettes/vigoroth.pal", ".gbapal");
 const u32 gObjectEventPic_BirchsBag[] = INCGFX_U32("graphics/object_events/pics/misc/birchs_bag.png", ".4bpp");
@@ -760,3 +763,9 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #endif // IS_FRLG
+
+#if !IS_FRLG // the workers with the hard hats for our own world
+const u16 gObjectEventPic_WorkerM[] = INCGFX_U16("graphics/object_events/pics/people/worker_m.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_WorkerF[] = INCGFX_U16("graphics/object_events/pics/people/worker_f.png", ".4bpp", "-mwidth 4 -mheight 4");
+#endif
+

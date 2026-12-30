@@ -71,7 +71,7 @@ def run(n):
     for q in LJ:
         sp=q.get('primary_tileset')==l['primary_tileset'];ss=q.get('secondary_tileset')==l['secondary_tileset']
         if not(sp or ss):continue
-        u={int(v)&1023 for f in('blockdata_filepath','border_filepath') for v in np.fromfile(R+q[f],'<u2')}
+        u={int(v)&1023 for f in('blockdata_filepath','border_filepath') for v in (np.frombuffer(git(q[f]),'<u2') if q['id'] in {t_['lay'] for t_ in T.values()} else np.fromfile(R+q[f],'<u2'))}
         for mj in MJ:
             if mj[1]==q['id']:u|=mj[2]
         ids|={v for v in u if (sp if v<512 else ss)}
@@ -136,6 +136,55 @@ def run(n):
                 f=e[:8]+[crumb(k,y,px(e[4+k])>0) if path(e[4+k]) else 0 for k in range(4)]
             else:continue
             d[y,x]=newblock(f,int(AT[i//512][i%512]))|(int(d0[y,x])&~1023)
+    # ---- bridges and steps in the stuff of the road
+    order=sorted(range(10,10+len(cc)),key=lambda i:-pal[i].sum());lit,md,dk,ed_=order[0],order[len(order)//2],order[-1],15
+    def cellput(x,y,z):                                 # a whole cell in the road's colours
+        i=int(d0[y,x])&1023;d[y,x]=newblock([put(z[q//2*8:q//2*8+8,q%2*8:q%2*8+8].astype(np.uint8)) for q in range(4)]+[0]*8,int(AT[i//512][i%512]))|(int(d0[y,x])&~1023)
+    def stairs_(l,r):
+        z=np.zeros((16,16),int)
+        for j in range(16):z[j]=[lit,md,md,ed_ if n!='Willowmere' else dk][j%4]
+        if l:z[:,:4]=md;z[:,0]=ed_;z[:,3]=ed_;z[:,1]=lit
+        if r:z[:,12:]=md;z[:,15]=ed_;z[:,12]=ed_;z[:,13]=lit
+        return z
+    if n!='Tidehaven':
+        for y in range(H_):
+            for x in range(W_):
+                i=int(d0[y,x])&1023
+                if i in(116,117,118):cellput(x,y,stairs_(i==116,i==118))
+    if n=='Evermere':
+        for y0,y1 in((13,15),(40,45)):
+            for y in range(y0,y1+1):
+                post=y in(y0,y1) or (y1-y0>3 and y==y0+3)
+                for x in(28,29,30):
+                    z=ix.copy()
+                    if y==y1:z[14]=dk;z[15]=ed_
+                    if y==y0:z[0]=ed_;z[1]=lit
+                    if x!=29:                           # a low stone wall along the water
+                        w=np.zeros((16,8),int);w[:]=md;w[:,0]=ed_;w[:,1]=lit;w[:,2]=lit;w[:,5]=dk;w[:,6]=ed_;w[:,7]=dk;w[7,1:6]=dk
+                        if post:w[2:14]=lit;w[2]=ed_;w[13]=ed_;w[2:14,0]=ed_;w[2:14,7]=ed_;w[9:13,1:7]=md;w[8,1:7]=dk
+                        if x==28:z[:,:8]=w
+                        else:z[:,8:]=w[:,::-1]
+                    cellput(x,y,z)
+    if n=='Willowmere':
+        gp=np.array([[int(v) for v in q.split()] for q in git(pd+'/palettes/01.pal').decode().replace('\r','').split('\n')[3:19]]);green=[i for i in range(1,16) if gp[i][1]>gp[i][0]];br=[i for i in range(1,16) if gp[i][0]>gp[i][2]+24 and gp[i][0]>=gp[i][1]+16];print('greens',[(i,gp[i].tolist()) for i in green],'browns',[(i,gp[i].tolist()) for i in br])
+        br=sorted(br,key=lambda i:gp[i].sum());mk={};mp_={g_:min(br,key=lambda i:abs(gp[i].sum()-gp[g_].sum()*.8)) for g_ in green}
+        def brown(e):
+            if e>>12!=1 or not e&1023:return e
+            k=e&1023                                    # in place: only the bridge uses these pictures
+            if k not in mk:
+                users={i_ for i_ in ids if any(int(v)&1023==k for v in ME[i_//512][i_%512])};assert users<=own,(k,users-own)
+                z=TI[k//512][k%512].copy();o_=z.copy()
+                for a_,b_ in mp_.items():z[o_==a_]=b_
+                TI[k//512][k%512]=z;mk[k]=1
+            return e
+        own={int(d0[y,x])&1023 for y in range(27,31) for x in range(50,55)}
+        LW=[0xB001,0xB002,0xB003,0xB004];dry={27:{(50,0),(53,0),(53,1),(54,0),(54,1)},30:{(50,0),(50,1),(51,0),(53,1),(54,0),(54,1),(50,2),(50,3),(51,2),(53,3),(54,2),(54,3)}}
+        for y in range(27,31):
+            for x in range(50,55):
+                i=int(d0[y,x])&1023;e=[brown(int(v)) for v in ME[i//512][i%512]]
+                for q in range(4):
+                    if (x,q) in dry.get(y,()) and e[q]>>12==2:e[q]=LW[q]
+                ME[i//512][i%512]=e                     # these blocks are used by this bridge alone
     print('over old art',sum(1 for k in made.values() if (readpng(git((pd,sd)[k//512]+'/tiles.png'))[k%512].any() if k%512<len(readpng(git((pd,sd)[k//512]+'/tiles.png'))) else 0)));print(n,'free at start',stat[0]+len(free),'tiles',stat[0],'left',len(free),'blocks',stat[1],'left',len(fm),'colours',cc.astype(int).tolist(),edge.tolist())
     return dict(d=d,TI=TI,ME=ME,AT=AT,pal=pal,pd=pd,sd=sd,l=l,W=W_,H=H_)
 if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1] in('try','install'):

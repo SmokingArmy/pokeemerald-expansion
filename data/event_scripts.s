@@ -1763,6 +1763,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Willowmere_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/Willowmere_PokemonCenter/scripts.inc"
 	.include "data/maps/Willowmere/scripts.inc"
+	.include "data/maps/CrystalCavern/scripts.inc"
+	.include "data/maps/MountainRoad/scripts.inc"
 	.include "data/maps/RiverRoad/scripts.inc"
 	.include "data/maps/SignalPlatform/scripts.inc"
 	.include "data/maps/GlimmerCave/scripts.inc"

@@ -184,7 +184,9 @@
     "Willowmere_Cabin",
     "Willowmere_Farmhouse",
     "Willowmere_Barn",
-    "Willowmere_Mill"
+    "Willowmere_Mill",
+    "MountainRoad",
+    "CrystalCavern"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

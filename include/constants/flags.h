@@ -708,21 +708,21 @@
 #define FLAG_LUNCH_1  0x28D // Dresco lunch run
 #define FLAG_LUNCH_2  0x28E // Dresco lunch run
 #define FLAG_LUNCH_3  0x28F // Dresco lunch run
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
+#define FLAG_MISSION_RAIL_ACTIVE  0x290 // Chapter 4
+#define FLAG_MISSION_RAIL_DONE  0x291 // Chapter 4
+#define FLAG_MISSION_GEODE_ACTIVE  0x292 // Chapter 4
+#define FLAG_MISSION_GEODE_DONE  0x293 // Chapter 4
+#define FLAG_GEODE_1  0x294 // Chapter 4
+#define FLAG_GEODE_2  0x295 // Chapter 4
+#define FLAG_GEODE_3  0x296 // Chapter 4
+#define FLAG_GEODE_4  0x297 // Chapter 4
+#define FLAG_ITEM_MOUNTAIN_ROAD_1  0x298 // Chapter 4
+#define FLAG_ITEM_MOUNTAIN_ROAD_2  0x299 // Chapter 4
+#define FLAG_ITEM_MOUNTAIN_ROAD_3  0x29A // Chapter 4
+#define FLAG_ITEM_MOUNTAIN_ROAD_4  0x29B // Chapter 4
+#define FLAG_ITEM_CRYSTAL_CAVERN_1  0x29C // Chapter 4
+#define FLAG_ITEM_CRYSTAL_CAVERN_2  0x29D // Chapter 4
+#define FLAG_ITEM_CRYSTAL_CAVERN_3  0x29E // Chapter 4
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
 #define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
 #define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag

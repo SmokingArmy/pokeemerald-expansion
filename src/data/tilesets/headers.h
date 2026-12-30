@@ -209,6 +209,50 @@ const struct Tileset gTileset_BloomGymB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_MountainRoad =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_MountainRoad,
+    .palettes = gTilesetPalettes_MountainRoad,
+    .metatiles = gMetatiles_MountainRoad,
+    .metatileAttributes = gMetatileAttributes_MountainRoad,
+    .callback = InitTilesetAnim_MountainRoad,
+};
+
+const struct Tileset gTileset_MountainRoadB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MountainRoadB,
+    .palettes = gTilesetPalettes_MountainRoadB,
+    .metatiles = gMetatiles_MountainRoadB,
+    .metatileAttributes = gMetatileAttributes_MountainRoadB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_CrystalCavern =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CrystalCavern,
+    .palettes = gTilesetPalettes_CrystalCavern,
+    .metatiles = gMetatiles_CrystalCavern,
+    .metatileAttributes = gMetatileAttributes_CrystalCavern,
+    .callback = InitTilesetAnim_CrystalCavern,
+};
+
+const struct Tileset gTileset_CrystalCavernB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CrystalCavernB,
+    .palettes = gTilesetPalettes_CrystalCavernB,
+    .metatiles = gMetatiles_CrystalCavernB,
+    .metatileAttributes = gMetatileAttributes_CrystalCavernB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

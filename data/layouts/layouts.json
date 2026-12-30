@@ -9708,6 +9708,28 @@
       "border_filepath": "data/layouts/Willowmere_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Willowmere_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MOUNTAIN_ROAD",
+      "name": "MountainRoad_Layout",
+      "width": 76,
+      "height": 52,
+      "primary_tileset": "gTileset_MountainRoad",
+      "secondary_tileset": "gTileset_MountainRoadB",
+      "border_filepath": "data/layouts/MountainRoad/border.bin",
+      "blockdata_filepath": "data/layouts/MountainRoad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CRYSTAL_CAVERN",
+      "name": "CrystalCavern_Layout",
+      "width": 50,
+      "height": 38,
+      "primary_tileset": "gTileset_CrystalCavern",
+      "secondary_tileset": "gTileset_CrystalCavernB",
+      "border_filepath": "data/layouts/CrystalCavern/border.bin",
+      "blockdata_filepath": "data/layouts/CrystalCavern/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

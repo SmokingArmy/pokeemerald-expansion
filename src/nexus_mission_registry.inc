@@ -94,4 +94,21 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Fill 4 bowls, then tell the farmer."),
         .reward = COMPOUND_STRING("Seeds and berries"),
     },
+    {
+        .id = 12, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_RAIL_ACTIVE, .completedFlag = FLAG_MISSION_RAIL_DONE,
+        .title = COMPOUND_STRING("THE DEAD LINE"),
+        .description = COMPOUND_STRING("Why did every train stop at once?"),
+        .objective = COMPOUND_STRING("Reach EMBERLINE through the cavern."),
+        .reward = COMPOUND_STRING("Trains across the mountains"),
+    },
+    {
+        .id = 13, .category = NX_MISSION_SIDE,
+        .acceptedFlag = FLAG_MISSION_GEODE_ACTIVE, .completedFlag = FLAG_MISSION_GEODE_DONE,
+        .progressVar = VAR_GEODE_COUNT, .target = 4,
+        .title = COMPOUND_STRING("SHINY INSIDE"),
+        .description = COMPOUND_STRING("Plain outside, treasure inside."),
+        .objective = COMPOUND_STRING("Bring 4 geodes to PIM on ROUTE 105."),
+        .reward = COMPOUND_STRING("Whatever is inside"),
+    },
 };

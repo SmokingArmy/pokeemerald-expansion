@@ -470,6 +470,14 @@ static const struct SpriteFrameImage sPicTable_MrBrineysBoat[] = {
     overworld_frame(gObjectEventPic_MrBrineysBoat, 4, 4, 2),
 };
 
+static const struct SpriteFrameImage sPicTable_MineCart[] = {
+    obj_frame_tiles(gObjectEventPic_MineCart),
+};
+
+static const struct SpriteFrameImage sPicTable_Geode[] = {
+    obj_frame_tiles(gObjectEventPic_Geode),
+};
+
 static const struct SpriteFrameImage sPicTable_Truck[] = {
     obj_frame_tiles(gObjectEventPic_Truck),
 };
@@ -2325,3 +2333,14 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+#if !IS_FRLG // the workers with the hard hats for our own world
+static const struct SpriteFrameImage sPicTable_WorkerM[] = {
+    overworld_ascending_frames(gObjectEventPic_WorkerM, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_WorkerF[] = {
+    overworld_ascending_frames(gObjectEventPic_WorkerF, 4, 4),
+};
+#endif
+

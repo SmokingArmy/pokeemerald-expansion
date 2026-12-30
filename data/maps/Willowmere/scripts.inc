@@ -14,7 +14,13 @@ Willowmere_OnTransition:
 	call_if_unset FLAG_MISSION_TRAIL_DONE, Willowmere_HungryHere
 	call_if_set FLAG_MISSION_TRAIL_DONE, Willowmere_FedHere
 	call_if_eq VAR_RIVER_STATE, 3, Willowmere_AfterGym
+	call_if_ge VAR_RIVER_STATE, 5, Willowmere_GuardAside
 	end
+
+Willowmere_GuardAside:
+	setobjectxyperm LOCALID_WILLOWMERE_GUARD, 68, 21
+	setobjectmovementtype LOCALID_WILLOWMERE_GUARD, MOVEMENT_TYPE_FACE_DOWN
+	return
 
 Willowmere_HungryHere:
 	clearflag FLAG_TEMP_15
@@ -447,10 +453,9 @@ Willowmere_Road_Text:
 	.string "ones take a while.$"
 
 Willowmere_Road_Soon:
-	.string "Your friend was here at sunrise and\n"
-	.string "asked when we will be done. Twice.\p"
-	.string "Soon! We found the road again. Now we\n"
-	.string "only have to find its other end.$"
+	.string "The road is open again! Up you go.\p"
+	.string "Watch out for the steam vents. And\n"
+	.string "the train is stuck, so it is a walk.$"
 
 Willowmere_SignTown::
 	msgbox Willowmere_SignTown_Text, MSGBOX_SIGN

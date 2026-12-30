@@ -32,6 +32,8 @@ void InitTilesetAnim_EvermereRoute(void);
 void InitTilesetAnim_GlimmerCave(void);
 void InitTilesetAnim_TideGym(void);
 void InitTilesetAnim_Willowmere(void);
+void InitTilesetAnim_CrystalCavern(void);
+void InitTilesetAnim_MountainRoad(void);
 void InitTilesetAnim_RiverRoad(void);
 void InitTilesetAnim_BloomGym(void);
 void InitTilesetAnim_Willowmere(void);

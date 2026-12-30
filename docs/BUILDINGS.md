@@ -30,4 +30,6 @@ Routes keep the sand road. Inside a town the road changes, at least nine cells a
 | Tidehaven | grey harbor paving; sand by the beach and the lighthouse |
 | Willowmere | trodden farm earth |
 
+Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brown wood in Willowmere.
+
 `docs/build_scripts/paths/paths.py` cuts the surfaces from the tile sheet and swaps them into the finished maps.

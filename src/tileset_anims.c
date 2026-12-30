@@ -824,6 +824,38 @@ void InitTilesetAnim_RiverRoad(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_RiverRoad;
 }
 
+// CrystalCavern: written by docs/build_scripts/mount
+static const u16 sTilesetAnims_CrystalCavern[] = INCBIN_U16("data/tilesets/primary/crystal_cavern/anim/twinkle.bin");
+
+static void TilesetAnim_CrystalCavern(u16 timer)
+{
+    if (timer % 10 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_CrystalCavern + (timer / 10) % 6 * 3 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(303)), 3 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_CrystalCavern(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 60;
+    sPrimaryTilesetAnimCallback = TilesetAnim_CrystalCavern;
+}
+
+// MountainRoad: written by docs/build_scripts/mount
+static const u16 sTilesetAnims_MountainRoad[] = INCBIN_U16("data/tilesets/primary/mountain_road/anim/steam.bin");
+
+static void TilesetAnim_MountainRoad(u16 timer)
+{
+    if (timer % 9 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_MountainRoad + (timer / 9) % 6 * 8 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(935)), 8 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_MountainRoad(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 54;
+    sPrimaryTilesetAnimCallback = TilesetAnim_MountainRoad;
+}
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

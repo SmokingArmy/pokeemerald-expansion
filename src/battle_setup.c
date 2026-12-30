@@ -765,7 +765,7 @@ static void CB2_EndMarowakBattle(void)
 // Willowmere, and the river road from the middle of the bridge on
 bool32 IsValleyGrassAt(s32 x)
 {
-    return gMapHeader.regionMapSectionId == MAPSEC_WILLOWMERE
+    return gMapHeader.regionMapSectionId == MAPSEC_WILLOWMERE || gMapHeader.mapLayoutId == LAYOUT_MOUNTAIN_ROAD
         || (gMapHeader.mapLayoutId == LAYOUT_RIVER_ROAD && x - MAP_OFFSET >= 30);
 }
 
