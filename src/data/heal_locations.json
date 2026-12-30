@@ -369,6 +369,16 @@
       "respawn_npc": "LOCALID_TIDEHAVEN_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_DRESCO_CITY",
+      "map": "MAP_DRESCO_CITY",
+      "x": 10,
+      "y": 16,
+      "respawn_map": "MAP_DRESCO_CITY_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_DRESCO_CITY_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

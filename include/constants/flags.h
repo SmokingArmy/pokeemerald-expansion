@@ -703,11 +703,11 @@
 #define FLAG_UNUSED_0x288  0x288 // Unused Flag
 #define FLAG_UNUSED_0x289  0x289 // Unused Flag
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
+#define FLAG_MISSION_LUNCH_ACTIVE  0x28B // Dresco lunch run
+#define FLAG_MISSION_LUNCH_DONE  0x28C // Dresco lunch run
+#define FLAG_LUNCH_1  0x28D // Dresco lunch run
+#define FLAG_LUNCH_2  0x28E // Dresco lunch run
+#define FLAG_LUNCH_3  0x28F // Dresco lunch run
 #define FLAG_UNUSED_0x290  0x290 // Unused Flag
 #define FLAG_UNUSED_0x291  0x291 // Unused Flag
 #define FLAG_UNUSED_0x292  0x292 // Unused Flag

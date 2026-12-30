@@ -3378,6 +3378,11 @@ bool16 BufferUnionRoomPlayerName(void)
     if (!ShouldCheckForUnionRoom())
         return FALSE;
 
+    // Never filled in when the Union Room is switched off: then it holds zeroes and no end of
+    // string, and copying it would run over the text printers and the fonts.
+    if (OW_UNION_DISABLE_CHECK || sUnionRoomPlayerName[0] == 0)
+        return FALSE;
+
     if (sUnionRoomPlayerName[0] != EOS)
     {
         StringCopy(gStringVar1, sUnionRoomPlayerName);

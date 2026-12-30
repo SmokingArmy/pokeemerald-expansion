@@ -1,0 +1,7 @@
+exec(open('sig.py').read())
+b.var(0x40FB,1);cmd(0xBEE3);cmd(0xBEE1,65,60)
+b.warp('DrescoCity',10,17,300);go('UP',2);b.step(150);go('UP',4)
+b.tap('UP',6,20);b.tap('A',6,30);say(60,every=20);st('nurse');cap()
+b.step(200);cap()
+b.warp('DrescoCity_Mart',2,3,300);b.tap('LEFT',6,20);b.tap('A',6,120);b.tap('A',6,120);cap();b.tap('A',6,200);cap();b.step(200);cap();b.tap('DOWN',6,60);cap()
+sheet('/tmp/fr/mart.png',c=7,z=1)

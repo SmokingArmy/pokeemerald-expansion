@@ -728,6 +728,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_SignalSea,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_DRESCO_STREET] =
+    {
+        .name = _("Dresco Street"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(DrescoStreet),
+        .background = ENVIRONMENT_BACKGROUND(DrescoStreet),
+        .palette = gBattleEnvironmentPalette_DrescoStreet,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_GLIMMER_CAVE] =
     {
         .name = _("Glimmer Cave"),

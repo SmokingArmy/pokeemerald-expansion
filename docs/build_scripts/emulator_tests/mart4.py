@@ -1,0 +1,16 @@
+exec(open('sig.py').read())
+v=sys.argv[1];b.var(0x40FB,1)
+if 'p' in v:cmd(0xBEE3);cmd(0xBEE1,65,60)
+if 'c' in v:b.warp('Tidehaven_PokemonCenter',7,4,300)
+if 'n' in v:b.tap('UP',6,20);b.tap('A',6,30);say(60,every=60);b.step(200)
+if 'N' in v:b.tap('UP',6,20);b.tap('A',6,30);say(60,'B',every=60);b.step(200)
+if 'd' in v:b.warp('DrescoCity',10,17,300)
+if 't' in v:b.warp('DrescoCity',50,40,300);b.tap('UP',6,20);b.tap('A',6,60);say(20,every=50)
+b.warp('DrescoCity_Mart',2,3,300);b.tap('LEFT',6,20);b.tap('A',6,120);b.tap('A',6,120);b.tap('A',6,200)
+im=b.img().convert('L').crop((115,20,160,30));import numpy as np
+print(v,'TEXT' if (np.array(im)>200).any() else 'EMPTY',b.map);im=b.img();im.save('/tmp/fr/m_%s.png'%v)
+P=lambda s,k:struct.unpack('<16H',b.rd(SYM[s]+k*32,32))
+print('pal15',[hex(q) for q in P('gPlttBufferFaded',15)][:8]);print('pal14',[hex(q) for q in P('gPlttBufferFaded',14)][:8])
+v0=b.rd(0x6000000,0x4000);print('active',b.rd(SYM['sActive'],1) if 'sActive' in SYM else '')
+for n in('gDisableTextPrinters','sFirstTextPrinter','sTextPrinters','sTempTextPrinter','gTextFlags'):
+    if n in SYM:print(n,hex(SYM[n]),b.rd(SYM[n],16).hex())

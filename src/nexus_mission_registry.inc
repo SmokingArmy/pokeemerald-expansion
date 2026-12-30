@@ -60,4 +60,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Take it to the PROFESSOR at HQ."),
         .reward = COMPOUND_STRING("A direction"),
     },
+    {
+        .id = 8, .category = NX_MISSION_SIDE,
+        .acceptedFlag = FLAG_MISSION_LUNCH_ACTIVE, .completedFlag = FLAG_MISSION_LUNCH_DONE,
+        .progressVar = VAR_LUNCH_COUNT, .target = 3,
+        .title = COMPOUND_STRING("LUNCH RUN"),
+        .description = COMPOUND_STRING("Three sandwiches, one city."),
+        .objective = COMPOUND_STRING("Deliver them all in DRESCO CITY."),
+        .reward = COMPOUND_STRING("Something from a cousin"),
+    },
 };
