@@ -139,7 +139,7 @@ Route102_FallsGirl::
 Route102_FallsGirl_Text:
 	.string "Pretty, right? I come here to draw.\p"
 	.string "At dusk, a blue light shines through\n"
-	.string "the water. Rocks do not do that…\p"
+	.string "the water. Rocks don't do that…\p"
 	.string "The stones go right up to it. I keep\n"
-	.string "telling myself I will look tomorrow.$"
+	.string "telling myself I'll look tomorrow.$"
 

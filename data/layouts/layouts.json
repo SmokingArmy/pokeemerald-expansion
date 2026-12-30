@@ -9653,6 +9653,17 @@
       "border_filepath": "data/layouts/GlimmerCave/border.bin",
       "blockdata_filepath": "data/layouts/GlimmerCave/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TIDEHAVEN_GYM",
+      "name": "Tidehaven_Gym_Layout",
+      "width": 17,
+      "height": 24,
+      "primary_tileset": "gTileset_TideGym",
+      "secondary_tileset": "gTileset_TideGymB",
+      "border_filepath": "data/layouts/Tidehaven_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Tidehaven_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -790,6 +790,10 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_DRESCO_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_GYM || gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_ARENA)
         return BATTLE_ENVIRONMENT_NEON_GYM;
+    if (gMapHeader.mapLayoutId == LAYOUT_TIDEHAVEN_GYM)
+        return BATTLE_ENVIRONMENT_TIDE_GYM;
+    if (gMapHeader.mapLayoutId == LAYOUT_GLIMMER_CAVE)
+        return BATTLE_ENVIRONMENT_GLIMMER_CAVE;
 
     if (ShouldUseFishingEnvironmentInBattle())
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);

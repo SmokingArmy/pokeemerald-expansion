@@ -702,6 +702,32 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_NeonGym,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_TIDE_GYM] =
+    {
+        .name = _("Tide Gym"),
+        .naturePower = MOVE_HYDRO_PUMP,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(TideGym),
+        .background = ENVIRONMENT_BACKGROUND(TideGym),
+        .palette = gBattleEnvironmentPalette_TideGym,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+    [BATTLE_ENVIRONMENT_GLIMMER_CAVE] =
+    {
+        .name = _("Glimmer Cave"),
+        .naturePower = MOVE_POWER_GEM,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_ROCK,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(GlimmerCave),
+        .background = ENVIRONMENT_BACKGROUND(GlimmerCave),
+        .palette = gBattleEnvironmentPalette_GlimmerCave,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
 
     [BATTLE_ENVIRONMENT_SPACE_ORBIT] =
     {

@@ -3,9 +3,18 @@ Route103Coast_MapScripts::
 	.byte 0
 
 CoastRoute_OnTransition:
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
+	setflag FLAG_TEMP_12
+	call_if_eq VAR_FRIEND_STATE, 0, CoastRoute_FriendHere
 	setflag FLAG_TEMP_11
 	call_if_eq VAR_TIDEHAVEN_BEACON, 1, CoastRoute_LensHere
 	end
+
+CoastRoute_FriendHere:
+	clearflag FLAG_TEMP_12
+	return
 
 CoastRoute_LensHere:
 	clearflag FLAG_TEMP_11
@@ -156,4 +165,245 @@ CoastRoute_SignBeach::
 CoastRoute_SignBeach_Text:
 	.string "LONG BEACH\n"
 	.string "Please take your trash home.$"
+
+CoastRoute_Friend28::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk28
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk28:
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	step_end
+
+CoastRoute_Friend29::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk29
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk29:
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	step_end
+
+CoastRoute_Friend30::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk30
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk30:
+	walk_left
+	walk_up
+	walk_up
+	step_end
+
+CoastRoute_Friend31::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk31
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk31:
+	walk_up
+	walk_up
+	step_end
+
+CoastRoute_Friend32::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk32
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk32:
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+CoastRoute_Friend33::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk33
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk33:
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+CoastRoute_Friend::
+	lock
+	faceplayer
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendTalk:
+	call Friend_FaceHappy
+	msgbox CoastRoute_Friend_Hi, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox CoastRoute_Friend_Team, MSGBOX_DEFAULT
+	closemessage
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, CoastRoute_FriendKai
+	trainerbattle_earlyrival TRAINER_FRIEND_MIA_1, RIVAL_BATTLE_HEAL_AFTER, Friend_Lose1, Friend_Win1
+	goto CoastRoute_FriendDone
+CoastRoute_FriendKai:
+	trainerbattle_earlyrival TRAINER_FRIEND_KAI_1, RIVAL_BATTLE_HEAL_AFTER, Friend_Lose1, Friend_Win1
+CoastRoute_FriendDone:
+	setvar VAR_FRIEND_STATE, 1
+	call Friend_FaceSad
+	msgbox CoastRoute_Friend_Dad, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox CoastRoute_Friend_Bye, MSGBOX_DEFAULT
+	hidemugshot
+	giveitem ITEM_SUPER_POTION, 3
+	closemessage
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendLeaves
+	waitmovement 0
+	removeobject LOCALID_ROUTE103_FRIEND
+	releaseall
+	end
+
+CoastRoute_FriendLeaves:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+@ Your friend from next door is the other hero: a girl if you are a boy, a boy if you are a girl
+Friend_SetGirl::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+	return
+
+Friend_SetBoy::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+	return
+
+Friend_Face::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_FaceGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_FaceBoy
+	return
+
+Friend_FaceGirl:
+	mugshot MUGSHOT_GIRL, MUGSHOT_NEUTRAL
+	return
+
+Friend_FaceBoy:
+	mugshot MUGSHOT_BOY, MUGSHOT_NEUTRAL
+	return
+
+Friend_FaceHappy::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_FaceHappyGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_FaceHappyBoy
+	return
+
+Friend_FaceHappyGirl:
+	mugshot MUGSHOT_GIRL, MUGSHOT_HAPPY
+	return
+
+Friend_FaceHappyBoy:
+	mugshot MUGSHOT_BOY, MUGSHOT_HAPPY
+	return
+
+Friend_FaceSet::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_FaceSetGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_FaceSetBoy
+	return
+
+Friend_FaceSetGirl:
+	mugshot MUGSHOT_GIRL, MUGSHOT_DETERMINED
+	return
+
+Friend_FaceSetBoy:
+	mugshot MUGSHOT_BOY, MUGSHOT_DETERMINED
+	return
+
+Friend_FaceSad::
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_FaceSadGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_FaceSadBoy
+	return
+
+Friend_FaceSadGirl:
+	mugshot MUGSHOT_GIRL, MUGSHOT_SAD
+	return
+
+Friend_FaceSadBoy:
+	mugshot MUGSHOT_BOY, MUGSHOT_SAD
+	return
+
+CoastRoute_Friend_Hi:
+	.string "{PLAYER}! I knew you would come down\n"
+	.string "this road sooner or later.\p"
+	.string "Look at you, out on a real journey.\n"
+	.string "And with a partner like that!$"
+
+CoastRoute_Friend_Team:
+	.string "I didn't sit around either.\n"
+	.string "I caught a team of my own.\p"
+	.string "Come on. Neighbors first, trainers\n"
+	.string "second. Show me what you've got!$"
+
+Friend_Lose1:
+	.string "Wow… you really got strong!$"
+
+Friend_Win1:
+	.string "I won? Don't tell your MOM!$"
+
+CoastRoute_Friend_Dad:
+	.string "I'm not only here to train.\p"
+	.string "My dad works along this coast. He was\n"
+	.string "supposed to call days ago.\p"
+	.string "He always calls.$"
+
+CoastRoute_Friend_Bye:
+	.string "So I'm asking around in TIDEHAVEN.\n"
+	.string "Someone there must have seen him.\p"
+	.string "Your team is all patched up. And\n"
+	.string "take these, for the road.$"
 

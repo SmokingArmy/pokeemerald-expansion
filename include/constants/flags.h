@@ -263,7 +263,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
+#define FLAG_ITEM_TIDE_GYM_MYSTIC_WATER      0xE9
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -526,7 +526,7 @@
 
 #define FLAG_ITEM_GLIMMER_MOON_STONE         0x1DE
 #define FLAG_ITEM_GLIMMER_ESCAPE_ROPE        0x1DF
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
+#define FLAG_TIDE_TM_RECEIVED                0x1E0
 #define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag

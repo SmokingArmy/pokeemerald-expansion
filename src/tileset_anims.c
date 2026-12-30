@@ -738,6 +738,23 @@ void InitTilesetAnim_GlimmerCave(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_GlimmerCave;
 }
 
+// Tidehaven Gym: the basin and the falls behind the leader. build_scripts/tgym/inst.py writes water.bin.
+#define TIDE_GYM_TILES 32
+static const u16 sTilesetAnims_TideGym[] = INCBIN_U16("data/tilesets/primary/tide_gym/anim/water.bin");
+
+static void TilesetAnim_TideGym(u16 timer)
+{
+    if (timer % 12 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_TideGym + (timer / 12) % 8 * TIDE_GYM_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), TIDE_GYM_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_TideGym(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 192;
+    sPrimaryTilesetAnimCallback = TilesetAnim_TideGym;
+}
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

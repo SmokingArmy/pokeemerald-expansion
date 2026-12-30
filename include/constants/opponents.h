@@ -891,6 +891,16 @@
 #define TRAINER_COAST_OLLIE           TRAINER_ANDREW
 #define TRAINER_COAST_FINN            TRAINER_BILLY
 
+// Tidehaven Gym and the friend from next door, in the slots of places that cannot be reached
+#define TRAINER_TIDE_FINLEY           TRAINER_IVAN
+#define TRAINER_TIDE_MAREN            TRAINER_CLAUDE
+#define TRAINER_TIDE_OTTO             TRAINER_HUEY
+#define TRAINER_TIDE_LEADER           TRAINER_DARIAN
+#define TRAINER_FRIEND_KAI_1          TRAINER_BRENDAN_ROUTE_103_MUDKIP
+#define TRAINER_FRIEND_KAI_2          TRAINER_BRENDAN_ROUTE_110_MUDKIP
+#define TRAINER_FRIEND_MIA_1          TRAINER_MAY_ROUTE_103_MUDKIP
+#define TRAINER_FRIEND_MIA_2          TRAINER_MAY_ROUTE_110_MUDKIP
+
 #define TRAINER_DRESCO_JETT           858
 #define TRAINER_DRESCO_RHEA           859
 #define TRAINER_DRESCO_STEEL_LEADER   860

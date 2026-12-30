@@ -121,6 +121,28 @@ const struct Tileset gTileset_GlimmerCave =
     .callback = InitTilesetAnim_GlimmerCave,
 };
 
+const struct Tileset gTileset_TideGym =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_TideGym,
+    .palettes = gTilesetPalettes_TideGym,
+    .metatiles = gMetatiles_TideGym,
+    .metatileAttributes = gMetatileAttributes_TideGym,
+    .callback = InitTilesetAnim_TideGym,
+};
+
+const struct Tileset gTileset_TideGymB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TideGymB,
+    .palettes = gTilesetPalettes_TideGymB,
+    .metatiles = gMetatiles_TideGymB,
+    .metatileAttributes = gMetatileAttributes_TideGymB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

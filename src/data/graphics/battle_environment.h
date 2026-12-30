@@ -138,6 +138,16 @@ const u16 gBattleEnvironmentPalette_NeonGym[] = INCGFX_U16("graphics/battle_envi
 const u32 gBattleEnvironmentTilemap_NeonGym[] = INCGFX_U32("graphics/battle_environment/neon_gym/map.bin", ".smolTM");
 const u32 gBattleEnvironmentAnimTiles_NeonGym[] = INCGFX_U32("graphics/battle_environment/neon_gym/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_NeonGym[] = INCGFX_U32("graphics/battle_environment/neon_gym/anim_map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_TideGym[] = INCGFX_U32("graphics/battle_environment/tide_gym/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_TideGym[] = INCGFX_U16("graphics/battle_environment/tide_gym/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_TideGym[] = INCGFX_U32("graphics/battle_environment/tide_gym/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_TideGym[] = INCGFX_U32("graphics/battle_environment/tide_gym/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_TideGym[] = INCGFX_U32("graphics/battle_environment/tide_gym/anim_map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GlimmerCave[] = INCGFX_U32("graphics/battle_environment/glimmer_cave/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GlimmerCave[] = INCGFX_U16("graphics/battle_environment/glimmer_cave/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GlimmerCave[] = INCGFX_U32("graphics/battle_environment/glimmer_cave/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_GlimmerCave[] = INCGFX_U32("graphics/battle_environment/glimmer_cave/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_GlimmerCave[] = INCGFX_U32("graphics/battle_environment/glimmer_cave/anim_map.bin", ".smolTM");
 
 const u32 gBattleEnvironmentTiles_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_SpaceAsteroids[] = INCGFX_U16("graphics/battle_environment/space_asteroids/palette.pal", ".gbapal");

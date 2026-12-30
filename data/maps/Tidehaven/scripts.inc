@@ -1,5 +1,19 @@
 Tidehaven_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Tidehaven_OnTransition
 	.byte 0
+
+Tidehaven_OnTransition:
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
+	setflag FLAG_TEMP_12
+	call_if_eq VAR_FRIEND_STATE, 2, Tidehaven_FriendHere
+	call_if_eq VAR_FRIEND_STATE, 3, Tidehaven_FriendHere
+	end
+
+Tidehaven_FriendHere:
+	clearflag FLAG_TEMP_12
+	return
 
 Tidehaven_Welcome::
 	msgbox Tidehaven_Welcome_Text, MSGBOX_NPC
@@ -106,14 +120,26 @@ Tidehaven_OldMan_Text:
 	.string "The other half sank.$"
 
 Tidehaven_GymGuide::
-	msgbox Tidehaven_GymGuide_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE03_GET, Tidehaven_GymGuideWon
+	msgbox Tidehaven_GymGuide_Text, MSGBOX_DEFAULT
+	release
+	end
+Tidehaven_GymGuideWon:
+	msgbox Tidehaven_GymGuideWon_Text, MSGBOX_DEFAULT
+	release
 	end
 
 Tidehaven_GymGuide_Text:
-	.string "The GYM uses WATER types. The\n"
-	.string "LEADER is out at sea right now.\p"
-	.string "Come back later. Bring something\n"
-	.string "that likes WATER for lunch!$"
+	.string "CAPTAIN DELMAR is back in port, so\n"
+	.string "the GYM is open!\p"
+	.string "He loves WATER types. Bring\n"
+	.string "something that likes WATER for lunch!$"
+
+Tidehaven_GymGuideWon_Text:
+	.string "You beat the CAPTAIN? They will sing\n"
+	.string "songs about you on the docks!$"
 
 Tidehaven_Swimmer::
 	msgbox Tidehaven_Swimmer_Text, MSGBOX_NPC
@@ -176,14 +202,6 @@ Tidehaven_SignGym_Text:
 	.string "TIDEHAVEN POKéMON GYM\n"
 	.string "Make waves!$"
 
-Tidehaven_GymDoor::
-	msgbox Tidehaven_GymDoor_Text, MSGBOX_SIGN
-	end
-
-Tidehaven_GymDoor_Text:
-	.string "It is locked. A note says:\n"
-	.string "“Gone sailing. Back soon!”$"
-
 Tidehaven_StallFood::
 	lockall
 	message gText_HowMayIServeYou
@@ -217,4 +235,104 @@ Tidehaven_ShellItems:
 	.2byte ITEM_DEEP_SEA_SCALE
 	.2byte ITEM_DEEP_SEA_TOOTH
 	pokemartlistend
+
+Tidehaven_FriendScene::
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_TIDEHAVEN_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 20
+	call Friend_FaceHappy
+	msgbox Tidehaven_Friend_Badge, MSGBOX_DEFAULT
+	call Friend_Face
+	msgbox Tidehaven_Friend_Clue, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	setvar VAR_FRIEND_STATE, 3
+	goto Tidehaven_FriendAsk
+
+Tidehaven_Friend::
+	lock
+	faceplayer
+	call Friend_FaceSet
+	msgbox Tidehaven_Friend_Again, MSGBOX_DEFAULT
+Tidehaven_FriendAsk:
+	msgbox Tidehaven_Friend_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Tidehaven_FriendLater
+	closemessage
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, Tidehaven_FriendKai
+	trainerbattle_earlyrival TRAINER_FRIEND_MIA_2, RIVAL_BATTLE_HEAL_AFTER, Friend_Lose2, Friend_Win2
+	goto Tidehaven_FriendDone
+Tidehaven_FriendKai:
+	trainerbattle_earlyrival TRAINER_FRIEND_KAI_2, RIVAL_BATTLE_HEAL_AFTER, Friend_Lose2, Friend_Win2
+Tidehaven_FriendDone:
+	setvar VAR_FRIEND_STATE, 4
+	call Friend_FaceHappy
+	msgbox Tidehaven_Friend_Bye, MSGBOX_DEFAULT
+	hidemugshot
+	giveitem ITEM_RARE_CANDY
+	closemessage
+	applymovement LOCALID_TIDEHAVEN_FRIEND, Tidehaven_FriendLeaves
+	waitmovement 0
+	removeobject LOCALID_TIDEHAVEN_FRIEND
+	releaseall
+	end
+
+Tidehaven_FriendLater:
+	msgbox Tidehaven_Friend_Later, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Tidehaven_FriendLeaves:
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+Tidehaven_Friend_Badge:
+	.string "{PLAYER}! I heard the whole GYM\n"
+	.string "cheering from out here.\p"
+	.string "That's the TIDE BADGE, right?\n"
+	.string "You did it!$"
+
+Tidehaven_Friend_Clue:
+	.string "I went through the harbor log.\n"
+	.string "My dad's name is in it.\p"
+	.string "He boarded a ship here weeks ago.\n"
+	.string "Where it was headed is smudged.\p"
+	.string "So he was here. That's more than I\n"
+	.string "knew yesterday.$"
+
+Tidehaven_Friend_Again:
+	.string "I keep reading that page over and\n"
+	.string "over. I need to clear my head.$"
+
+Tidehaven_Friend_Ask:
+	.string "Battle me again? I trained all the\n"
+	.string "way down the beach.$"
+
+Tidehaven_Friend_Later:
+	.string "Okay. I'll be right here, staring\n"
+	.string "at the sea.$"
+
+Friend_Lose2:
+	.string "Every time! How do you do that?$"
+
+Friend_Win2:
+	.string "Ha! The beach training paid off!$"
+
+Tidehaven_Friend_Bye:
+	.string "That was just what I needed.\p"
+	.string "I'll follow the coast and ask about\n"
+	.string "that ship. You go chase your BADGES.\p"
+	.string "And take this. We'll meet again\n"
+	.string "down the road!$"
 

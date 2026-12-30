@@ -207,10 +207,79 @@
       "trainer_sight_or_berry_tree_id": "BERRY_TREE_ROUTE_104_PECHA",
       "script": "BerryTreeScript",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ROUTE103_FRIEND",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 31,
+      "y": 24,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CoastRoute_Friend",
+      "flag": "FLAG_TEMP_12"
     }
   ],
   "warp_events": [],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_FRIEND_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_Friend28"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_FRIEND_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_Friend29"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_FRIEND_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_Friend30"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_FRIEND_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_Friend31"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_FRIEND_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_Friend32"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_FRIEND_STATE",
+      "var_value": "0",
+      "script": "CoastRoute_Friend33"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",
