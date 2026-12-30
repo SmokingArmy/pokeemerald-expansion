@@ -49,6 +49,7 @@ OldMansHouse_NoPartner:
 
 OldMansHouse_Fanfare:
 	hidemugshot
+	removeobject LOCALID_OLD_MANS_BELDUM
 	playfanfare MUS_OBTAIN_ITEM
 	message OldMansHouse_TextReceived
 	waitmessage
@@ -75,3 +76,33 @@ OldMansHouse_TextDeclined:
 OldMansHouse_TextNoPartner:
 	.string "Out here with no POKéMON at all?\n"
 	.string "Go home before the grass gets you.$"
+
+OldMansHouse_Beldum::
+	lock
+	faceplayer
+	playmoncry SPECIES_BELDUM, CRY_MODE_NORMAL
+	msgbox OldMansHouse_TextBeldum, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+OldMansHouse_TextBeldum:
+	.string "BELDUM hovers a hand above the floor\n"
+	.string "and hums, very quietly.$"
+
+OldMansHouse_Case1::
+	msgbox OldMansHouse_Case1_Text, MSGBOX_SIGN
+	end
+
+OldMansHouse_Case1_Text:
+	.string "Stones from the hill, each with a\n"
+	.string "date. The last one is from the night\l"
+	.string "the sky tore open.$"
+
+OldMansHouse_Case2::
+	msgbox OldMansHouse_Case2_Text, MSGBOX_SIGN
+	end
+
+OldMansHouse_Case2_Text:
+	.string "Dried flowers, all a bit flat.$"
+

@@ -190,7 +190,11 @@
     "Emberline",
     "Emberline_PokemonCenter",
     "Emberline_PokemonCenter_2F",
-    "Emberline_Mart"
+    "Emberline_Mart",
+    "Emberline_Inn",
+    "Emberline_RowHouse",
+    "Emberline_BellHouse",
+    "Emberline_Station"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

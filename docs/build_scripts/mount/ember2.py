@@ -3,6 +3,10 @@ def put(n,x,y,p,dx=0,dy=0,over=0,solid=40,layer=1):return k.draw(layer,x*16+dx,y
 def tk(x0,y0,x1,y1):k.busy[max(0,y0):y1+1,max(0,x0):x1+1]=1
 # rock: a high wall behind the town, one ledge through the middle
 level(k,LO_,P_R,[(14,20,3),(58,20,3)]);k.busy[:]=0
+# the near rim of the crater closes the view in the south
+RIM=np.zeros((H,W),bool)
+for a_,b_,t_ in((0,1,42),(2,3,47),(4,6,50),(7,13,52),(14,24,53),(25,30,55),(31,43,55),(44,52,54),(53,60,52),(61,67,51),(68,70,49),(71,73,44)):RIM[t_:,a_:b_+1]=1
+level(k,RIM,P_R);k.busy[RIM]=0
 # lava: four tiles that move, edges with a dark crust
 P_L=2;k.colors(P_L,[(np.array(LV*3,np.uint8)[None],np.ones((1,21),bool))])
 rs=np.random.RandomState(7);n1=nd.gaussian_filter(rs.rand(32,32),2.6,mode='wrap');n1=(n1-n1.min())/np.ptp(n1);n2=nd.gaussian_filter(rs.rand(32,32),1.6,mode='wrap');n2=(n2-n2.min())/np.ptp(n2)
@@ -82,7 +86,8 @@ for n,ps in((('pc',),3),(('fdy','chim'),4),(('mart','town'),5),(('bell',),6),(('
 BL={}
 def house(n,cx,by,p):                                    # centred on the edge between two cells or on a cell; by: last row it covers
     a,m=ART[n];h,w=m.shape;X=int(cx*16)//8*8-w//2;Y=(by+1)*16-h;k.draw(1,X,Y,ART[n],p,over=max(0,h-44),solid=30,name=n);tk(X//16-1,Y//16,(X+w)//16,by+1);BL[n]=(X,Y,w,h);k.col[max(0,Y//16+2):by+1,X//16+(X%16>8):(X+w-1)//16+(((X+w)%16) in range(1,8) and 0 or 1)]=1
-k.tolc=TC;house('fdy',37,31,4);house('pc',8,15,3);house('mart',7,29,5);house('bell',67,30,6);house('town',7.5,40,5);k.tolc=TC*1.45;house('stat',64,17,7);k.tolc=9;house('row',19,47,10);k.tolc=0
+k.tolc=TC;house('fdy',37,31,4);house('pc',8,15,3);house('mart',7,29,5);house('bell',67,30,6);house('town',7.5,40,5);k.tolc=TC*1.45;house('stat',64,17,7);exec(open('station_front.py').read())
+k.tolc=3;house('row',19,47,10);k.tolc=0
 k.draw(1,53*16,45*16+4,ART['noodle'],10,over=14,solid=30,name='noodle');tk(52,44,56,48)
 k.draw(1,30*16-4,26*16+8,ART['chim'],4,over=50,solid=40,name='chim');k.draw(1,43*16-12,26*16+8,ART['chim'],4,over=50,solid=40,name='chim');tk(29,26,31,31);tk(42,26,44,31)
 k.draw(1,15*16-12,6*16+8,ART['tun'],P_WD,name='mouth');tk(13,5,17,10)
@@ -121,6 +126,7 @@ for x,y in((20,23),(53,25),(17,44),(57,45),(5,24),(68,35),(27,36),(47,36)):puff(
 k.col[6:9,13:18]=1;k.col[8,15]=0;k.att[8,15]=EN['MB_NON_ANIMATED_DOOR']
 for x in(7,8):
     k.col[14,x]=k.col[15,x]=0;k.att[14,x]=EN['MB_NON_ANIMATED_DOOR']
+for x,y in((66,30),(67,30),(7,40),(18,47),(19,47),(63,15),(64,15)):k.col[y,x]=0;k.att[y,x]=EN['MB_NON_ANIMATED_DOOR']
 for x in(6,7):k.col[29,x]=0;k.att[29,x]=EN['MB_NON_ANIMATED_DOOR']
 k.col[51:]=1;k.col[:5]=1;k.col[:,:1]=1;k.col[:,-1:]=1
 print(sorted(getattr(k,'use_',{}).items(),key=lambda v:-v[1]));k.finish();k.show('/tmp/fr/em.png',walk=int(os.environ.get('WALK','0')))

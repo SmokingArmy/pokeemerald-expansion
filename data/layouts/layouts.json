@@ -9741,6 +9741,50 @@
       "border_filepath": "data/layouts/Emberline/border.bin",
       "blockdata_filepath": "data/layouts/Emberline/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERLINE_INN",
+      "name": "EmberlineInn_Layout",
+      "width": 12,
+      "height": 14,
+      "primary_tileset": "gTileset_EmberBuilding",
+      "secondary_tileset": "gTileset_EmberGeneric",
+      "border_filepath": "data/layouts/LilycoveCity_PokemonTrainerFanClub/border.bin",
+      "blockdata_filepath": "data/layouts/LilycoveCity_PokemonTrainerFanClub/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERLINE_ROW_HOUSE",
+      "name": "EmberlineRowHouse_Layout",
+      "width": 17,
+      "height": 9,
+      "primary_tileset": "gTileset_EmberBuilding",
+      "secondary_tileset": "gTileset_EmberGeneric",
+      "border_filepath": "data/layouts/DewfordTown_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/DewfordTown_Hall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERLINE_BELL_HOUSE",
+      "name": "EmberlineBellHouse_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_EmberBuilding",
+      "secondary_tileset": "gTileset_EmberGeneric",
+      "border_filepath": "data/layouts/HouseWithBed/border.bin",
+      "blockdata_filepath": "data/layouts/HouseWithBed/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_OLD_MANS_HOUSE",
+      "name": "OldMansHouse_Layout",
+      "width": 11,
+      "height": 8,
+      "primary_tileset": "gTileset_EmberBuilding",
+      "secondary_tileset": "gTileset_EmberGeneric",
+      "border_filepath": "data/layouts/MossdeepCity_StevensHouse/border.bin",
+      "blockdata_filepath": "data/layouts/MossdeepCity_StevensHouse/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

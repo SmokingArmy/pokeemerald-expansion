@@ -969,7 +969,14 @@ void TimeMixPalettes(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *ble
 
                 if (srcColor >> 15)
                 {
-                    if (altBlendColor)
+                    if (altBlendColor == 0x8000)
+                    {
+                        // Black as the alternate color: it shines by itself (lava, embers) and stays as it is
+                        r2 = r;
+                        g2 = g;
+                        b2 = b;
+                    }
+                    else if (altBlendColor)
                     {
                         // Use alternate blend color
                         r2 = r + (((altR - r) * (s32)coeff1) >> 5);

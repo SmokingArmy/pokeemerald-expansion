@@ -374,36 +374,3 @@ Emberline_SignGym_Text:
 	.string "“The furnace is being lit. The Gym\n"
 	.string "opens as soon as it is hot enough.”$"
 
-Emberline_Bell_Door::
-	msgbox Emberline_Bell_Door_Text, MSGBOX_SIGN
-	end
-
-Emberline_Bell_Door_Text:
-	.string "THE BELL HOUSE. Locked.\n"
-	.string "It smells of oil and old rope.$"
-
-Emberline_Inn::
-	msgbox Emberline_Inn_Text, MSGBOX_SIGN
-	end
-
-Emberline_Inn_Text:
-	.string "THE LAST SPARK, rooms and stories.\n"
-	.string "“Full up. The trains are not going.”$"
-
-Emberline_Row::
-	msgbox Emberline_Row_Text, MSGBOX_SIGN
-	end
-
-Emberline_Row_Text:
-	.string "A row of doorbells. Every single one\n"
-	.string "is shaped like a flame.$"
-
-Emberline_Station::
-	msgbox Emberline_Station_Text, MSGBOX_SIGN
-	end
-
-Emberline_Station_Text:
-	.string "EMBERLINE STATION\p"
-	.string "“All trains cancelled. We are sorry.\n"
-	.string "We are very, very sorry.”$"
-

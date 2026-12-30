@@ -38,6 +38,17 @@ def label(n,txt,col,cx,y):                               # a small sign on a fro
             for i,v in enumerate(l):
                 if v=='#':a[y+j,x+i]=C('f8f0d8')
         x+=len(F[c_][0])+1
+def shingle(n):                                          # the long flat roof gets rows of tiles
+    a,m=ART[n];a=a.copy();u,c=np.unique(a[m].reshape(-1,3),axis=0,return_counts=True);f=np.array(C('984010'));h_=a.shape[0];b_=a.astype(int);z=(b_[...,0]>120)&(b_[...,1]<110)&(b_[...,2]<50)&(np.arange(h_)[:,None]<h_*.56)&m;a[z]=f;yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]
+    dk,lt=np.clip(f*.7,0,255).astype(np.uint8),np.clip(f*1.12+12,0,255).astype(np.uint8);r=yy//4%2;a[z&(yy%4==0)]=lt;a[z&((xx+r*4)%8==0)]=dk;a[z&(yy%4==3)]=dk;ART[n]=(a,m)
+shingle('row')
+def panes(n):                                            # window glass gets a colour of its own, so it can light up at night
+    a,m=ART[n];a=a.copy();b_=a.astype(int);z=(b_[...,2]>b_[...,0]+30)&(b_[...,2]>=b_[...,1])&m;lb,c=nd.label(z)
+    for i,sl in enumerate(nd.find_objects(lb)):
+        if sl[1].stop-sl[1].start<18 and sl[0].start>a.shape[0]*.55 and sl[1].start>3 and sl[1].stop<a.shape[1]-3:a[(lb==i+1)]=C('6898d8');z[lb==i+1]=0
+    g_=(b_[...,2]>b_[...,0]+8)&(b_[...,2]>=b_[...,1])&m&(a!=C('6898d8')).any(2);L_=b_.mean(2);a[g_&(L_>190)]=C('d8d0c0');a[g_&(L_<=190)]=C('a89888')      # stone trims
+    ART[n]=(a,m)
+panes('row')
 label('mart','MART',C('4870b8'),ART['mart'][1].shape[1]//2,71);label('fdy','GYM',C('c04820'),ART['fdy'][1].shape[1]//2,122)
 def chimney():
     i=Image.new('RGBA',(32,72),(0,0,0,0));d=ImageDraw.Draw(i);K=C('281818');b=[C('d08860'),C('a85838'),C('783828'),C('502820')]
@@ -114,6 +125,7 @@ from scipy.spatial import cKDTree
 def ell(x,y,cx,cy,rx,ry,a=.06,s=0):t=np.arctan2(y-cy,x-cx);return ((x-cx)/rx)**2+((y-cy)/ry)**2<(1+a*np.sin(t*5+s)+a*.7*np.sin(t*9+s*2))**2
 def lv(x,y):
     if y<10:return any(abs(x-(a+1+.35*np.sin(y*.9+a)))<=1.35 for a,_ in FALLS)
+    if ell(x,y,36.8,52.5,5.4,1.8,0) or ell(x,y,65.5,46.5,2.75,1.95,0) or ell(x,y,27.5,52.5,1.9,1.62,0):return True
     lake=ell(x,y,CXL,CYL,16.2,9.6,.035,1) or y<=22 and y>=18 and 23<=x<=51
     return lake and y>=18 and not ell(x,y,CXL,30.4,10.4,5.0,.05,2)
 LV_=smooth(verts(W,H,lv));LM=np.zeros((H*16,W*16),bool);NC=lambda q:np.ones((16,16),bool) if all(q) else corner(q,.55)
@@ -122,8 +134,8 @@ for y in range(H):
         q=(LV_[y,x],LV_[y,x+1],LV_[y+1,x],LV_[y+1,x+1])
         if any(q):LM[y*16:y*16+16,x*16:x*16+16]=NC(q)
 ring=along([(15.5,18),(15.6,24),(16.6,30),(20,37),(27.5,41.6),(37,43),(46.5,41.6),(54,37),(57.4,30),(58.4,24),(58.5,18)],1.75)
-st=[ring,along([(15,16),(18,15.8),(21,15.8)],1.3),along([(53,15.8),(56,15.8),(59,17)],1.3),along([(15,8),(15.2,13),(15.5,19)],1.5),along([(5,17.2),(10,17.2),(15.5,17)],1.3),along([(58.5,18),(62,18.2),(70,18)],1.4),along([(37,43),(37,48),(36,51)],1.6),along([(20,37),(14,39.8),(8,42)],1.3),along([(54,37),(58,39.6),(61.5,40.6)],1.3),along([(16.4,30),(11,31),(7,31)],1.3),along([(57.4,30),(63,31),(67,31)],1.3)]
-pz=lambda x,y:ell(x,y,37,44.4,8.4,3.6,.04) or ell(x,y,37,31.4,8.2,3.2,.04) or ((x-9)/3.6)**2+((y-17)/2)**2<1 or ((x-19)/4)**2+((y-48.5)/2)**2<1 or ((x-55)/4.4)**2+((y-48.5)/2)**2<1 or along([(19,48),(28,46.4),(37,45.5),(46,46.4),(55,48)],1.2)(x,y)
+st=[ring,along([(15,16),(18,15.8),(21,15.8)],1.3),along([(53,15.8),(56,15.8),(59,17)],1.3),along([(15,8),(15.2,13),(15.5,19)],1.5),along([(5,17.2),(10,17.2),(15.5,17)],1.3),along([(58.5,18),(62,18.2),(70,18)],1.4),along([(37,43),(37,48)],1.6),along([(20,37),(14,39.8),(8,42)],1.3),along([(54,37),(58,39.6),(61.5,40.6)],1.3),along([(16.4,30),(11,31),(7,31)],1.3),along([(57.4,30),(63,31),(67,31)],1.3)]
+pz=lambda x,y:ell(x,y,37,44.4,8.4,3.6,.04) or ell(x,y,37,31.4,8.2,3.2,.04) or ((x-9)/3.6)**2+((y-17)/2)**2<1 or ((x-19)/4)**2+((y-48.5)/2)**2<1 or ((x-55)/4.4)**2+((y-48.5)/2)**2<1 or ell(x,y,37,48.2,4.4,1.5,.05) or along([(19,48),(28,46.4),(37,45.5),(46,46.4),(55,48)],1.2)(x,y)
 RV=smooth(verts(W,H,lambda x,y:(any(q_(x,y) for q_ in st) or pz(x,y)) and not lv(x,y)))
 G=np.tile(TAN,(H,W,1)).astype(float);SM=np.zeros((H*16,W*16),bool);TS2=np.tile(SL2,(H,W,1)).astype(float)
 for y in range(H):
@@ -134,7 +146,7 @@ ed=SM&~nd.binary_erosion(SM);G[SM]=TS2[SM];G[ed]=C('403840')
 G=G.astype(np.uint8);D_=nd.distance_transform_edt(~LM);full=lambda m:(G[m][None],np.ones((1,int(m.sum())),bool));cell=lambda a:np.kron(a.reshape(H,16,W,16).any((1,3)),np.ones((16,16),bool))
 k.colors(P_R,[full(~SM)]+[CL_[c_] for c_ in CL_]+TR.STEP+TR.MID+[ART[a] for a in('q1','q2','q4')],n=15);k.colors(P_S,[full(cell(SM))])
 P_RG,P_SG=11,12
-for p,q in((P_R,P_RG),(P_S,P_SG)):c_=k.pal[p].copy();c_[1:]=np.clip(c_[1:]*np.array([1.10,.95,.84])+np.array([14,3,-3]),0,248)//8*8;k.pal[q]=c_;k.used[q]=k.used[p]
+for p,q in((P_R,P_RG),(P_S,P_SG)):c_=k.pal[p].copy();c_[1:]=np.clip(c_[1:]*np.array([1.06,.97,.9])+np.array([10,2,-2]),0,248)//8*8;k.pal[q]=c_;k.used[q]=k.used[p]
 W2=W3*W3;GP={}
 for ty in range(H*2):
     for tx in range(W*2):

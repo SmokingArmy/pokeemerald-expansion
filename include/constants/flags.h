@@ -723,9 +723,9 @@
 #define FLAG_ITEM_CRYSTAL_CAVERN_1  0x29C // Chapter 4
 #define FLAG_ITEM_CRYSTAL_CAVERN_2  0x29D // Chapter 4
 #define FLAG_ITEM_CRYSTAL_CAVERN_3  0x29E // Chapter 4
-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
+#define FLAG_EMBER_SOOTHE_BELL  0x29F // Chapter 4
+#define FLAG_EMBER_AMBER_DONE  0x2A0 // Chapter 4
+#define FLAG_EMBER_CHARCOAL  0x2A1 // Chapter 4
 #define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
 #define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
 #define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag

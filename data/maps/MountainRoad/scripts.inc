@@ -350,9 +350,10 @@ MountainRoad_Pim_Last:
 
 MountainRoad_Pim_Done:
 	.string "Something old is sleeping in that\n"
-	.string "AMBER. Keep it safe.\p"
-	.string "Some clever person in a big city may\n"
-	.string "know how to wake it.$"
+	.string "AMBER. There is a woman in\n"
+	.string "EMBERLINE who bakes stones awake.\p"
+	.string "PETRA in EMBERLINE bakes old stones\n"
+	.string "until they wake up. Show it to her!$"
 
 MountainRoad_Passenger::
 	msgbox MountainRoad_Passenger_Text, MSGBOX_NPC

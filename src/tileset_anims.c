@@ -862,7 +862,7 @@ static const u16 sTilesetAnims_Emberline[] = INCBIN_U16("data/tilesets/primary/e
 static void TilesetAnim_Emberline(u16 timer)
 {
     if (timer % 9 == 0)
-        AppendTilesetAnimToBuffer(sTilesetAnims_Emberline + (timer / 9) % 8 * 36 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(88)), 36 * TILE_SIZE_4BPP);
+        AppendTilesetAnimToBuffer(sTilesetAnims_Emberline + (timer / 9) % 8 * 36 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(102)), 36 * TILE_SIZE_4BPP);
 }
 
 void InitTilesetAnim_Emberline(void)

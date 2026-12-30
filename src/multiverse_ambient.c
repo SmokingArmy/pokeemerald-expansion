@@ -934,6 +934,8 @@ static void SpriteCB_StreetGlow(struct Sprite *sprite)
         DestroySprite(sprite);
 }
 
+#define EMBERLINE_LAMPS 14 // the lights after these are braziers
+
 static void UpdateStreetLights(void)
 {
     static const struct OamData sOamGlow = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
@@ -972,6 +974,18 @@ static void UpdateStreetLights(void)
                 break;
         if (j != MAX_SPRITES || !HasRoom(1, 0))
             continue;
+        if (lights == sStreetLights_Emberline && i >= EMBERLINE_LAMPS) // a brazier: the flame is drawn on the map, only its light is missing
+        {
+            if (!LoadGfx(sLightPool_Gfx, sizeof(sLightPool_Gfx), TAG_STREET_POOL))
+                continue;
+            sprite = CreateAmbientSprite(&sOamPool, TAG_STREET_POOL, palette, SpriteCB_StreetGlow, x, y + 29, 254);
+            if (sprite == NULL)
+                return;
+            sprite->data[1] = i;
+            sprite->data[2] = gSaveBlock1Ptr->location.mapGroup;
+            sprite->data[3] = gSaveBlock1Ptr->location.mapNum;
+            continue;
+        }
         sprite = CreateAmbientSprite(&sOamGlow, TAG_STREET_GLOW, palette, SpriteCB_StreetGlow, x, y, 210);
         if (!sprite)
             return;

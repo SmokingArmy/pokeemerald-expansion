@@ -807,6 +807,12 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_SIGNAL_SEA;
     if (gMapHeader.mapLayoutId == LAYOUT_DRESCO_CITY)
         return BATTLE_ENVIRONMENT_DRESCO_STREET;
+    if (gMapHeader.mapLayoutId == LAYOUT_CRYSTAL_CAVERN)
+        return BATTLE_ENVIRONMENT_CRYSTAL_CAVERN;
+    if (gMapHeader.regionMapSectionId == MAPSEC_EMBERLINE)
+        return BATTLE_ENVIRONMENT_EMBERLINE;
+    if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY)
+        return BATTLE_ENVIRONMENT_NEON_STREET;
 
     if (ShouldUseFishingEnvironmentInBattle())
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
@@ -821,6 +827,16 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
          && gTimeBlend.startBlend.blendColor != gTimeBlend.endBlend.blendColor && gTimeBlend.weight > 128))
             return BATTLE_ENVIRONMENT_VERDANT_EVENING;
         return gTimeOfDay == TIME_NIGHT ? BATTLE_ENVIRONMENT_VERDANT_NIGHT : BATTLE_ENVIRONMENT_VERDANT;
+    }
+
+    // The mountain road: sand and rock, except in the grass and on the water
+    if (gMapHeader.mapLayoutId == LAYOUT_MOUNTAIN_ROAD && !MetatileBehavior_IsTallGrass(tileBehavior)
+     && !MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    {
+        if (gTimeOfDay == TIME_EVENING || (gTimeOfDay == TIME_NIGHT
+         && gTimeBlend.startBlend.blendColor != gTimeBlend.endBlend.blendColor && gTimeBlend.weight > 128))
+            return BATTLE_ENVIRONMENT_MOUNTAIN_ROAD_EVENING;
+        return gTimeOfDay == TIME_NIGHT ? BATTLE_ENVIRONMENT_MOUNTAIN_ROAD_NIGHT : BATTLE_ENVIRONMENT_MOUNTAIN_ROAD;
     }
 
     // The farm country behind the river has grass of its own
