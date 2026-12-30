@@ -19,3 +19,15 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Signal Platform: old radar station on stilts, the turning antenna; three buoys to light from the hoverboard; fog that lifts, singing stone
 - River road: white bridge where the grass changes, willow island; the camp where you can rest; river, campfire
 - Willowmere: ledge with the turning mill, quilt of fields; the apple trail for three hungry Pokemon; mill sails
+
+## Roads in town
+Routes keep the sand road. Inside a town the road changes, at least nine cells away from the next map, so the borders still match.
+
+| Town | Road |
+|---|---|
+| Evermere | stone cobbles |
+| Bellin | brick in a herringbone |
+| Tidehaven | grey harbor paving; sand by the beach and the lighthouse |
+| Willowmere | trodden farm earth |
+
+`docs/build_scripts/paths/paths.py` cuts the surfaces from the tile sheet and swaps them into the finished maps.

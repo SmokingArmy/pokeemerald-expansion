@@ -1,0 +1,148 @@
+"""Every town has a road of its own; the sand of the routes only runs up to the edge of town, so the borders still match.
+Works on the finished maps: sand tiles in a town are swapped for tiles with the same outline and another surface."""
+import sys;sys.path.insert(0,'/home/claude/w')
+from mapr import *
+import numpy as np,json,subprocess,os
+from PIL import ImageDraw
+from scipy.cluster.vq import kmeans2
+A=np.array(Image.open('/mnt/user-data/uploads/b4c0dd78-image.png').convert('RGB'))
+TEX=lambda x,y:A[940+y:956+y,200+x:216+x].astype(int)
+git=lambda p:subprocess.run(['git','-C',R,'show','backup-before-town-paths:'+p],capture_output=True).stdout
+SANDC=[(222,197,139),(213,189,123),(197,172,106)]
+T=dict(
+ Evermere=dict(lay='LAYOUT_LITTLEROOT_TOWN',tex=TEX(307,253),near=[('LAYOUT_ROUTE101','S'),('LAYOUT_EVERMERE_LAKESIDE','N')]),
+ Bellin=dict(lay='LAYOUT_OLDALE_TOWN',tex=TEX(307,406),near=[('LAYOUT_ROUTE101','N'),('LAYOUT_ROUTE102','S')]),
+ Tidehaven=dict(lay='LAYOUT_TIDEHAVEN',tex=TEX(472,49),near=[('LAYOUT_ROUTE103_COAST','S')]),
+ Willowmere=dict(lay='LAYOUT_WILLOWMERE',tex=TEX(224,457),near=[('LAYOUT_RIVER_ROAD','E')]))
+if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1]=='look':
+    W=Image.new('RGB',(1500,420));
+    for k,(n,t) in enumerate(T.items()):
+        W.paste(Image.fromarray(np.tile(t['tex'],(6,6,1)).astype(np.uint8)).resize((288,288),0),(k*300,0))
+    W.save('/tmp/fr/tx.png')
+    for n,t in T.items():
+        m=Map(t['lay']);i=m.render().convert('RGB');D=ImageDraw.Draw(i)
+        for x in range(0,m.w,4):D.text((x*16+1,0),str(x),fill='red');D.line((x*16,0,x*16,m.h*16),fill=(120,120,60))
+        for y in range(0,m.h,4):D.text((0,y*16+1),str(y),fill='red');D.line((0,y*16,m.w*16,y*16),fill=(120,120,60))
+        i.save(f'/tmp/fr/pp_{n}.png')
+        P_=m.P.meta.reshape(-1,12);S_=m.S.meta.reshape(-1,12);ids={int(v)&1023 for v in m.d.ravel()}
+        for l,s in t['near']:
+            q=Map(l);e=q.d if s=='A' else q.d[-9:] if s=='S' else q.d[:9] if s=='N' else q.d[:,-9:]
+            if s!='A':ids|={int(v)&1023 for v in e.ravel()}
+        U={}
+        for i_ in ids:
+            for v in (P_ if i_<512 else S_)[i_%512]:
+                v=int(v);tt=v&1023
+                if tt:
+                    z=np.asarray((m.P if tt<512 else m.S).tiles);U.setdefault(v>>12,set()).update(np.unique(z[tt%512]).tolist() if tt%512<len(z) else [])
+        print(n,{p:[k for k in range(1,16) if k not in U.get(p,())] for p in range(0,13)})
+
+def region(n,x,y):
+    if n=='Evermere':return 15<=y<=40
+    if n=='Bellin':return 9<=y<=40
+    if n=='Tidehaven':return 13<=y<=35 and x<=51 and not(x<19 and y>31) or 13<=y<=24 and x<=58
+    if n=='Willowmere':return x>=10
+def ts(name):
+    H=open(R+'src/data/tilesets/graphics.h').read();k=re.search(r'gTilesetTiles_'+name+r'\[\] = INCGFX_U32\("(.*?)/tiles\.png"',H);return k[1]
+def readpng(b):
+    import io;i=Image.open(io.BytesIO(b));a=np.array(i);h,w=a.shape;return a.reshape(h//8,8,w//8,8).swapaxes(1,2).reshape(-1,8,8)
+def writepng(t,p):
+    n=len(t);h=(n+15)//16;a=np.zeros((h*8,128),np.uint8)
+    for i,q in enumerate(t):a[i//16*8:i//16*8+8,i%16*8:i%16*8+8]=q
+    im=Image.fromarray(a,'P');im.putpalette([v for i in range(16) for v in(i*17,)*3]);im.save(p,bits=4)
+ANIM=set(range(152,240)) # the mill's sails
+LJ=json.load(open(R+'data/layouts/layouts.json'))['layouts'];LL={l['id']:l for l in LJ if 'id' in l}
+import glob
+MJ=[]
+for f in glob.glob(R+'data/maps/*/map.json'):
+    q=json.load(open(f));p=f[:-8]+'scripts.inc';MJ.append((q['name'],q['layout'],{int(v) for v in re.findall(r'setmetatile [^,]+, [^,]+, (\d+)',open(p,errors='ignore').read()) if int(v)<1024} if os.path.exists(p) else set()))
+def run(n):
+    t=T[n];l=LL[t['lay']];pn,sn=l['primary_tileset'][9:],l['secondary_tileset'][9:];pd,sd=ts(pn),ts(sn);W_,H_=l['width'],l['height']
+    if n=='Tidehaven':W_,H_=68,56
+    TI=[readpng(git(pd+'/tiles.png')).astype(np.uint8).copy(),readpng(git(sd+'/tiles.png')).astype(np.uint8).copy()]
+    for k in(0,1):
+        if len(TI[k])<512:TI[k]=np.concatenate([TI[k],np.zeros((512-len(TI[k]),8,8),np.uint8)])
+    ME=[np.frombuffer(git(d+'/metatiles.bin'),'<u2').reshape(-1,12).copy() for d in(pd,sd)];AT=[np.frombuffer(git(d+'/metatile_attributes.bin'),'<u2').copy() for d in(pd,sd)]
+    for k in(0,1):
+        q=512-len(ME[k]);
+        if q>0:ME[k]=np.vstack([ME[k],np.zeros((q,12),'<u2')]);AT[k]=np.r_[AT[k],np.zeros(q,'<u2')]
+    d=np.frombuffer(git(l['blockdata_filepath']),'<u2').reshape(H_,W_).copy();d0=d.copy()
+    # who needs which tile and block: every map on these tilesets, and what shows across borders
+    ids=set();ext=set()
+    for q in LJ:
+        sp=q.get('primary_tileset')==l['primary_tileset'];ss=q.get('secondary_tileset')==l['secondary_tileset']
+        if not(sp or ss):continue
+        u={int(v)&1023 for f in('blockdata_filepath','border_filepath') for v in np.fromfile(R+q[f],'<u2')}
+        for mj in MJ:
+            if mj[1]==q['id']:u|=mj[2]
+        ids|={v for v in u if (sp if v<512 else ss)}
+        if sp and ss:continue
+        for k,(nm,same) in enumerate(((q['primary_tileset'],sp),(q['secondary_tileset'],ss))):
+            M=np.fromfile(R+ts(nm[9:])+'/metatiles.bin','<u2').reshape(-1,12)
+            for v in u:
+                if v//512==k and v%512<len(M):ext|={int(e)&1023 for e in M[v%512] if (sp if int(e)&1023<512 else ss)}
+    for a,s in t['near']:
+        b=np.fromfile(R+LL[a]['blockdata_filepath'],'<u2').reshape(LL[a]['height'],LL[a]['width'])&1023;e=b if s=='A' else b[-9:] if s=='S' else b[:9] if s=='N' else b[:,-9:];ids|={int(v) for v in e.ravel()}
+    alone=n!='Evermere'
+    ref={int(v)&1023 for i in (ids if alone else range(1024)) for v in ME[i//512][i%512]}|ext
+    free=[k for k in list(range(513,1024))+list(range(1,512)) if k not in ref and (alone or not TI[k//512][k%512].any())]
+    keep=set(range(1008,1024))|(ANIM if n=='Willowmere' else set());free=[k for k in free if k not in keep];free.sort(key=lambda k:bool(TI[k//512][k%512].any()))
+    if not alone:free=[k for k in free if not TI[k//512][k%512].any()]
+    fm=[k for k in(list(range(513,1024)) if n!='Tidehaven' else [])+(list(range(1,512)) if n!='Evermere' else []) if k not in ids and not ME[k//512][k%512].any()]
+    # colours
+    tx=t['tex'].reshape(-1,3).astype(float);u,c=np.unique(tx,axis=0,return_counts=True);np.random.seed(1);K=5
+    cc=u if len(u)<=K else kmeans2(np.repeat(u,np.minimum(c,60),0),K,minit='++',seed=2,iter=60)[0];cc=np.round(cc/8).clip(0,31)*8;ix=((t['tex'][:,:,None]-cc[None,None])**2).sum(3).argmin(2)+10
+    edge=(cc[cc.sum(1).argmin()]*.72)//8*8;pal=np.array([[int(v) for v in q.split()] for q in git(sd+'/palettes/08.pal').decode().replace('\r','').split('\n')[3:19]]);
+    pal[10:10+len(cc)]=cc;pal[15]=edge
+    made={};stat=[0,0]
+    def path(e):p,tt=e>>12,e&1023;z=TI[tt//512][tt%512];s=set(np.unique(z).tolist());return p==8 and tt and s<={0,1,2,3} and s!={0}
+    def px(e):z=TI[(e&1023)//512][(e&1023)%512];z=z[:,::-1] if e>>10&1 else z;return z[::-1] if e>>11&1 else z
+    def put(z):
+        if not z.any():return 0
+        for f,v in((0,z),(1024,z[:,::-1]),(2048,z[::-1]),(3072,z[::-1,::-1])):
+            if v.tobytes() in made:return made[v.tobytes()]|f|8<<12
+        k=free.pop(0);TI[k//512][k%512]=z;made[z.tobytes()]=k;stat[0]+=1;return k|8<<12
+    def skin(e,q):
+        z=px(e);o=z>0;tex=ix[q//2*8:q//2*8+8,q%2*8:q%2*8+8];r=np.where(o,tex,0)
+        if not o.all():
+            g=np.pad(o,1,mode='edge');near=~(g[:-2,1:-1]&g[2:,1:-1]&g[1:-1,:-2]&g[1:-1,2:]);r[o&near]=15
+        return put(r.astype(np.uint8))
+    # broken edge of the paving: stones lie loose in the sand
+    y,x=np.mgrid[:16,:16];lo=(((x//4*7+y//3*5+(x//4)*(y//3)*3)%8)<4)
+    def loose(q):return put(np.where(lo,ix,0)[q//2*8:q//2*8+8,q%2*8:q%2*8+8].astype(np.uint8))
+    # trodden earth has no stones to scatter: its rim wanders into the sand from the right, with crumbs in front
+    YY,XX=np.mgrid[:32,:16];rim=8+3.2*np.sin(YY/32*2*np.pi)+2.2*np.sin(YY/32*6*np.pi+1)+1.2*np.sin(YY/32*10*np.pi+2);earth=XX>=rim
+    for a,b in((3,2),(7,5),(2,13),(5,19),(8,24),(1,27),(4,30)):earth[b:b+2,a:a+2]=True
+    lip=earth&~np.pad(earth,((0,0),(1,0)),mode='edge')[:,:-1]
+    def crumb(q,y,m=1):
+        t=np.where(earth,np.tile(ix,(2,1)),0);t[lip]=10+int(cc.sum(1).argmin());return put((t[y%2*16:][:16][q//2*8:q//2*8+8,q%2*8:q%2*8+8]*m).astype(np.uint8))
+    bl={}
+    def newblock(e,a):
+        k=(tuple(e),a)
+        if k not in bl:i=fm.pop(0);ME[i//512][i%512]=e;AT[i//512][i%512]=a;bl[k]=i;stat[1]+=1
+        return bl[k]
+    full=lambda i:[bool(path(int(v))) and px(int(v)).all() for v in ME[i//512][i%512][4:8]]
+    for y in range(H_):
+        for x in range(W_):
+            i=int(d0[y,x])&1023;e=[int(v) for v in ME[i//512][i%512]]
+            if n=='Evermere' and e[7]==9|5<<12:e[3]=int(ME[0][16][7]);e[7]=394 # a lamp foot with sand painted into it
+            hit=[k for k in range(12) if path(e[k])]
+            if not hit:continue
+            if region(n,x,y):
+                f=[skin(v,k%4) if k in hit else v for k,v in enumerate(e)]
+                if n=='Evermere' and e[7]==394 and e[3]>>12==8:z=px(f[3]);f[3]=put(np.where(z>0,z,15).astype(np.uint8))
+            elif any(region(n,x+a,y+b) for a in(-1,0,1) for b in(-1,0,1)) and all(full(i)) and not any(e[8:]):
+                f=e[4:8]+[crumb(k,y) if n=='Willowmere' else loose(k) for k in range(4)]+[0]*4
+            elif n=='Willowmere' and x==9 and 24<=y<=31 and not any(e[8:]):
+                f=e[:8]+[crumb(k,y,px(e[4+k])>0) if path(e[4+k]) else 0 for k in range(4)]
+            else:continue
+            d[y,x]=newblock(f,int(AT[i//512][i%512]))|(int(d0[y,x])&~1023)
+    print('over old art',sum(1 for k in made.values() if (readpng(git((pd,sd)[k//512]+'/tiles.png'))[k%512].any() if k%512<len(readpng(git((pd,sd)[k//512]+'/tiles.png'))) else 0)));print(n,'free at start',stat[0]+len(free),'tiles',stat[0],'left',len(free),'blocks',stat[1],'left',len(fm),'colours',cc.astype(int).tolist(),edge.tolist())
+    return dict(d=d,TI=TI,ME=ME,AT=AT,pal=pal,pd=pd,sd=sd,l=l,W=W_,H=H_)
+if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1] in('try','install'):
+    for n in T:
+        r=run(n);m=Map(T[n]['lay']);m.P.tiles=r['TI'][0];m.S.tiles=r['TI'][1];m.P.meta=r['ME'][0].ravel();m.S.meta=r['ME'][1].ravel();m.S.pals[8]=[tuple(int(v) for v in c) for c in r['pal']];m.cache={};m.render(r['d']).convert('RGB').save(f'/tmp/fr/pp_{n}.png')
+        if sys.argv[1]=='install':
+            r['d'].tofile(R+r['l']['blockdata_filepath']);
+            for k,dd in((0,r['pd']),(1,r['sd'])):
+                writepng(r['TI'][k],R+dd+'/tiles.png');r['ME'][k].astype('<u2').tofile(R+dd+'/metatiles.bin');r['AT'][k].astype('<u2').tofile(R+dd+'/metatile_attributes.bin')
+            for dd in(r['sd'],):open(R+dd+'/palettes/08.pal','w',newline='').write('JASC-PAL\r\n0100\r\n16\r\n'+''.join('%d %d %d\r\n'%tuple(c) for c in r['pal']))
