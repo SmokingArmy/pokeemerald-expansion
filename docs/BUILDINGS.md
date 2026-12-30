@@ -11,3 +11,4 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Bellin: autumn, the great orange tree; five Pokemon hiding in leaf piles; falling leaves
 - Tidehaven: harbor, lighthouse; the lost lens; birds and dock people
 - Route 102: rock face, waterfall, Glimmer Cave behind it; a Pokemon asleep between the crystals; moving water, breathing crystals
+- Signal Platform: old radar station on stilts, the turning antenna; three buoys to light from the hoverboard; fog that lifts, singing stone

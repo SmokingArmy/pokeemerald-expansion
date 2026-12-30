@@ -21,7 +21,7 @@ BAL=lambda x,y,i,f:O('ITEM_BALL',x,y,'Common_EventScript_FindItem',rx=0,ry=0,fla
 ob=[O('VAR_0',18,28,'SignalPlatform_Friend',flag='FLAG_TEMP_12',lid='LOCALID_SIGNAL_FRIEND'),
  O('SAILOR',21,27,'SignalPlatform_Sailor','LOOK_AROUND',flag='FLAG_TEMP_13'),O('SCIENTIST_1',25,26,'SignalPlatform_Tech','FACE_UP',flag='FLAG_TEMP_13'),O('MAN_3',27,30,'SignalPlatform_Worker','FACE_UP',flag='FLAG_TEMP_13'),
  O('SPECIES(ASTRORAY)',19,25,'SignalPlatform_Astroray','FACE_DOWN',flag='FLAG_TEMP_14',lid='LOCALID_SIGNAL_ASTRORAY'),
- O('SWIMMER_F_WATER',22,10,'SignalPlatform_Cora','LOOK_AROUND',tr=3,el=1),O('SWIMMER_M_WATER',34,33,'SignalPlatform_Reef','LOOK_AROUND',tr=3,el=1),
+ O('SWIMMER_F',22,10,'SignalPlatform_Cora','LOOK_AROUND',tr=3,el=1),O('SWIMMER_M',34,33,'SignalPlatform_Reef','LOOK_AROUND',tr=3,el=1),
  BAL(34,17,'ITEM_BIG_PEARL','FLAG_ITEM_SIGNAL_PLATFORM_1'),BAL(5,35,'ITEM_DAWN_STONE','FLAG_ITEM_SIGNAL_PLATFORM_2')]
 bg=[S(11,18,'SignalPlatform_Buoy1'),S(33,24,'SignalPlatform_Buoy2'),S(20,39,'SignalPlatform_Buoy3'),S(19,24,'SignalPlatform_Console'),S(20,24,'SignalPlatform_Console'),S(17,25,'SignalPlatform_HutDoor'),S(24,24,'SignalPlatform_HouseDoor'),S(25,24,'SignalPlatform_HouseDoor'),
  S(27,29,'SignalPlatform_Generator'),S(28,29,'SignalPlatform_Generator'),S(16,29,'SignalPlatform_Crates'),S(7,16,'SignalPlatform_Wreck'),S(6,16,'SignalPlatform_Wreck'),S(8,16,'SignalPlatform_Wreck'),S(33,40,'SignalPlatform_Stone'),S(34,40,'SignalPlatform_Stone'),HI(38,18,'ITEM_STARDUST','FLAG_HIDDEN_ITEM_ROUTE_106_STARDUST')]
