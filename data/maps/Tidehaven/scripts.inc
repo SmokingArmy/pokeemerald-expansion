@@ -268,6 +268,7 @@ Tidehaven_FriendAsk:
 Tidehaven_FriendKai:
 	trainerbattle_earlyrival TRAINER_FRIEND_KAI_2, RIVAL_BATTLE_HEAL_AFTER, Friend_Lose2, Friend_Win2
 Tidehaven_FriendDone:
+	special HealPlayerParty
 	setvar VAR_FRIEND_STATE, 4
 	call Friend_FaceHappy
 	msgbox Tidehaven_Friend_Bye, MSGBOX_DEFAULT

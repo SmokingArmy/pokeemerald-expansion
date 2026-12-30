@@ -289,6 +289,7 @@ CoastRoute_FriendTalk:
 CoastRoute_FriendKai:
 	trainerbattle_earlyrival TRAINER_FRIEND_KAI_1, RIVAL_BATTLE_HEAL_AFTER, Friend_Lose1, Friend_Win1
 CoastRoute_FriendDone:
+	special HealPlayerParty
 	setvar VAR_FRIEND_STATE, 1
 	call Friend_FaceSad
 	msgbox CoastRoute_Friend_Dad, MSGBOX_DEFAULT
