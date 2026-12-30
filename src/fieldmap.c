@@ -9,6 +9,7 @@
 #include "mirage_tower.h"
 #include "overworld.h"
 #include "palette.h"
+#include "region_grass.h"
 #include "pokenav.h"
 #include "script.h"
 #include "secret_base.h"
@@ -989,6 +990,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
                 LoadPaletteFast(tileset->palettes, destOffset, size);
             gPlttBufferFaded[destOffset] = gPlttBufferUnfaded[destOffset] = RGB_BLACK;
             ApplyGlobalTintToPaletteEntries(destOffset + 1, (size - 2) >> 1);
+            RegionGrass_ColorTileset((const u16 *)tileset->palettes, destOffset, size >> 1, !skipFaded);
         }
         else if (tileset->isSecondary == TRUE)
         {
@@ -998,6 +1000,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
                 CpuCopy16(tileset->palettes[numPalsInPrimary], &gPlttBufferUnfaded[destOffset], size);
             else
                 LoadPaletteFast(tileset->palettes[numPalsInPrimary], destOffset, size);
+            RegionGrass_ColorTileset(tileset->palettes[numPalsInPrimary], destOffset, size >> 1, !skipFaded);
         }
         else
         {

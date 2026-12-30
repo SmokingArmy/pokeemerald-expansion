@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_setup.h"
+#include "region_grass.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -434,16 +435,25 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 
 // Where the grass has other colours, the blades around your feet have them too
 #define TAG_VALLEY_GRASS 0x1A7F
+#define TAG_REGION_GRASS 0x1A7E
 static const u16 sValleyGrassPalette[] = INCGFX_U16("graphics/field_effects/palettes/valley_grass.pal", ".gbapal");
+
+extern const u16 gFieldEffectObjectPalette1[];
 
 static void SetGrassColors(struct Sprite *sprite, s32 x)
 {
-    static const struct SpritePalette palette = {sValleyGrassPalette, TAG_VALLEY_GRASS};
+    u16 tinted[16];
+    struct SpritePalette palette = {sValleyGrassPalette, TAG_VALLEY_GRASS};
     u32 slot;
 
     if (!IsValleyGrassAt(x))
-        return;
-    slot = IndexOfSpritePaletteTag(TAG_VALLEY_GRASS);
+    {
+        if (!RegionGrass_Tint(gFieldEffectObjectPalette1, tinted, ARRAY_COUNT(tinted)))
+            return;
+        palette.data = tinted;
+        palette.tag = TAG_REGION_GRASS;
+    }
+    slot = IndexOfSpritePaletteTag(palette.tag);
     if (slot == 0xFF)
     {
         slot = LoadSpritePalette(&palette);

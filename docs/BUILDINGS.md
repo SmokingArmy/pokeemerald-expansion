@@ -9,7 +9,7 @@ Sheet A = Fire Red style sheet, sheet B = big outdoor sheet. Numbers: top left c
 - Willowmere: orange brick cabin (B 2083,1388), classic red Center (B 562,1090), dark blue Mart (B 1024,1112), long red-tiled barn (B 861,1390), big orange farmhouse (B 1449,1524); drawn for this town: mill, greenhouse Gym
 
 # Grass: every region has its own
-- Evermere, Routes 102 and 103: cool green. Bellin and Route 101: autumn. Willowmere valley (from the river on): golden green (docs/build_scripts/river, GOLD in core.py)
+- src/region_grass.c changes the greens while you walk: Evermere as drawn, Route 101 to Bellin autumn, Route 102 deep forest, Route 103 to Tidehaven sea mint. The valley of Willowmere has its own tilesets (docs/build_scripts/river)
 
 # Every home-world map has its own look, one landmark, one thing to do, something that moves
 - Evermere: lake, landing and round hut; fishing challenge; swimming Pokemon and birds
