@@ -56,19 +56,19 @@ static bool32 ShouldRunTrainerSlideLastLowHp(u32 lastId, enum BattlerId battler,
 static void SetTrainerSlideParameters(enum BattlerId battler, u32* lastId, u32* trainerId, u32* retValue);
 static bool32 IsSlideInitalizedOrPlayed(enum BattlerId battler, enum TrainerSlideType slideId);
 
-// Partner trainers must be added as TRAINER_PARTNER(PARTNER_XXXX)
-static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] =
+// Nobody in Multiverse speaks up in the middle of a battle yet. The full tables, one row for every trainer
+// and difficulty, took 363 KB of empty space; this list only needs rows for trainers that have lines.
+struct TrainerSlides
 {
-    [DIFFICULTY_NORMAL] =
-    {
-    },
+    u16 trainerId;
+    const u8 *const *slides; // [TRAINER_SLIDE_COUNT]
 };
 
-static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
+static const u8 *const sNoSlides[TRAINER_SLIDE_COUNT] = {0};
+
+static const struct TrainerSlides sTrainerSlides[] =
 {
-    [DIFFICULTY_NORMAL] =
-    {
-    },
+    {TRAINER_NONE, sNoSlides},
 };
 
 #define TRAINER_RED_TEST    1
@@ -125,10 +125,15 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #if TESTING
     return (FlagGet(TESTING_FLAG_TRAINER_SLIDES) ? sTestTrainerSlides[difficulty][trainerId] : NULL);
 #else
-    if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
-        return sFrontierTrainerSlides[difficulty][trainerId];
-    else
-        return sTrainerSlides[difficulty][trainerId];
+    if (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER))
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sTrainerSlides); i++)
+        {
+            if (sTrainerSlides[i].trainerId == trainerId)
+                return sTrainerSlides[i].slides;
+        }
+    }
+    return sNoSlides;
 #endif // TESTING
 }
 

@@ -7,11 +7,7 @@ const u16 gMetatileAttributes_SecretBaseSecondary[] = INCBIN_U16("data/tilesets/
 #if !IS_FRLG
 
 // Bellin replacement
-const u16 gMetatiles_BellinOutdoors[] = INCBIN_U16("data/tilesets/primary/bellin_outdoors/metatiles.bin");
-const u16 gMetatileAttributes_BellinOutdoors[] = INCBIN_U16("data/tilesets/primary/bellin_outdoors/metatile_attributes.bin");
 
-const u16 gMetatiles_BellinTown[] = INCBIN_U16("data/tilesets/secondary/bellin_town/metatiles.bin");
-const u16 gMetatileAttributes_BellinTown[] = INCBIN_U16("data/tilesets/secondary/bellin_town/metatile_attributes.bin");
 
 
 // Evermere permanent tilesets

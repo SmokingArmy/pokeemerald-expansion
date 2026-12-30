@@ -45,47 +45,7 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 #if !IS_FRLG
 
 // Bellin replacement
-const u32 gTilesetTiles_BellinOutdoors[] = INCGFX_U32("data/tilesets/primary/bellin_outdoors/tiles.png", ".4bpp");
-const u16 ALIGNED(4) gTilesetPalettes_BellinOutdoors[][16] =
-{
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/00.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/01.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/02.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/03.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/04.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/05.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/06.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/07.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/08.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/09.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/10.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/11.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/12.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/13.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/14.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/primary/bellin_outdoors/palettes/15.pal", ".gbapal"),
-};
 
-const u32 gTilesetTiles_BellinTown[] = INCGFX_U32("data/tilesets/secondary/bellin_town/tiles.png", ".4bpp");
-const u16 ALIGNED(4) gTilesetPalettes_BellinTown[][16] =
-{
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/00.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/01.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/02.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/03.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/04.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/05.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/06.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/07.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/08.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/09.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/10.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/11.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/12.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/13.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/14.pal", ".gbapal"),
-    INCGFX_U16("data/tilesets/secondary/bellin_town/palettes/15.pal", ".gbapal"),
-};
 
 
 // Evermere permanent tilesets

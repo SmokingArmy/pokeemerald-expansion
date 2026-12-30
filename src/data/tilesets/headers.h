@@ -31,28 +31,6 @@ const struct Tileset *const gTilesetPointer_SecretBaseRedCave = &gTileset_Secret
 #if !IS_FRLG
 
 // Bellin replacement
-const struct Tileset gTileset_BellinOutdoors =
-{
-    .isCompressed = FALSE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_BellinOutdoors,
-    .palettes = gTilesetPalettes_BellinOutdoors,
-    .metatiles = gMetatiles_BellinOutdoors,
-    .metatileAttributes = gMetatileAttributes_BellinOutdoors,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_BellinTown =
-{
-    .isCompressed = FALSE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_BellinTown,
-    .palettes = gTilesetPalettes_BellinTown,
-    .metatiles = gMetatiles_BellinTown,
-    .metatileAttributes = gMetatileAttributes_BellinTown,
-    .callback = NULL,
-};
-
 
 // Evermere permanent tilesets
 const struct Tileset gTileset_TidehavenHarbor =
