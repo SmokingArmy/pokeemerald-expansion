@@ -872,6 +872,26 @@ void InitTilesetAnim_Emberline(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_Emberline;
 }
 
+// Emberline Gym: the lava and the conveyor belts. build_scripts/fgym writes the .bin files.
+#define EMBER_GYM_TILES 16 // of each
+static const u16 sTilesetAnims_EmberGymLava[] = INCBIN_U16("data/tilesets/primary/ember_gym/anim/lava.bin");
+static const u16 sTilesetAnims_EmberGymBelts[] = INCBIN_U16("data/tilesets/primary/ember_gym/anim/belts.bin");
+
+static void TilesetAnim_EmberGym(u16 timer)
+{
+    if (timer % 16 == 1)
+        AppendTilesetAnimToBuffer(sTilesetAnims_EmberGymLava + (timer / 16) % 8 * EMBER_GYM_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), EMBER_GYM_TILES * TILE_SIZE_4BPP);
+    if (timer % 4 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_EmberGymBelts + (timer / 4) % 8 * EMBER_GYM_TILES * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1 + EMBER_GYM_TILES)), EMBER_GYM_TILES * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_EmberGym(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 128;
+    sPrimaryTilesetAnimCallback = TilesetAnim_EmberGym;
+}
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

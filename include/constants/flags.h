@@ -726,8 +726,8 @@
 #define FLAG_EMBER_SOOTHE_BELL  0x29F // Chapter 4
 #define FLAG_EMBER_AMBER_DONE  0x2A0 // Chapter 4
 #define FLAG_EMBER_CHARCOAL  0x2A1 // Chapter 4
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
+#define FLAG_EMBER_TM_RECEIVED  0x2A2 // Chapter 4
+#define FLAG_ITEM_EMBER_GYM  0x2A3 // Chapter 4
 #define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
 #define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
 #define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag

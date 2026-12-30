@@ -311,6 +311,9 @@ static const struct SpriteFrameImage sPicTable_Beauty[] = {
 static const struct SpriteFrameImage sPicTable_NeonLeader[] = {
     overworld_ascending_frames(gObjectEventPic_NeonLeader, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_EmberLeader[] = {
+    overworld_ascending_frames(gObjectEventPic_EmberLeader, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_BloomLeader[] = {
     overworld_ascending_frames(gObjectEventPic_BloomLeader, 4, 4),
 };

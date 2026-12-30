@@ -194,7 +194,8 @@
     "Emberline_Inn",
     "Emberline_RowHouse",
     "Emberline_BellHouse",
-    "Emberline_Station"
+    "Emberline_Station",
+    "Emberline_Gym"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

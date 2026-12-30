@@ -318,6 +318,8 @@ const u16 gTrainerPalette_BurglarFrlg[] = INCGFX_U16("graphics/trainers/palettes
 
 const u32 gTrainerFrontPic_NeonLeader[] = INCGFX_U32("graphics/trainers/front_pics/neon_leader.png", ".4bpp.smol");
 const u16 gTrainerPalette_NeonLeader[] = INCGFX_U16("graphics/trainers/front_pics/neon_leader.png", ".gbapal");
+const u32 gTrainerFrontPic_EmberLeader[] = INCGFX_U32("graphics/trainers/front_pics/ember_leader.png", ".4bpp.smol");
+const u16 gTrainerPalette_EmberLeader[] = INCGFX_U16("graphics/trainers/front_pics/ember_leader.png", ".gbapal");
 const u32 gTrainerFrontPic_BloomLeader[] = INCGFX_U32("graphics/trainers/front_pics/bloom_leader.png", ".4bpp.smol");
 const u16 gTrainerPalette_BloomLeader[] = INCGFX_U16("graphics/trainers/front_pics/bloom_leader.png", ".gbapal");
 const u32 gTrainerFrontPic_TideLeader[] = INCGFX_U32("graphics/trainers/front_pics/tide_leader.png", ".4bpp.smol");
@@ -1055,6 +1057,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_NEON_LEADER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NeonLeader, gTrainerPalette_NeonLeader),
+    },
+    [TRAINER_PIC_EMBER_LEADER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_EmberLeader, gTrainerPalette_EmberLeader),
     },
     [TRAINER_PIC_BLOOM_LEADER] =
     {

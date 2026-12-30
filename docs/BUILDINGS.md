@@ -31,6 +31,7 @@ Routes keep the sand road. Inside a town the road changes, at least nine cells a
 | Bellin | brick in a herringbone |
 | Tidehaven | grey harbor paving; sand by the beach and the lighthouse |
 | Willowmere | trodden farm earth |
+| Emberline Gym | casting hall over lava, conveyor belts, furnaces (drawn for it) |
 | Emberline | blue-grey slate, iron walkways over the lava |
 
 Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brown wood in Willowmere.

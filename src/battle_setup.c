@@ -797,6 +797,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_DRESCO_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_GYM || gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_ARENA)
         return BATTLE_ENVIRONMENT_NEON_GYM;
+    if (gMapHeader.mapLayoutId == LAYOUT_EMBERLINE_GYM)
+        return BATTLE_ENVIRONMENT_EMBER_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_WILLOWMERE_GYM)
         return BATTLE_ENVIRONMENT_BLOOM_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_TIDEHAVEN_GYM)

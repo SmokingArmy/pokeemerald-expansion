@@ -9785,6 +9785,17 @@
       "border_filepath": "data/layouts/MossdeepCity_StevensHouse/border.bin",
       "blockdata_filepath": "data/layouts/MossdeepCity_StevensHouse/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERLINE_GYM",
+      "name": "Emberline_Gym_Layout",
+      "width": 19,
+      "height": 28,
+      "primary_tileset": "gTileset_EmberGym",
+      "secondary_tileset": "gTileset_EmberGymB",
+      "border_filepath": "data/layouts/Emberline_Gym/border.bin",
+      "blockdata_filepath": "data/layouts/Emberline_Gym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

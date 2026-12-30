@@ -275,6 +275,28 @@ const struct Tileset gTileset_EmberlineB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_EmberGym =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EmberGym,
+    .palettes = gTilesetPalettes_EmberGym,
+    .metatiles = gMetatiles_EmberGym,
+    .metatileAttributes = gMetatileAttributes_EmberGym,
+    .callback = InitTilesetAnim_EmberGym,
+};
+
+const struct Tileset gTileset_EmberGymB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EmberGymB,
+    .palettes = gTilesetPalettes_EmberGymB,
+    .metatiles = gMetatiles_EmberGymB,
+    .metatileAttributes = gMetatileAttributes_EmberGymB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

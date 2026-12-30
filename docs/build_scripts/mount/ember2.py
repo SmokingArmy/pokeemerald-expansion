@@ -126,7 +126,8 @@ for x,y in((20,23),(53,25),(17,44),(57,45),(5,24),(68,35),(27,36),(47,36)):puff(
 k.col[6:9,13:18]=1;k.col[8,15]=0;k.att[8,15]=EN['MB_NON_ANIMATED_DOOR']
 for x in(7,8):
     k.col[14,x]=k.col[15,x]=0;k.att[14,x]=EN['MB_NON_ANIMATED_DOOR']
-for x,y in((66,30),(67,30),(7,40),(18,47),(19,47),(63,15),(64,15)):k.col[y,x]=0;k.att[y,x]=EN['MB_NON_ANIMATED_DOOR']
+for x,y in((66,30),(67,30),(7,40),(18,47),(19,47),(63,15),(64,15),(36,30),(37,30)):k.col[y,x]=0;k.att[y,x]=EN['MB_NON_ANIMATED_DOOR']
+k.col[31,36:38]=0
 for x in(6,7):k.col[29,x]=0;k.att[29,x]=EN['MB_NON_ANIMATED_DOOR']
 k.col[51:]=1;k.col[:5]=1;k.col[:,:1]=1;k.col[:,-1:]=1
 print(sorted(getattr(k,'use_',{}).items(),key=lambda v:-v[1]));k.finish();k.show('/tmp/fr/em.png',walk=int(os.environ.get('WALK','0')))

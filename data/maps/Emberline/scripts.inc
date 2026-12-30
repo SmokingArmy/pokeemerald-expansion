@@ -370,7 +370,8 @@ Emberline_SignGym::
 	end
 
 Emberline_SignGym_Text:
-	.string "EMBERLINE POKéMON GYM\p"
-	.string "“The furnace is being lit. The Gym\n"
-	.string "opens as soon as it is hot enough.”$"
+	.string "EMBERLINE POKéMON GYM\n"
+	.string "LEADER: ASHER\p"
+	.string "“If it bends, it was not hot\n"
+	.string "enough.”$"
 
