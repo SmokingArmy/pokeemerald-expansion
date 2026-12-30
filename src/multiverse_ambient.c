@@ -12,9 +12,11 @@
 #include "random.h"
 #include "rtc.h"
 #include "script.h"
+#include "sound.h"
 #include "sprite.h"
 #include "trig.h"
 #include "constants/layouts.h"
+#include "constants/songs.h"
 #include "constants/map_groups.h"
 #include "constants/field_weather.h"
 #include "constants/metatile_behaviors.h"
@@ -38,6 +40,8 @@
 #define TAG_SHADOW    0x2E55
 #define TAG_CAR       0x2E56 // tiles and palette
 #define TAG_STREET_GLOW 0x2E57
+#define TAG_STREET_POOL 0x2E58
+#define TAG_STREET_CAR  0x2E59 // tiles and palette
 #define TAG_STREET_PAL (TAG_STREET_GLOW | BLEND_IMMUNE_FLAG)
 
 static const u32 sStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/star.png", ".4bpp");
@@ -53,6 +57,10 @@ static const u32 sPidgeyShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/a
 static const u32 sPidgeottoShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeotto.png", ".4bpp");
 static const u32 sPidgeotShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_pidgeot.png", ".4bpp");
 static const u32 sNoctowlShadow_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/shadow_noctowl.png", ".4bpp");
+static const u32 sStreetCars_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/street_cars.png", ".4bpp", "-mwidth 8 -mheight 4");
+static const u16 sStreetCars_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/street_cars.pal", ".gbapal");
+static const u32 sLightPool_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/light_pool.png", ".4bpp");
+static const u16 sStreetLight_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/street_light.pal", ".gbapal");
 static const u32 sHoverCars_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/hover_cars.png", ".4bpp", "-mwidth 8 -mheight 4");
 static const u16 sHoverCars_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/hover_cars.pal", ".gbapal");
 static const u16 sSpace_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/space.pal", ".gbapal");
@@ -429,6 +437,128 @@ static void UpdateTraffic(void)
     sprite->oam.matrixNum = dir < 0 ? ST_OAM_HFLIP : 0;
 }
 
+// ---------------------------------------------------------------- cars on Dresco's streets
+
+#define STREET_CARS   4 // kinds: green, black, taxi, van
+#define STREET_WEST   130 // the closed ends of the streets, in map pixels
+#define STREET_EAST   893
+
+#define sCarDir   data[1]
+#define sCarLane  data[2]
+#define sCarWait  data[3]
+
+// Where the wheels of each lane touch the road. Even lanes go west, odd lanes go east: they keep to the right.
+static const s16 sStreetLanes[] = {302, 318, 477, 493, 654, 670, 829, 845, 1006, 1022};
+
+static bool32 IsInTheWay(struct Sprite *car, s32 x, s32 feet)
+{
+    s32 ahead = (x - ScreenX(car)) * car->sCarDir;
+
+    return ahead > 0 && ahead < 42 && abs(feet - (ScreenY(car) + 15)) < 13;
+}
+
+static void SpriteCB_StreetCar(struct Sprite *sprite)
+{
+    s16 originX, originY;
+    s32 x = ScreenX(sprite), mapX;
+    bool32 stop = FALSE;
+
+    if (x < -44 || x > DISPLAY_WIDTH + 44 || ScreenY(sprite) < -24 || ScreenY(sprite) > DISPLAY_HEIGHT + 24)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    // Wait for people, Pokemon and other cars, and at the end of the open street
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT && !stop; i++)
+    {
+        if (gObjectEvents[i].active)
+        {
+            struct Sprite *other = &gSprites[gObjectEvents[i].spriteId];
+
+            stop = IsInTheWay(sprite, ScreenX(other), ScreenY(other) - other->centerToCornerVecY);
+        }
+    }
+    for (u32 i = 0; i < MAX_SPRITES && !stop; i++)
+    {
+        struct Sprite *other = &gSprites[i];
+
+        if (other != sprite && other->inUse && other->callback == SpriteCB_StreetCar && other->sCarLane == sprite->sCarLane)
+        {
+            s32 ahead = (ScreenX(other) - x) * sprite->sCarDir;
+
+            stop = ahead > 0 && ahead < 58;
+        }
+    }
+    SetSpritePosToMapCoords(MAP_OFFSET, MAP_OFFSET, &originX, &originY);
+    mapX = sprite->x - originX;
+    if (sprite->sCarDir > 0 ? mapX > STREET_EAST - 28 : mapX < STREET_WEST + 28)
+        stop = TRUE;
+
+    if (stop)
+    {
+        if (++sprite->sCarWait == 100 && !ArePlayerFieldControlsLocked() && IsInTheWay(sprite, ScreenX(&gSprites[gPlayerAvatar.spriteId]), ScreenY(&gSprites[gPlayerAvatar.spriteId]) + 16))
+            PlaySE(SE_BIKE_BELL);
+    }
+    else
+    {
+        sprite->sCarWait = 0;
+        sprite->x += sprite->sCarDir * (1 + (++sprite->data[0] & 1));
+        sprite->y2 = (sprite->data[0] % 24) == 0 ? -1 : 0; // a little bump now and then
+    }
+    SetObjectSubpriorityByElevation(3, sprite, 1);
+}
+
+static void UpdateStreetTraffic(void)
+{
+    s16 originX, originY;
+    s32 lane, dir, x, y, mapX;
+    u32 palette, count = 0;
+    struct Sprite *sprite;
+
+    if (sTrafficTimer != 0)
+    {
+        sTrafficTimer--;
+        return;
+    }
+    sTrafficTimer = 30 + Random() % 70;
+    lane = Random() % ARRAY_COUNT(sStreetLanes);
+    SetSpritePosToMapCoords(MAP_OFFSET, MAP_OFFSET, &originX, &originY);
+    y = originY + sStreetLanes[lane] - 15 + gSpriteCoordOffsetY;
+    if (y < -14 || y > DISPLAY_HEIGHT + 14)
+    {
+        sTrafficTimer = 2; // that street is not in sight, try another
+        return;
+    }
+    dir = lane % 2 ? 1 : -1;
+    x = dir > 0 ? -38 : DISPLAY_WIDTH + 38;
+    mapX = x - gSpriteCoordOffsetX - originX;
+    if (mapX < STREET_WEST + 24 || mapX > STREET_EAST - 24)
+        return;
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_StreetCar)
+        {
+            count++;
+            if (gSprites[i].sCarLane == lane && abs(ScreenX(&gSprites[i]) - x) < 90)
+                return;
+        }
+    }
+    if (count >= 3 || !HasRoom(1, 0))
+        return;
+    palette = LoadPal(sStreetCars_Pal, TAG_STREET_CAR);
+    if (palette == 0xFF || !LoadGfx(sStreetCars_Gfx, sizeof(sStreetCars_Gfx), TAG_STREET_CAR))
+        return;
+    sprite = CreateAmbientSprite(&sOam_64x32, TAG_STREET_CAR, palette, SpriteCB_StreetCar, x, y, 100);
+    if (sprite == NULL)
+        return;
+    sprite->oam.priority = 2;
+    sprite->oam.tileNum = sprite->sBase + Random() % STREET_CARS * 32;
+    sprite->sCarDir = dir;
+    sprite->sCarLane = lane;
+    sprite->hFlip = dir < 0;
+    sprite->oam.matrixNum = dir < 0 ? ST_OAM_HFLIP : 0;
+}
+
 // ---------------------------------------------------------------- birds
 
 #define sKind   data[0]
@@ -686,13 +816,14 @@ static void SpriteCB_StreetGlow(struct Sprite *sprite)
     if (gTimeOfDay != TIME_NIGHT || !MapHasNaturalLight(gMapHeader.mapType)
         || sprite->data[2] != gSaveBlock1Ptr->location.mapGroup
         || sprite->data[3] != gSaveBlock1Ptr->location.mapNum
-        || x < -16 || y < -16 || x > DISPLAY_WIDTH + 16 || y > DISPLAY_HEIGHT + 16)
+        || x < -40 || y < -36 || x > DISPLAY_WIDTH + 40 || y > DISPLAY_HEIGHT + 36)
         DestroySprite(sprite);
 }
 
 static void UpdateStreetLights(void)
 {
     static const struct OamData sOamGlow = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+    static const struct OamData sOamPool = {.objMode = ST_OAM_OBJ_BLEND, .shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 2};
     const struct Coords16 *lights;
     u32 count, i, j, palette;
     s16 originX, originY;
@@ -709,7 +840,7 @@ static void UpdateStreetLights(void)
     }
     if (!LoadGfx(sStreetGlow_Gfx, sizeof(sStreetGlow_Gfx), TAG_STREET_GLOW))
         return;
-    palette = LoadPal(sStreetGlow_Pal, TAG_STREET_PAL);
+    palette = LoadPal(sStreetLight_Pal, TAG_STREET_PAL);
     if (palette == 0xFF)
         return;
     SetSpritePosToMapCoords(MAP_OFFSET, MAP_OFFSET, &originX, &originY);
@@ -718,7 +849,7 @@ static void UpdateStreetLights(void)
         s32 x = originX + lights[i].x + gSpriteCoordOffsetX;
         s32 y = originY + lights[i].y + gSpriteCoordOffsetY;
         struct Sprite *sprite;
-        if (x < -12 || y < -12 || x > DISPLAY_WIDTH + 12 || y > DISPLAY_HEIGHT + 12)
+        if (x < -34 || y < -34 || x > DISPLAY_WIDTH + 34 || y > DISPLAY_HEIGHT + 16)
             continue;
         for (j = 0; j < MAX_SPRITES; j++)
             if (gSprites[j].inUse && gSprites[j].callback == SpriteCB_StreetGlow && gSprites[j].data[1] == i)
@@ -731,6 +862,17 @@ static void UpdateStreetLights(void)
         sprite->data[1] = i;
         sprite->data[2] = gSaveBlock1Ptr->location.mapGroup;
         sprite->data[3] = gSaveBlock1Ptr->location.mapNum;
+        // and the light it throws on the pavement
+        if (HasRoom(1, 0) && LoadGfx(sLightPool_Gfx, sizeof(sLightPool_Gfx), TAG_STREET_POOL))
+        {
+            sprite = CreateAmbientSprite(&sOamPool, TAG_STREET_POOL, palette, SpriteCB_StreetGlow, x, y + (lights == sStreetLights_Dresco ? 19 : 29), 254);
+            if (sprite != NULL)
+            {
+                sprite->data[1] = i | 0x100;
+                sprite->data[2] = gSaveBlock1Ptr->location.mapGroup;
+                sprite->data[3] = gSaveBlock1Ptr->location.mapNum;
+            }
+        }
     }
 }
 
@@ -772,6 +914,8 @@ void UpdateMapAmbience(void)
         return;
     if (sAmbientClock % 8 == 0)
         UpdateStreetLights();
+    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DRESCO_CITY) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DRESCO_CITY))
+        UpdateStreetTraffic();
     switch (GetCurrentWeather())
     {
     case WEATHER_FOG_HORIZONTAL:

@@ -39,7 +39,9 @@
 #include "sound.h"
 #include "starter_choose.h"
 #include "strings.h"
+#include "rtc.h"
 #include "string_util.h"
+#include "tilesets.h"
 #include "task.h"
 #include "trainer_hill.h"
 #include "trainer_pools.h"
@@ -782,12 +784,32 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     if (gMapHeader.mapLayoutId == LAYOUT_EVERMERE_LAKESIDE && VarGet(VAR_TEMP_5) == 5)
         return BATTLE_ENVIRONMENT_SPACE;
 
+    if (gMapHeader.mapLayoutId == LAYOUT_EVERMERE_RIFT_POCKET)
+        return BATTLE_ENVIRONMENT_SPACE_NEBULA;
+    if (gMapHeader.mapLayoutId == LAYOUT_DRESCO_CITY_GYM)
+        return BATTLE_ENVIRONMENT_DRESCO_GYM;
+
     if (ShouldUseFishingEnvironmentInBattle())
         GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     else
         PlayerGetDestCoords(&x, &y);
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+
+    // Evermere, Bellin and the routes around them
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_EvermereOutdoors
+     && !MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+    {
+        switch (gTimeOfDay)
+        {
+        case TIME_NIGHT:
+            return BATTLE_ENVIRONMENT_EVERMERE_NIGHT;
+        case TIME_EVENING:
+            return BATTLE_ENVIRONMENT_EVERMERE_EVENING;
+        default:
+            return BATTLE_ENVIRONMENT_EVERMERE;
+        }
+    }
 
     if (MetatileBehavior_IsTallGrass(tileBehavior))
         return BATTLE_ENVIRONMENT_GRASS;

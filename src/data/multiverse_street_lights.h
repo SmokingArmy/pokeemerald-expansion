@@ -34,4 +34,3 @@ static const u32 sStreetGlow_Gfx[] = {
     0x00011233, 0x00001223, 0x00000122, 0x00000011,
     0x00000001, 0x00000000, 0x00000000, 0x00000000,
 };
-static const u16 sStreetGlow_Pal[16] = {RGB(0,0,0), RGB(20,17,8), RGB(30,25,10), RGB(31,31,23)};

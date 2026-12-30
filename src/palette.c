@@ -910,10 +910,10 @@ void TimeMixPalettes(u32 palettes, u16 *src, u16 *dst, struct BlendSettings *ble
 
     color0 = blend0->blendColor;
     tint0 = blend0->isTint;
-    coeff0 = tint0 ? 16 : blend0->coeff * 2;
+    coeff0 = blend0->coeff * 2; // tints use it for the lights only
     color1 = blend1->blendColor;
     tint1 = blend1->isTint;
-    coeff1 = tint1 ? 16 : blend1->coeff * 2;
+    coeff1 = blend1->coeff * 2;
 
     if (tint0)
     {

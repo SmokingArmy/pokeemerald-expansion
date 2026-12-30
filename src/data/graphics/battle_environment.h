@@ -106,6 +106,20 @@ const u32 gBattleEnvironmentTilemap_SpaceOrbit[] = INCGFX_U32("graphics/battle_e
 const u32 gBattleEnvironmentAnimTiles_SpaceOrbit[] = INCGFX_U32("graphics/battle_environment/space_orbit/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_SpaceOrbit[] = INCGFX_U32("graphics/battle_environment/space_orbit/anim_map.bin", ".smolTM");
 
+const u32 gBattleEnvironmentTiles_EvermereMeadow[] = INCGFX_U32("graphics/battle_environment/evermere_meadow/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_EvermereMeadow[] = INCGFX_U16("graphics/battle_environment/evermere_meadow/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_EvermereMeadow[] = INCGFX_U32("graphics/battle_environment/evermere_meadow/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_EvermereMeadow[] = INCGFX_U32("graphics/battle_environment/evermere_meadow/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_EvermereMeadow[] = INCGFX_U32("graphics/battle_environment/evermere_meadow/anim_map.bin", ".smolTM");
+const u16 gBattleEnvironmentPalette_EvermereEvening[] = INCGFX_U16("graphics/battle_environment/evermere_meadow/evening.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_EvermereNight[] = INCGFX_U16("graphics/battle_environment/evermere_meadow/night.pal", ".gbapal");
+
+const u32 gBattleEnvironmentTiles_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_DrescoGym[] = INCGFX_U16("graphics/battle_environment/dresco_gym/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/map.bin", ".smolTM");
+const u32 gBattleEnvironmentAnimTiles_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/anim_tiles.png", ".4bpp.smol");
+const u32 gBattleEnvironmentAnimTilemap_DrescoGym[] = INCGFX_U32("graphics/battle_environment/dresco_gym/anim_map.bin", ".smolTM");
+
 const u32 gBattleEnvironmentTiles_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_SpaceAsteroids[] = INCGFX_U16("graphics/battle_environment/space_asteroids/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_SpaceAsteroids[] = INCGFX_U32("graphics/battle_environment/space_asteroids/map.bin", ".smolTM");

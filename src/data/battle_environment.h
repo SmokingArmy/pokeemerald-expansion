@@ -551,6 +551,62 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
 
+    [BATTLE_ENVIRONMENT_EVERMERE] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereMeadow),
+        .background = ENVIRONMENT_BACKGROUND(EvermereMeadow),
+        .palette = gBattleEnvironmentPalette_EvermereMeadow,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_EVERMERE_EVENING] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereMeadow),
+        .background = ENVIRONMENT_BACKGROUND(EvermereMeadow),
+        .palette = gBattleEnvironmentPalette_EvermereEvening,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_EVERMERE_NIGHT] =
+    {
+        .name = _("Evermere"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(EvermereMeadow),
+        .background = ENVIRONMENT_BACKGROUND(EvermereMeadow),
+        .palette = gBattleEnvironmentPalette_EvermereNight,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
+    [BATTLE_ENVIRONMENT_DRESCO_GYM] =
+    {
+        .name = _("Dresco Gym"),
+        .naturePower = MOVE_FLASH_CANNON,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_STEEL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(DrescoGym),
+        .background = ENVIRONMENT_BACKGROUND(DrescoGym),
+        .palette = gBattleEnvironmentPalette_DrescoGym,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+
     [BATTLE_ENVIRONMENT_SPACE_ORBIT] =
     {
         .name = _("Planet Orbit"),

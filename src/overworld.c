@@ -1696,12 +1696,15 @@ void CB1_Overworld(void)
 
 #define TINT_NIGHT Q_8_8(0.62) | Q_8_8(0.65) << 8 | Q_8_8(0.80) << 16
 
+#define TINT_EVENING Q_8_8(0.98) | Q_8_8(0.77) << 8 | Q_8_8(0.66) << 16
+
+// With a tint, coeff only says how brightly windows and other lights glow
 const struct BlendSettings gTimeOfDayBlend[] =
 {
-    [TIME_MORNING] = {.coeff = 4,  .blendColor = 0xA8B0E0,   .isTint = TRUE},
+    [TIME_MORNING] = {.coeff = 2,  .blendColor = 0xA8B0E0,   .isTint = TRUE},
     [TIME_DAY]     = {.coeff = 0,  .blendColor = 0,          .isTint = FALSE},
-    [TIME_EVENING] = {.coeff = 4,  .blendColor = 0xA8B0E0,   .isTint = TRUE},
-    [TIME_NIGHT]   = {.coeff = 10, .blendColor = TINT_NIGHT, .isTint = TRUE},
+    [TIME_EVENING] = {.coeff = 8,  .blendColor = TINT_EVENING, .isTint = TRUE},
+    [TIME_NIGHT]   = {.coeff = 13, .blendColor = TINT_NIGHT, .isTint = TRUE},
 };
 
 #define DEFAULT_WEIGHT 256
