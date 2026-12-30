@@ -79,7 +79,28 @@ MountainRoad_Bram::
 	lock
 	faceplayer
 	goto_if_eq VAR_MOUNTAIN_STATE, 0, MountainRoad_HaltScene
+	goto_if_ge VAR_MOUNTAIN_STATE, 6, MountainRoad_BramRide
 	msgbox MountainRoad_Bram_After, MSGBOX_DEFAULT
+	release
+	end
+
+MountainRoad_BramRide:
+	msgbox MountainRoad_Bram_Ride, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MountainRoad_BramNo
+	closemessage
+	playse SE_RG_SS_ANNE_HORN
+	delay 60
+	fadescreen FADE_TO_BLACK
+	playse SE_TRUCK_MOVE
+	delay 90
+	playse SE_TRUCK_STOP
+	delay 60
+	warpsilent MAP_EMBERLINE_STATION, 6, 8
+	waitstate
+	release
+	end
+MountainRoad_BramNo:
+	msgbox MountainRoad_Bram_No, MSGBOX_DEFAULT
 	release
 	end
 
@@ -356,13 +377,12 @@ MountainRoad_Pim_Done:
 	.string "until they wake up. Show it to her!$"
 
 MountainRoad_Passenger::
-	msgbox MountainRoad_Passenger_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_MOUNTAIN_STATE, 6, MountainRoad_PassengerAfter
+	msgbox MountainRoad_Passenger_Text, MSGBOX_DEFAULT
+	release
 	end
-
-MountainRoad_Passenger_Text:
-	.string "I got here early to catch the train.\p"
-	.string "That was three days ago. I have read\n"
-	.string "my book twice now.$"
 
 MountainRoad_StationDoor::
 	msgbox MountainRoad_StationDoor_Text, MSGBOX_SIGN
@@ -469,4 +489,28 @@ MountainRoad_Digby_Lose:
 
 MountainRoad_Digby_After:
 	.string "It was roots.$"
+
+MountainRoad_Bram_Ride:
+	.string "She purrs again! Listen to her!\p"
+	.string "I heard who found that relay. For you\n"
+	.string "the ride is free, always.\p"
+	.string "Up to EMBERLINE?$"
+
+MountainRoad_Bram_No:
+	.string "Fine by me. I will polish her nose\n"
+	.string "once more.$"
+
+MountainRoad_PassengerAfter:
+	msgbox MountainRoad_Passenger_After, MSGBOX_DEFAULT
+	release
+	end
+
+MountainRoad_Passenger_Text:
+	.string "I got here early to catch the train.\p"
+	.string "That was three days ago. I have read\n"
+	.string "my book twice now.$"
+
+MountainRoad_Passenger_After:
+	.string "The train is back! And now I want to\n"
+	.string "know how my book ends. Again.$"
 

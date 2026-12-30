@@ -877,6 +877,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_CrystalCavern,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_SERVICE_TUNNEL] =
+    {
+        .name = _("Service Tunnel"),
+        .naturePower = MOVE_DISCHARGE,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_ELECTRIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(ServiceTunnel),
+        .background = ENVIRONMENT_BACKGROUND(ServiceTunnel),
+        .palette = gBattleEnvironmentPalette_ServiceTunnel,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_EMBERLINE] =
     {
         .name = _("Emberline"),

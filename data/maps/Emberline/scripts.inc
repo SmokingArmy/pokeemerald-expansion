@@ -9,7 +9,13 @@ Emberline_OnTransition:
 	setflag FLAG_VISITED_LAVARIDGE_TOWN
 	setflag FLAG_TEMP_12
 	call_if_le VAR_MOUNTAIN_STATE, 2, Emberline_FriendHere
+	call_if_ge VAR_MOUNTAIN_STATE, 3, Emberline_GateOpen
 	end
+
+Emberline_GateOpen:
+	setobjectxyperm LOCALID_EMBER_CUTTER, 56, 9
+	setobjectmovementtype LOCALID_EMBER_CUTTER, MOVEMENT_TYPE_FACE_LEFT
+	return
 
 Emberline_FriendHere:
 	clearflag FLAG_TEMP_12
@@ -301,26 +307,23 @@ Emberline_Kid_Text:
 	.string "Mom said no. Very loudly.$"
 
 Emberline_Bell::
-	msgbox Emberline_Bell_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_MOUNTAIN_STATE, 6, Emberline_BellAfter
+	msgbox Emberline_Bell_Text, MSGBOX_DEFAULT
+	release
 	end
-
-Emberline_Bell_Text:
-	.string "When the bell rings, the trains go.\p"
-	.string "It has been quiet for three days.\n"
-	.string "I miss it.$"
 
 Emberline_Chief::
-	msgbox Emberline_Chief_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_MOUNTAIN_STATE, 6, Emberline_ChiefAfter
+	goto_if_eq VAR_MOUNTAIN_STATE, 5, Emberline_ChiefRelay
+	goto_if_ge VAR_MOUNTAIN_STATE, 3, Emberline_ChiefWaits
+	goto_if_set FLAG_BADGE05_GET, Emberline_ChiefSends
+	msgbox Emberline_Chief_Text, MSGBOX_DEFAULT
+	release
 	end
-
-Emberline_Chief_Text:
-	.string "ILSE, chief of the line. No relay,\n"
-	.string "no trains.\p"
-	.string "The spare ones are down in the\n"
-	.string "service tunnel, and the gate jammed\l"
-	.string "when the power went.\p"
-	.string "We are cutting it open. Come back\n"
-	.string "soon, a strong trainer would help.$"
 
 Emberline_Bird::
 	msgbox Emberline_Bird_Text, MSGBOX_NPC
@@ -374,4 +377,140 @@ Emberline_SignGym_Text:
 	.string "LEADER: ASHER\p"
 	.string "“If it bends, it was not hot\n"
 	.string "enough.”$"
+
+Emberline_Cutter::
+	lock
+	faceplayer
+	goto_if_ge VAR_MOUNTAIN_STATE, 3, Emberline_CutterOpen
+	msgbox Emberline_Cutter_Text, MSGBOX_DEFAULT
+	release
+	end
+Emberline_CutterOpen:
+	msgbox Emberline_Cutter_Open, MSGBOX_DEFAULT
+	release
+	end
+
+Emberline_Cutter_Text:
+	.string "Careful, sparks! This gate jammed\n"
+	.string "when the power went out.\p"
+	.string "ILSE says nobody goes down there\n"
+	.string "without a badge from this town.$"
+
+Emberline_Cutter_Open:
+	.string "All open! It is black as coal down\n"
+	.string "there. Watch the cables on the floor.$"
+
+Emberline_ChiefSends:
+	msgbox Emberline_Chief_Send, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_MOUNTAIN_STATE, 3
+	setobjectxyperm LOCALID_EMBER_CUTTER, 56, 9
+	setobjectmovementtype LOCALID_EMBER_CUTTER, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxy LOCALID_EMBER_CUTTER, 56, 9
+	setflag FLAG_TEMP_12
+	playse SE_BANG
+	delay 40
+	msgbox Emberline_Chief_Send2, MSGBOX_DEFAULT
+	release
+	end
+Emberline_ChiefWaits:
+	msgbox Emberline_Chief_Send2, MSGBOX_DEFAULT
+	release
+	end
+Emberline_ChiefRelay:
+	msgbox Emberline_Chief_Relay1, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_CLICK
+	delay 30
+	playse SE_SWITCH
+	delay 40
+	playse SE_M_HEAL_BELL
+	delay 70
+	playse SE_M_HEAL_BELL
+	delay 70
+	playse SE_RG_SS_ANNE_HORN
+	delay 90
+	setvar VAR_MOUNTAIN_STATE, 6
+	setflag FLAG_MISSION_RAIL_DONE
+	fadescreen FADE_FROM_BLACK
+	msgbox Emberline_Chief_Bell, MSGBOX_DEFAULT
+	msgbox Emberline_Chief_Relay2, MSGBOX_DEFAULT
+	goto Emberline_ChiefGift
+Emberline_ChiefAfter:
+	goto_if_unset FLAG_RAIL_GIFT, Emberline_ChiefGift
+	msgbox Emberline_Chief_After, MSGBOX_DEFAULT
+	release
+	end
+Emberline_ChiefGift:
+	giveitem ITEM_METAL_COAT
+	goto_if_eq VAR_RESULT, FALSE, Emberline_ChiefFull
+	setflag FLAG_RAIL_GIFT
+	msgbox Emberline_Chief_After, MSGBOX_DEFAULT
+	release
+	end
+Emberline_ChiefFull:
+	msgbox Emberline_Chief_Full, MSGBOX_DEFAULT
+	release
+	end
+
+Emberline_Chief_Text:
+	.string "ILSE, chief of the line. No relay,\n"
+	.string "no trains.\p"
+	.string "The spare ones are down in the\n"
+	.string "service tunnel. We are cutting the\l"
+	.string "gate open right now.\p"
+	.string "But I only send people down who beat\n"
+	.string "ASHER in our GYM. House rule.$"
+
+Emberline_Chief_Send:
+	.string "ILSE: An EMBER BADGE! ASHER does not\n"
+	.string "hand those out for nice eyes.\p"
+	.string "Perfect timing. They just got through\n"
+	.string "the gate.$"
+
+Emberline_Chief_Send2:
+	.string "ILSE: The way down is behind the\n"
+	.string "station, on the left side.\p"
+	.string "The power is out down there. Get the\n"
+	.string "lights back, then look for a RELAY.\p"
+	.string "A gold box, as big as your hand.$"
+
+Emberline_Chief_Relay1:
+	.string "ILSE: Is that… That is not one of\n"
+	.string "ours. This one is twenty years old!\p"
+	.string "And it still fits. Hold my coffee.$"
+
+Emberline_Chief_Bell:
+	.string "High above the roofs, the big bell\n"
+	.string "is ringing!$"
+
+Emberline_Chief_Relay2:
+	.string "ILSE: Hear that? The line is alive!\p"
+	.string "You ride for free from today. Ask at\n"
+	.string "the counter inside. And take this,\l"
+	.string "fresh from our workshop.$"
+
+Emberline_Chief_After:
+	.string "ILSE: Trains run to ROUTE 105 again.\n"
+	.string "The long line to the east follows as\l"
+	.string "soon as we checked every bridge.$"
+
+Emberline_Chief_Full:
+	.string "ILSE: Your BAG is full! Come back when\n"
+	.string "you have room.$"
+
+Emberline_BellAfter:
+	msgbox Emberline_Bell_After, MSGBOX_DEFAULT
+	release
+	end
+
+Emberline_Bell_Text:
+	.string "When the bell rings, the trains go.\p"
+	.string "It has been quiet for three days.\n"
+	.string "I miss it.$"
+
+Emberline_Bell_After:
+	.string "DID YOU HEAR HER? What a voice!\p"
+	.string "Sorry. My ears are still ringing.$"
 

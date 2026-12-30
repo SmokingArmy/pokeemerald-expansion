@@ -297,6 +297,50 @@ const struct Tileset gTileset_EmberGymB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_EmberlineTunnel =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EmberlineTunnel,
+    .palettes = gTilesetPalettes_EmberlineTunnel,
+    .metatiles = gMetatiles_EmberlineTunnel,
+    .metatileAttributes = gMetatileAttributes_EmberlineTunnel,
+    .callback = InitTilesetAnim_EmberlineTunnel,
+};
+
+const struct Tileset gTileset_EmberlineTunnelB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EmberlineTunnelB,
+    .palettes = gTilesetPalettes_EmberlineTunnelB,
+    .metatiles = gMetatiles_EmberlineTunnelB,
+    .metatileAttributes = gMetatileAttributes_EmberlineTunnelB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EmberlineOldLab =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EmberlineOldLab,
+    .palettes = gTilesetPalettes_EmberlineOldLab,
+    .metatiles = gMetatiles_EmberlineOldLab,
+    .metatileAttributes = gMetatileAttributes_EmberlineOldLab,
+    .callback = InitTilesetAnim_EmberlineOldLab,
+};
+
+const struct Tileset gTileset_EmberlineOldLabB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EmberlineOldLabB,
+    .palettes = gTilesetPalettes_EmberlineOldLabB,
+    .metatiles = gMetatiles_EmberlineOldLabB,
+    .metatileAttributes = gMetatileAttributes_EmberlineOldLabB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

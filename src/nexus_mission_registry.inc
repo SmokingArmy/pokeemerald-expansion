@@ -99,7 +99,7 @@ static const struct NexusMission sNexusMissions[] = {
         .acceptedFlag = FLAG_MISSION_RAIL_ACTIVE, .completedFlag = FLAG_MISSION_RAIL_DONE,
         .title = COMPOUND_STRING("THE DEAD LINE"),
         .description = COMPOUND_STRING("Why did every train stop at once?"),
-        .objective = COMPOUND_STRING("Reach EMBERLINE through the cavern."),
+        .objective = COMPOUND_STRING("Bring ILSE in EMBERLINE a new relay."),
         .reward = COMPOUND_STRING("Trains across the mountains"),
     },
     {

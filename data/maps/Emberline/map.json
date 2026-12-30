@@ -379,6 +379,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Emberline_SLUGMA",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_EMBER_CUTTER",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
+      "x": 55,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Emberline_Cutter",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -479,6 +493,13 @@
       "elevation": 0,
       "dest_map": "MAP_EMBERLINE_GYM",
       "dest_warp_id": "2"
+    },
+    {
+      "x": 55,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_EMBERLINE_TUNNEL",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

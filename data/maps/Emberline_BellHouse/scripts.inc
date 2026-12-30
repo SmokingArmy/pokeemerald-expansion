@@ -16,7 +16,12 @@ EmberBell_Girl::
 	goto_if_eq VAR_RESULT, FALSE, EmberBell_GirlFull
 	setflag FLAG_EMBER_SOOTHE_BELL
 EmberBell_GirlAfter:
+	goto_if_ge VAR_MOUNTAIN_STATE, 6, EmberBell_GirlRang
 	msgbox EmberBell_Girl_After, MSGBOX_DEFAULT
+	release
+	end
+EmberBell_GirlRang:
+	msgbox EmberBell_Girl_Rang, MSGBOX_DEFAULT
 	release
 	end
 EmberBell_GirlFull:
@@ -54,4 +59,8 @@ EmberBell_Girl_Full:
 
 EmberBell_Torchic_Text:
 	.string "TORCHIC is asleep with one eye open.$"
+
+EmberBell_Girl_Rang:
+	.string "I RANG THE BIG ONE! Did you hear?\n"
+	.string "TORCHIC woke up and fell off the bed!$"
 

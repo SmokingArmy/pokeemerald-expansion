@@ -811,6 +811,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_DRESCO_STREET;
     if (gMapHeader.mapLayoutId == LAYOUT_CRYSTAL_CAVERN)
         return BATTLE_ENVIRONMENT_CRYSTAL_CAVERN;
+    if (gMapHeader.mapLayoutId == LAYOUT_EMBERLINE_TUNNEL)
+        return BATTLE_ENVIRONMENT_SERVICE_TUNNEL;
     if (gMapHeader.regionMapSectionId == MAPSEC_EMBERLINE)
         return BATTLE_ENVIRONMENT_EMBERLINE;
     if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY)

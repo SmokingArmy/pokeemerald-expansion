@@ -37,3 +37,5 @@ Routes keep the sand road. Inside a town the road changes, at least nine cells a
 Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brown wood in Willowmere.
 
 `docs/build_scripts/paths/paths.py` cuts the surfaces from the tile sheet and swaps them into the finished maps.
+
+- Service tunnel and old laboratory under Emberline: drawn for them (docs/build_scripts/tunnel)

@@ -1765,6 +1765,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Willowmere/scripts.inc"
 	.include "data/maps/CrystalCavern/scripts.inc"
 	.include "data/maps/Emberline_Mart/scripts.inc"
+	.include "data/maps/EmberlineOldLab/scripts.inc"
+	.include "data/maps/EmberlineTunnel/scripts.inc"
 	.include "data/maps/Emberline_Gym/scripts.inc"
 	.include "data/maps/Emberline_Station/scripts.inc"
 	.include "data/maps/Emberline_BellHouse/scripts.inc"

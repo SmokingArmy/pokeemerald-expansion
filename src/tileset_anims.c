@@ -856,22 +856,6 @@ void InitTilesetAnim_MountainRoad(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_MountainRoad;
 }
 
-// Emberline: written by docs/build_scripts/mount
-static const u16 sTilesetAnims_Emberline[] = INCBIN_U16("data/tilesets/primary/emberline/anim/lava.bin");
-
-static void TilesetAnim_Emberline(u16 timer)
-{
-    if (timer % 9 == 0)
-        AppendTilesetAnimToBuffer(sTilesetAnims_Emberline + (timer / 9) % 8 * 36 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(102)), 36 * TILE_SIZE_4BPP);
-}
-
-void InitTilesetAnim_Emberline(void)
-{
-    sPrimaryTilesetAnimCounter = 0;
-    sPrimaryTilesetAnimCounterMax = 72;
-    sPrimaryTilesetAnimCallback = TilesetAnim_Emberline;
-}
-
 // Emberline Gym: the lava and the conveyor belts. build_scripts/fgym writes the .bin files.
 #define EMBER_GYM_TILES 16 // of each
 static const u16 sTilesetAnims_EmberGymLava[] = INCBIN_U16("data/tilesets/primary/ember_gym/anim/lava.bin");
@@ -891,6 +875,65 @@ void InitTilesetAnim_EmberGym(void)
     sPrimaryTilesetAnimCounterMax = 128;
     sPrimaryTilesetAnimCallback = TilesetAnim_EmberGym;
 }
+
+// Emberline: written by docs/build_scripts/mount
+static const u16 sTilesetAnims_Emberline[] = INCBIN_U16("data/tilesets/primary/emberline/anim/lava.bin");
+
+static void TilesetAnim_Emberline(u16 timer)
+{
+    if (timer % 9 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_Emberline + (timer / 9) % 8 * 36 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(102)), 36 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_Emberline(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 72;
+    sPrimaryTilesetAnimCallback = TilesetAnim_Emberline;
+}
+
+// Emberline: the service tunnel and the old laboratory. docs/build_scripts/tunnel writes the .bin files.
+static const u16 sTilesetAnims_TunnelTurbine[] = INCBIN_U16("data/tilesets/primary/emberline_tunnel/anim/0.bin");
+static const u16 sTilesetAnims_TunnelSteam[] = INCBIN_U16("data/tilesets/primary/emberline_tunnel/anim/1.bin");
+static const u16 sTilesetAnims_OldLabTape[] = INCBIN_U16("data/tilesets/primary/emberline_old_lab/anim/0.bin");
+static const u16 sTilesetAnims_OldLabScreen[] = INCBIN_U16("data/tilesets/primary/emberline_old_lab/anim/1.bin");
+static const u16 sTilesetAnims_OldLabRing[] = INCBIN_U16("data/tilesets/primary/emberline_old_lab/anim/2.bin");
+
+#define APPEND_RUN(run, frame, count, first) AppendTilesetAnimToBuffer((run) + (frame) * (count) * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(first)), (count) * TILE_SIZE_4BPP)
+
+static void TilesetAnim_EmberlineTunnel(u16 timer)
+{
+    // The turbine stands still until all three fuses are back in
+    if (timer % 4 == 0 && VarGet(VAR_MOUNTAIN_STATE) >= 4)
+        APPEND_RUN(sTilesetAnims_TunnelTurbine, (timer / 4) % 4, 81, 1);
+    if (timer % 8 == 1)
+        APPEND_RUN(sTilesetAnims_TunnelSteam, (timer / 8) % 8, 8, 82);
+}
+
+void InitTilesetAnim_EmberlineTunnel(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 64;
+    sPrimaryTilesetAnimCallback = TilesetAnim_EmberlineTunnel;
+}
+
+static void TilesetAnim_EmberlineOldLab(u16 timer)
+{
+    if (timer % 8 == 0)
+        APPEND_RUN(sTilesetAnims_OldLabTape, (timer / 8) % 4, 8, 1);
+    if (timer % 8 == 1)
+        APPEND_RUN(sTilesetAnims_OldLabScreen, (timer / 8) % 4, 4, 9);
+    if (timer % 16 == 2)
+        APPEND_RUN(sTilesetAnims_OldLabRing, (timer / 16) % 4, 24, 13);
+}
+
+void InitTilesetAnim_EmberlineOldLab(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 64;
+    sPrimaryTilesetAnimCallback = TilesetAnim_EmberlineOldLab;
+}
+// end of the tunnel
 
 void InitTilesetAnim_General(void)
 {

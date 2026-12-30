@@ -90,7 +90,7 @@ k.tolc=TC;house('fdy',37,31,4);house('pc',8,15,3);house('mart',7,29,5);house('be
 k.tolc=3;house('row',19,47,10);k.tolc=0
 k.draw(1,53*16,45*16+4,ART['noodle'],10,over=14,solid=30,name='noodle');tk(52,44,56,48)
 k.draw(1,30*16-4,26*16+8,ART['chim'],4,over=50,solid=40,name='chim');k.draw(1,43*16-12,26*16+8,ART['chim'],4,over=50,solid=40,name='chim');tk(29,26,31,31);tk(42,26,44,31)
-k.draw(1,15*16-12,6*16+8,ART['tun'],P_WD,name='mouth');tk(13,5,17,10)
+k.draw(1,15*16-12,6*16+8,ART['tun'],P_WD,name='mouth');tk(13,5,17,10);k.draw(1,55*16-12,6*16+8,ART['tun'],P_WD,name='mouth');tk(53,5,56,10)      # the second one leads into the service tunnel
 LAMPS=((12,15),(13,24),(18,24),(14,34),(19,41),(29,45),(45,45),(56,41),(61,34),(56,24),(61,24),(12,43),(62,44),(32,49),(42,49))
 for x,y in LAMPS:
     if not k.busy[y,x]:k.draw(1,x*16,y*16-24,ART['lampx'],P_WD,over=26,solid=20,name='lamp');tk(x,y-1,x,y)
@@ -123,7 +123,7 @@ def puff(px,py):
         if not k.L[2,ty,tx]:k.L[2,ty,tx]=(SM0+j)|P_L<<12
 puff(30*16+4,26*16+8);puff(43*16-4,26*16+8)
 for x,y in((20,23),(53,25),(17,44),(57,45),(5,24),(68,35),(27,36),(47,36)):puff(x*16,y*16)
-k.col[6:9,13:18]=1;k.col[8,15]=0;k.att[8,15]=EN['MB_NON_ANIMATED_DOOR']
+k.col[6:9,54:57]=1;k.col[8,55]=0;k.att[8,55]=EN['MB_NON_ANIMATED_DOOR'];k.col[6:9,13:18]=1;k.col[8,15]=0;k.att[8,15]=EN['MB_NON_ANIMATED_DOOR']
 for x in(7,8):
     k.col[14,x]=k.col[15,x]=0;k.att[14,x]=EN['MB_NON_ANIMATED_DOOR']
 for x,y in((66,30),(67,30),(7,40),(18,47),(19,47),(63,15),(64,15),(36,30),(37,30)):k.col[y,x]=0;k.att[y,x]=EN['MB_NON_ANIMATED_DOOR']

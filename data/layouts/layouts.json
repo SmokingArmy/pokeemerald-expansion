@@ -9796,6 +9796,28 @@
       "border_filepath": "data/layouts/Emberline_Gym/border.bin",
       "blockdata_filepath": "data/layouts/Emberline_Gym/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERLINE_TUNNEL",
+      "name": "EmberlineTunnel_Layout",
+      "width": 42,
+      "height": 28,
+      "primary_tileset": "gTileset_EmberlineTunnel",
+      "secondary_tileset": "gTileset_EmberlineTunnelB",
+      "border_filepath": "data/layouts/EmberlineTunnel/border.bin",
+      "blockdata_filepath": "data/layouts/EmberlineTunnel/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EMBERLINE_OLD_LAB",
+      "name": "EmberlineOldLab_Layout",
+      "width": 20,
+      "height": 15,
+      "primary_tileset": "gTileset_EmberlineOldLab",
+      "secondary_tileset": "gTileset_EmberlineOldLabB",
+      "border_filepath": "data/layouts/EmberlineOldLab/border.bin",
+      "blockdata_filepath": "data/layouts/EmberlineOldLab/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

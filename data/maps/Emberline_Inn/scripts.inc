@@ -63,23 +63,20 @@ EmberInn_Keeper_Full:
 	.string "and come back.$"
 
 EmberInn_Driver::
-	msgbox EmberInn_Driver_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_MOUNTAIN_STATE, 6, EmberInn_DriverAfter
+	msgbox EmberInn_Driver_Text, MSGBOX_DEFAULT
+	release
 	end
-
-EmberInn_Driver_Text:
-	.string "I drive the mountain train. That is\n"
-	.string "to say, I did, until Tuesday.\p"
-	.string "One little relay is missing and the\n"
-	.string "whole line stands still.$"
 
 EmberInn_Stoker::
-	msgbox EmberInn_Stoker_Text, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_ge VAR_MOUNTAIN_STATE, 6, EmberInn_StokerAfter
+	msgbox EmberInn_Stoker_Text, MSGBOX_DEFAULT
+	release
 	end
-
-EmberInn_Stoker_Text:
-	.string "He has told that story eleven times\n"
-	.string "now. In the last one he fought off\l"
-	.string "a STEELIX.$"
 
 EmberInn_Guest::
 	msgbox EmberInn_Guest_Text, MSGBOX_NPC
@@ -103,4 +100,33 @@ EmberInn_Hiker_Text:
 	.string "Somebody down in the CAVERN swears\n"
 	.string "he saw a lamp move, deep below the\l"
 	.string "cart track, where nobody works.$"
+
+EmberInn_DriverAfter:
+	msgbox EmberInn_Driver_After, MSGBOX_DEFAULT
+	release
+	end
+
+EmberInn_Driver_Text:
+	.string "I drive the mountain train. That is\n"
+	.string "to say, I did, until Tuesday.\p"
+	.string "One little relay is missing and the\n"
+	.string "whole line stands still.$"
+
+EmberInn_Driver_After:
+	.string "My shift starts in an hour. I have\n"
+	.string "never been so happy to go to work.$"
+
+EmberInn_StokerAfter:
+	msgbox EmberInn_Stoker_After, MSGBOX_DEFAULT
+	release
+	end
+
+EmberInn_Stoker_Text:
+	.string "He has told that story eleven times\n"
+	.string "now. In the last one he fought off\l"
+	.string "a STEELIX.$"
+
+EmberInn_Stoker_After:
+	.string "Now he tells everyone that he fixed\n"
+	.string "the line himself.$"
 
