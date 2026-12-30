@@ -1793,6 +1793,9 @@ void UpdateTimeOfDay(bool32 updateBlend)
 // Whether a map type is naturally lit/outside
 bool32 MapHasNaturalLight(enum MapType mapType)
 {
+    if (gMapHeader.mapLayoutId == LAYOUT_EVERMERE_RIFT_POCKET)
+        return FALSE; // inside the fracture
+
     switch (gMapHeader.regionMapSectionId)
     {
     case MAPSEC_GALAXY_ROUTE:

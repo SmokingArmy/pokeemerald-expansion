@@ -286,6 +286,50 @@ const struct Tileset gTileset_DrescoHangarShip =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_RiftPocket =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RiftPocket,
+    .palettes = gTilesetPalettes_RiftPocket,
+    .metatiles = gMetatiles_RiftPocket,
+    .metatileAttributes = gMetatileAttributes_RiftPocket,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RiftPocketB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RiftPocketB,
+    .palettes = gTilesetPalettes_RiftPocketB,
+    .metatiles = gMetatiles_RiftPocketB,
+    .metatileAttributes = gMetatileAttributes_RiftPocketB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DrescoGym =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_DrescoGym,
+    .palettes = gTilesetPalettes_DrescoGym,
+    .metatiles = gMetatiles_DrescoGym,
+    .metatileAttributes = gMetatileAttributes_DrescoGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DrescoGymB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DrescoGymB,
+    .palettes = gTilesetPalettes_DrescoGymB,
+    .metatiles = gMetatiles_DrescoGymB,
+    .metatileAttributes = gMetatileAttributes_DrescoGymB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

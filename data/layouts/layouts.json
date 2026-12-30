@@ -9538,8 +9538,8 @@
       "name": "DrescoCity_Gym_Layout",
       "width": 17,
       "height": 17,
-      "primary_tileset": "gTileset_DrescoHideout",
-      "secondary_tileset": "gTileset_DrescoHideoutLab",
+      "primary_tileset": "gTileset_DrescoGym",
+      "secondary_tileset": "gTileset_DrescoGymB",
       "border_filepath": "data/layouts/DrescoCity_Gym/border.bin",
       "blockdata_filepath": "data/layouts/DrescoCity_Gym/map.bin",
       "layout_version": "emerald"
@@ -9549,8 +9549,8 @@
       "name": "EvermereRiftPocket_Layout",
       "width": 21,
       "height": 23,
-      "primary_tileset": "gTileset_GalaxyRoute",
-      "secondary_tileset": "gTileset_GalaxyRouteSky",
+      "primary_tileset": "gTileset_RiftPocket",
+      "secondary_tileset": "gTileset_RiftPocketB",
       "border_filepath": "data/layouts/EvermereRiftPocket/border.bin",
       "blockdata_filepath": "data/layouts/EvermereRiftPocket/map.bin",
       "layout_version": "emerald"

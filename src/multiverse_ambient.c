@@ -14,6 +14,7 @@
 #include "script.h"
 #include "sprite.h"
 #include "trig.h"
+#include "constants/layouts.h"
 #include "constants/map_groups.h"
 #include "constants/field_weather.h"
 #include "constants/metatile_behaviors.h"
@@ -765,6 +766,8 @@ void UpdateMapAmbience(void)
             UpdateTraffic(); // never across the landing platform
         return;
     }
+    if (gMapHeader.mapLayoutId == LAYOUT_EVERMERE_RIFT_POCKET)
+        UpdateSpace();
     if (!MapHasNaturalLight(gMapHeader.mapType))
         return;
     if (sAmbientClock % 8 == 0)

@@ -62,6 +62,14 @@ const u16 gMetatiles_DrescoHangar[] = INCBIN_U16("data/tilesets/primary/dresco_h
 const u16 gMetatileAttributes_DrescoHangar[] = INCBIN_U16("data/tilesets/primary/dresco_hangar/metatile_attributes.bin");
 const u16 gMetatiles_DrescoHangarShip[] = INCBIN_U16("data/tilesets/secondary/dresco_hangar_ship/metatiles.bin");
 const u16 gMetatileAttributes_DrescoHangarShip[] = INCBIN_U16("data/tilesets/secondary/dresco_hangar_ship/metatile_attributes.bin");
+const u16 gMetatiles_RiftPocket[] = INCBIN_U16("data/tilesets/primary/rift_pocket/metatiles.bin");
+const u16 gMetatileAttributes_RiftPocket[] = INCBIN_U16("data/tilesets/primary/rift_pocket/metatile_attributes.bin");
+const u16 gMetatiles_RiftPocketB[] = INCBIN_U16("data/tilesets/secondary/rift_pocket_b/metatiles.bin");
+const u16 gMetatileAttributes_RiftPocketB[] = INCBIN_U16("data/tilesets/secondary/rift_pocket_b/metatile_attributes.bin");
+const u16 gMetatiles_DrescoGym[] = INCBIN_U16("data/tilesets/primary/dresco_gym/metatiles.bin");
+const u16 gMetatileAttributes_DrescoGym[] = INCBIN_U16("data/tilesets/primary/dresco_gym/metatile_attributes.bin");
+const u16 gMetatiles_DrescoGymB[] = INCBIN_U16("data/tilesets/secondary/dresco_gym_b/metatiles.bin");
+const u16 gMetatileAttributes_DrescoGymB[] = INCBIN_U16("data/tilesets/secondary/dresco_gym_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatiles.bin");
 const u16 gMetatileAttributes_EvermereTown[] = INCBIN_U16("data/tilesets/secondary/evermere_town/metatile_attributes.bin");
 
