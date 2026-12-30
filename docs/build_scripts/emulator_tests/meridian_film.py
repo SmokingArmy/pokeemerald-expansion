@@ -21,7 +21,7 @@ def until(m=400,mash=0):
         f_(2)
         if mash and i%28==27:b.tap('A',4,2)
         if i>30 and not b.lock:return
-b.warp('Meridian',7+X,10+Y,300);f_(12);w('RIGHT',12)
+b.warp('Meridian',22+X,9+Y,300);f_(8);w('RIGHT',14);w('RIGHT',0);w('UP',0)
 b.warp('Meridian',13+X,27+Y,300);f_(10);b.tap('UP',3,4)
 p0=b.pos
 for i in range(40):
