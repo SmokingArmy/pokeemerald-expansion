@@ -9901,6 +9901,149 @@
       "border_filepath": "data/layouts/ThalassaHall/border.bin",
       "blockdata_filepath": "data/layouts/ThalassaHall/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_TOWN",
+      "name": "BlueTown_Layout",
+      "width": 26,
+      "height": 23,
+      "primary_tileset": "gTileset_BlueTown",
+      "secondary_tileset": "gTileset_BlueTownB",
+      "border_filepath": "data/layouts/BlueTown/border.bin",
+      "blockdata_filepath": "data/layouts/BlueTown/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_TOWN_COLOR",
+      "name": "BlueTown_Color_Layout",
+      "width": 26,
+      "height": 23,
+      "primary_tileset": "gTileset_BlueTown",
+      "secondary_tileset": "gTileset_BlueTownB",
+      "border_filepath": "data/layouts/BlueTown_Color/border.bin",
+      "blockdata_filepath": "data/layouts/BlueTown_Color/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_CENTER",
+      "name": "BlueCenter_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_BlueCenter",
+      "secondary_tileset": "gTileset_BlueCenterB",
+      "border_filepath": "data/layouts/BlueCenter/border.bin",
+      "blockdata_filepath": "data/layouts/BlueCenter/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_CENTER_COLOR",
+      "name": "BlueCenter_Color_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_BlueCenter",
+      "secondary_tileset": "gTileset_BlueCenterB",
+      "border_filepath": "data/layouts/BlueCenter_Color/border.bin",
+      "blockdata_filepath": "data/layouts/BlueCenter_Color/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_OLD_MAN",
+      "name": "BlueOldMan_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_BlueOldMan",
+      "secondary_tileset": "gTileset_BlueOldManB",
+      "border_filepath": "data/layouts/BlueOldMan/border.bin",
+      "blockdata_filepath": "data/layouts/BlueOldMan/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_OLD_MAN_COLOR",
+      "name": "BlueOldMan_Color_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_BlueOldMan",
+      "secondary_tileset": "gTileset_BlueOldManB",
+      "border_filepath": "data/layouts/BlueOldMan_Color/border.bin",
+      "blockdata_filepath": "data/layouts/BlueOldMan_Color/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_RATER",
+      "name": "BlueRater_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_BlueRater",
+      "secondary_tileset": "gTileset_BlueRaterB",
+      "border_filepath": "data/layouts/BlueRater/border.bin",
+      "blockdata_filepath": "data/layouts/BlueRater/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_RATER_COLOR",
+      "name": "BlueRater_Color_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_BlueRater",
+      "secondary_tileset": "gTileset_BlueRaterB",
+      "border_filepath": "data/layouts/BlueRater_Color/border.bin",
+      "blockdata_filepath": "data/layouts/BlueRater_Color/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_TOWER_1F",
+      "name": "BlueTower1F_Layout",
+      "width": 18,
+      "height": 15,
+      "primary_tileset": "gTileset_BlueTower1F",
+      "secondary_tileset": "gTileset_BlueTower1FB",
+      "border_filepath": "data/layouts/BlueTower1F/border.bin",
+      "blockdata_filepath": "data/layouts/BlueTower1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_TOWER_2F",
+      "name": "BlueTower2F_Layout",
+      "width": 18,
+      "height": 14,
+      "primary_tileset": "gTileset_BlueTower2F",
+      "secondary_tileset": "gTileset_BlueTower2FB",
+      "border_filepath": "data/layouts/BlueTower2F/border.bin",
+      "blockdata_filepath": "data/layouts/BlueTower2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_TOWER_3F",
+      "name": "BlueTower3F_Layout",
+      "width": 18,
+      "height": 13,
+      "primary_tileset": "gTileset_BlueTower3F",
+      "secondary_tileset": "gTileset_BlueTower3FB",
+      "border_filepath": "data/layouts/BlueTower3F/border.bin",
+      "blockdata_filepath": "data/layouts/BlueTower3F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_TOWER_TOP",
+      "name": "BlueTowerTop_Layout",
+      "width": 16,
+      "height": 13,
+      "primary_tileset": "gTileset_BlueTowerTop",
+      "secondary_tileset": "gTileset_BlueTowerTopB",
+      "border_filepath": "data/layouts/BlueTowerTop/border.bin",
+      "blockdata_filepath": "data/layouts/BlueTowerTop/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUE_TOWER_TOP_COLOR",
+      "name": "BlueTowerTop_Color_Layout",
+      "width": 16,
+      "height": 13,
+      "primary_tileset": "gTileset_BlueTowerTop",
+      "secondary_tileset": "gTileset_BlueTowerTopB",
+      "border_filepath": "data/layouts/BlueTowerTop_Color/border.bin",
+      "blockdata_filepath": "data/layouts/BlueTowerTop_Color/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

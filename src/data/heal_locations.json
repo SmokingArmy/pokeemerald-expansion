@@ -429,6 +429,16 @@
       "respawn_npc": "LOCALID_KANTO_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_BLUE_TOWN",
+      "map": "MAP_BLUE_TOWN",
+      "x": 6,
+      "y": 8,
+      "respawn_map": "MAP_BLUE_CENTER",
+      "respawn_npc": "LOCALID_BLUE_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

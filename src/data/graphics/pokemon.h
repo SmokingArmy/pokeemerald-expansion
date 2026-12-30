@@ -28402,6 +28402,24 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Quasarc[] = INCGFX_U16("graphics/pokemon/quasarc/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Quasarc[] = INCGFX_U16("graphics/pokemon/quasarc/overworld_shiny.pal", ".gbapal");
+    const u32 gMonFrontPic_Dotbone[] = INCGFX_U32("graphics/pokemon/dotbone/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Dotbone[] = INCGFX_U16("graphics/pokemon/dotbone/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Dotbone[] = INCGFX_U32("graphics/pokemon/dotbone/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Dotbone[] = INCGFX_U16("graphics/pokemon/dotbone/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Dotbone[] = INCGFX_U8("graphics/pokemon/dotbone/icon.png", ".4bpp");
+    const u8 gMonFootprint_Dotbone[] = INCGFX_U8("graphics/pokemon/dotbone/footprint.png", ".1bpp");
+    const u32 gObjectEventPic_Dotbone[] = INCGFX_COMP("graphics/pokemon/dotbone/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Dotbone[] = INCGFX_U16("graphics/pokemon/dotbone/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Dotbone[] = INCGFX_U16("graphics/pokemon/dotbone/overworld_shiny.pal", ".gbapal");
+    const u32 gMonFrontPic_Dotowak[] = INCGFX_U32("graphics/pokemon/dotowak/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Dotowak[] = INCGFX_U16("graphics/pokemon/dotowak/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Dotowak[] = INCGFX_U32("graphics/pokemon/dotowak/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Dotowak[] = INCGFX_U16("graphics/pokemon/dotowak/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Dotowak[] = INCGFX_U8("graphics/pokemon/dotowak/icon.png", ".4bpp");
+    const u8 gMonFootprint_Dotowak[] = INCGFX_U8("graphics/pokemon/dotowak/footprint.png", ".1bpp");
+    const u32 gObjectEventPic_Dotowak[] = INCGFX_COMP("graphics/pokemon/dotowak/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Dotowak[] = INCGFX_U16("graphics/pokemon/dotowak/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Dotowak[] = INCGFX_U16("graphics/pokemon/dotowak/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 

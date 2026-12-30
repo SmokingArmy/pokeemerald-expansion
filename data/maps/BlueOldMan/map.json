@@ -1,0 +1,117 @@
+{
+  "id": "MAP_BLUE_OLD_MAN",
+  "name": "BlueOldMan",
+  "layout": "LAYOUT_BLUE_OLD_MAN",
+  "music": "MUS_BLUE_TOWN",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LAVENDER_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_BOLD_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE_OLD",
+      "x": 7,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BOld_Man",
+      "flag": "FLAG_HIDE_BLUE_GREY"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_BLUE_CUBONE",
+      "x": 2,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BOld_Cubone",
+      "flag": "FLAG_HIDE_BLUE_GREY"
+    },
+    {
+      "local_id": "LOCALID_BOLD_FLOWER",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE_FLOWER",
+      "x": 9,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BOld_Flower",
+      "flag": "FLAG_BLUE_FLOWER_2"
+    },
+    {
+      "local_id": "LOCALID_BOLD_BLOOM",
+      "graphics_id": "OBJ_EVENT_GFX_BLUE_BLOOM",
+      "x": 9,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BOld_Bloom",
+      "flag": "FLAG_BLUE_BLOOM_2"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_BLUE_TOWN",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_BLUE_TOWN",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 0,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BOld_Books"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BOld_Books"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "BOld_Table"
+    }
+  ]
+}

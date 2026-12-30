@@ -77,7 +77,8 @@
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
     "gMapGroup_HomeEast",
     "gMapGroup_Thalassa",
-    "gMapGroup_Kanto"
+    "gMapGroup_Kanto",
+    "gMapGroup_Blue"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1256,5 +1257,15 @@
     "KantoSilph_5F",
     "KantoSilph_7F",
     "KantoSilph_11F"
+  ],
+  "gMapGroup_Blue": [
+    "BlueTown",
+    "BlueCenter",
+    "BlueOldMan",
+    "BlueRater",
+    "BlueTower1F",
+    "BlueTower2F",
+    "BlueTower3F",
+    "BlueTowerTop"
   ]
 }

@@ -129,6 +129,12 @@ static const struct SpriteFrameImage sPicTable_Pulsli[] = {
 static const struct SpriteFrameImage sPicTable_Quasarc[] = {
     overworld_ascending_frames(gObjectEventPic_Quasarc, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Dotbone[] = {
+    overworld_ascending_frames(gObjectEventPic_Dotbone, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Dotowak[] = {
+    overworld_ascending_frames(gObjectEventPic_Dotowak, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Cubilume[] = {
     overworld_ascending_frames(gObjectEventPic_Cubilume, 4, 4),
 };

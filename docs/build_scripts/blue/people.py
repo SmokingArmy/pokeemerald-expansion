@@ -1,0 +1,265 @@
+"""People of the four-shade world, 16x16, drawn by hand as text. h hair/hat, c clothes, s skin; digits are shades"""
+import numpy as np
+from PIL import Image
+# half pictures (8 wide), mirrored.  H dark hair, h light hair, S skin, C cloth, c light cloth, 3 line, . nothing
+F=dict(
+boy=('''.....333
+...33HHH
+..3HHhhH
+..3HHHHH
+..3H3333
+..33SSSS
+.3SS3SS3
+.3SS3SSS
+..3SSSSS
+...33333
+..3CCccc
+.3S3CCCC
+.3S3CCCC
+..33HHHH
+...3HH33
+...333..''','''.....333
+...33HHH
+..3HHHHH
+..3HHHHH
+..3HHHHH
+..3HHHHH
+.3S3HHHH
+.3S3HHHH
+..33HHHH
+...33333
+..3CCCCC
+.3S3CCCC
+.3S3CCCC
+..33HHHH
+...3HH33
+...333..'''),
+girl=('''.....333
+...33HHH
+..3HHHhh
+.3HHHHHH
+.3HH3333
+.3H3SSSS
+3HHS3SS3
+3HHS3SSS
+3HH3SSSS
+.3H33333
+.33CCCCC
+.3S3CCcc
+..33CCCC
+..3CCCCC
+..333333
+....33..''','''.....333
+...33HHH
+..3HHHHH
+.3HHHHHH
+.3HHHhHH
+.3HHHHHH
+3HHHHHHH
+3HHHHHHH
+3HHHHHHH
+.3HHHHHH
+.33HHHHH
+.3S33333
+..33CCCC
+..3CCCCC
+..333333
+....33..'''),
+old=('''.....333
+...33SSS
+..3SSSSS
+..3SSSSS
+.3hSSSSS
+.3h33SS3
+.3hS3SS3
+.33SSSSS
+..3h3333
+..33hhhh
+..3C3hhh
+.3S3C3hh
+.3S3CC33
+..33CCCC
+...3CCCC
+...33333''','''.....333
+...33SSS
+..3SSSSS
+..3SSSSS
+.3hSSSSS
+.3hhSSSS
+.3hhhhhh
+.33hhhhh
+..333333
+..3CCCCC
+..3CCCCC
+.3S3CCCC
+.3S3CCCC
+..33CCCC
+...3CCCC
+...33333'''),
+medium=('''.....333
+...33HHH
+..3HHHHH
+.3HHH333
+.3HH3SSS
+.3H3SSSS
+.3HSH3SS
+.3HSS3SS
+.3HH3SSS
+3HH33333
+3H3cccCC
+33S3cCCC
+.3S3CCCC
+..3CCCCC
+.3CCCCCC
+.3333333''','''.....333
+...33HHH
+..3HHHHH
+.3HHHHHH
+.3HHHHHH
+.3HHHHHH
+.3HHHHHH
+.3HHHHHH
+.3HHHHHH
+3HHHHHHH
+3HHHHHHH
+33S3HHHH
+.3S3CHHH
+..3CCCCC
+.3CCCCCC
+.3333333'''),
+nurse=('''....3333
+...3cccc
+..3cccC3
+..3cccCC
+.33H3333
+3HH3SSSS
+3H3S3SS3
+3H3S3SSS
+.333SSSS
+...33333
+..3cccCc
+.3S3ccCc
+.3S3cccc
+..3ccccc
+..333333
+....33..''','''....3333
+...3cccc
+..3ccccc
+..3ccccc
+.33HHHHH
+3HH3HHHH
+3HH3HHHH
+3HH3HHHH
+.333HHHH
+...33333
+..3ccCcc
+.3S3cCcc
+.3S3cCCC
+..3ccccc
+..333333
+....33..'''))
+SIDE=dict(boy='''.....33333......
+...33HHHHH33....
+..3HHhhHHHHH3...
+..3HHHHHHHHH3...
+3333333HHHHH3...
+...3SSS3HHHH3...
+...3S3SS3SH33...
+...3S3SSSS3.....
+...3SSSSSS3.....
+....333333......
+....3CccCC3.....
+....3C3S3C3.....
+....3C3S3C3.....
+.....33HHH3.....
+.....3HHH3......
+.....33333......''',girl='''.....33333......
+...33HHHHH33....
+..3HHhhHHHHH3...
+..3HHHHHHHHHH3..
+..33H33HHHHHH3..
+...3SSS3HHHHH3..
+...3S3SS3HHHH3..
+...3S3SSS3HHH3..
+...3SSSSS3HHHH3.
+....3333333HHH3.
+....3CccCC3HH3..
+....3C3S3C333...
+....3C3S3C3.....
+....3CCCCCC3....
+....33333333....
+......333.......''',old='''.....33333......
+...33SSSSS33....
+..3SSSSSSSSS3...
+..3SSSSSSSSS3...
+..3SSSSSShhS3...
+...3S3SSShhh3...
+..3SS3SSSShh3...
+...3SSSSSS33....
+...3hh333S3.....
+...3hhhh333.....
+....3hhCCC3.....
+....3C3S3C3.....
+....3C3S3C3.....
+....3CCCCC3.....
+....3CCCCC3.....
+....3333333.....''',medium='''.....33333......
+...33HHHHH33....
+..3HHHHHHHHH3...
+..33HHHHHHHHH3..
+...3S3HHHHHHH3..
+...3SS3HHHHHH3..
+...3S3SHHHHHH3..
+...3S3SSHHHHH3..
+...3SSSS3HHHH3..
+....33333HHHH3..
+....3CccC3HHH3..
+....3C3S3C3H3...
+....3C3S3CC3....
+...3CCCCCCC3....
+...3CCCCCCCC3...
+...3333333333...''',nurse='''.....33333......
+....3ccccc3.....
+...3cCCcccc3....
+...3cccccccc3...
+...3H33HHHHH3...
+...3SSS3HH3HH3..
+...3S3SS3H3HH3..
+...3S3SSS33HH3..
+...3SSSSS3333...
+....333333......
+....3cccCc3.....
+....3c3S3c3.....
+....3c3S3c3.....
+....3cccccc3....
+....33333333....
+......333.......''')
+IDX={'.':0,'S':1,'s':2,'h':3,'H':4,'c':5,'C':6,'3':7}
+def g(t):return np.array([[IDX[c] for c in l] for l in t.split('\n')],np.uint8)
+def step(a,side,back=False):
+    """one foot forward: the body one pixel down, one foot missing"""
+    b=np.zeros_like(a);b[1:]=a[:-1];b[15]=0
+    if side:b[14:16]=0;b[14,4:7]=7;b[14,9:12]=7;b[15,3:6]=7;b[13,5:11]=np.where(b[13,5:11]==0,7,b[13,5:11]);return b
+    b[14:16,:]=0;L=slice(3,7);b[14,3:8]=7;b[14,8:12]=a[14,8:12];b[15,9:12]=7;return b
+def sheet(n):
+    f,b=[np.hstack([x:=g(t),x[:,::-1]]) for t in F[n]];s=g(SIDE[n]);fw=step(f,0);bw=step(b,0);sw=step(s,1)
+    return [f,b,s,fw,fw[:,::-1],bw,bw[:,::-1],sw,s]
+GBP=[(224,248,208),(136,192,112),(52,104,86),(8,24,32)]
+#            -   S    s    h    H    c    C    3
+SH=[0,0,1,0,2,0,1,3]
+VAR=dict(boy=('boy',[0,0,1,1,2,0,2,3]),kid=('boy',[0,0,1,0,1,0,1,3]),girl=('girl',[0,0,1,0,1,0,2,3]),lady=('girl',[0,0,1,1,2,0,1,3]),old=('old',[0,0,1,1,1,0,2,3]),gramps=('old',[0,0,1,0,0,1,1,3]),medium=('medium',[0,0,1,1,3,0,1,3]),nurse=('nurse',[0,0,1,0,1,0,1,3]))
+#  the same people in full colour: shade tables per role
+COL=dict(boy=dict(H='303050',h='6060a0',C='d04038',c='f8a080'),kid=dict(H='b06828',h='f0c070',C='3878d0',c='a0d0f8'),girl=dict(H='c07030',h='f0b060',C='e06898',c='ffc8e0'),lady=dict(H='503028',h='906050',C='40a060',c='b8f0b0'),old=dict(H='a0a0a8',h='d8d8e0',C='705048',c='c0a080'),gramps=dict(H='ffffff',h='f0f0f8',C='6878b0',c='b0c0f0'),medium=dict(H='282038',h='604878',C='c03830',c='fff8f0'),nurse=dict(H='f08898',h='ffc0c8',C='e84860',c='ffffff'))
+def pal(n,color):
+    if not color:return [(0,255,0)]+[GBP[k] for k in VAR[n][1][1:]]+[(0,0,0)]*8
+    q=lambda h:tuple(int(h[i:i+2],16) for i in(0,2,4));c=COL[n];return [(0,255,0),(248,208,168),(216,152,112),q(c['h']),q(c['H']),q(c['c']),q(c['C']),(40,24,40)]+[(0,0,0)]*8
+if __name__=='__main__':
+    W=Image.new('RGB',(9*50,len(VAR)*2*25),(150,200,130))
+    for r,n in enumerate(VAR):
+        for k,a in enumerate(sheet(VAR[n][0])):
+            for c in(0,1):
+                p=pal(n,c)
+                for y in range(16):
+                    for x in range(16):
+                        if a[y,x]:W.putpixel((k*25+x+c*225,r*25+y+4),p[a[y,x]])
+    W=W.crop((0,0,450,len(VAR)*25));W.resize((W.width*3,W.height*3),0).save('/tmp/fr/z.png')

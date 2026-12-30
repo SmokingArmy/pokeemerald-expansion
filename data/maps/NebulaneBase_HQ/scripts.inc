@@ -7,6 +7,8 @@ NebulaneBase_HQ_MapScripts::
 NebulaneHQ_OnFrame:
 	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
 	map_script_2 VAR_KANTO_STATE, 5, KantoHQ_Back
+	map_script_2 VAR_BLUE_STATE, 9, BlueHQ_Dialling
+	map_script_2 VAR_BLUE_STATE, 7, BlueHQ_Back
 	map_script_2 VAR_KANTO_STATE, 7, KantoHQ_Dialling
 	.2byte 0
 
@@ -597,6 +599,8 @@ NebulaneHQ_TextChapterDone:
 
 @ ---- the jump to Kanto: the professor dials half an address, and something answers
 KantoHQ_Check:
+	goto_if_eq VAR_BLUE_STATE, 1, BlueHQ_Dial
+	goto_if_eq VAR_BLUE_STATE, 8, BlueHQ_After
 	goto_if_le VAR_KANTO_STATE, 1, KantoHQ_Dial
 	goto_if_eq VAR_KANTO_STATE, 6, KantoHQ_After
 	return
@@ -625,6 +629,8 @@ KantoHQ_Dial:
 
 KantoHQ_OnTransition:
 	call_if_eq VAR_KANTO_STATE, 7, KantoHQ_AtTheRing
+	call_if_eq VAR_BLUE_STATE, 9, KantoHQ_AtTheRing
+	call_if_eq VAR_BLUE_STATE, 7, KantoHQ_AtTheRing
 	call_if_eq VAR_KANTO_STATE, 5, KantoHQ_AtTheRing
 	end
 KantoHQ_AtTheRing:
@@ -808,4 +814,152 @@ KantoHQ_12:
 	.string "them may lead to your friend's dad.\p"
 	.string "I am working on it. With a longer\n"
 	.string "rope this time.$"
+
+@ ---- the second door: a world with four shades
+BlueHQ_After:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox BlueHQ_9, MSGBOX_DEFAULT
+	release
+	end
+
+BlueHQ_Dial:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox BlueHQ_0, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, KantoHQ_Later
+	hidemugshot
+	closemessage
+	lockall
+	setvar VAR_BLUE_STATE, 9
+	warp MAP_NEBULANE_BASE_HQ, 21, 7
+	waitstate
+	releaseall
+	end
+
+BlueHQ_Dialling:
+	lockall
+	setvar VAR_BLUE_STATE, 1
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement LOCALID_PLAYER
+	delay 30
+	mugshot MUGSHOT_PROFESSOR
+	msgbox BlueHQ_1, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadeoutbgm 1
+	playse SE_CLICK
+	delay 20
+	playse SE_CLICK
+	delay 30
+	playbgm MUS_BLUE_TOWN, FALSE
+	delay 90
+	playse SE_M_THUNDERBOLT2
+	special PortalFlash
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	playse SE_WARP_IN
+	delay 60
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox BlueHQ_2, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement LOCALID_PLAYER
+	playse SE_M_HYPER_BEAM2
+	special RiftPull
+	playse SE_WARP_OUT
+	special RiftSaveHealLocation
+	setvar VAR_BLUE_STATE, 2
+	fadescreen FADE_TO_WHITE
+	delay 30
+	setvar VAR_0x8004, MAP_BLUE_TOWN
+	setvar VAR_0x8005, 13
+	setvar VAR_0x8006, 11
+	special RiftFall
+	releaseall
+	end
+
+BlueHQ_Back:
+	lockall
+	setvar VAR_BLUE_STATE, 8
+	special RiftRestoreHealLocation
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	delay 60
+	playse SE_WARP_OUT
+	special RiftClose
+	delay 40
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement LOCALID_PLAYER
+	mugshot MUGSHOT_PROFESSOR
+	msgbox BlueHQ_3, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox BlueHQ_4, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox BlueHQ_5, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER
+	msgbox BlueHQ_6, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox BlueHQ_7, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox BlueHQ_8, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setflag FLAG_MISSION_BLUE_DONE
+	fadedefaultbgm
+	releaseall
+	end
+
+BlueHQ_0:
+	.string "PROFESSOR: You came! Listen. Beep,\n"
+	.string "beep, beep, beep. All day long.\p"
+	.string "I have tied the rope to the ring, the\n"
+	.string "desk and a rather heavy scientist.\l"
+	.string "Shall we open the second door?$"
+
+BlueHQ_1:
+	.string "PROFESSOR: Rope tight? Good. If you\n"
+	.string "see a man reading a bad book, wave.$"
+
+BlueHQ_2:
+	.string "PROFESSOR: It is pulling again! But the\n"
+	.string "rope holds! The rope is…\p"
+	.string "…untied. Who unties a rope?!$"
+
+BlueHQ_3:
+	.string "PROFESSOR: You are back! And look at\n"
+	.string "you. You are… so very colorful.$"
+
+BlueHQ_4:
+	.string "I am what?$"
+
+BlueHQ_5:
+	.string "PROFESSOR: Never mind. The ring showed\n"
+	.string "me the other side the whole time. I\l"
+	.string "thought my screen was broken.$"
+
+BlueHQ_6:
+	.string "They had four shades for everything.\n"
+	.string "They were happy with them, mostly.\p"
+	.string "A mother there would not leave before\n"
+	.string "her child was safe. We helped her.$"
+
+BlueHQ_7:
+	.string "PROFESSOR: And one of them came along.\n"
+	.string "It walks through my lab as if somebody\l"
+	.string "had cut it out of an old newspaper!$"
+
+BlueHQ_8:
+	.string "PROFESSOR: So. That is two doors, and\n"
+	.string "neither was the right one. One is left.\p"
+	.string "It does not beep. It sounds like rain\n"
+	.string "on a lake. Give me time to listen.$"
+
+BlueHQ_9:
+	.string "PROFESSOR: One door left. Rain on a\n"
+	.string "lake, day and night.\p"
+	.string "I bought a thicker rope and an umbrella.$"
 

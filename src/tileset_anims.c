@@ -1061,6 +1061,44 @@ void InitTilesetAnim_ThalassaHall(void)
 }
 // end of the hall
 
+// The four-shade world: chunky waves, and tiles that forgot what they are
+static const u16 sTilesetAnims_BlueTown0[] = INCBIN_U16("data/tilesets/primary/blue_town/anim/0.bin");
+static const u16 sTilesetAnims_BlueTown1[] = INCBIN_U16("data/tilesets/primary/blue_town/anim/1.bin");
+
+static void TilesetAnim_BlueTown(u16 timer)
+{
+    if (timer % 20 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_BlueTown0 + (timer / 20) % 8 * 4 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 4 * TILE_SIZE_4BPP);
+    if (timer % 20 == 1)
+        AppendTilesetAnimToBuffer(sTilesetAnims_BlueTown1 + (timer / 20) % 8 * 4 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(5)), 4 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_BlueTown(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 160;
+    sPrimaryTilesetAnimCallback = TilesetAnim_BlueTown;
+}
+
+static const u16 sTilesetAnims_BlueTowerTop0[] = INCBIN_U16("data/tilesets/primary/blue_tower_top/anim/0.bin");
+static const u16 sTilesetAnims_BlueTowerTop1[] = INCBIN_U16("data/tilesets/primary/blue_tower_top/anim/1.bin");
+
+static void TilesetAnim_BlueTowerTop(u16 timer)
+{
+    if (timer % 7 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_BlueTowerTop0 + (timer / 7) % 8 * 24 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 24 * TILE_SIZE_4BPP);
+    if (timer % 7 == 1)
+        AppendTilesetAnimToBuffer(sTilesetAnims_BlueTowerTop1 + (timer / 7) % 8 * 24 * TILE_SIZE_4BPP / 2, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(25)), 24 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_BlueTowerTop(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 56;
+    sPrimaryTilesetAnimCallback = TilesetAnim_BlueTowerTop;
+}
+// end of the four-shade world
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;

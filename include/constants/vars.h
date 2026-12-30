@@ -247,8 +247,8 @@
 #define VAR_THALASSA_STATE                               0x40DF // Thalassa: 0 no course yet, 1 the ship knows the way, 2 met the keeper, 3 the hall is open, 4 heard the message
 #define VAR_KANTO_STATE                                  0x40E0 // Jump to Kanto: 0 not yet, 1 the professor called, 2 falls into Saffron, 3 awake there, 4 Team Rocket is gone, 5 on the way home, 6 back; for a moment 7 the ring is dialling, 8 the rift opens at Silph
 #define VAR_KANTO_HOME_HEAL                              0x40E1 // the Pokemon Center at home, while the player is in another universe
-#define VAR_GIFT_UNUSED_5                                0x40E2 // Var is written to, but never read
-#define VAR_GIFT_UNUSED_6                                0x40E3 // Var is written to, but never read
+#define VAR_BLUE_STATE                                   0x40E2 // Jump to the four-shade world: 0 not yet, 1 called, 2 falls, 3 awake there, 4 knows about the flowers, 5 the ghost is at peace, 6 the world is in colour, 7 on the way home, 8 back; 9 the ring is dialling
+#define VAR_BLUE_WAIT                                    0x40E3 // steps since Kanto; the professor calls when he has slept on it
 #define VAR_GIFT_UNUSED_7                                0x40E4 // var is written to, but never read
 #define VAR_GEODE_COUNT                                  0x40E5 // geodes carried to the prospector, 0 to 4
 #define VAR_DAILY_SLOTS                                  0x40E6

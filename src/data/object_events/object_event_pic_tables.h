@@ -317,6 +317,48 @@ static const struct SpriteFrameImage sPicTable_StarLeader[] = {
 static const struct SpriteFrameImage sPicTable_KantoRed[] = {
     overworld_ascending_frames(gObjectEventPic_KantoRed, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_BlueBoy[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueBoy, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueKid[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueKid, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueGirl[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueGirl, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueLady[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueLady, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueOld[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueOld, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueGramps[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueGramps, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueMedium[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueMedium, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueNurse[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueNurse, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_BlueCubone[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueCubone, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_BlueMarowak[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueMarowak, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_BlueSnorlax[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueSnorlax, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_BlueGastly[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueGastly, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_BlueGhost[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueGhost, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_BlueFlower[] = {
+    overworld_ascending_frames(gObjectEventPic_BlueFlower, 2, 2),
+};
 static const struct SpriteFrameImage sPicTable_EmberLeader[] = {
     overworld_ascending_frames(gObjectEventPic_EmberLeader, 4, 4),
 };

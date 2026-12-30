@@ -48,6 +48,7 @@
 #include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/event_objects.h"
+#include "blue_world.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/mauville_old_man.h"
@@ -686,6 +687,21 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NeonLeader,            OBJ_EVENT_PAL_TAG_NEON_LEADER},
     {gObjectEventPal_StarLeader,            OBJ_EVENT_PAL_TAG_STAR_LEADER},
     {gObjectEventPal_KantoRed,            OBJ_EVENT_PAL_TAG_KANTO_RED},
+    {gObjectEventPal_BlueBoy, OBJ_EVENT_PAL_TAG_BLUE_BOY},
+    {gObjectEventPal_BlueKid, OBJ_EVENT_PAL_TAG_BLUE_KID},
+    {gObjectEventPal_BlueGirl, OBJ_EVENT_PAL_TAG_BLUE_GIRL},
+    {gObjectEventPal_BlueLady, OBJ_EVENT_PAL_TAG_BLUE_LADY},
+    {gObjectEventPal_BlueOld, OBJ_EVENT_PAL_TAG_BLUE_OLD},
+    {gObjectEventPal_BlueGramps, OBJ_EVENT_PAL_TAG_BLUE_GRAMPS},
+    {gObjectEventPal_BlueMedium, OBJ_EVENT_PAL_TAG_BLUE_MEDIUM},
+    {gObjectEventPal_BlueNurse, OBJ_EVENT_PAL_TAG_BLUE_NURSE},
+    {gObjectEventPal_BlueCubone, OBJ_EVENT_PAL_TAG_BLUE_CUBONE},
+    {gObjectEventPal_BlueMarowak, OBJ_EVENT_PAL_TAG_BLUE_MAROWAK},
+    {gObjectEventPal_BlueSnorlax, OBJ_EVENT_PAL_TAG_BLUE_SNORLAX},
+    {gObjectEventPal_BlueGastly, OBJ_EVENT_PAL_TAG_BLUE_GASTLY},
+    {gObjectEventPal_BlueGhost, OBJ_EVENT_PAL_TAG_BLUE_GHOST},
+    {gObjectEventPal_BlueFlower, OBJ_EVENT_PAL_TAG_BLUE_FLOWER},
+    {gBlueBloomPalette, OBJ_EVENT_PAL_TAG_BLUE_BLOOM},
     {gObjectEventPal_EmberLeader,            OBJ_EVENT_PAL_TAG_EMBER_LEADER},
     {gObjectEventPal_BloomLeader,            OBJ_EVENT_PAL_TAG_BLOOM_LEADER},
     {gObjectEventPal_TideLeader,            OBJ_EVENT_PAL_TAG_TIDE_LEADER},
@@ -3517,6 +3533,8 @@ static bool32 IsPlayerPalette(u16 tag)
 
 static const u16 *GetObjectEventPaletteData(u32 index)
 {
+    if (BlueWorld_GetColorPalette(sObjectEventSpritePalettes[index].tag) != NULL)
+        return BlueWorld_GetColorPalette(sObjectEventSpritePalettes[index].tag);
     if (IsPlayerPalette(sObjectEventSpritePalettes[index].tag))
         return RecolorPlayerPalette(sObjectEventSpritePalettes[index].data, gSaveBlock2Ptr->playerGender);
     return sObjectEventSpritePalettes[index].data;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "blue_world.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_bg.h"
@@ -887,6 +888,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
         if (RegionGrass_Tint(gBattleEnvironmentInfo[environment].palette, tinted, ARRAY_COUNT(tinted)))
             LoadPalette(tinted, BG_PLTT_ID(2), sizeof(tinted));
     }
+    BlueWorld_BlankBattleBg();
 }
 
 // Loads the entry associated with the battle environment.
@@ -1368,6 +1370,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         break;
     case 5:
         LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        BlueWorld_BlankBattleBg();
         break;
     case 6:
         LoadBattleMenuWindowGfx();

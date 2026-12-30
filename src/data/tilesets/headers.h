@@ -473,6 +473,182 @@ const struct Tileset gTileset_ThalassaHallB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_BlueTown =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueTown,
+    .palettes = gTilesetPalettes_BlueTown,
+    .metatiles = gMetatiles_BlueTown,
+    .metatileAttributes = gMetatileAttributes_BlueTown,
+    .callback = InitTilesetAnim_BlueTown,
+};
+
+const struct Tileset gTileset_BlueTownB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueTownB,
+    .palettes = gTilesetPalettes_BlueTownB,
+    .metatiles = gMetatiles_BlueTownB,
+    .metatileAttributes = gMetatileAttributes_BlueTownB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueCenter =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueCenter,
+    .palettes = gTilesetPalettes_BlueCenter,
+    .metatiles = gMetatiles_BlueCenter,
+    .metatileAttributes = gMetatileAttributes_BlueCenter,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueCenterB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueCenterB,
+    .palettes = gTilesetPalettes_BlueCenterB,
+    .metatiles = gMetatiles_BlueCenterB,
+    .metatileAttributes = gMetatileAttributes_BlueCenterB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueOldMan =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueOldMan,
+    .palettes = gTilesetPalettes_BlueOldMan,
+    .metatiles = gMetatiles_BlueOldMan,
+    .metatileAttributes = gMetatileAttributes_BlueOldMan,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueOldManB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueOldManB,
+    .palettes = gTilesetPalettes_BlueOldManB,
+    .metatiles = gMetatiles_BlueOldManB,
+    .metatileAttributes = gMetatileAttributes_BlueOldManB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueRater =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueRater,
+    .palettes = gTilesetPalettes_BlueRater,
+    .metatiles = gMetatiles_BlueRater,
+    .metatileAttributes = gMetatileAttributes_BlueRater,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueRaterB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueRaterB,
+    .palettes = gTilesetPalettes_BlueRaterB,
+    .metatiles = gMetatiles_BlueRaterB,
+    .metatileAttributes = gMetatileAttributes_BlueRaterB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueTower1F =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueTower1F,
+    .palettes = gTilesetPalettes_BlueTower1F,
+    .metatiles = gMetatiles_BlueTower1F,
+    .metatileAttributes = gMetatileAttributes_BlueTower1F,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueTower1FB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueTower1FB,
+    .palettes = gTilesetPalettes_BlueTower1FB,
+    .metatiles = gMetatiles_BlueTower1FB,
+    .metatileAttributes = gMetatileAttributes_BlueTower1FB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueTower2F =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueTower2F,
+    .palettes = gTilesetPalettes_BlueTower2F,
+    .metatiles = gMetatiles_BlueTower2F,
+    .metatileAttributes = gMetatileAttributes_BlueTower2F,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueTower2FB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueTower2FB,
+    .palettes = gTilesetPalettes_BlueTower2FB,
+    .metatiles = gMetatiles_BlueTower2FB,
+    .metatileAttributes = gMetatileAttributes_BlueTower2FB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueTower3F =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueTower3F,
+    .palettes = gTilesetPalettes_BlueTower3F,
+    .metatiles = gMetatiles_BlueTower3F,
+    .metatileAttributes = gMetatileAttributes_BlueTower3F,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueTower3FB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueTower3FB,
+    .palettes = gTilesetPalettes_BlueTower3FB,
+    .metatiles = gMetatiles_BlueTower3FB,
+    .metatileAttributes = gMetatileAttributes_BlueTower3FB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BlueTowerTop =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BlueTowerTop,
+    .palettes = gTilesetPalettes_BlueTowerTop,
+    .metatiles = gMetatiles_BlueTowerTop,
+    .metatileAttributes = gMetatileAttributes_BlueTowerTop,
+    .callback = InitTilesetAnim_BlueTowerTop,
+};
+
+const struct Tileset gTileset_BlueTowerTopB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BlueTowerTopB,
+    .palettes = gTilesetPalettes_BlueTowerTopB,
+    .metatiles = gMetatiles_BlueTowerTopB,
+    .metatileAttributes = gMetatileAttributes_BlueTowerTopB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

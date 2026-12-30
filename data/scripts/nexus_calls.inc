@@ -204,3 +204,29 @@ NexusCall_Kanto_1:
 	.string "Come over when you can. It is quite\n"
 	.string "safe. I put a chair in front of it.$"
 
+NexusCall_Blue::
+	lockall
+	setflag FLAG_CALL_BLUE
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Blue_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Blue_1, MSGBOX_DEFAULT
+	setvar VAR_BLUE_STATE, 1
+	setflag FLAG_MISSION_BLUE_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Blue_0:
+	.string "PROFESSOR: {PLAYER}! I have found a\n"
+	.string "way to open the ring and hold on to\l"
+	.string "you at the same time. It is a rope.\p"
+	.string "A very GOOD rope.$"
+
+NexusCall_Blue_1:
+	.string "PROFESSOR: The second door has begun\n"
+	.string "to beep. Four notes, over and over.\p"
+	.string "It sounds old, and it sounds sad.\n"
+	.string "Come to the control room, will you?$"
+

@@ -49,6 +49,21 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseR
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeonLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StarLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoRed;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueBoy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueKid;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueLady;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueOld;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueGramps;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueMedium;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueNurse;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueCubone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueMarowak;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueSnorlax;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueGastly;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueGhost;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueFlower;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueBloom;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EmberLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BloomLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TideLeader;
@@ -463,6 +478,21 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_NEON_LEADER] =              &gObjectEventGraphicsInfo_NeonLeader,
     [OBJ_EVENT_GFX_STAR_LEADER] =              &gObjectEventGraphicsInfo_StarLeader,
     [OBJ_EVENT_GFX_KANTO_RED] =              &gObjectEventGraphicsInfo_KantoRed,
+    [OBJ_EVENT_GFX_BLUE_BOY] = &gObjectEventGraphicsInfo_BlueBoy,
+    [OBJ_EVENT_GFX_BLUE_KID] = &gObjectEventGraphicsInfo_BlueKid,
+    [OBJ_EVENT_GFX_BLUE_GIRL] = &gObjectEventGraphicsInfo_BlueGirl,
+    [OBJ_EVENT_GFX_BLUE_LADY] = &gObjectEventGraphicsInfo_BlueLady,
+    [OBJ_EVENT_GFX_BLUE_OLD] = &gObjectEventGraphicsInfo_BlueOld,
+    [OBJ_EVENT_GFX_BLUE_GRAMPS] = &gObjectEventGraphicsInfo_BlueGramps,
+    [OBJ_EVENT_GFX_BLUE_MEDIUM] = &gObjectEventGraphicsInfo_BlueMedium,
+    [OBJ_EVENT_GFX_BLUE_NURSE] = &gObjectEventGraphicsInfo_BlueNurse,
+    [OBJ_EVENT_GFX_BLUE_CUBONE] = &gObjectEventGraphicsInfo_BlueCubone,
+    [OBJ_EVENT_GFX_BLUE_MAROWAK] = &gObjectEventGraphicsInfo_BlueMarowak,
+    [OBJ_EVENT_GFX_BLUE_SNORLAX] = &gObjectEventGraphicsInfo_BlueSnorlax,
+    [OBJ_EVENT_GFX_BLUE_GASTLY] = &gObjectEventGraphicsInfo_BlueGastly,
+    [OBJ_EVENT_GFX_BLUE_GHOST] = &gObjectEventGraphicsInfo_BlueGhost,
+    [OBJ_EVENT_GFX_BLUE_FLOWER] = &gObjectEventGraphicsInfo_BlueFlower,
+    [OBJ_EVENT_GFX_BLUE_BLOOM] = &gObjectEventGraphicsInfo_BlueBloom,
     [OBJ_EVENT_GFX_EMBER_LEADER] =              &gObjectEventGraphicsInfo_EmberLeader,
     [OBJ_EVENT_GFX_BLOOM_LEADER] =              &gObjectEventGraphicsInfo_BloomLeader,
     [OBJ_EVENT_GFX_TIDE_LEADER] =              &gObjectEventGraphicsInfo_TideLeader,

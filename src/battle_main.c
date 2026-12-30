@@ -401,6 +401,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_RIVAL_LATE_FRLG] =      { _("RIVAL"), 9 },
     [TRAINER_CLASS_CHAMPION_FRLG] =        { _("CHAMPION"), 25 },
     [TRAINER_CLASS_CHANNELER_FRLG] =       { _("CHANNELER"), 8 },
+    [TRAINER_CLASS_TOWER] =                { _("TOWER"), 1 },
     [TRAINER_CLASS_TWINS_FRLG] =           { _("TWINS"), 3 },
     [TRAINER_CLASS_COOL_COUPLE_FRLG] =     { _("COOL COUPLE"), 6 },
     [TRAINER_CLASS_YOUNG_COUPLE_FRLG] =    { _("YOUNG COUPLE"), 7 },

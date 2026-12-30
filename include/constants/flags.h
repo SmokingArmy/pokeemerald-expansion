@@ -1240,23 +1240,23 @@
 #define FLAG_HIDE_KANTO_RED  0x4A2 // Jump to Kanto
 #define FLAG_HIDE_KANTO_CARD_KEY  0x4A3 // Jump to Kanto
 #define FLAG_HIDE_KANTO_RED_LATE  0x4A4 // Jump to Kanto
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
+#define FLAG_BLUE_FLOWER_1  0x4A5 // Four-shade world
+#define FLAG_BLUE_FLOWER_2  0x4A6 // Four-shade world
+#define FLAG_BLUE_FLOWER_3  0x4A7 // Four-shade world
+#define FLAG_BLUE_BLOOM_1  0x4A8 // Four-shade world
+#define FLAG_BLUE_BLOOM_2  0x4A9 // Four-shade world
+#define FLAG_BLUE_BLOOM_3  0x4AA // Four-shade world
+#define FLAG_HIDE_BLUE_GHOST  0x4AB // Four-shade world
+#define FLAG_HIDE_BLUE_TOP  0x4AC // Four-shade world
+#define FLAG_CALL_BLUE  0x4AD // Four-shade world
+#define FLAG_MISSION_BLUE_ACTIVE  0x4AE // Four-shade world
+#define FLAG_MISSION_BLUE_DONE  0x4AF // Four-shade world
+#define FLAG_BLUE_GIFT  0x4B0 // Four-shade world
+#define FLAG_ITEM_BLUE_1  0x4B1 // Four-shade world
+#define FLAG_ITEM_BLUE_2  0x4B2 // Four-shade world
+#define FLAG_HIDE_BLUE_GREY  0x4B3 // Four-shade world
+#define FLAG_HIDE_BLUE_COLOR  0x4B4 // Four-shade world
+#define FLAG_HIDE_BLUE_CUB  0x4B5 // Four-shade world
 #define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
 #define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
 #define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag

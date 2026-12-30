@@ -554,6 +554,9 @@
 #define SE_OMNEXION_BALL_SEAL 615
 #define MUS_OMNEXION_ORIGIN 616
 #define MUS_MULTIVERSE_OPENING 617
+#define MUS_BLUE_TOWN 618 // the four-shade world
+#define MUS_BLUE_TOWER 619
+#define MUS_BLUE_COLOR 620
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

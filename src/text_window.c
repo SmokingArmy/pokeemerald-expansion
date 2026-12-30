@@ -1,4 +1,5 @@
 #include "global.h"
+#include "blue_world.h"
 #include "text.h"
 #include "text_window.h"
 #include "window.h"
@@ -84,6 +85,8 @@ const struct TilesPal *GetWindowFrameTilesPal(u8 id)
 
 void LoadMessageBoxGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
+    if (BlueWorld_LoadMessageBox(GetWindowAttribute(windowId, WINDOW_BG), destOffset, palOffset))
+        return;
     LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), sNexusMessageGfx, 0x1C0, destOffset);
     LoadPalette(sNexusMessagePal, palOffset, PLTT_SIZE_4BPP);
 }
@@ -107,6 +110,8 @@ void LoadUserWindowBorderGfx_(u8 windowId, u16 destOffset, u8 palOffset)
 
 void LoadWindowGfx(u8 windowId, u8 frameId, u16 destOffset, u8 palOffset)
 {
+    if (BlueWorld_LoadWindow(GetWindowAttribute(windowId, WINDOW_BG), destOffset, palOffset))
+        return;
     const struct TilesPal *frame = GetWindowFrameTilesPal(frameId);
     LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), frame->tiles, 0x120, destOffset);
     LoadPalette(frame->pal, palOffset, PLTT_SIZE_4BPP);

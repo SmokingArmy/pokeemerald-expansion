@@ -17,3 +17,4 @@
 	.align 2
 
 	.include "sound/omnexion_songs.inc"
+	.include "sound/blue_songs.inc"

@@ -1,0 +1,1382 @@
+	.include "sound/MPlayDef.s"
+	.align 2
+BlueChipVoices: @ two pulses, a wave, noise
+	.byte 1, 60, 0, 0
+	.4byte 2
+	.byte 0, 3, 7, 2
+	.byte 2, 60, 0, 0
+	.4byte 1
+	.byte 0, 2, 5, 2
+	.byte 3, 60, 0, 0
+	.4byte ProgrammableWaveData_3
+	.byte 0, 7, 15, 1
+	.byte 4, 60, 0, 0
+	.4byte 0
+	.byte 0, 1, 0, 0
+	.byte 1, 60, 0, 0
+	.4byte 2
+	.byte 0, 1, 4, 1
+	.align 2
+BlueTown0:
+	.byte KEYSH, 0
+	.byte TEMPO, 52
+	.byte VOICE, 1, VOL, 90, PAN, c_v-20
+BlueTown0Loop:
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 71, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 66, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 71, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 71, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 66, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 71, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 70, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 66, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 59, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 71, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 67, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 71, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 65, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 72, 100
+	.byte W12
+	.byte N08, 66, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 69, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 64, 100
+	.byte W12
+	.byte N08, 71, 100
+	.byte W12
+	.byte N08, 68, 100
+	.byte W12
+	.byte N08, 74, 100
+	.byte W12
+	.byte N08, 77, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte N08, 75, 100
+	.byte W12
+	.byte N08, 76, 100
+	.byte W12
+	.byte GOTO
+	.4byte BlueTown0Loop
+	.byte FINE
+	.align 2
+BlueTown1:
+	.byte KEYSH, 0
+	.byte VOICE, 0, VOL, 64, PAN, c_v+20
+BlueTown1Loop:
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte N44, 84, 100
+	.byte W48
+	.byte N44, 83, 100
+	.byte W48
+	.byte N44, 81, 100
+	.byte W48
+	.byte N44, 80, 100
+	.byte W48
+	.byte N68, 81, 100
+	.byte W72
+	.byte N22, 84, 100
+	.byte W24
+	.byte N90, 83, 100
+	.byte W96
+	.byte N44, 76, 100
+	.byte W48
+	.byte N44, 75, 100
+	.byte W48
+	.byte N44, 74, 100
+	.byte W48
+	.byte N22, 75, 100
+	.byte W24
+	.byte N22, 77, 100
+	.byte W24
+	.byte N90, 76, 100
+	.byte W96
+	.byte N44, 74, 100
+	.byte W48
+	.byte N44, 71, 100
+	.byte W48
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte GOTO
+	.4byte BlueTown1Loop
+	.byte FINE
+	.align 2
+BlueTown2:
+	.byte KEYSH, 0
+	.byte VOICE, 2, VOL, 110, PAN, c_v+0
+BlueTown2Loop:
+	.byte N42, 45, 100
+	.byte W48
+	.byte N42, 44, 100
+	.byte W48
+	.byte N42, 41, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 38, 100
+	.byte W48
+	.byte N42, 39, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 45, 100
+	.byte W48
+	.byte N42, 44, 100
+	.byte W48
+	.byte N42, 41, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 38, 100
+	.byte W48
+	.byte N42, 39, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 45, 100
+	.byte W48
+	.byte N42, 44, 100
+	.byte W48
+	.byte N42, 43, 100
+	.byte W48
+	.byte N42, 42, 100
+	.byte W48
+	.byte N42, 41, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 45, 100
+	.byte W48
+	.byte N42, 44, 100
+	.byte W48
+	.byte N42, 41, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 38, 100
+	.byte W48
+	.byte N42, 39, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte N42, 40, 100
+	.byte W48
+	.byte GOTO
+	.4byte BlueTown2Loop
+	.byte FINE
+	.align 2
+BlueTown3:
+	.byte KEYSH, 0
+	.byte VOICE, 3, VOL, 30, PAN, c_v+0
+BlueTown3Loop:
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte GOTO
+	.4byte BlueTown3Loop
+	.byte FINE
+	.align 2
+mus_blue_town::
+	.byte 4, 0, 10, 0
+	.4byte BlueChipVoices, BlueTown0, BlueTown1, BlueTown2, BlueTown3
+	.align 2
+
+BlueTower0:
+	.byte KEYSH, 0
+	.byte TEMPO, 42
+	.byte VOICE, 1, VOL, 84, PAN, c_v-20
+BlueTower0Loop:
+	.byte W24
+	.byte N10, 76, 100
+	.byte W12
+	.byte N10, 77, 100
+	.byte W12
+	.byte N21, 76, 100
+	.byte W24
+	.byte N21, 71, 100
+	.byte W24
+	.byte W96
+	.byte W24
+	.byte N10, 75, 100
+	.byte W12
+	.byte N10, 76, 100
+	.byte W12
+	.byte N21, 75, 100
+	.byte W24
+	.byte N21, 69, 100
+	.byte W24
+	.byte W96
+	.byte W24
+	.byte N10, 79, 100
+	.byte W12
+	.byte N10, 78, 100
+	.byte W12
+	.byte N21, 77, 100
+	.byte W24
+	.byte N21, 72, 100
+	.byte W24
+	.byte W48
+	.byte N21, 71, 100
+	.byte W24
+	.byte N21, 70, 100
+	.byte W24
+	.byte N42, 69, 100
+	.byte W48
+	.byte N42, 68, 100
+	.byte W48
+	.byte W96
+	.byte GOTO
+	.4byte BlueTower0Loop
+	.byte FINE
+	.align 2
+BlueTower1:
+	.byte KEYSH, 0
+	.byte VOICE, 4, VOL, 50, PAN, c_v+24
+BlueTower1Loop:
+	.byte N10, 69, 100
+	.byte W12
+	.byte W84
+	.byte N10, 70, 100
+	.byte W12
+	.byte W84
+	.byte N10, 69, 100
+	.byte W12
+	.byte W84
+	.byte N10, 70, 100
+	.byte W12
+	.byte W84
+	.byte N10, 69, 100
+	.byte W12
+	.byte W84
+	.byte N10, 70, 100
+	.byte W12
+	.byte W84
+	.byte N10, 69, 100
+	.byte W12
+	.byte W84
+	.byte N10, 70, 100
+	.byte W12
+	.byte W84
+	.byte GOTO
+	.4byte BlueTower1Loop
+	.byte FINE
+	.align 2
+BlueTower2:
+	.byte KEYSH, 0
+	.byte VOICE, 2, VOL, 110, PAN, c_v+0
+BlueTower2Loop:
+	.byte N90, 45, 100
+	.byte W96
+	.byte N90, 46, 100
+	.byte W96
+	.byte N90, 45, 100
+	.byte W96
+	.byte N90, 44, 100
+	.byte W96
+	.byte N90, 41, 100
+	.byte W96
+	.byte N90, 42, 100
+	.byte W96
+	.byte N90, 40, 100
+	.byte W96
+	.byte N90, 40, 100
+	.byte W96
+	.byte GOTO
+	.4byte BlueTower2Loop
+	.byte FINE
+	.align 2
+mus_blue_tower::
+	.byte 3, 0, 10, 0
+	.4byte BlueChipVoices, BlueTower0, BlueTower1, BlueTower2
+	.align 2
+
+BlueColor0:
+	.byte KEYSH, 0
+	.byte TEMPO, 66
+	.byte VOICE, 1, VOL, 78, PAN, c_v-20
+BlueColor0Loop:
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 81, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 78, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 81, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 78, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 81, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 78, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 81, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 78, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 73, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 62, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 69, 100
+	.byte W12
+	.byte N07, 66, 100
+	.byte W12
+	.byte N07, 64, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 76, 100
+	.byte W12
+	.byte N07, 74, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte N07, 68, 100
+	.byte W12
+	.byte N07, 71, 100
+	.byte W12
+	.byte GOTO
+	.4byte BlueColor0Loop
+	.byte FINE
+	.align 2
+BlueColor1:
+	.byte KEYSH, 0
+	.byte VOICE, 0, VOL, 84, PAN, c_v+16
+BlueColor1Loop:
+	.byte N30, 76, 100
+	.byte W36
+	.byte N10, 78, 100
+	.byte W12
+	.byte N20, 81, 100
+	.byte W24
+	.byte N20, 76, 100
+	.byte W24
+	.byte N60, 73, 100
+	.byte W72
+	.byte N20, 76, 100
+	.byte W24
+	.byte N30, 78, 100
+	.byte W36
+	.byte N10, 76, 100
+	.byte W12
+	.byte N20, 74, 100
+	.byte W24
+	.byte N20, 78, 100
+	.byte W24
+	.byte N60, 76, 100
+	.byte W72
+	.byte W24
+	.byte N30, 81, 100
+	.byte W36
+	.byte N10, 80, 100
+	.byte W12
+	.byte N20, 78, 100
+	.byte W24
+	.byte N20, 76, 100
+	.byte W24
+	.byte N40, 73, 100
+	.byte W48
+	.byte N40, 76, 100
+	.byte W48
+	.byte N20, 74, 100
+	.byte W24
+	.byte N20, 73, 100
+	.byte W24
+	.byte N20, 71, 100
+	.byte W24
+	.byte N20, 68, 100
+	.byte W24
+	.byte N60, 69, 100
+	.byte W72
+	.byte W24
+	.byte N30, 76, 100
+	.byte W36
+	.byte N10, 78, 100
+	.byte W12
+	.byte N20, 81, 100
+	.byte W24
+	.byte N20, 76, 100
+	.byte W24
+	.byte N60, 73, 100
+	.byte W72
+	.byte N20, 76, 100
+	.byte W24
+	.byte N30, 78, 100
+	.byte W36
+	.byte N10, 76, 100
+	.byte W12
+	.byte N20, 74, 100
+	.byte W24
+	.byte N20, 78, 100
+	.byte W24
+	.byte N60, 76, 100
+	.byte W72
+	.byte W24
+	.byte N30, 81, 100
+	.byte W36
+	.byte N10, 80, 100
+	.byte W12
+	.byte N20, 78, 100
+	.byte W24
+	.byte N20, 76, 100
+	.byte W24
+	.byte N40, 73, 100
+	.byte W48
+	.byte N40, 76, 100
+	.byte W48
+	.byte N20, 74, 100
+	.byte W24
+	.byte N20, 73, 100
+	.byte W24
+	.byte N20, 71, 100
+	.byte W24
+	.byte N20, 68, 100
+	.byte W24
+	.byte N60, 69, 100
+	.byte W72
+	.byte W24
+	.byte GOTO
+	.4byte BlueColor1Loop
+	.byte FINE
+	.align 2
+BlueColor2:
+	.byte KEYSH, 0
+	.byte VOICE, 2, VOL, 110, PAN, c_v+0
+BlueColor2Loop:
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 40, 100
+	.byte W24
+	.byte N16, 47, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 44, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 40, 100
+	.byte W24
+	.byte N16, 47, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 44, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 40, 100
+	.byte W24
+	.byte N16, 47, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 44, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 42, 100
+	.byte W24
+	.byte N16, 49, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 50, 100
+	.byte W24
+	.byte N16, 45, 100
+	.byte W24
+	.byte N16, 40, 100
+	.byte W24
+	.byte N16, 47, 100
+	.byte W24
+	.byte N16, 52, 100
+	.byte W24
+	.byte N16, 44, 100
+	.byte W24
+	.byte GOTO
+	.4byte BlueColor2Loop
+	.byte FINE
+	.align 2
+BlueColor3:
+	.byte KEYSH, 0
+	.byte VOICE, 3, VOL, 44, PAN, c_v+0
+BlueColor3Loop:
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte N09, 72, 100
+	.byte W12
+	.byte W12
+	.byte GOTO
+	.4byte BlueColor3Loop
+	.byte FINE
+	.align 2
+mus_blue_color::
+	.byte 4, 0, 10, 0
+	.4byte BlueChipVoices, BlueColor0, BlueColor1, BlueColor2, BlueColor3
+	.align 2
+
