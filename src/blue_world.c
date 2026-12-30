@@ -66,11 +66,11 @@ const u16 *BlueWorld_Shades(const u16 *palette, u16 *buffer, u32 count)
     return buffer;
 }
 
-const u16 *BlueWorld_BattlePalette(const u16 *palette, u16 *buffer, bool32 enemy)
+const u16 *BlueWorld_BattlePalette(const u16 *palette, u16 *buffer, const void *enemyPic)
 {
-    if (enemy && InSilverWorld())
-        return SilverWorld_FourColors(palette, buffer);
-    if (!enemy || !InBlueWorld())
+    if (enemyPic != NULL && InSilverWorld())
+        return SilverWorld_FourColors(palette, buffer, enemyPic);
+    if (enemyPic == NULL || !InBlueWorld())
         return palette;
     return BlueWorld_Shades(palette, buffer, 16);
 }

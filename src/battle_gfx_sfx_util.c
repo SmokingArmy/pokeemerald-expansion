@@ -666,7 +666,7 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
         paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, isShiny, personalityValue);
 
     u16 shades[16];
-    paletteData = BlueWorld_BattlePalette(paletteData, shades, !IsOnPlayerSide(battler));
+    paletteData = BlueWorld_BattlePalette(paletteData, shades, IsOnPlayerSide(battler) ? NULL : gMonSpritesGfxPtr->spritesGfx[position]);
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
 
@@ -705,7 +705,7 @@ void DecompressTrainerFrontPic(enum TrainerPicID trainerPicId, enum BattlerId ba
     enum BattlerPosition position = GetBattlerPosition(battler);
     DecompressDataWithHeaderWram(GetTrainerFrontPicData(trainerPicId), gMonSpritesGfxPtr->spritesGfx[position]);
     u16 shades[16];
-    LoadSpritePaletteWithTag(BlueWorld_BattlePalette(GetTrainerFrontPicPalette(trainerPicId), shades, TRUE), GetTrainerPicTag(trainerPicId, TRUE));
+    LoadSpritePaletteWithTag(BlueWorld_BattlePalette(GetTrainerFrontPicPalette(trainerPicId), shades, gMonSpritesGfxPtr->spritesGfx[position]), GetTrainerPicTag(trainerPicId, TRUE));
 }
 
 void FreeTrainerFrontPicPalette(enum TrainerPicID trainerPicId)
@@ -955,7 +955,7 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
     paletteOffset = OBJ_PLTT_ID(battlerAtk);
     paletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, isShiny, personalityValue);
     u16 shades[16];
-    paletteData = BlueWorld_BattlePalette(paletteData, shades, !IsOnPlayerSide(battlerAtk));
+    paletteData = BlueWorld_BattlePalette(paletteData, shades, IsOnPlayerSide(battlerAtk) ? NULL : gMonSpritesGfxPtr->spritesGfx[position]);
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
 
     if (changeType == SPECIES_GFX_CHANGE_GHOST_UNVEIL)

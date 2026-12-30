@@ -133,27 +133,88 @@ bool32 TryFindSilverMast(void)
     return FALSE;
 }
 
-// Pokemon of that world: white, black and two colours between them
-const u16 *SilverWorld_FourColors(const u16 *palette, u16 *buffer)
+// 0 to 191 around the colour wheel
+static s32 GetHue(u16 color)
 {
-    u32 sum[2][4] = {0}, light[16];
-    u16 middle[2];
+    s32 r = GET_R(color), g = GET_G(color), b = GET_B(color);
+    s32 most = max(r, max(g, b)), spread = most - min(r, min(g, b));
 
+    if (spread == 0)
+        return 0;
+    if (most == r)
+        return (192 + 32 * (g - b) / spread) % 192;
+    if (most == g)
+        return 64 + 32 * (b - r) / spread;
+    return 128 + 32 * (r - g) / spread;
+}
+
+static bool32 IsHueClose(s32 a, s32 b)
+{
+    s32 distance = abs(a - b);
+
+    return min(distance, 192 - distance) <= 20;
+}
+
+// Pokemon of that world: white, black and two colours between them.
+// Each of the two is the one that covers most of the picture, never a mix of different colours.
+const u16 *SilverWorld_FourColors(const u16 *palette, u16 *buffer, const u8 *pic)
+{
+    u32 count[16] = {0}, weight[16], light[16];
+    s32 hue[16];
+    u16 middle[2] = {RGB(20, 20, 20), RGB(9, 9, 9)};
+
+    for (u32 i = 0; i < MON_PIC_SIZE; i++)
+    {
+        count[pic[i] & 0xF]++;
+        count[pic[i] >> 4]++;
+    }
     for (u32 i = 0; i < 16; i++)
     {
-        light[i] = (GET_R(palette[i]) * 77 + GET_G(palette[i]) * 151 + GET_B(palette[i]) * 28) / 256;
-        if (i != 0 && light[i] >= 5 && light[i] < 26)
-        {
-            u32 k = light[i] >= 14 ? 0 : 1;
+        u32 r = GET_R(palette[i]), g = GET_G(palette[i]), b = GET_B(palette[i]);
 
-            sum[k][0] += GET_R(palette[i]);
-            sum[k][1] += GET_G(palette[i]);
-            sum[k][2] += GET_B(palette[i]);
-            sum[k][3]++;
-        }
+        light[i] = (r * 77 + g * 151 + b * 28) / 256;
+        weight[i] = count[i] * (4 + max(r, max(g, b)) - min(r, min(g, b)));
+        hue[i] = GetHue(palette[i]);
     }
     for (u32 k = 0; k < 2; k++)
-        middle[k] = sum[k][3] == 0 ? (k == 0 ? RGB(22, 22, 22) : RGB(10, 10, 11)) : RGB(sum[k][0] / sum[k][3], sum[k][1] / sum[k][3], sum[k][2] / sum[k][3]);
+    {
+        u32 lowest = k == 0 ? 14 : 5, highest = k == 0 ? 25 : 13;
+        u32 best = 0, bestSum = 0, sum[3] = {0};
+
+        for (u32 i = 1; i < 16; i++)
+        {
+            u32 total = 0;
+
+            if (light[i] < lowest || light[i] > highest)
+                continue;
+            for (u32 j = 1; j < 16; j++)
+            {
+                if (light[j] >= lowest && light[j] <= highest && IsHueClose(hue[i], hue[j]))
+                    total += weight[j];
+            }
+            if (total > bestSum)
+                best = i, bestSum = total;
+        }
+        if (bestSum == 0)
+            continue;
+        for (u32 j = 1; j < 16; j++)
+        {
+            if (light[j] >= lowest && light[j] <= highest && IsHueClose(hue[best], hue[j]))
+            {
+                sum[0] += GET_R(palette[j]) * weight[j];
+                sum[1] += GET_G(palette[j]) * weight[j];
+                sum[2] += GET_B(palette[j]) * weight[j];
+            }
+        }
+        // A little stronger than the average
+        s32 r = sum[0] / bestSum, g = sum[1] / bestSum, b = sum[2] / bestSum;
+        s32 grey = (r * 77 + g * 151 + b * 28) / 256;
+
+        r = grey + (r - grey) * 5 / 4;
+        g = grey + (g - grey) * 5 / 4;
+        b = grey + (b - grey) * 5 / 4;
+        middle[k] = RGB(min(31, max(0, r)), min(31, max(0, g)), min(31, max(0, b)));
+    }
     for (u32 i = 0; i < 16; i++)
         buffer[i] = light[i] >= 26 ? RGB(31, 31, 31) : light[i] >= 14 ? middle[0] : light[i] >= 5 ? middle[1] : RGB(3, 2, 3);
     return buffer;
