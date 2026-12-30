@@ -122,10 +122,6 @@ NeonCity_Hotel::
 	msgbox NeonCity_TextHotel, MSGBOX_NPC
 	end
 
-NeonCity_RaceMarshal::
-	msgbox NeonCity_TextRaceMarshal, MSGBOX_NPC
-	end
-
 NeonCity_Garden::
 	msgbox NeonCity_TextGarden, MSGBOX_NPC
 	end
@@ -289,6 +285,7 @@ NeonCity_TextArcade2:
 	.string "There's a game where you fly your own\n"
 	.string "ship!$"
 
+
 NeonCity_TextRacer:
 	.string "My board is faster.$"
 
@@ -327,12 +324,6 @@ NeonCity_TextGymFan:
 NeonCity_TextHotel:
 	.string "Our hotel room has a window in the\n"
 	.string "floor. I didn't sleep at all.$"
-
-NeonCity_TextRaceMarshal:
-	.string "This is the start of the hoverboard\n"
-	.string "circuit!\p"
-	.string "We're still checking the track. The\n"
-	.string "first race is coming soon!$"
 
 NeonCity_TextGarden:
 	.string "They brought these trees up from the\n"
@@ -412,4 +403,172 @@ NeonCity_TextSign:
 NeonCity_TextPlanet:
 	.string "A hologram of a ringed planet turns\n"
 	.string "slowly in the light.$"
+
+NeonCity_RaceMarshal::
+	lock
+	faceplayer
+	call_if_unset FLAG_RACE_TUTORIAL, NeonRace_Welcome
+NeonRace_Ask:
+	message NeonRace_TextAsk
+	waitmessage
+	dynmultipush NeonRace_TextRookie, 0
+	call_if_set FLAG_RACE_WON_ROOKIE, NeonRace_ListStreet
+	call_if_set FLAG_RACE_WON_STREET, NeonRace_ListNeon
+	dynmultipush NeonRace_TextRules, 8
+	dynmultipush NeonRace_TextNo, 9
+	dynmultistack 16, 1, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 8, NeonRace_Rules
+	goto_if_gt VAR_RESULT, 2, NeonRace_Bye
+	copyvar VAR_0x8004, VAR_RESULT
+	msgbox NeonRace_TextGo, MSGBOX_DEFAULT
+	closemessage
+	callnative Script_HoverRace
+	waitstate
+	goto_if_eq VAR_RESULT, 0, NeonRace_GaveUp
+	goto_if_eq VAR_RESULT, 1, NeonRace_Won
+	msgbox NeonRace_TextLost, MSGBOX_DEFAULT
+	release
+	end
+NeonRace_Welcome:
+	msgbox NeonRace_TextWelcome, MSGBOX_DEFAULT
+	msgbox NeonRace_TextRulesLong, MSGBOX_DEFAULT
+	setflag FLAG_RACE_TUTORIAL
+	return
+NeonRace_Rules:
+	msgbox NeonRace_TextRulesLong, MSGBOX_DEFAULT
+	goto NeonRace_Ask
+NeonRace_ListStreet:
+	dynmultipush NeonRace_TextStreet, 1
+	return
+NeonRace_ListNeon:
+	dynmultipush NeonRace_TextNeon, 2
+	return
+NeonRace_Bye:
+	msgbox NeonRace_TextBye, MSGBOX_DEFAULT
+	release
+	end
+NeonRace_GaveUp:
+	msgbox NeonRace_TextGaveUp, MSGBOX_DEFAULT
+	release
+	end
+@ Each class pays its prize once. After that it is all about the time.
+NeonRace_Won:
+	msgbox NeonRace_TextWon, MSGBOX_DEFAULT
+	goto_if_eq VAR_0x8004, 0, NeonRace_WonRookie
+	goto_if_eq VAR_0x8004, 1, NeonRace_WonStreet
+	goto_if_set FLAG_RACE_WON_NEON, NeonRace_WonAgain
+	giveitem ITEM_RARE_CANDY, 3
+	goto_if_eq VAR_RESULT, FALSE, NeonRace_NoRoom
+	setflag FLAG_RACE_WON_NEON
+	msgbox NeonRace_TextChampion, MSGBOX_DEFAULT
+	release
+	end
+NeonRace_WonRookie:
+	goto_if_set FLAG_RACE_WON_ROOKIE, NeonRace_WonAgain
+	goto_if_set FLAG_HOVERBOARD, NeonRace_HasBoard
+	msgbox NeonRace_TextBoard, MSGBOX_DEFAULT
+	giveitem ITEM_HOVERBOARD, 1
+	goto_if_eq VAR_RESULT, FALSE, NeonRace_NoRoom
+	setflag FLAG_HOVERBOARD
+	setflag FLAG_RACE_WON_ROOKIE
+	msgbox NeonRace_TextNextStreet, MSGBOX_DEFAULT
+	release
+	end
+NeonRace_HasBoard:
+	giveitem ITEM_SUPER_POTION, 5
+	goto_if_eq VAR_RESULT, FALSE, NeonRace_NoRoom
+	setflag FLAG_RACE_WON_ROOKIE
+	msgbox NeonRace_TextNextStreet, MSGBOX_DEFAULT
+	release
+	end
+NeonRace_WonStreet:
+	goto_if_set FLAG_RACE_WON_STREET, NeonRace_WonAgain
+	giveitem ITEM_QUICK_CLAW, 1
+	goto_if_eq VAR_RESULT, FALSE, NeonRace_NoRoom
+	setflag FLAG_RACE_WON_STREET
+	msgbox NeonRace_TextNextNeon, MSGBOX_DEFAULT
+	release
+	end
+NeonRace_NoRoom:
+	msgbox NeonRace_TextNoRoom, MSGBOX_DEFAULT
+	release
+	end
+NeonRace_WonAgain:
+	msgbox NeonRace_TextAgain, MSGBOX_DEFAULT
+	release
+	end
+
+NeonRace_TextWelcome:
+	.string "This is the NEON CIRCUIT! Two laps\n"
+	.string "over the city, four riders.\p"
+	.string "No board? No problem. I'll lend\n"
+	.string "you one!$"
+
+NeonRace_TextRulesLong:
+	.string "Hold A to go and steer with LEFT\n"
+	.string "and RIGHT. Bends pull you out!\p"
+	.string "Yellow pads give you a boost.\p"
+	.string "Green cells store one. Press B to\n"
+	.string "use it. You can carry three.\p"
+	.string "Dodge the barriers, and press\n"
+	.string "START if you want to stop.$"
+
+NeonRace_TextAsk:
+	.string "Which race are you riding?$"
+
+NeonRace_TextGo:
+	.string "To the starting line!$"
+
+NeonRace_TextBye:
+	.string "The track's here all night!$"
+
+NeonRace_TextLost:
+	.string "Good ride! The pads and cells\n"
+	.string "make all the difference.$"
+
+NeonRace_TextGaveUp:
+	.string "Need a breather? Come back\n"
+	.string "any time.$"
+
+NeonRace_TextWon:
+	.string "First place! What a ride!$"
+
+NeonRace_TextBoard:
+	.string "You ride like you were born on it.\n"
+	.string "Keep the board. It's yours!$"
+
+NeonRace_TextNextStreet:
+	.string "You're ready for the STREET class.\n"
+	.string "Those riders are quicker!$"
+
+NeonRace_TextNextNeon:
+	.string "Only the NEON class is left.\n"
+	.string "The fastest riders in the city!$"
+
+NeonRace_TextChampion:
+	.string "You beat them all! You're the\n"
+	.string "champion of the NEON CIRCUIT!$"
+
+NeonRace_TextNoRoom:
+	.string "Your BAG is full! Make some room\n"
+	.string "and win it again.$"
+
+NeonRace_TextAgain:
+	.string "Still got it! Now try to beat\n"
+	.string "your best time.$"
+
+NeonRace_TextRookie:
+	.string "ROOKIE$"
+
+NeonRace_TextStreet:
+	.string "STREET$"
+
+NeonRace_TextNeon:
+	.string "NEON$"
+
+NeonRace_TextRules:
+	.string "RULES$"
+
+NeonRace_TextNo:
+	.string "NOT NOW$"
 

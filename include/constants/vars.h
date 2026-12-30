@@ -275,7 +275,7 @@
 #define VAR_EVERMERE_RIFT_STATE                          0x40FC // Lakeside rift: 0 not seen, 1 open on the hill, 2 sealed
 #define VAR_SHIP_LOCATION                                0x40FD // Where the ship is parked: 0 Nebulane launch pad, 1 Verdant Expanse, 2 Neon City, 3 Dresco hangar
 #define VAR_SHIP_ARRIVING                                0x40FE // 1 while the player is about to step out of the ship
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+#define VAR_HOVER_RACE_BEST                              0x40FF // best hoverboard race time in tenths of a second, 0 = none
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
