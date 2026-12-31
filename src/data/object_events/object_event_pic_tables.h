@@ -352,6 +352,15 @@ static const struct SpriteFrameImage sPicTable_Bottle[] = {
 static const struct SpriteFrameImage sPicTable_KantoRed[] = {
     overworld_ascending_frames(gObjectEventPic_KantoRed, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_MirrorDad[] = {
+    overworld_ascending_frames(gObjectEventPic_MirrorDad, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MirrorGift[] = {
+    overworld_ascending_frames(gObjectEventPic_MirrorGift, 2, 2),
+};
+static const struct SpriteFrameImage sPicTable_MirrorFeather[] = {
+    overworld_ascending_frames(gObjectEventPic_MirrorFeather, 2, 2),
+};
 static const struct SpriteFrameImage sPicTable_SilverFisher[] = {
     overworld_ascending_frames(gObjectEventPic_SilverFisher, 2, 2),
 };

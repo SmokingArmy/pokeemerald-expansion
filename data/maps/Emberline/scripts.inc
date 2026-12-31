@@ -297,6 +297,9 @@ Emberline_Welcome_Text:
 	.string "melt iron in it. Just do not fall in.$"
 
 Emberline_Smith::
+	goto_if_eq VAR_RING_STATE, 1, Emberline_SmithRing
+	goto_if_eq VAR_RING_STATE, 2, Emberline_SmithBack
+	goto_if_ge VAR_RING_STATE, 3, Emberline_SmithAfter
 	msgbox Emberline_Smith_Text, MSGBOX_NPC
 	end
 
@@ -638,4 +641,124 @@ JetLedge_Charcadet_0:
 
 JetLedge_Charcadet_1:
 	.string "CHARCADET goes back to its post.$"
+
+@ ---- a band for the ring gate
+Emberline_SmithRing:
+	lock
+	faceplayer
+	msgbox Emberline_Ring_0, MSGBOX_DEFAULT
+	msgbox Emberline_Ring_1, MSGBOX_DEFAULT
+	msgbox Emberline_Ring_2, MSGBOX_DEFAULT
+	msgbox Emberline_Ring_3, MSGBOX_DEFAULT
+	setvar VAR_RING_STATE, 2
+	release
+	end
+Emberline_SmithBack:
+	lock
+	faceplayer
+	goto_if_unset FLAG_RING_FEATHER, Emberline_SmithNoFeather
+	goto_if_unset FLAG_RING_NOTE, Emberline_SmithNoNote
+	msgbox Emberline_Ring_4, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playse SE_M_FLAME_WHEEL
+	delay 50
+	playse SE_M_ROCK_THROW
+	delay 28
+	playse SE_M_ROCK_THROW
+	delay 28
+	playse SE_M_ROCK_THROW
+	delay 40
+	playse SE_M_BUBBLE3
+	delay 60
+	fadescreen FADE_FROM_BLACK
+	msgbox Emberline_Ring_5, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_HEAL_BELL
+	delay 70
+	playse SE_M_HEAL_BELL
+	delay 60
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Emberline_Ring_6, MSGBOX_DEFAULT
+	waitfanfare
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox Emberline_Ring_7, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox Emberline_Ring_8, MSGBOX_DEFAULT
+	setvar VAR_RING_STATE, 3
+	release
+	end
+Emberline_SmithNoFeather:
+	msgbox Emberline_Ring_9, MSGBOX_DEFAULT
+	release
+	end
+Emberline_SmithNoNote:
+	msgbox Emberline_Ring_10, MSGBOX_DEFAULT
+	release
+	end
+Emberline_SmithAfter:
+	msgbox Emberline_Ring_11, MSGBOX_NPC
+	end
+
+Emberline_Ring_0:
+	.string "SMITH: A band for a ring between the\n"
+	.string "worlds? Ha! Finally an order that is\l"
+	.string "not a garden gate!$"
+
+Emberline_Ring_1:
+	.string "SMITH: Two things I need. The first is\n"
+	.string "iron as light as a feather. Heavy iron\l"
+	.string "cracks when it sings.\p"
+	.string "A CORVIKNIGHT crossed the mountains\n"
+	.string "last week. It lost one up on the rocks\l"
+	.string "west of here. You would have to fly.$"
+
+Emberline_Ring_2:
+	.string "SMITH: The second thing is the NOTE. A\n"
+	.string "ring that hums wrong opens nothing.\p"
+	.string "Sailors talk about a stone that sings,\n"
+	.string "out at the old SIGNAL PLATFORM off\l"
+	.string "TIDEHAVEN.$"
+
+Emberline_Ring_3:
+	.string "SMITH: Hold that gadget of yours to it\n"
+	.string "and bring me the tune. I will keep the\l"
+	.string "fire hot.$"
+
+Emberline_Ring_4:
+	.string "SMITH: The feather! And the tune! Play\n"
+	.string "it again… Hm. Hmmm. That is a very old\l"
+	.string "song, friend.\p"
+	.string "Stand back. Further. That was not a\n"
+	.string "joke.$"
+
+Emberline_Ring_5:
+	.string "SMITH: Phew. My eyebrows will grow\n"
+	.string "back. Now listen.$"
+
+Emberline_Ring_6:
+	.string "{PLAYER} received two BELL BANDS!$"
+
+Emberline_Ring_7:
+	.string "…Two?$"
+
+Emberline_Ring_8:
+	.string "SMITH: My grandmother taught me that.\n"
+	.string "Always cast two.\p"
+	.string "One to use, and one to lose. You will\n"
+	.string "see. Or you will not. Both is fine.$"
+
+Emberline_Ring_9:
+	.string "SMITH: Still no feather? The mountain\n"
+	.string "road, up on the rocks. Look for a\l"
+	.string "landing ring and take off.$"
+
+Emberline_Ring_10:
+	.string "SMITH: The feather is perfect. Now the\n"
+	.string "tune! The stone stands at the SIGNAL\l"
+	.string "PLATFORM, off TIDEHAVEN.$"
+
+Emberline_Ring_11:
+	.string "SMITH: One to use, and one to lose. My\n"
+	.string "grandmother lost eleven.$"
 

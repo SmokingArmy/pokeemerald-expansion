@@ -1,4 +1,6 @@
 #include "global.h"
+#include "field_camera.h"
+#include "mirror_world.h"
 #include "silver_world.h"
 #include "portal_storm.h"
 #include "graphics.h"
@@ -1198,6 +1200,77 @@ void InitTilesetAnim_SilverLake(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_SilverLake;
 }
 // end of the lake village
+
+// The mirror world: the water shows the sky, and a sky does not come nearer when you walk. So the
+// tiles are moved against the camera, one pixel for every pixel it takes. The clouds drift as well.
+extern const u32 gTilesetTiles_MirrorPlain[];
+extern const u32 gTilesetTiles_MirrorStation[];
+static EWRAM_DATA u32 sMirrorSeen = 0;
+
+static void ARM_FUNC NOINLINE ShiftMirror(const u32 *tiles, u32 *dest, u32 shiftX, u32 shiftY)
+{
+    u32 bits = (shiftX % 8) * 4, skip = shiftX / 8;
+
+    for (u32 y = 0; y < SKY_HEIGHT * 8; y++)
+    {
+        u32 from = (y + shiftY) % (SKY_HEIGHT * 8);
+        const u32 *src = tiles + (from / 8) * SKY_WIDTH * 8 + from % 8;
+        u32 *out = dest + (y / 8) * SKY_WIDTH * 8 + y % 8;
+        u32 now = src[skip * 8];
+
+        for (u32 x = 1; x <= SKY_WIDTH; x++)
+        {
+            u32 next = src[((skip + x) % SKY_WIDTH) * 8];
+
+            *out = bits == 0 ? now : (now >> bits) | (next << (32 - bits));
+            out += 8;
+            now = next;
+        }
+    }
+}
+
+static void AnimateMirror(const u32 *tiles, u16 timer)
+{
+    static EWRAM_DATA u32 sDrift = 0;
+    u32 x, y, seen;
+
+    UpdateMirrorLight();
+    if (timer % 16 == 0)
+        sDrift++;
+    x = (gTotalCameraPixelOffsetX + sDrift) % (SKY_WIDTH * 8);
+    y = gTotalCameraPixelOffsetY % (SKY_HEIGHT * 8);
+    seen = 1 + x + y * 256;
+    if (seen == sMirrorSeen)
+        return;
+    sMirrorSeen = seen;
+    ShiftMirror(tiles + SKY_FIRST_TILE * 8, sSkyTiles, x, y);
+    AppendTilesetAnimToBuffer((const u16 *)sSkyTiles, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(SKY_FIRST_TILE)), sizeof(sSkyTiles));
+}
+
+static void TilesetAnim_MirrorPlain(u16 timer)
+{
+    AnimateMirror(gTilesetTiles_MirrorPlain, timer);
+}
+
+static void TilesetAnim_MirrorStation(u16 timer)
+{
+    AnimateMirror(gTilesetTiles_MirrorStation, timer);
+}
+
+void InitTilesetAnim_MirrorPlain(void)
+{
+    sMirrorSeen = 0;
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_MirrorPlain;
+}
+
+void InitTilesetAnim_MirrorStation(void)
+{
+    InitTilesetAnim_MirrorPlain();
+    sPrimaryTilesetAnimCallback = TilesetAnim_MirrorStation;
+}
+// end of the mirror world
 
 void InitTilesetAnim_General(void)
 {

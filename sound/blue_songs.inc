@@ -2715,3 +2715,851 @@ mus_silver_sun::
 	.4byte BlueChipVoices, SilverSun0, SilverSun1, SilverSun2, SilverSun3
 	.align 2
 
+@ The mirror world, and a table in Evermere
+Mirror0:
+	.byte KEYSH, 0
+	.byte TEMPO, 38
+	.byte VOICE, 46, VOL, 58, PAN, c_v-18
+Mirror0Loop:
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 79, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 78, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 79, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 78, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 57, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 59, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 53, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 55, 100
+	.byte W12
+	.byte N11, 62, 100
+	.byte W12
+	.byte N11, 65, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 65, 100
+	.byte W12
+	.byte N11, 62, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 79, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 78, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 79, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 78, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 66, 100
+	.byte W12
+	.byte N11, 57, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 59, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 76, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 53, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 60, 100
+	.byte W12
+	.byte N11, 55, 100
+	.byte W12
+	.byte N11, 62, 100
+	.byte W12
+	.byte N11, 65, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 65, 100
+	.byte W12
+	.byte N11, 62, 100
+	.byte W12
+	.byte GOTO
+	.4byte Mirror0Loop
+	.byte FINE
+	.align 2
+Mirror1:
+	.byte KEYSH, 0
+	.byte VOICE, 73, VOL, 74, PAN, c_v+10
+Mirror1Loop:
+	.byte N23, 72, 100
+	.byte W24
+	.byte N23, 79, 100
+	.byte W24
+	.byte N23, 76, 100
+	.byte W24
+	.byte N23, 84, 100
+	.byte W24
+	.byte N44, 83, 100
+	.byte W48
+	.byte N23, 81, 100
+	.byte W24
+	.byte N23, 78, 100
+	.byte W24
+	.byte N68, 79, 100
+	.byte W72
+	.byte W24
+	.byte N23, 81, 100
+	.byte W24
+	.byte N23, 78, 100
+	.byte W24
+	.byte N44, 74, 100
+	.byte W48
+	.byte N23, 76, 100
+	.byte W24
+	.byte N23, 81, 100
+	.byte W24
+	.byte N23, 79, 100
+	.byte W24
+	.byte N23, 76, 100
+	.byte W24
+	.byte N44, 83, 100
+	.byte W48
+	.byte N44, 79, 100
+	.byte W48
+	.byte N23, 81, 100
+	.byte W24
+	.byte N23, 84, 100
+	.byte W24
+	.byte N23, 76, 100
+	.byte W24
+	.byte N23, 81, 100
+	.byte W24
+	.byte N68, 79, 100
+	.byte W72
+	.byte N23, 74, 100
+	.byte W24
+	.byte N23, 72, 100
+	.byte W24
+	.byte N23, 79, 100
+	.byte W24
+	.byte N23, 76, 100
+	.byte W24
+	.byte N23, 84, 100
+	.byte W24
+	.byte N44, 86, 100
+	.byte W48
+	.byte N23, 84, 100
+	.byte W24
+	.byte N23, 81, 100
+	.byte W24
+	.byte N68, 83, 100
+	.byte W72
+	.byte N23, 79, 100
+	.byte W24
+	.byte N32, 81, 100
+	.byte W36
+	.byte N11, 79, 100
+	.byte W12
+	.byte N44, 78, 100
+	.byte W48
+	.byte N23, 76, 100
+	.byte W24
+	.byte N23, 84, 100
+	.byte W24
+	.byte N23, 83, 100
+	.byte W24
+	.byte N23, 81, 100
+	.byte W24
+	.byte N44, 79, 100
+	.byte W48
+	.byte N44, 76, 100
+	.byte W48
+	.byte N23, 77, 100
+	.byte W24
+	.byte N23, 81, 100
+	.byte W24
+	.byte N23, 76, 100
+	.byte W24
+	.byte N23, 72, 100
+	.byte W24
+	.byte N68, 74, 100
+	.byte W72
+	.byte W24
+	.byte GOTO
+	.4byte Mirror1Loop
+	.byte FINE
+	.align 2
+Mirror2:
+	.byte KEYSH, 0
+	.byte VOICE, 48, VOL, 40, PAN, c_v+24
+Mirror2Loop:
+	.byte N96, 64, 100
+	.byte W96
+	.byte N96, 66, 100
+	.byte W96
+	.byte N96, 64, 100
+	.byte W96
+	.byte N96, 66, 100
+	.byte W96
+	.byte N96, 64, 100
+	.byte W96
+	.byte N96, 67, 100
+	.byte W96
+	.byte N96, 69, 100
+	.byte W96
+	.byte N96, 71, 100
+	.byte W96
+	.byte N96, 64, 100
+	.byte W96
+	.byte N96, 66, 100
+	.byte W96
+	.byte N96, 64, 100
+	.byte W96
+	.byte N96, 66, 100
+	.byte W96
+	.byte N96, 64, 100
+	.byte W96
+	.byte N96, 67, 100
+	.byte W96
+	.byte N96, 69, 100
+	.byte W96
+	.byte N96, 71, 100
+	.byte W96
+	.byte GOTO
+	.4byte Mirror2Loop
+	.byte FINE
+	.align 2
+Mirror3:
+	.byte KEYSH, 0
+	.byte VOICE, 48, VOL, 36, PAN, c_v-28
+Mirror3Loop:
+	.byte N96, 55, 100
+	.byte W96
+	.byte N96, 57, 100
+	.byte W96
+	.byte N96, 55, 100
+	.byte W96
+	.byte N96, 57, 100
+	.byte W96
+	.byte N96, 60, 100
+	.byte W96
+	.byte N96, 59, 100
+	.byte W96
+	.byte N96, 60, 100
+	.byte W96
+	.byte N96, 62, 100
+	.byte W96
+	.byte N96, 55, 100
+	.byte W96
+	.byte N96, 57, 100
+	.byte W96
+	.byte N96, 55, 100
+	.byte W96
+	.byte N96, 57, 100
+	.byte W96
+	.byte N96, 60, 100
+	.byte W96
+	.byte N96, 59, 100
+	.byte W96
+	.byte N96, 60, 100
+	.byte W96
+	.byte N96, 62, 100
+	.byte W96
+	.byte GOTO
+	.4byte Mirror3Loop
+	.byte FINE
+	.align 2
+Mirror4:
+	.byte KEYSH, 0
+	.byte VOICE, 35, VOL, 70, PAN, c_v+0
+Mirror4Loop:
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 33, 100
+	.byte W96
+	.byte N90, 40, 100
+	.byte W96
+	.byte N90, 29, 100
+	.byte W96
+	.byte N90, 31, 100
+	.byte W96
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 36, 100
+	.byte W96
+	.byte N90, 33, 100
+	.byte W96
+	.byte N90, 40, 100
+	.byte W96
+	.byte N90, 29, 100
+	.byte W96
+	.byte N90, 31, 100
+	.byte W96
+	.byte GOTO
+	.4byte Mirror4Loop
+	.byte FINE
+	.align 2
+Mirror5:
+	.byte KEYSH, 0
+	.byte VOICE, 9, VOL, 44, PAN, c_v+30
+Mirror5Loop:
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte N10, 84, 100
+	.byte W12
+	.byte N10, 91, 100
+	.byte W12
+	.byte N10, 88, 100
+	.byte W12
+	.byte N54, 96, 100
+	.byte W60
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte W48
+	.byte N21, 79, 100
+	.byte W24
+	.byte N21, 83, 100
+	.byte W24
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte N10, 84, 100
+	.byte W12
+	.byte N10, 91, 100
+	.byte W12
+	.byte N10, 88, 100
+	.byte W12
+	.byte N54, 96, 100
+	.byte W60
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte W96
+	.byte GOTO
+	.4byte Mirror5Loop
+	.byte FINE
+	.align 2
+mus_mirror::
+	.byte 6, 0, 10, 158
+	.4byte voicegroup_sootopolis, Mirror0, Mirror1, Mirror2, Mirror3, Mirror4, Mirror5
+	.align 2
+
+MirrorHome0:
+	.byte KEYSH, 0
+	.byte TEMPO, 52
+	.byte VOICE, 1, VOL, 84, PAN, c_v+6
+MirrorHome0Loop:
+	.byte N22, 72, 100
+	.byte W24
+	.byte N22, 79, 100
+	.byte W24
+	.byte N22, 76, 100
+	.byte W24
+	.byte N68, 84, 100
+	.byte W72
+	.byte N22, 83, 100
+	.byte W24
+	.byte N22, 81, 100
+	.byte W24
+	.byte N22, 79, 100
+	.byte W24
+	.byte N68, 76, 100
+	.byte W72
+	.byte N22, 77, 100
+	.byte W24
+	.byte N22, 81, 100
+	.byte W24
+	.byte N22, 79, 100
+	.byte W24
+	.byte N44, 76, 100
+	.byte W48
+	.byte N22, 74, 100
+	.byte W24
+	.byte N22, 72, 100
+	.byte W24
+	.byte N22, 74, 100
+	.byte W24
+	.byte N22, 76, 100
+	.byte W24
+	.byte N68, 74, 100
+	.byte W72
+	.byte N22, 72, 100
+	.byte W24
+	.byte N22, 79, 100
+	.byte W24
+	.byte N22, 76, 100
+	.byte W24
+	.byte N68, 84, 100
+	.byte W72
+	.byte N22, 83, 100
+	.byte W24
+	.byte N22, 86, 100
+	.byte W24
+	.byte N22, 83, 100
+	.byte W24
+	.byte N44, 84, 100
+	.byte W48
+	.byte N22, 81, 100
+	.byte W24
+	.byte N22, 77, 100
+	.byte W24
+	.byte N22, 81, 100
+	.byte W24
+	.byte N22, 84, 100
+	.byte W24
+	.byte N22, 83, 100
+	.byte W24
+	.byte N22, 81, 100
+	.byte W24
+	.byte N22, 79, 100
+	.byte W24
+	.byte N68, 84, 100
+	.byte W72
+	.byte W72
+	.byte GOTO
+	.4byte MirrorHome0Loop
+	.byte FINE
+	.align 2
+MirrorHome1:
+	.byte KEYSH, 0
+	.byte VOICE, 46, VOL, 50, PAN, c_v-20
+MirrorHome1Loop:
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 62, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte W24
+	.byte N11, 65, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 65, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 74, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte W24
+	.byte N11, 62, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 62, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte W24
+	.byte N11, 65, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 69, 100
+	.byte W12
+	.byte W24
+	.byte N11, 62, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 71, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte W24
+	.byte N11, 64, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte N11, 72, 100
+	.byte W12
+	.byte N11, 67, 100
+	.byte W12
+	.byte GOTO
+	.4byte MirrorHome1Loop
+	.byte FINE
+	.align 2
+MirrorHome2:
+	.byte KEYSH, 0
+	.byte VOICE, 35, VOL, 72, PAN, c_v+0
+MirrorHome2Loop:
+	.byte N56, 48, 100
+	.byte W72
+	.byte N56, 48, 100
+	.byte W72
+	.byte N56, 43, 100
+	.byte W72
+	.byte N56, 45, 100
+	.byte W72
+	.byte N56, 41, 100
+	.byte W72
+	.byte N56, 48, 100
+	.byte W72
+	.byte N56, 50, 100
+	.byte W72
+	.byte N56, 43, 100
+	.byte W72
+	.byte N56, 48, 100
+	.byte W72
+	.byte N56, 48, 100
+	.byte W72
+	.byte N56, 43, 100
+	.byte W72
+	.byte N56, 45, 100
+	.byte W72
+	.byte N56, 41, 100
+	.byte W72
+	.byte N56, 43, 100
+	.byte W72
+	.byte N56, 48, 100
+	.byte W72
+	.byte N56, 48, 100
+	.byte W72
+	.byte GOTO
+	.4byte MirrorHome2Loop
+	.byte FINE
+	.align 2
+MirrorHome3:
+	.byte KEYSH, 0
+	.byte VOICE, 48, VOL, 34, PAN, c_v+24
+MirrorHome3Loop:
+	.byte N72, 67, 100
+	.byte W72
+	.byte N72, 67, 100
+	.byte W72
+	.byte N72, 71, 100
+	.byte W72
+	.byte N72, 72, 100
+	.byte W72
+	.byte N72, 69, 100
+	.byte W72
+	.byte N72, 67, 100
+	.byte W72
+	.byte N72, 69, 100
+	.byte W72
+	.byte N72, 71, 100
+	.byte W72
+	.byte N72, 67, 100
+	.byte W72
+	.byte N72, 67, 100
+	.byte W72
+	.byte N72, 71, 100
+	.byte W72
+	.byte N72, 72, 100
+	.byte W72
+	.byte N72, 69, 100
+	.byte W72
+	.byte N72, 71, 100
+	.byte W72
+	.byte N72, 67, 100
+	.byte W72
+	.byte N72, 67, 100
+	.byte W72
+	.byte GOTO
+	.4byte MirrorHome3Loop
+	.byte FINE
+	.align 2
+mus_mirror_home::
+	.byte 4, 0, 10, 158
+	.4byte voicegroup_sootopolis, MirrorHome0, MirrorHome1, MirrorHome2, MirrorHome3
+	.align 2
+

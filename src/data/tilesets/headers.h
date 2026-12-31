@@ -737,6 +737,50 @@ const struct Tileset gTileset_SilverHutB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_MirrorPlain =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_MirrorPlain,
+    .palettes = gTilesetPalettes_MirrorPlain,
+    .metatiles = gMetatiles_MirrorPlain,
+    .metatileAttributes = gMetatileAttributes_MirrorPlain,
+    .callback = InitTilesetAnim_MirrorPlain,
+};
+
+const struct Tileset gTileset_MirrorPlainB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MirrorPlainB,
+    .palettes = gTilesetPalettes_MirrorPlainB,
+    .metatiles = gMetatiles_MirrorPlainB,
+    .metatileAttributes = gMetatileAttributes_MirrorPlainB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_MirrorStation =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_MirrorStation,
+    .palettes = gTilesetPalettes_MirrorStation,
+    .metatiles = gMetatiles_MirrorStation,
+    .metatileAttributes = gMetatileAttributes_MirrorStation,
+    .callback = InitTilesetAnim_MirrorStation,
+};
+
+const struct Tileset gTileset_MirrorStationB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MirrorStationB,
+    .palettes = gTilesetPalettes_MirrorStationB,
+    .metatiles = gMetatiles_MirrorStationB,
+    .metatileAttributes = gMetatileAttributes_MirrorStationB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mirror_world.h"
 #include "battle.h"
 #include "battle_transition.h"
 #include "battle_transition_frontier.h"
@@ -1007,6 +1008,7 @@ static void UNUSED TestBattleTransition(u8 transitionId)
 
 void BattleTransition_StartOnField(u8 transitionId)
 {
+    StopMirrorLight();
     gMain.callback2 = CB2_OverworldBasic;
     LaunchBattleTransitionTask(transitionId);
 }

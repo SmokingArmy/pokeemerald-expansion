@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mirror_world.h"
 #include "sky_world.h"
 #include "jet_pads.h"
 #include "silver_world.h"
@@ -711,6 +712,8 @@ bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileBehavior
     if (TryStartJetPadScript())
         return TRUE;
     if (TryFindSilverMast())
+        return TRUE;
+    if (TryCrossMirrorEdge())
         return TRUE;
     if (TryCoolNoodles())
         return TRUE;

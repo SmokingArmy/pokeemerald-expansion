@@ -7,6 +7,8 @@ NebulaneBase_HQ_MapScripts::
 NebulaneHQ_OnFrame:
 	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
 	map_script_2 VAR_KANTO_STATE, 5, KantoHQ_Back
+	map_script_2 VAR_RING_STATE, 4, RingHQ_Dialling
+	map_script_2 VAR_RING_STATE, 10, RingHQ_Back
 	map_script_2 VAR_SILVER_STATE, 9, SilverHQ_Dialling
 	map_script_2 VAR_SILVER_STATE, 7, SilverHQ_Back
 	map_script_2 VAR_BLUE_STATE, 9, BlueHQ_Dialling
@@ -601,6 +603,10 @@ NebulaneHQ_TextChapterDone:
 
 @ ---- the jump to Kanto: the professor dials half an address, and something answers
 KantoHQ_Check:
+	goto_if_ge VAR_RING_STATE, 11, RingHQ_After
+	goto_if_ge VAR_RING_STATE, 5, RingHQ_Again
+	goto_if_eq VAR_RING_STATE, 3, RingHQ_Dial
+	goto_if_ge VAR_RING_STATE, 1, RingHQ_Wait
 	goto_if_eq VAR_SILVER_STATE, 1, SilverHQ_Dial
 	goto_if_eq VAR_SILVER_STATE, 8, SilverHQ_After
 	goto_if_eq VAR_BLUE_STATE, 1, BlueHQ_Dial
@@ -632,6 +638,13 @@ KantoHQ_Dial:
 	end
 
 KantoHQ_OnTransition:
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	call_if_eq VAR_RING_STATE, 3, RingHQ_ShowFriend
+	call_if_eq VAR_RING_STATE, 4, RingHQ_ShowFriend
+	call_if_eq VAR_RING_STATE, 4, KantoHQ_AtTheRing
+	call_if_eq VAR_RING_STATE, 10, RingHQ_ShowAll
+	call_if_eq VAR_RING_STATE, 10, KantoHQ_AtTheRing
 	call_if_eq VAR_KANTO_STATE, 7, KantoHQ_AtTheRing
 	call_if_eq VAR_BLUE_STATE, 9, KantoHQ_AtTheRing
 	call_if_eq VAR_SILVER_STATE, 9, KantoHQ_AtTheRing
@@ -1116,4 +1129,313 @@ SilverHQ_9:
 	.string "PROFESSOR: 770-31999. I have written it\n"
 	.string "on every wall. Let me fix the ring,\l"
 	.string "and then we will dial it.$"
+
+@ ---- the whole address
+RingHQ_ShowFriend:
+	clearflag FLAG_TEMP_12
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
+	return
+RingHQ_ShowAll:
+	clearflag FLAG_TEMP_13
+	goto RingHQ_ShowFriend
+
+RingHQ_Wait:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox RingHQ_0, MSGBOX_DEFAULT
+	release
+	end
+
+RingHQ_Friend::
+	lock
+	faceplayer
+	call Friend_FaceSet
+	msgbox RingHQ_1, MSGBOX_DEFAULT
+	hidemugshot
+	release
+	end
+
+RingHQ_Dial:
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox RingHQ_2, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox RingHQ_3, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, KantoHQ_Later
+	hidemugshot
+	closemessage
+	lockall
+	setvar VAR_RING_STATE, 4
+	setflag FLAG_MISSION_RING_DONE
+	setflag FLAG_MISSION_FATHER_ACTIVE
+	warp MAP_NEBULANE_BASE_HQ, 21, 7
+	waitstate
+	releaseall
+	end
+
+RingHQ_Dialling:
+	lockall
+	setvar VAR_RING_STATE, 3
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_HQ_FRIEND, RingHQ_FriendComes
+	waitmovement 0
+	call Friend_FaceSet
+	msgbox RingHQ_4, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox RingHQ_5, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadeoutbgm 1
+	playse SE_CLICK
+	delay 24
+	playse SE_CLICK
+	delay 24
+	playse SE_CLICK
+	delay 36
+	playse SE_CLICK
+	delay 60
+	playse SE_NOTE_C
+	delay 20
+	playse SE_NOTE_G
+	delay 20
+	playse SE_NOTE_E
+	delay 20
+	playse SE_NOTE_C_HIGH
+	delay 40
+	special PortalFlash
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	playse SE_WARP_IN
+	playbgm MUS_MIRROR, FALSE
+	delay 90
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox RingHQ_6, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox RingHQ_7, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	applymovement LOCALID_HQ_FRIEND, RingHQ_FriendGoes
+	waitmovement 0
+	playse SE_WARP_OUT
+	delay 30
+	mugshot MUGSHOT_PROFESSOR
+	msgbox RingHQ_8, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	applymovement LOCALID_PLAYER, RingHQ_PlayerGoes
+	waitmovement 0
+	playse SE_WARP_OUT
+	setvar VAR_RING_STATE, 5
+	fadescreen FADE_TO_WHITE
+	delay 30
+	warpsilent MAP_MIRROR_PLAIN, 20, 88
+	waitstate
+	releaseall
+	end
+RingHQ_FriendComes:
+	walk_left
+	walk_up
+	walk_in_place_faster_up
+	step_end
+RingHQ_FriendGoes:
+	walk_fast_up
+	set_invisible
+	step_end
+RingHQ_PlayerGoes:
+	walk_up
+	step_end
+
+RingHQ_Again:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox RingHQ_9, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, KantoHQ_Later
+	hidemugshot
+	closemessage
+	lockall
+	playse SE_WARP_OUT
+	fadescreen FADE_TO_WHITE
+	delay 20
+	goto_if_ge VAR_RING_STATE, 8, RingHQ_ToStation
+	warpsilent MAP_MIRROR_PLAIN, 20, 88
+	waitstate
+	releaseall
+	end
+RingHQ_ToStation:
+	warpsilent MAP_MIRROR_STATION, 31, 19
+	waitstate
+	releaseall
+	end
+
+RingHQ_After:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox RingHQ_10, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RingHQ_Bye
+	hidemugshot
+	closemessage
+	lockall
+	playse SE_WARP_OUT
+	fadescreen FADE_TO_WHITE
+	delay 20
+	goto RingHQ_ToStation
+RingHQ_Bye:
+	msgbox RingHQ_11, MSGBOX_DEFAULT
+	release
+	end
+
+RingHQ_Back:
+	lockall
+	setvar VAR_RING_STATE, 11
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	delay 50
+	playse SE_WARP_OUT
+	special RiftClose
+	delay 50
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox RingHQ_12, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox RingHQ_13, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_HAPPY
+	msgbox RingHQ_14, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	playmoncry SPECIES_STOUTLAND, CRY_MODE_NORMAL
+	applymovement LOCALID_HQ_DOG, RingHQ_DogHops
+	waitmovement 0
+	waitmoncry
+	msgbox RingHQ_15, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox RingHQ_16, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox RingHQ_17, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox RingHQ_18, MSGBOX_DEFAULT
+	msgbox RingHQ_19, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	removeobject LOCALID_HQ_FRIEND
+	removeobject LOCALID_HQ_DAD
+	removeobject LOCALID_HQ_DOG
+	playse SE_EXIT
+	delay 40
+	fadescreen FADE_FROM_BLACK
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_HAPPY
+	msgbox RingHQ_20, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadedefaultbgm
+	releaseall
+	end
+RingHQ_DogHops:
+	jump_in_place_left
+	jump_in_place_left
+	step_end
+
+RingHQ_0:
+	.string "PROFESSOR: The smith in EMBERLINE is\n"
+	.string "our best hope. And our only one.$"
+
+RingHQ_1:
+	.string "I could not sleep. I could not eat.\p"
+	.string "Okay. I could eat. But I did not enjoy\n"
+	.string "it! Show him the band, quick!$"
+
+RingHQ_2:
+	.string "PROFESSOR: Is that…? May I hold it? It\n"
+	.string "HUMS! Hear that? All by itself!\p"
+	.string "And a second one? How odd. You keep\n"
+	.string "that. I would only sit on it.$"
+
+RingHQ_3:
+	.string "PROFESSOR: It fits like a hat. The\n"
+	.string "ring is ready. The address is ready.\p"
+	.string "Somebody insisted on coming along. I\n"
+	.string "did not even try to say no.\l"
+	.string "Shall we dial?$"
+
+RingHQ_4:
+	.string "Seven, seven, zero. Three, one, nine,\n"
+	.string "nine, nine.\p"
+	.string "I said it in my sleep, all week. May I\n"
+	.string "press the last one?$"
+
+RingHQ_5:
+	.string "PROFESSOR: That one was always yours.$"
+
+RingHQ_6:
+	.string "PROFESSOR: Look at that. It does not\n"
+	.string "shake. It does not roar.\p"
+	.string "For once it is not a hole. It is just…\n"
+	.string "a door.$"
+
+RingHQ_7:
+	.string "{PLAYER}. Race you.$"
+
+RingHQ_8:
+	.string "PROFESSOR: Go, go! I hold the door!\p"
+	.string "…And take care of each other.$"
+
+RingHQ_9:
+	.string "PROFESSOR: The door is still open, and\n"
+	.string "your friend is waiting on the other\l"
+	.string "side. Step through?$"
+
+RingHQ_10:
+	.string "PROFESSOR: We leave the door to the\n"
+	.string "mirror world open now. It is a good\l"
+	.string "place to think. Step through?$"
+
+RingHQ_11:
+	.string "PROFESSOR: Did you visit them yet, in\n"
+	.string "EVERMERE? I hear there is always cake.$"
+
+RingHQ_12:
+	.string "PROFESSOR: …You are late for work.$"
+
+RingHQ_13:
+	.string "DAD: The traffic was terrible.$"
+
+RingHQ_14:
+	.string "PROFESSOR: Ha! Ha ha! Oh, come here,\n"
+	.string "you old map!$"
+
+RingHQ_15:
+	.string "DAD: These are my notebooks. Every\n"
+	.string "anchor, every road, every door I know.\p"
+	.string "I kept them so that nobody else would\n"
+	.string "find them. Now they should be with\l"
+	.string "somebody who closes doors properly.$"
+
+RingHQ_16:
+	.string "PROFESSOR: Then we can protect the\n"
+	.string "rest of them. All of them. Thank you.\p"
+	.string "And the voice that called you… I will\n"
+	.string "look into that. Not today.$"
+
+RingHQ_17:
+	.string "DAD: No. Not today.$"
+
+RingHQ_18:
+	.string "Today we go HOME! All of us! Dad, you\n"
+	.string "smell like soup!$"
+
+RingHQ_19:
+	.string "{PLAYER}! Come to our house in\n"
+	.string "EVERMERE, okay? There will be cake.\p"
+	.string "And do not tell Mom! I want to see her\n"
+	.string "face!$"
+
+RingHQ_20:
+	.string "PROFESSOR: You know, I have opened a\n"
+	.string "great many doors in my life.\p"
+	.string "I think that was the best one.$"
 

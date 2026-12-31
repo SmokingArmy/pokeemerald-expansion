@@ -80,7 +80,8 @@
     "gMapGroup_Kanto",
     "gMapGroup_Blue",
     "gMapGroup_Sky",
-    "gMapGroup_Silver"
+    "gMapGroup_Silver",
+    "gMapGroup_Mirror"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1278,5 +1279,9 @@
     "SilverLake",
     "SilverCenter",
     "SilverHut"
+  ],
+  "gMapGroup_Mirror": [
+    "MirrorPlain",
+    "MirrorStation"
   ]
 }

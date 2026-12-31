@@ -565,6 +565,8 @@ SignalPlatform_Wreck_Text:
 	.string "A KRABBY waves from the window.$"
 
 SignalPlatform_Stone::
+	goto_if_eq VAR_RING_STATE, 2, SignalPlatform_StoneSings
+SignalPlatform_StoneQuiet:
 	lockall
 	playse SE_M_CHARGE
 	msgbox SignalPlatform_Stone_Text, MSGBOX_DEFAULT
@@ -607,4 +609,35 @@ SignalPlatform_Reef_Lose:
 SignalPlatform_Reef_After:
 	.string "There is a stone over there that\n"
 	.string "sings. I am not joking.$"
+
+SignalPlatform_StoneSings:
+	goto_if_set FLAG_RING_NOTE, SignalPlatform_StoneQuiet
+	lockall
+	playse SE_M_CHARGE
+	msgbox SignalPlatform_Sing_0, MSGBOX_DEFAULT
+	closemessage
+	playse SE_NOTE_C
+	delay 24
+	playse SE_NOTE_G
+	delay 24
+	playse SE_NOTE_E
+	delay 24
+	playse SE_NOTE_C_HIGH
+	delay 50
+	playse SE_PIN
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox SignalPlatform_Sing_1, MSGBOX_DEFAULT
+	waitfanfare
+	setflag FLAG_RING_NOTE
+	releaseall
+	end
+
+SignalPlatform_Sing_0:
+	.string "You hold the NEXUS DEVICE close to the\n"
+	.string "stone. The hum gets louder.\p"
+	.string "Then it turns into something else.$"
+
+SignalPlatform_Sing_1:
+	.string "The NEXUS DEVICE has recorded the song\n"
+	.string "of the stone!$"
 

@@ -10099,6 +10099,28 @@
       "border_filepath": "data/layouts/SilverHut/border.bin",
       "blockdata_filepath": "data/layouts/SilverHut/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MIRROR_PLAIN",
+      "name": "MirrorPlain_Layout",
+      "width": 40,
+      "height": 100,
+      "primary_tileset": "gTileset_MirrorPlain",
+      "secondary_tileset": "gTileset_MirrorPlainB",
+      "border_filepath": "data/layouts/MirrorPlain/border.bin",
+      "blockdata_filepath": "data/layouts/MirrorPlain/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MIRROR_STATION",
+      "name": "MirrorStation_Layout",
+      "width": 46,
+      "height": 38,
+      "primary_tileset": "gTileset_MirrorStation",
+      "secondary_tileset": "gTileset_MirrorStationB",
+      "border_filepath": "data/layouts/MirrorStation/border.bin",
+      "blockdata_filepath": "data/layouts/MirrorStation/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

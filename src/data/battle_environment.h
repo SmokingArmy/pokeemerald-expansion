@@ -944,6 +944,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_SkyIsles,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+
+    [BATTLE_ENVIRONMENT_MIRROR] =
+    {
+        .name = _("Mirror Plain"),
+        .naturePower = MOVE_PSYCHIC,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_PSYCHIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Mirror),
+        .background = ENVIRONMENT_BACKGROUND(Mirror),
+        .palette = gBattleEnvironmentPalette_Mirror,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_NEON_STREET] =
     {
         .name = _("Neon Street"),

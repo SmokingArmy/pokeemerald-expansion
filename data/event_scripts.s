@@ -1808,6 +1808,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Thalassa_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/Thalassa_PokemonCenter/scripts.inc"
 	.include "data/maps/Thalassa/scripts.inc"
+	.include "data/maps/MirrorStation/scripts.inc"
+	.include "data/maps/MirrorPlain/scripts.inc"
 	.include "data/maps/SilverHut/scripts.inc"
 	.include "data/maps/SilverCenter/scripts.inc"
 	.include "data/maps/SilverLake/scripts.inc"

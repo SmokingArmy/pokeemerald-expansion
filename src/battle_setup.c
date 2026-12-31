@@ -1,4 +1,5 @@
 #include "global.h"
+#include "mirror_world.h"
 #include "sky_world.h"
 #include "data.h"
 #include "main.h"
@@ -796,6 +797,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_SPACE_NEBULA;
     if (InSkyMap())
         return BATTLE_ENVIRONMENT_SKY_ISLES;
+    if (InMirrorWorld())
+        return BATTLE_ENVIRONMENT_MIRROR;
     if (gMapHeader.mapLayoutId == LAYOUT_DRESCO_CITY_GYM)
         return BATTLE_ENVIRONMENT_DRESCO_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_GYM || gMapHeader.mapLayoutId == LAYOUT_NEON_CITY_ARENA)

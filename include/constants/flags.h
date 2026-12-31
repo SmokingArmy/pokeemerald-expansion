@@ -1307,14 +1307,14 @@
 #define FLAG_HIDE_SILVER_CAPE  0x4E5 // Lake village
 #define FLAG_HIDE_SILVER_GRUNTS  0x4E6 // Lake village
 #define FLAG_SILVER_SCARF  0x4E7 // Lake village
-#define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
-#define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
-#define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
-#define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag
-#define FLAG_UNUSED_0x4EC                                           0x4EC // Unused Flag
-#define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
-#define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
-#define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag
+#define FLAG_CALL_RING  0x4E8 // Chapter 6
+#define FLAG_MISSION_RING_ACTIVE  0x4E9 // Chapter 6
+#define FLAG_MISSION_RING_DONE  0x4EA // Chapter 6
+#define FLAG_MISSION_FATHER_ACTIVE  0x4EB // Chapter 6
+#define FLAG_MISSION_FATHER_DONE  0x4EC // Chapter 6
+#define FLAG_RING_NOTE  0x4ED // Chapter 6
+#define FLAG_RING_FEATHER  0x4EE // Chapter 6
+#define FLAG_ITEM_MIRROR_1  0x4EF // Chapter 6
 
 #define FLAG_DEFEATED_RUSTBORO_GYM                                  0x4F0
 #define FLAG_DEFEATED_DEWFORD_GYM                                   0x4F1
@@ -1326,7 +1326,7 @@
 #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
-#define FLAG_UNUSED_0x4F9                                           0x4F9 // Unused Flag
+#define FLAG_ITEM_MIRROR_2  0x4F9 // Chapter 6
 #define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB

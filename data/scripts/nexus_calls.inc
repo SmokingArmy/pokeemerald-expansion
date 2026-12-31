@@ -284,3 +284,35 @@ NexusCall_Silver_1:
 	.string "Come to the control room, and bring\n"
 	.string "something for wet hair.$"
 
+NexusCall_Ring::
+	lockall
+	setflag FLAG_CALL_RING
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Ring_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Ring_1, MSGBOX_DEFAULT
+	msgbox NexusCall_Ring_2, MSGBOX_DEFAULT
+	setvar VAR_RING_STATE, 1
+	setflag FLAG_MISSION_RING_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Ring_0:
+	.string "PROFESSOR: {PLAYER}! I have looked\n"
+	.string "inside the ring. The band is gone.\p"
+	.string "Three jumps, and there is nothing left\n"
+	.string "but a black stain and a smell.$"
+
+NexusCall_Ring_1:
+	.string "PROFESSOR: Nobody makes these any\n"
+	.string "more. I wrote to nine factories. Eight\l"
+	.string "laughed. One sent me a door handle.$"
+
+NexusCall_Ring_2:
+	.string "PROFESSOR: But a ring that has to hum\n"
+	.string "the right note… is that not a BELL?\p"
+	.string "You know a town with a very big bell.\n"
+	.string "Please ask the smith in EMBERLINE.$"
+

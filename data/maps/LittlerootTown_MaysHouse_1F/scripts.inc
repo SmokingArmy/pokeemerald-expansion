@@ -387,10 +387,13 @@ RivalsHouse_1F_Text_DoYouHavePokemon:
 	.string "own POKéMON?$"
 
 LittlerootTown_MaysHouse_1F_EvermereTransition:
+    setflag FLAG_TEMP_13
+    setflag FLAG_TEMP_14
     checkplayergender
     goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_1F_EvermereOwn
     setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM
     clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM
+    goto_if_ge VAR_RING_STATE, 11, RingHome_Transition
     end
 LittlerootTown_MaysHouse_1F_EvermereOwn:
     call_if_eq VAR_EVERMERE_CHAPTER1, 4, EvermereChapter1_MomIsWaiting

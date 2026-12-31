@@ -4,6 +4,8 @@ MountainRoad_MapScripts::
 	.byte 0
 
 MountainRoad_OnTransition:
+	setflag FLAG_TEMP_11
+	call_if_eq VAR_RING_STATE, 2, Mountain_ShowFeather
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
 	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
@@ -591,4 +593,33 @@ JetLedge_Painter_0:
 	.string "from above. It took me two days.\p"
 	.string "You took two SECONDS. I will paint that\n"
 	.string "instead.$"
+
+Mountain_ShowFeather:
+	goto_if_set FLAG_RING_FEATHER, Mountain_FeatherGone
+	clearflag FLAG_TEMP_11
+Mountain_FeatherGone:
+	return
+
+Mountain_RingFeather::
+	lockall
+	playmoncry SPECIES_CORVIKNIGHT, CRY_MODE_WEAK
+	msgbox Mountain_Feather_0, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	removeobject VAR_LAST_TALKED
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Mountain_Feather_1, MSGBOX_DEFAULT
+	waitfanfare
+	setflag FLAG_RING_FEATHER
+	releaseall
+	end
+
+Mountain_Feather_0:
+	.string "An iron feather sticks in the rock. It\n"
+	.string "is as long as your arm, and it weighs\l"
+	.string "nothing at all.\p"
+	.string "Far away, something calls back.$"
+
+Mountain_Feather_1:
+	.string "{PLAYER} pulled out the IRON FEATHER!$"
 

@@ -559,6 +559,8 @@
 #define MUS_BLUE_COLOR 620
 #define MUS_SILVER_RAIN 621 // the lake village
 #define MUS_SILVER_SUN 622
+#define MUS_MIRROR 623 // the mirror world
+#define MUS_MIRROR_HOME 624
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 

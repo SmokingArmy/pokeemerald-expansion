@@ -11,6 +11,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "quest_signs.h"
+#include "mirror_world.h"
 #include "silver_world.h"
 #include "jet_pads.h"
 #include "random.h"
@@ -1557,6 +1558,66 @@ static void UpdateLakeVillage(void)
         CreateAmbientSprite(&sOam_OldRadio, TAG_OLD_RADIO, palette, SpriteCB_OldRadio, 120, 60, 0);
 }
 
+// ---------------------------------------------------------------- the mirror world
+
+#define TAG_MIRROR_SKY  0x5344
+#define TAG_MIRROR_STAR 0x5345
+
+static const u32 sMirrorSky_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/mirror_sky.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u16 sMirrorSky_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/mirror_sky.pal", ".gbapal");
+static const u32 sMirrorStar_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/mirror_star.png", ".4bpp", "-mwidth 4 -mheight 4");
+// Under the salt and under everybody's reflection, but on top of the water
+static const struct OamData sOam_MirrorSky = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 3};
+static const struct OamData sOam_MirrorStar = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 3};
+
+// It hangs in the sky, so its picture stays where it is on the screen
+static void SpriteCB_MirrorSky(struct Sprite *sprite)
+{
+}
+
+static void SpriteCB_MirrorStar(struct Sprite *sprite)
+{
+    sprite->data[0]++;
+    sprite->x += 4;
+    sprite->y -= 2 + (sprite->data[0] & 1);
+    if (sprite->data[0] > 26)
+        DestroySprite(sprite);
+}
+
+static void UpdateMirror(void)
+{
+    bool32 station = gMapHeader.mapLayoutId == LAYOUT_MIRROR_STATION;
+    u32 palette = LoadPal(sMirrorSky_Pal, TAG_MIRROR_SKY);
+    struct Sprite *sprite;
+
+    if (palette == 0xFF)
+        return;
+    if (CountSprites(SpriteCB_MirrorSky) == 0 && LoadGfx(sMirrorSky_Gfx, sizeof(sMirrorSky_Gfx), TAG_MIRROR_SKY))
+    {
+        sprite = CreateAmbientSprite(&sOam_MirrorSky, TAG_MIRROR_SKY, palette, SpriteCB_MirrorSky, station ? 200 : 188, station ? 130 : 122, 0xFF);
+        if (sprite != NULL)
+        {
+            sprite->coordOffsetEnabled = FALSE;
+            sprite->x = station ? 200 : 188;
+            sprite->y = station ? 130 : 122;
+            if (station)
+                sprite->oam.tileNum += 64;
+        }
+    }
+    if (sAmbientClock % 128 == 77 && Random() % 2 == 0 && CountSprites(SpriteCB_MirrorStar) == 0 && LoadGfx(sMirrorStar_Gfx, sizeof(sMirrorStar_Gfx), TAG_MIRROR_STAR))
+    {
+        s32 x = Random() % 160, y = 90 + Random() % 60;
+
+        sprite = CreateAmbientSprite(&sOam_MirrorStar, TAG_MIRROR_STAR, palette, SpriteCB_MirrorStar, x, y, 0xFE);
+        if (sprite != NULL)
+        {
+            sprite->coordOffsetEnabled = FALSE;
+            sprite->x = x;
+            sprite->y = y;
+        }
+    }
+}
+
 void UpdateMapAmbience(void)
 {
     u32 section = gMapHeader.regionMapSectionId;
@@ -1577,6 +1638,8 @@ void UpdateMapAmbience(void)
         UpdateQuestSigns();
     if (gMapHeader.mapLayoutId == LAYOUT_SILVER_LAKE)
         UpdateLakeVillage();
+    if (InMirrorWorld())
+        UpdateMirror();
     if (sAmbientClock % 16 == 9)
         UpdateJetPads();
     if (gMapHeader.mapLayoutId == LAYOUT_SKYBREAK_ISLES)

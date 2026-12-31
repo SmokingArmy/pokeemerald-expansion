@@ -325,6 +325,7 @@ EvermereStarterGrove_TextTooEarly:
 @ Runs once, the first time the player comes downstairs after setting the clock.
 EvermereChapter1_OnFrame:
     map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, EvermereChapter1_MomCallsOver
+    map_script_2 VAR_TEMP_9, 1, RingHome_Scene
     .2byte 0
 
 EvermereChapter1_MomCallsOver:
@@ -577,6 +578,7 @@ EvermereChapter1_TextMomGoOn:
     .string "And you, little one… take care of\n"
     .string "my kid.$"
 EvermereChapter1_NeighborMom::
+    goto_if_ge VAR_RING_STATE, 12, RingHome_Mom
     msgbox EvermereChapter1_TextNeighborMom, MSGBOX_NPC
     end
 EvermereChapter1_Neighbor::
@@ -655,3 +657,155 @@ EvermereChapter1_TextNeighborEarly:
 EvermereChapter1_TextNeighborRepeat:
     .string "I can't stop thinking about that\n"
     .string "dream.$"
+
+@ ---- the father is home again
+RingHome_Transition::
+	clearflag FLAG_TEMP_13
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
+	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
+	goto_if_ge VAR_RING_STATE, 12, RingHome_TransitionEnd
+	clearflag FLAG_TEMP_14
+	setvar VAR_TEMP_9, 1
+RingHome_TransitionEnd:
+	end
+
+RingHome_Scene::
+	lockall
+	setvar VAR_TEMP_9, 2
+	delay 20
+	playmoncry SPECIES_STOUTLAND, CRY_MODE_NORMAL
+	applymovement LOCALID_RINGHOME_FRIEND, Common_Movement_FacePlayer
+	waitmovement 0
+	waitmoncry
+	applymovement LOCALID_PLAYER, RingHome_StepIn
+	waitmovement 0
+	playbgm MUS_MIRROR_HOME, FALSE
+	call Friend_FaceHappy
+	msgbox RingHome_0, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox RingHome_1, MSGBOX_DEFAULT
+	msgbox RingHome_2, MSGBOX_DEFAULT
+	msgbox RingHome_3, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox RingHome_4, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox RingHome_5, MSGBOX_DEFAULT
+	giveitem ITEM_SCOPE_LENS
+	msgbox RingHome_6, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox RingHome_7, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox RingHome_8, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_RING_STATE, 12
+	setflag FLAG_MISSION_FATHER_DONE
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	special HealPlayerParty
+	waitfanfare
+	setflag FLAG_TEMP_14
+	fadescreen FADE_FROM_BLACK
+	msgbox RingHome_9, MSGBOX_DEFAULT
+	fadedefaultbgm
+	releaseall
+	end
+RingHome_StepIn:
+	walk_up
+	step_end
+RingHome_Dad::
+	msgbox RingHome_10, MSGBOX_NPC
+	end
+RingHome_Dog::
+	lock
+	faceplayer
+	playmoncry SPECIES_STOUTLAND, CRY_MODE_NORMAL
+	msgbox RingHome_11, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+RingHome_Friend::
+	lock
+	faceplayer
+	call Friend_FaceHappy
+	msgbox RingHome_12, MSGBOX_DEFAULT
+	hidemugshot
+	release
+	end
+RingHome_Gift::
+	msgbox RingHome_13, MSGBOX_SIGN
+	end
+RingHome_Mom:
+	msgbox RingHome_14, MSGBOX_NPC
+	end
+
+RingHome_0:
+	.string "{PLAYER}! You are just in time. We did\n"
+	.string "not cut the cake without you!$"
+
+RingHome_1:
+	.string "He walked through that door and said:\n"
+	.string "“What is for dinner?”\p"
+	.string "I threw a spoon at him. Then I cried.\n"
+	.string "Then I threw another one.$"
+
+RingHome_2:
+	.string "DAD: She has a wonderful aim.$"
+
+RingHome_3:
+	.string "DAD: Now. Two birthdays, two parcels.\n"
+	.string "I carried them from world to world.$"
+
+RingHome_4:
+	.string "A new KITE! And… two soup tins on a\n"
+	.string "string?\p"
+	.string "It is a TELEPHONE! You made me a\n"
+	.string "telephone!$"
+
+RingHome_5:
+	.string "DAD: So that I never miss a call again.\p"
+	.string "And there is a third parcel. {PLAYER},\n"
+	.string "this one is for you. I looked through\l"
+	.string "it every night for a way home.$"
+
+RingHome_6:
+	.string "DAD: And then you simply walked into\n"
+	.string "the picture.$"
+
+RingHome_7:
+	.string "You know, for so long I only thought\n"
+	.string "about finding Dad.\p"
+	.string "Now he is right there, with cream in\n"
+	.string "his beard. And I think… I want to see\l"
+	.string "how far I can go. As a TRAINER.$"
+
+RingHome_8:
+	.string "So you had better hurry with that next\n"
+	.string "BADGE. I am right behind you!$"
+
+RingHome_9:
+	.string "You all stayed much too long, and ate\n"
+	.string "much too much.$"
+
+RingHome_10:
+	.string "DAD: I am officially not allowed to\n"
+	.string "check relays before spring.\p"
+	.string "Best rule I have ever been given.$"
+
+RingHome_11:
+	.string "BISCUIT smells of the sea, of soup, and\n"
+	.string "a little of stars.$"
+
+RingHome_12:
+	.string "Dad snores. I forgot that he snores. It\n"
+	.string "is the best sound in the world.$"
+
+RingHome_13:
+	.string "A parcel in paper with small stars. The\n"
+	.string "corners have travelled a lot.$"
+
+RingHome_14:
+	.string "The table is too small again. I have\n"
+	.string "missed that so much.$"
+

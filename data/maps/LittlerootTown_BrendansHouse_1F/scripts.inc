@@ -432,10 +432,13 @@ PlayersHouse_1F_Text_StillUnknownPokemon:
 	.string "There are still unknown POKéMON.$"
 
 LittlerootTown_BrendansHouse_1F_EvermereTransition:
+    setflag FLAG_TEMP_13
+    setflag FLAG_TEMP_14
     checkplayergender
     goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_1F_EvermereOwn
     setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
     clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM
+    goto_if_ge VAR_RING_STATE, 11, RingHome_Transition
     end
 LittlerootTown_BrendansHouse_1F_EvermereOwn:
     call_if_eq VAR_EVERMERE_CHAPTER1, 4, EvermereChapter1_MomIsWaiting

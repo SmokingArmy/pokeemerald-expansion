@@ -139,6 +139,14 @@ const u16 gMetatiles_SilverHut[] = INCBIN_U16("data/tilesets/primary/silver_hut/
 const u16 gMetatileAttributes_SilverHut[] = INCBIN_U16("data/tilesets/primary/silver_hut/metatile_attributes.bin");
 const u16 gMetatiles_SilverHutB[] = INCBIN_U16("data/tilesets/secondary/silver_hut_b/metatiles.bin");
 const u16 gMetatileAttributes_SilverHutB[] = INCBIN_U16("data/tilesets/secondary/silver_hut_b/metatile_attributes.bin");
+const u16 gMetatiles_MirrorPlain[] = INCBIN_U16("data/tilesets/primary/mirror_plain/metatiles.bin");
+const u16 gMetatileAttributes_MirrorPlain[] = INCBIN_U16("data/tilesets/primary/mirror_plain/metatile_attributes.bin");
+const u16 gMetatiles_MirrorPlainB[] = INCBIN_U16("data/tilesets/secondary/mirror_plain_b/metatiles.bin");
+const u16 gMetatileAttributes_MirrorPlainB[] = INCBIN_U16("data/tilesets/secondary/mirror_plain_b/metatile_attributes.bin");
+const u16 gMetatiles_MirrorStation[] = INCBIN_U16("data/tilesets/primary/mirror_station/metatiles.bin");
+const u16 gMetatileAttributes_MirrorStation[] = INCBIN_U16("data/tilesets/primary/mirror_station/metatile_attributes.bin");
+const u16 gMetatiles_MirrorStationB[] = INCBIN_U16("data/tilesets/secondary/mirror_station_b/metatiles.bin");
+const u16 gMetatileAttributes_MirrorStationB[] = INCBIN_U16("data/tilesets/secondary/mirror_station_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

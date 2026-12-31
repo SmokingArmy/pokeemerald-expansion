@@ -225,4 +225,22 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("See the PROFESSOR at the BASE."),
         .reward = COMPOUND_STRING("The other half of an address"),
     },
+    {
+        .id = 25, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_RING_ACTIVE, .completedFlag = FLAG_MISSION_RING_DONE,
+        .giver = COMPOUND_STRING("The PROFESSOR"), .place = COMPOUND_STRING("EMBERLINE"),
+        .title = COMPOUND_STRING("A RING FOR THE RING"),
+        .description = COMPOUND_STRING("The ring gate needs a new band."),
+        .objective = COMPOUND_STRING("Ask the smith in EMBERLINE."),
+        .reward = COMPOUND_STRING("The ring opens again"),
+    },
+    {
+        .id = 26, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_FATHER_ACTIVE, .completedFlag = FLAG_MISSION_FATHER_DONE,
+        .giver = COMPOUND_STRING("Your friend"), .place = COMPOUND_STRING("EVERMERE"),
+        .title = COMPOUND_STRING("THE LONG WAY HOME"),
+        .description = COMPOUND_STRING("770-31999. Somebody is waiting."),
+        .objective = COMPOUND_STRING("Bring your friend's father home."),
+        .reward = COMPOUND_STRING("Everybody at one table"),
+    },
 };

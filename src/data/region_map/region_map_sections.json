@@ -1742,6 +1742,10 @@
     {
       "id": "MAPSEC_LAKE_VILLAGE",
       "name": "LAKE VILLAGE"
+    },
+    {
+      "id": "MAPSEC_MIRROR_PLAIN",
+      "name": "THE MIRROR"
     }
   ]
 }
