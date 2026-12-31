@@ -91,9 +91,9 @@ static const u8 sCreditsText_Res6[] = _("Trainer sprites");
 static const u8 sCreditsText_Res7[] = _("Coffee Cup");
 static const u8 sCreditsText_Res8[] = _("More art");
 static const u8 sCreditsText_Res9[] = _("Team Aqua’s Asset Repo");
-static const u8 sCreditsText_Res10[] = _("Inspiration");
-static const u8 sCreditsText_Res11[] = _("Pokémon Unbound: visual quality");
-static const u8 sCreditsText_Res12[] = _("Alimation: real-time battles");
+static const u8 sCreditsText_Res10[] = _("Townspeople");
+static const u8 sCreditsText_Res11[] = _("Sid Sadboi");
+static const u8 sCreditsText_Res12[] = _("Live arena idea: Alimation");
 static const u8 sCreditsText_Mv11[] = _("A fan game. Not for sale.");
 static const u8 sCreditsText_Mv12[] = _("The original game was made by");
 static const u8 sCreditsText_ArtDirector[]                    = _("Art Director");
@@ -478,10 +478,10 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         _,
     },
     [PAGE_MV_6] = {
-        &sCreditsEntry_Res8,
-        &sCreditsEntry_Res9,
         &sCreditsEntry_Res10,
         &sCreditsEntry_Res11,
+        &sCreditsEntry_Res8,
+        &sCreditsEntry_Res9,
         &sCreditsEntry_Res12,
     },
     [PAGE_MV_7] = {

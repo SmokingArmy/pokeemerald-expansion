@@ -9,11 +9,11 @@ A fan game by AllSmoke. Free, not for sale.
 - **Kyle-Dove**: tileset artwork
 - **ACSE10**: dialogue mugshot collection
 - **Coffee Cup**: trainer sprites
+- **Sid Sadboi**: HGSS-style overworld people
 - **Team Aqua**: Team Aqua's Asset Repo
 
 ## Inspiration
 
-- **Pokémon Unbound**: visual quality inspiration
 - **Alimation**: live arena inspiration, from the video "Pokémon FireRed... But The Battles Are Real-Time"
 
 ## Built on
