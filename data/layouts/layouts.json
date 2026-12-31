@@ -10143,6 +10143,28 @@
       "border_filepath": "data/layouts/Aerie/border.bin",
       "blockdata_filepath": "data/layouts/Aerie/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_AERIE_PEAK",
+      "name": "AeriePeak_Layout",
+      "width": 36,
+      "height": 36,
+      "primary_tileset": "gTileset_AeriePeak",
+      "secondary_tileset": "gTileset_AeriePeakB",
+      "border_filepath": "data/layouts/AeriePeak/border.bin",
+      "blockdata_filepath": "data/layouts/AeriePeak/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_AERIE_GYM",
+      "name": "AerieGym_Layout",
+      "width": 34,
+      "height": 48,
+      "primary_tileset": "gTileset_AerieGym",
+      "secondary_tileset": "gTileset_AerieGymB",
+      "border_filepath": "data/layouts/AerieGym/border.bin",
+      "blockdata_filepath": "data/layouts/AerieGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

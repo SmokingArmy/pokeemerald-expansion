@@ -37,6 +37,8 @@ void InitTilesetAnim_MirrorPlain(void);
 void InitTilesetAnim_MirrorStation(void);
 void InitTilesetAnim_Windward(void);
 void InitTilesetAnim_Aerie(void);
+void InitTilesetAnim_AeriePeak(void);
+void InitTilesetAnim_AerieGym(void);
 void InitTilesetAnim_SkybreakEdge(void);
 void InitTilesetAnim_SkybreakIsles(void);
 void InitTilesetAnim_BlueTown(void);

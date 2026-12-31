@@ -48,6 +48,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseP
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MultiverseRacer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NeonLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StarLeader;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkyLeader;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoRed;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorGift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorFeather;
@@ -493,6 +494,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MULTIVERSE_PROFESSOR] =     &gObjectEventGraphicsInfo_MultiverseProfessor,
     [OBJ_EVENT_GFX_NEON_LEADER] =              &gObjectEventGraphicsInfo_NeonLeader,
     [OBJ_EVENT_GFX_STAR_LEADER] =              &gObjectEventGraphicsInfo_StarLeader,
+    [OBJ_EVENT_GFX_SKY_LEADER] =              &gObjectEventGraphicsInfo_SkyLeader,
     [OBJ_EVENT_GFX_JET_PACK_MALE] =          &gObjectEventGraphicsInfo_JetPackMale,
     [OBJ_EVENT_GFX_JET_PACK_FEMALE] =        &gObjectEventGraphicsInfo_JetPackFemale,
     [OBJ_EVENT_GFX_BOTTLE] =                 &gObjectEventGraphicsInfo_Bottle,

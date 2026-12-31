@@ -345,6 +345,9 @@ static const struct SpriteFrameImage sPicTable_NeonLeader[] = {
 static const struct SpriteFrameImage sPicTable_StarLeader[] = {
     overworld_ascending_frames(gObjectEventPic_StarLeader, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_SkyLeader[] = {
+    overworld_ascending_frames(gObjectEventPic_SkyLeader, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Bottle[] = {
     obj_frame_tiles(gObjectEventPic_Bottle),
 };

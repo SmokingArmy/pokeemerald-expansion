@@ -799,6 +799,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_StarGym,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_SKY_GYM] =
+    {
+        .name = _("Flying Gym"),
+        .naturePower = MOVE_AIR_SLASH,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_FLYING,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(SkyGym),
+        .background = ENVIRONMENT_BACKGROUND(SkyGym),
+        .palette = gBattleEnvironmentPalette_SkyGym,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_EMBER_GYM] =
     {
         .name = _("Ember Gym"),

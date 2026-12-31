@@ -8,13 +8,21 @@
 
 bool32 InHighlands(void)
 {
-    return gMapHeader.mapLayoutId == LAYOUT_WINDWARD || gMapHeader.mapLayoutId == LAYOUT_AERIE;
+    return gMapHeader.mapLayoutId == LAYOUT_WINDWARD || gMapHeader.mapLayoutId == LAYOUT_AERIE
+        || gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK || gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM;
 }
 
 // The valley goes on past the end of the map, and it has to fit
 u16 GetValleyBorderBlock(s32 x, s32 y)
 {
-    const u16 *border = gMapHeader.mapLayoutId == LAYOUT_WINDWARD ? sValleyBorder_Windward : sValleyBorder_Aerie;
+    const u16 *border = sValleyBorder_Aerie;
+
+    if (gMapHeader.mapLayoutId == LAYOUT_WINDWARD)
+        border = sValleyBorder_Windward;
+    else if (gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK)
+        border = sValleyBorder_AeriePeak;
+    else if (gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM)
+        border = sValleyBorder_AerieGym;
 
     return border[((x - MAP_OFFSET) & 7) + ((y - MAP_OFFSET) & 3) * 8] | MAPGRID_IMPASSABLE | (1 << MAPGRID_ELEVATION_SHIFT);
 }

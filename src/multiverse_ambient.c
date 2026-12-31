@@ -15,6 +15,7 @@
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "script.h"
+#include "sky_gym.h"
 #include "windward.h"
 #include "constants/event_object_movement.h"
 #include "silver_world.h"
@@ -1860,6 +1861,72 @@ static void UpdateKites(u32 palette)
     }
 }
 
+// ---- the Flying Gym
+
+#define TAG_STREAK_V 0x534A
+
+static const u32 sStreakV_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/wind_streak_v.png", ".4bpp", "-mwidth 1 -mheight 4");
+static const struct OamData sOam_StreakV = {.shape = SPRITE_SHAPE(8x32), .size = SPRITE_SIZE(8x32), .priority = 1};
+
+// data[0], data[1]: speed
+static void SpriteCB_GymStreak(struct Sprite *sprite)
+{
+    s32 x, y;
+
+    sprite->x += sprite->data[0];
+    sprite->y += sprite->data[1];
+    x = ScreenX(sprite);
+    y = ScreenY(sprite);
+    sprite->invisible = y > 104 && ArePlayerFieldControlsLocked() && !gSkyGymFlying;
+    if (x < -40 || x > DISPLAY_WIDTH + 40 || y < -40 || y > DISPLAY_HEIGHT + 40)
+        DestroySprite(sprite);
+}
+
+// Hangs over the player as long as the flight takes
+static void SpriteCB_GymKite(struct Sprite *sprite)
+{
+    struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+
+    if (!gSkyGymFlying)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    if (sprite->data[0] < 8)
+        sprite->data[0]++;
+    player->y2 = -sprite->data[0];
+    sprite->x = player->x + player->x2;
+    sprite->y = player->y + player->y2 - 24;
+    sprite->x2 = Sin((sAmbientClockLong * 6) & 0xFF, 2);
+}
+
+static void UpdateSkyGym(u32 palette)
+{
+    static const s8 sBlow[4][2] = {{0, -5}, {5, 0}, {0, 5}, {-5, 0}};
+    u32 wind = GetSkyGymWind();
+    bool32 across = wind % 2;
+    struct Sprite *sprite;
+
+    if (gSkyGymFlying && CountSprites(SpriteCB_GymKite) == 0 && LoadGfx(sKite_Gfx, sizeof(sKite_Gfx), TAG_KITE))
+    {
+        sprite = CreateAmbientSprite(&sOam_Kite, TAG_KITE, palette, SpriteCB_GymKite, DISPLAY_WIDTH / 2, 50, 0);
+        if (sprite != NULL)
+            SpriteCB_GymKite(sprite);
+    }
+    if (sAmbientClock % 11 != 3 || CountSprites(SpriteCB_GymStreak) >= 8 || !HasRoom(3, 0))
+        return;
+    if (across ? !LoadGfx(sStreak_Gfx, sizeof(sStreak_Gfx), TAG_STREAK) : !LoadGfx(sStreakV_Gfx, sizeof(sStreakV_Gfx), TAG_STREAK_V))
+        return;
+    if (across)
+        sprite = CreateAmbientSprite(&sOam_Streak, TAG_STREAK, palette, SpriteCB_GymStreak, wind == 1 ? -20 : DISPLAY_WIDTH + 20, Random() % DISPLAY_HEIGHT, 1);
+    else
+        sprite = CreateAmbientSprite(&sOam_StreakV, TAG_STREAK_V, palette, SpriteCB_GymStreak, Random() % DISPLAY_WIDTH, wind == 2 ? -20 : DISPLAY_HEIGHT + 20, 1);
+    if (sprite == NULL)
+        return;
+    sprite->data[0] = sBlow[wind][0];
+    sprite->data[1] = sBlow[wind][1];
+}
+
 static void UpdateHighlands(void)
 {
     u32 palette = LoadPal(sTurbine_Pal, TAG_BLADE);
@@ -1871,9 +1938,14 @@ static void UpdateHighlands(void)
         PlaySE(SE_M_GUST);
     if (palette == 0xFF)
         return;
+    if (gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM)
+    {
+        UpdateSkyGym(palette);
+        return;
+    }
     if (gMapHeader.mapLayoutId == LAYOUT_WINDWARD)
         UpdateRotors(palette);
-    else if (sAmbientClock % 8 == 3)
+    else if (sAmbientClock % 8 == 3 && gMapHeader.mapLayoutId == LAYOUT_AERIE)
         UpdateKites(palette);
     if (sAmbientClock % (IsGusting() ? 7 : 71) == 3 && CountSprites(SpriteCB_Streak) < 7 && HasRoom(3, 0) && LoadGfx(sStreak_Gfx, sizeof(sStreak_Gfx), TAG_STREAK))
     {

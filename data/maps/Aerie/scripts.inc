@@ -7,7 +7,12 @@ Aerie_OnTransition:
 	call_if_eq VAR_RESULT, MALE, Friend_SetGirl
 	call_if_eq VAR_RESULT, FEMALE, Friend_SetBoy
 	call_if_eq VAR_WIND_STATE, 2, Aerie_FirstTime
+	clearflag FLAG_TEMP_2
+	call_if_ge VAR_WIND_STATE, 5, Aerie_FriendGone
 	end
+Aerie_FriendGone:
+	setflag FLAG_TEMP_2
+	return
 Aerie_FirstTime:
 	setvar VAR_WIND_STATE, 3
 	return
@@ -24,10 +29,18 @@ Aerie_ToWindward::
 @ The way to the Gym
 Aerie_Bridge::
 	lockall
+	goto_if_ge VAR_WIND_STATE, 4, Aerie_BridgeOpen
 	msgbox Aerie_Bridge_0, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Aerie_StepNorth
 	waitmovement 0
+	releaseall
+	end
+Aerie_BridgeOpen:
+	playse SE_EXIT
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_AERIE_PEAK, 8, 8
+	waitstate
 	releaseall
 	end
 Aerie_StepNorth:
@@ -52,6 +65,7 @@ Aerie_Friend::
 	hidemugshot
 	setvar VAR_WIND_STATE, 4
 	setflag FLAG_MISSION_WIND_DONE
+	setflag FLAG_MISSION_SKYGYM_ACTIVE
 	release
 	end
 Aerie_FriendAgain:
@@ -105,9 +119,9 @@ Aerie_Friend_3:
 	.string "Just… for me.$"
 
 Aerie_Friend_4:
-	.string "The old lady by the bridge says the\n"
-	.string "LEADER only comes down when the harp is\l"
-	.string "quiet. It is never quiet!$"
+	.string "The GYM is open! The rope man took the\n"
+	.string "sign down. You go first. I still have\l"
+	.string "to calm down my knees.$"
 
 Aerie_Harp_0:
 	.string "A harp as tall as a house. The wind\n"

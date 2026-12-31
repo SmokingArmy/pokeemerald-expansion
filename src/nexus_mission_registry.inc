@@ -252,4 +252,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Cross the highlands to AERIE."),
         .reward = COMPOUND_STRING("A view of everything"),
     },
+    {
+        .id = 28, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_SKYGYM_ACTIVE, .completedFlag = FLAG_MISSION_SKYGYM_DONE,
+        .giver = COMPOUND_STRING("Your friend"), .place = COMPOUND_STRING("AERIE TOWN"),
+        .title = COMPOUND_STRING("NEVER ON THE GROUND"),
+        .description = COMPOUND_STRING("Past the long bridge a GYM flies."),
+        .objective = COMPOUND_STRING("Win the GYM badge of AERIE TOWN."),
+        .reward = COMPOUND_STRING("A badge shaped like a kite"),
+    },
 };

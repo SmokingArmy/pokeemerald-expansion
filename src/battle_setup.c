@@ -800,6 +800,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_SKY_ISLES;
     if (InMirrorWorld())
         return BATTLE_ENVIRONMENT_MIRROR;
+    if (gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM)
+        return BATTLE_ENVIRONMENT_SKY_GYM;
     if (InHighlands())
         return BATTLE_ENVIRONMENT_HIGHLANDS;
     if (gMapHeader.mapLayoutId == LAYOUT_DRESCO_CITY_GYM)

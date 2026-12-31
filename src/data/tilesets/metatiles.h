@@ -155,6 +155,14 @@ const u16 gMetatiles_Aerie[] = INCBIN_U16("data/tilesets/primary/aerie/metatiles
 const u16 gMetatileAttributes_Aerie[] = INCBIN_U16("data/tilesets/primary/aerie/metatile_attributes.bin");
 const u16 gMetatiles_AerieB[] = INCBIN_U16("data/tilesets/secondary/aerie_b/metatiles.bin");
 const u16 gMetatileAttributes_AerieB[] = INCBIN_U16("data/tilesets/secondary/aerie_b/metatile_attributes.bin");
+const u16 gMetatiles_AeriePeak[] = INCBIN_U16("data/tilesets/primary/aerie_peak/metatiles.bin");
+const u16 gMetatileAttributes_AeriePeak[] = INCBIN_U16("data/tilesets/primary/aerie_peak/metatile_attributes.bin");
+const u16 gMetatiles_AeriePeakB[] = INCBIN_U16("data/tilesets/secondary/aerie_peak_b/metatiles.bin");
+const u16 gMetatileAttributes_AeriePeakB[] = INCBIN_U16("data/tilesets/secondary/aerie_peak_b/metatile_attributes.bin");
+const u16 gMetatiles_AerieGym[] = INCBIN_U16("data/tilesets/primary/aerie_gym/metatiles.bin");
+const u16 gMetatileAttributes_AerieGym[] = INCBIN_U16("data/tilesets/primary/aerie_gym/metatile_attributes.bin");
+const u16 gMetatiles_AerieGymB[] = INCBIN_U16("data/tilesets/secondary/aerie_gym_b/metatiles.bin");
+const u16 gMetatileAttributes_AerieGymB[] = INCBIN_U16("data/tilesets/secondary/aerie_gym_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

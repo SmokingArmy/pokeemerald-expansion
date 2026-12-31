@@ -1814,6 +1814,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Aerie_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/Aerie_PokemonCenter/scripts.inc"
 	.include "data/maps/Aerie/scripts.inc"
+	.include "data/maps/AerieGym/scripts.inc"
+	.include "data/maps/AeriePeak/scripts.inc"
 	.include "data/maps/Windward/scripts.inc"
 	.include "data/maps/MirrorStation/scripts.inc"
 	.include "data/maps/MirrorPlain/scripts.inc"
