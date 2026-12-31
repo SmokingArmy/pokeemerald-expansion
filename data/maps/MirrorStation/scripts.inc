@@ -35,8 +35,18 @@ MStat_TransitionEnd:
 	end
 
 MStat_OnFrame:
+	map_script_2 VAR_RING_STATE, 6, MStat_TooSoon
 	map_script_2 VAR_RING_STATE, 7, MStat_Found
 	.2byte 0
+
+@ Somebody slipped past the two on the plain: back to it
+MStat_TooSoon::
+	lockall
+	fadescreen FADE_TO_WHITE
+	warpsilent MAP_MIRROR_PLAIN, 20, 24
+	waitstate
+	releaseall
+	end
 
 MStat_Found::
 	lockall

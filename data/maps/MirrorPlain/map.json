@@ -306,6 +306,132 @@
       "var": "VAR_RING_STATE",
       "var_value": "6",
       "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 23,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_RING_STATE",
+      "var_value": "6",
+      "script": "MPlain_Two"
     }
   ],
   "bg_events": [

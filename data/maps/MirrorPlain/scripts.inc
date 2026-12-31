@@ -219,11 +219,24 @@ MPlain_L2:
 MPlain_Two::
 	lockall
 	playbgm MUS_ENCOUNTER_COOL, FALSE
+	@ They come down the plain to wherever you are; nobody may slip past them
+	getplayerxy VAR_0x8004, VAR_0x8005
+	removeobject LOCALID_MPLAIN_VERN
+	removeobject LOCALID_MPLAIN_IDA
+	clearflag FLAG_TEMP_2
+	subvar VAR_0x8005, 5
+	setobjectxyperm LOCALID_MPLAIN_VERN, VAR_0x8004, VAR_0x8005
+	addvar VAR_0x8004, 1
+	setobjectxyperm LOCALID_MPLAIN_IDA, VAR_0x8004, VAR_0x8005
+	addobject LOCALID_MPLAIN_VERN
+	addobject LOCALID_MPLAIN_IDA
 	applymovement LOCALID_MPLAIN_VERN, Common_Movement_ExclamationMark
 	applymovement LOCALID_MPLAIN_IDA, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement LOCALID_MPLAIN_VERN, MPlain_VernComes
 	applymovement LOCALID_MPLAIN_IDA, MPlain_IdaComes
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	msgbox MPlain_6, MSGBOX_DEFAULT
 	msgbox MPlain_7, MSGBOX_DEFAULT
@@ -280,12 +293,13 @@ MPlain_Won:
 	end
 MPlain_VernComes:
 	walk_fast_down
-	walk_fast_left
-	walk_in_place_faster_down
+	walk_fast_down
+	walk_fast_down
 	step_end
 MPlain_IdaComes:
-	walk_down
-	face_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
 	step_end
 MPlain_Vern::
 	msgbox MPlain_17, MSGBOX_NPC
