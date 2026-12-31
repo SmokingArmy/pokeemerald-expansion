@@ -374,56 +374,45 @@ void BuildOamBuffer(void)
             | (((159 - y) & 0x1FF) << 13)
             | (index << 0);
 
-        // Approved Omnexion-only north visual registration. Keep the native
-        // sorting key, player map coordinates, collision and follower anchor.
+        // Omnexion is a big Pokémon: the protagonist is drawn a few pixels ahead of
+        // him so he never covers them. Only the picture moves, not the map position,
+        // collision or sorting, and it glides there instead of jumping.
         if (index == gPlayerAvatar.spriteId && sprite->coordOffsetEnabled
          && !(sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
          && gPlayerAvatar.objectEventId < OBJECT_EVENTS_COUNT)
         {
+            static s8 sAheadX, sAheadY;
+            s32 toX = 0, toY = 0;
             const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-            if (player->active && player->facingDirection == DIR_NORTH && !player->fixedPriority)
+            const struct ObjectEvent *follower = GetFollowerObject();
+
+            if (player->active && !player->fixedPriority
+             && follower != NULL && !follower->invisible && !follower->fixedPriority
+             && follower->spriteId < MAX_SPRITES
+             && follower->facingDirection == player->facingDirection
+             && follower->currentElevation == player->currentElevation
+             && follower->currentElevation != ELEVATION_TRANSITION
+             && follower->currentElevation != ELEVATION_MULTI_LEVEL)
             {
-                const struct ObjectEvent *follower = GetFollowerObject();
-                if (follower != NULL && !follower->invisible && !follower->fixedPriority
-                 && follower->spriteId < MAX_SPRITES && follower->facingDirection == DIR_NORTH
-                 && follower->currentCoords.x == player->currentCoords.x
-                 && follower->currentCoords.y == player->currentCoords.y + 1
-                 && follower->currentElevation == player->currentElevation
-                 && follower->currentElevation != ELEVATION_TRANSITION
-                 && follower->currentElevation != ELEVATION_MULTI_LEVEL)
+                const struct Sprite *mon = &gSprites[follower->spriteId];
+                s32 dx = follower->currentCoords.x - player->currentCoords.x;
+                s32 dy = follower->currentCoords.y - player->currentCoords.y;
+
+                if (mon->inUse && !mon->invisible && mon->coordOffsetEnabled
+                 && mon->anims == sAnimTable_Omnexion)
                 {
-                    const struct Sprite *mon = &gSprites[follower->spriteId];
-                    if (mon->inUse && !mon->invisible && mon->coordOffsetEnabled
-                     && mon->anims == sAnimTable_Omnexion
-                     && !(mon->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
-                     && mon->oam.priority == sprite->oam.priority)
-                        sprite->oam.y -= 3;
+                    if (player->facingDirection == DIR_NORTH && dx == 0 && dy == 1)
+                        toY = -10;
+                    else if (player->facingDirection == DIR_WEST && dx == 1 && dy == 0)
+                        toX = -8;
+                    else if (player->facingDirection == DIR_EAST && dx == -1 && dy == 0)
+                        toX = 8;
                 }
             }
-            else if (player->active && !player->fixedPriority
-                  && (player->facingDirection == DIR_WEST || player->facingDirection == DIR_EAST))
-            {
-                // Omnexion-only side clearance: render the protagonist 8 pixels
-                // away from the follower. Do not change map or collision coordinates.
-                const struct ObjectEvent *follower = GetFollowerObject();
-                if (follower != NULL && !follower->invisible && !follower->fixedPriority
-                 && follower->spriteId < MAX_SPRITES
-                 && follower->facingDirection == player->facingDirection
-                 && follower->currentCoords.y == player->currentCoords.y
-                 && follower->currentCoords.x == player->currentCoords.x
-                     + (player->facingDirection == DIR_WEST ? 1 : -1)
-                 && follower->currentElevation == player->currentElevation
-                 && follower->currentElevation != ELEVATION_TRANSITION
-                 && follower->currentElevation != ELEVATION_MULTI_LEVEL)
-                {
-                    const struct Sprite *mon = &gSprites[follower->spriteId];
-                    if (mon->inUse && !mon->invisible && mon->coordOffsetEnabled
-                     && mon->anims == sAnimTable_Omnexion
-                     && !(mon->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
-                     && mon->oam.priority == sprite->oam.priority)
-                        sprite->oam.x += (player->facingDirection == DIR_WEST ? -8 : 8);
-                }
-            }
+            sAheadX += (sAheadX < toX) - (sAheadX > toX);
+            sAheadY += (sAheadY < toY) - (sAheadY > toY);
+            sprite->oam.x += sAheadX;
+            sprite->oam.y += sAheadY;
         }
     }
 
