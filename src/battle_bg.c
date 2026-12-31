@@ -177,7 +177,7 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .bg = 0,
         .tilemapLeft = 17,
         .tilemapTop = 35,
-        .width = 12,
+        .width = 11,
         .height = 4,
         .paletteNum = 5,
         .baseBlock = 0x0190,
@@ -198,7 +198,7 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .width = 8,
         .height = 2,
         .paletteNum = 5,
-        .baseBlock = 0x0318,
+        .baseBlock = 0x02d0,
     },
     [B_WIN_MOVE_NAME_3] = {
         .bg = 0,
@@ -216,7 +216,7 @@ static const struct WindowTemplate sStandardBattleWindowTemplates[] =
         .width = 8,
         .height = 2,
         .paletteNum = 5,
-        .baseBlock = 0x0340,
+        .baseBlock = 0x02e0,
     },
     [B_WIN_PP] = {
         .bg = 0,
@@ -982,7 +982,7 @@ void InitBattleBgsVideo(void)
 
 // Dedicated battle command colors; Battle Dome retains its independent palette.
 static const u16 sNexusBattleCommandPalette[16] = {
-    RGB(0, 0, 0), RGB(31, 13, 16), RGB(12, 2, 5), RGB(31, 25, 17), RGB(10, 5, 3), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 0, 0), RGB(0, 1, 3), RGB(31, 31, 28), RGB(31, 31, 28), RGB(1, 3, 5), RGB(0, 1, 3)
+    RGB(0, 0, 0), RGB(31, 13, 16), RGB(12, 2, 5), RGB(31, 25, 17), RGB(10, 5, 3), 0x2CE1, 0x3D41, 0x4DA5, 0x7FC0, 0x7FF4, 0x6AE0, RGB(0, 1, 3), RGB(31, 31, 28), RGB(31, 31, 28), RGB(1, 3, 5), RGB(0, 1, 3)
 };
 
 void LoadBattleMenuWindowGfx(void)
@@ -1009,11 +1009,25 @@ void DrawMainBattleBackground(void)
 
 static const u32 sNexusMsgArt[] = INCGFX_U32("graphics/battle_interface/nexus_msg_art.png", ".4bpp");
 static const u32 sNexusPromptArt[] = INCGFX_U32("graphics/battle_interface/nexus_prompt_art.png", ".4bpp");
+// The frame's inner edge, for the menu windows that reach it
+static const u32 sNexusMenuNameTop[] = INCGFX_U32("graphics/battle_interface/nexus_menu_name_top.png", ".4bpp");
+static const u32 sNexusMenuNameBottom[] = INCGFX_U32("graphics/battle_interface/nexus_menu_name_bottom.png", ".4bpp");
+static const u32 sNexusMenuPP[] = INCGFX_U32("graphics/battle_interface/nexus_menu_pp.png", ".4bpp");
+static const u32 sNexusMenuPPCount[] = INCGFX_U32("graphics/battle_interface/nexus_menu_pp_count.png", ".4bpp");
+static const u32 sNexusMenuType[] = INCGFX_U32("graphics/battle_interface/nexus_menu_type.png", ".4bpp");
 
 void LoadBattleTextboxAndBackground(void)
 {
-    SetWindowUnderlay(B_WIN_MSG, sNexusMsgArt);
-    SetWindowUnderlay(B_WIN_ACTION_PROMPT, sNexusPromptArt);
+    SetWindowUnderlay(B_WIN_MSG, sNexusMsgArt, 15);
+    SetWindowUnderlay(B_WIN_ACTION_PROMPT, sNexusPromptArt, 15);
+    if (gBattleScripting.windowsType == B_WIN_TYPE_NORMAL)
+    {
+        SetWindowUnderlay(B_WIN_MOVE_NAME_2, sNexusMenuNameTop, 14);
+        SetWindowUnderlay(B_WIN_MOVE_NAME_4, sNexusMenuNameBottom, 14);
+        SetWindowUnderlay(B_WIN_PP, sNexusMenuPP, 14);
+        SetWindowUnderlay(B_WIN_PP_REMAINING, sNexusMenuPPCount, 14);
+        SetWindowUnderlay(B_WIN_MOVE_TYPE, sNexusMenuType, 14);
+    }
     DecompressDataWithHeaderVram(gBattleTextboxTiles, (void *)(BG_CHAR_ADDR(0)));
     CopyToBgTilemapBuffer(0, gBattleTextboxTilemap, 0, 0);
     CopyBgTilemapBufferToVram(0);

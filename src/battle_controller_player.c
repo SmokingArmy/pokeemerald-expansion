@@ -1745,7 +1745,7 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
     }
     end = StringCopy(txtPtr, gTypesInfo[type].name);
 
-    PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 25);
+    PrependFontIdToFit(txtPtr, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE) - 33);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }
 
@@ -1811,11 +1811,17 @@ static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
     CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_FULL);
 }
 
+// The arrow at the left end of a menu shares its tiles with the frame's inner edge
+static const u16 sMenuEdgeTiles[2][2] = {{0x010, 0x047}, {0x048, 0x02E}};
+static const u16 sMenuEdgeArrowTiles[2][2] = {{0x04B, 0x04C}, {0x04D, 0x04E}};
+
 void MoveSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
 {
     u16 src[2];
     src[0] = baseTileNum + 1;
     src[1] = baseTileNum + 2;
+    if (!(cursorPosition & 1) && baseTileNum == 0)
+        memcpy(src, sMenuEdgeArrowTiles[cursorPosition >> 1], sizeof(src));
 
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
@@ -1826,6 +1832,8 @@ void MoveSelectionDestroyCursorAt(u8 cursorPosition)
     u16 src[2];
     src[0] = 0x1016;
     src[1] = 0x1016;
+    if (!(cursorPosition & 1))
+        memcpy(src, sMenuEdgeTiles[cursorPosition >> 1], sizeof(src));
 
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 9 * (cursorPosition & 1) + 1, 55 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
@@ -1836,6 +1844,8 @@ void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum)
     u16 src[2];
     src[0] = 1;
     src[1] = 2;
+    if (!(cursorPosition & 1))
+        memcpy(src, sMenuEdgeArrowTiles[cursorPosition >> 1], sizeof(src));
 
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 7 * (cursorPosition & 1) + 16, 35 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);
@@ -1846,6 +1856,8 @@ void ActionSelectionDestroyCursorAt(u8 cursorPosition)
     u16 src[2];
     src[0] = 0x1016;
     src[1] = 0x1016;
+    if (!(cursorPosition & 1))
+        memcpy(src, sMenuEdgeTiles[cursorPosition >> 1], sizeof(src));
 
     CopyToBgTilemapBufferRect_ChangePalette(0, src, 7 * (cursorPosition & 1) + 16, 35 + (cursorPosition & 2), 1, 2, 0x11);
     CopyBgTilemapBufferToVram(0);

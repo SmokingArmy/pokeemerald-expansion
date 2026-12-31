@@ -20,8 +20,9 @@ static void DummyWindowBgTilemap(void)
 
 }
 
-#define MAX_WINDOW_UNDERLAYS 2
+#define MAX_WINDOW_UNDERLAYS 11
 static EWRAM_DATA const u32 *sWindowUnderlays[MAX_WINDOW_UNDERLAYS] = {NULL};
+static EWRAM_DATA u8 sWindowUnderlayColors[MAX_WINDOW_UNDERLAYS] = {0};
 
 bool32 InitWindowsChecked(const struct WindowTemplate *templates, s32 staticSize)
 {
@@ -312,28 +313,33 @@ void FreeAllWindowBuffers(void)
 }
 
 // A picture that sits behind a window's text. It only shows where the window is still its
-// background colour (15), so text can print, clear and scroll over it without erasing it.
+// background colour, so text can print, clear and scroll over it without erasing it.
 
-void SetWindowUnderlay(u32 windowId, const u32 *art)
+void SetWindowUnderlay(u32 windowId, const u32 *art, u32 backgroundColor)
 {
     if (windowId < MAX_WINDOW_UNDERLAYS)
+    {
         sWindowUnderlays[windowId] = art;
+        sWindowUnderlayColors[windowId] = backgroundColor;
+    }
 }
 
 static bool32 CopyWindowWithUnderlay(u32 windowId, const struct Window *window, u32 size)
 {
     const u32 *src, *art;
     u32 *dst;
+    u32 background;
 
     if (windowId >= MAX_WINDOW_UNDERLAYS || sWindowUnderlays[windowId] == NULL)
         return FALSE;
     src = (const u32 *)window->tileData;
     art = sWindowUnderlays[windowId];
+    background = sWindowUnderlayColors[windowId] * 0x11111111;
     dst = (u32 *)(BG_CHAR_ADDR(GetBgAttribute(window->window.bg, BG_ATTR_CHARBASEINDEX)) + window->window.baseBlock * TILE_SIZE_4BPP);
     for (size /= 4; size != 0; size--)
     {
         u32 text = *src++;
-        u32 mask = ~text;
+        u32 mask = text ^ background;
 
         mask = (mask | (mask >> 1) | (mask >> 2) | (mask >> 3)) & 0x11111111;
         mask *= 15;
