@@ -1,4 +1,5 @@
-// LIVE ARENA: battles without turns. The D-pad moves your POKéMON around the ring, its four moves are on A, B, L and R.
+// LIVE ARENA: battles without turns. Inspired by Alimation's real-time FireRed battles; the code and rules are our own.
+// The D-pad moves your POKéMON around the ring, its four moves are on A, B, L and R.
 // What a move does here follows from what it is: a physical move is a lunge that nothing can hurt you in, a special move
 // is a shot, a move that hits everybody bursts in all directions, and a status move puts up a shield.
 #include "global.h"

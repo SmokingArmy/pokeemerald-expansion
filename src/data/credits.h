@@ -91,8 +91,9 @@ static const u8 sCreditsText_Res6[] = _("Trainer sprites");
 static const u8 sCreditsText_Res7[] = _("Coffee Cup");
 static const u8 sCreditsText_Res8[] = _("More art");
 static const u8 sCreditsText_Res9[] = _("Team Aqua’s Asset Repo");
-static const u8 sCreditsText_Res10[] = _("Visual quality inspiration");
-static const u8 sCreditsText_Res11[] = _("Pokémon Unbound");
+static const u8 sCreditsText_Res10[] = _("Inspiration");
+static const u8 sCreditsText_Res11[] = _("Pokémon Unbound: visual quality");
+static const u8 sCreditsText_Res12[] = _("Alimation: real-time battles");
 static const u8 sCreditsText_Mv11[] = _("A fan game. Not for sale.");
 static const u8 sCreditsText_Mv12[] = _("The original game was made by");
 static const u8 sCreditsText_ArtDirector[]                    = _("Art Director");
@@ -273,6 +274,7 @@ static const struct CreditsEntry sCreditsEntry_Res8 = {12, TRUE, sCreditsText_Re
 static const struct CreditsEntry sCreditsEntry_Res9 = {5, FALSE, sCreditsText_Res9};
 static const struct CreditsEntry sCreditsEntry_Res10 = {5, TRUE, sCreditsText_Res10};
 static const struct CreditsEntry sCreditsEntry_Res11 = {8, FALSE, sCreditsText_Res11};
+static const struct CreditsEntry sCreditsEntry_Res12 = {8, FALSE, sCreditsText_Res12};
 static const struct CreditsEntry sCreditsEntry_Mv11 = {3, FALSE, sCreditsText_Mv11};
 static const struct CreditsEntry sCreditsEntry_Mv12 = {2, TRUE, sCreditsText_Mv12};
 static const struct CreditsEntry sCreditsEntry_ArtDirector                      = {10,  TRUE, sCreditsText_ArtDirector};
@@ -480,7 +482,7 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_Res9,
         &sCreditsEntry_Res10,
         &sCreditsEntry_Res11,
-        _,
+        &sCreditsEntry_Res12,
     },
     [PAGE_MV_7] = {
         _,

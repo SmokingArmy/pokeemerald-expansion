@@ -14,6 +14,7 @@ A fan game by AllSmoke. Free, not for sale.
 ## Inspiration
 
 - **Pokémon Unbound**: visual quality inspiration
+- **Alimation**: live arena inspiration, from the video "Pokémon FireRed... But The Battles Are Real-Time"
 
 ## Built on
 
