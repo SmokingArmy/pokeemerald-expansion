@@ -36,7 +36,7 @@ static EWRAM_DATA u16 sOldTextPal[16];
 static bool32 ClearWeather(void)
 {
     u8 weather = GetCurrentWeather();
-    return (weather == WEATHER_NONE || weather == WEATHER_SUNNY) && (IsWeatherChangeComplete() || gWeather.currWeather == gWeather.nextWeather) && !GetFlashLevel() && !gPaletteFade.active;
+    return (weather == WEATHER_NONE || weather == WEATHER_SUNNY || weather == WEATHER_SNOW) && (IsWeatherChangeComplete() || gWeather.currWeather == gWeather.nextWeather) && !GetFlashLevel() && !gPaletteFade.active;
 }
 // In the portal storm the clouds own the blend registers, so the glass is drawn solid.
 static bool32 InPortalStorm(void)

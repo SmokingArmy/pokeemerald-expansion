@@ -869,6 +869,50 @@ const struct Tileset gTileset_AerieGymB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_FrostlinePass =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_FrostlinePass,
+    .palettes = gTilesetPalettes_FrostlinePass,
+    .metatiles = gMetatiles_FrostlinePass,
+    .metatileAttributes = gMetatileAttributes_FrostlinePass,
+    .callback = InitTilesetAnim_FrostlinePass,
+};
+
+const struct Tileset gTileset_FrostlinePassB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FrostlinePassB,
+    .palettes = gTilesetPalettes_FrostlinePassB,
+    .metatiles = gMetatiles_FrostlinePassB,
+    .metatileAttributes = gMetatileAttributes_FrostlinePassB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Northveil =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Northveil,
+    .palettes = gTilesetPalettes_Northveil,
+    .metatiles = gMetatiles_Northveil,
+    .metatileAttributes = gMetatileAttributes_Northveil,
+    .callback = InitTilesetAnim_Northveil,
+};
+
+const struct Tileset gTileset_NorthveilB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NorthveilB,
+    .palettes = gTilesetPalettes_NorthveilB,
+    .metatiles = gMetatiles_NorthveilB,
+    .metatileAttributes = gMetatileAttributes_NorthveilB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

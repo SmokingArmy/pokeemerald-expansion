@@ -1071,12 +1071,12 @@
     {
       "id": "LAYOUT_RUSTBORO_CITY_CUTTERS_HOUSE",
       "name": "RustboroCity_CuttersHouse_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 11,
+      "height": 9,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/RustboroCity_CuttersHouse/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/RustboroCity_CuttersHouse/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -1324,23 +1324,23 @@
     {
       "id": "LAYOUT_ROUTE114_LANETTES_HOUSE",
       "name": "Route114_LanettesHouse_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 11,
+      "height": 8,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_Lab",
       "border_filepath": "data/layouts/Route114_LanettesHouse/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/Route114_LanettesHouse/map.bin",
       "layout_version": "emerald"
     },
     {
       "id": "LAYOUT_ROUTE116_TUNNELERS_REST_HOUSE",
       "name": "Route116_TunnelersRestHouse_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 10,
+      "height": 9,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/Route116_TunnelersRestHouse/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/Route116_TunnelersRestHouse/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -3304,12 +3304,12 @@
     {
       "id": "LAYOUT_ROUTE124_DIVING_TREASURE_HUNTERS_HOUSE",
       "name": "Route124_DivingTreasureHuntersHouse_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 10,
+      "height": 9,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/Route124_DivingTreasureHuntersHouse/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/Route124_DivingTreasureHuntersHouse/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -10164,6 +10164,28 @@
       "secondary_tileset": "gTileset_AerieGymB",
       "border_filepath": "data/layouts/AerieGym/border.bin",
       "blockdata_filepath": "data/layouts/AerieGym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FROSTLINE_PASS",
+      "name": "FrostlinePass_Layout",
+      "width": 56,
+      "height": 80,
+      "primary_tileset": "gTileset_FrostlinePass",
+      "secondary_tileset": "gTileset_FrostlinePassB",
+      "border_filepath": "data/layouts/FrostlinePass/border.bin",
+      "blockdata_filepath": "data/layouts/FrostlinePass/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NORTHVEIL",
+      "name": "Northveil_Layout",
+      "width": 72,
+      "height": 58,
+      "primary_tileset": "gTileset_Northveil",
+      "secondary_tileset": "gTileset_NorthveilB",
+      "border_filepath": "data/layouts/Northveil/border.bin",
+      "blockdata_filepath": "data/layouts/Northveil/map.bin",
       "layout_version": "emerald"
     }
   ]

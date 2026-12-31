@@ -16,6 +16,7 @@
 #include "field_screen_effect.h"
 #include "script.h"
 #include "sky_gym.h"
+#include "frostline.h"
 #include "windward.h"
 #include "constants/event_object_movement.h"
 #include "silver_world.h"
@@ -1927,6 +1928,83 @@ static void UpdateSkyGym(u32 palette)
     sprite->data[1] = sBlow[wind][1];
 }
 
+// ---- the light under the ice
+
+#define TAG_ICE_LIGHT 0x534B
+#define TAG_ICE_RING  0x534C
+
+static const u32 sIceLight_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/ice_light.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sIceRing_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/ice_ring.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u16 sIceLight_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/ice_light.pal", ".gbapal");
+static const struct OamData sOam_UnderIce = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 3};
+
+static EWRAM_DATA s16 sLightX = 0; // in pixels of the map
+static EWRAM_DATA s16 sLightY = 0;
+
+static void PlaceUnderIce(struct Sprite *sprite, s32 mapX, s32 mapY)
+{
+    s32 x, y;
+
+    GetMapSpot(mapX, mapY, &x, &y, 40);
+    sprite->x = x - gSpriteCoordOffsetX;
+    sprite->y = y - gSpriteCoordOffsetY;
+    if (x < -48 || x > DISPLAY_WIDTH + 48 || y < -48 || y > DISPLAY_HEIGHT + 48)
+        DestroySprite(sprite);
+}
+
+// It glides to where it wants to be, slower and slower, like something that swims
+static void SpriteCB_IceLight(struct Sprite *sprite)
+{
+    s32 x, y;
+
+    if (GetLightSpot(&x, &y) == 0)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    if (sAmbientClock % 2 == 0)
+    {
+        sLightX += (x - sLightX) / 24 + (x > sLightX) - (x < sLightX);
+        sLightY += (y - sLightY) / 24 + (y > sLightY) - (y < sLightY);
+    }
+    sprite->x2 = Sin((sAmbientClockLong / 2) & 0xFF, 5);
+    sprite->y2 = Cos((sAmbientClockLong / 3) & 0xFF, 3);
+    sprite->invisible = (sAmbientClockLong / 4) % 24 == 0; // it blinks
+    PlaceUnderIce(sprite, sLightX, sLightY);
+}
+
+static void SpriteCB_IceRing(struct Sprite *sprite)
+{
+    s32 x, y;
+
+    if (GetLightSpot(&x, &y) == 0)
+        DestroySprite(sprite);
+    else
+        PlaceUnderIce(sprite, x, y);
+}
+
+static void UpdateFrostland(void)
+{
+    s32 x, y, screenX, screenY;
+    u32 spot = GetLightSpot(&x, &y), palette;
+
+    sAmbientClockLong++;
+    if (spot == 0 || sAmbientClock % 4 != 1)
+        return;
+    palette = LoadPal(sIceLight_Pal, TAG_ICE_LIGHT);
+    if (palette == 0xFF)
+        return;
+    if (CountSprites(SpriteCB_IceLight) == 0 && CountSprites(SpriteCB_IceRing) == 0 && !ArePlayerFieldControlsLocked())
+    {
+        sLightX = x;
+        sLightY = y;
+    }
+    if (CountSprites(SpriteCB_IceLight) == 0 && HasRoom(2, 0) && GetMapSpot(sLightX, sLightY, &screenX, &screenY, 40) && LoadGfx(sIceLight_Gfx, sizeof(sIceLight_Gfx), TAG_ICE_LIGHT))
+        CreateAmbientSprite(&sOam_UnderIce, TAG_ICE_LIGHT, palette, SpriteCB_IceLight, screenX, screenY, 200);
+    if (VarGet(VAR_FROST_STATE) >= 5 && CountSprites(SpriteCB_IceRing) == 0 && HasRoom(2, 0) && GetMapSpot(x, y, &screenX, &screenY, 40) && LoadGfx(sIceRing_Gfx, sizeof(sIceRing_Gfx), TAG_ICE_RING))
+        CreateAmbientSprite(&sOam_UnderIce, TAG_ICE_RING, palette, SpriteCB_IceRing, screenX, screenY, 201);
+}
+
 static void UpdateHighlands(void)
 {
     u32 palette = LoadPal(sTurbine_Pal, TAG_BLADE);
@@ -1979,7 +2057,9 @@ void UpdateMapAmbience(void)
         UpdateLakeVillage();
     if (InMirrorWorld())
         UpdateMirror();
-    if (InHighlands())
+    if (InFrostland())
+        UpdateFrostland();
+    else if (InHighlands())
         UpdateHighlands();
     if (sAmbientClock % 16 == 9)
         UpdateJetPads();

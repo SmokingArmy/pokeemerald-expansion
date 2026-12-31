@@ -163,6 +163,14 @@ const u16 gMetatiles_AerieGym[] = INCBIN_U16("data/tilesets/primary/aerie_gym/me
 const u16 gMetatileAttributes_AerieGym[] = INCBIN_U16("data/tilesets/primary/aerie_gym/metatile_attributes.bin");
 const u16 gMetatiles_AerieGymB[] = INCBIN_U16("data/tilesets/secondary/aerie_gym_b/metatiles.bin");
 const u16 gMetatileAttributes_AerieGymB[] = INCBIN_U16("data/tilesets/secondary/aerie_gym_b/metatile_attributes.bin");
+const u16 gMetatiles_FrostlinePass[] = INCBIN_U16("data/tilesets/primary/frostline_pass/metatiles.bin");
+const u16 gMetatileAttributes_FrostlinePass[] = INCBIN_U16("data/tilesets/primary/frostline_pass/metatile_attributes.bin");
+const u16 gMetatiles_FrostlinePassB[] = INCBIN_U16("data/tilesets/secondary/frostline_pass_b/metatiles.bin");
+const u16 gMetatileAttributes_FrostlinePassB[] = INCBIN_U16("data/tilesets/secondary/frostline_pass_b/metatile_attributes.bin");
+const u16 gMetatiles_Northveil[] = INCBIN_U16("data/tilesets/primary/northveil/metatiles.bin");
+const u16 gMetatileAttributes_Northveil[] = INCBIN_U16("data/tilesets/primary/northveil/metatile_attributes.bin");
+const u16 gMetatiles_NorthveilB[] = INCBIN_U16("data/tilesets/secondary/northveil_b/metatiles.bin");
+const u16 gMetatileAttributes_NorthveilB[] = INCBIN_U16("data/tilesets/secondary/northveil_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

@@ -1275,6 +1275,8 @@ void InitTilesetAnim_MirrorStation(void)
 // The valley: it lies far below the highlands, so it passes by at half the speed of the ground
 extern const u32 gTilesetTiles_Windward[];
 extern const u32 gTilesetTiles_Aerie[];
+extern const u32 gTilesetTiles_FrostlinePass[];
+extern const u32 gTilesetTiles_Northveil[];
 extern const u32 gTilesetTiles_AeriePeak[];
 extern const u32 gTilesetTiles_AerieGym[];
 
@@ -1333,6 +1335,28 @@ void InitTilesetAnim_AerieGym(void)
 {
     InitTilesetAnim_MirrorPlain();
     sPrimaryTilesetAnimCallback = TilesetAnim_AerieGym;
+}
+
+static void TilesetAnim_FrostlinePass(u16 timer)
+{
+    AnimateValley(gTilesetTiles_FrostlinePass);
+}
+
+void InitTilesetAnim_FrostlinePass(void)
+{
+    InitTilesetAnim_MirrorPlain();
+    sPrimaryTilesetAnimCallback = TilesetAnim_FrostlinePass;
+}
+
+static void TilesetAnim_Northveil(u16 timer)
+{
+    AnimateValley(gTilesetTiles_Northveil);
+}
+
+void InitTilesetAnim_Northveil(void)
+{
+    InitTilesetAnim_MirrorPlain();
+    sPrimaryTilesetAnimCallback = TilesetAnim_Northveil;
 }
 // end of the valley
 

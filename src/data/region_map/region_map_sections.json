@@ -179,10 +179,10 @@
     {
       "id": "MAPSEC_ROUTE_107",
       "name": "ROUTE 107",
-      "x": 3,
-      "y": 14,
-      "width": 3,
-      "height": 1
+      "x": 23,
+      "y": 3,
+      "width": 1,
+      "height": 3
     },
     {
       "id": "MAPSEC_ROUTE_108",
@@ -1752,6 +1752,14 @@
       "name": "AERIE TOWN",
       "x": 23,
       "y": 6,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_NORTHVEIL",
+      "name": "NORTHVEIL",
+      "x": 21,
+      "y": 2,
       "width": 1,
       "height": 1
     }

@@ -38471,6 +38471,75 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_FROSTLINE_PASS",
+          "base_label": "gFrostlinePass",
+          "land_mons": {
+            "encounter_rate": 18,
+            "mons": [
+              {
+                "min_level": 49,
+                "max_level": 51,
+                "species": "SPECIES_SNOVER"
+              },
+              {
+                "min_level": 49,
+                "max_level": 51,
+                "species": "SPECIES_SWINUB"
+              },
+              {
+                "min_level": 49,
+                "max_level": 51,
+                "species": "SPECIES_SNORUNT"
+              },
+              {
+                "min_level": 49,
+                "max_level": 51,
+                "species": "SPECIES_CUBCHOO"
+              },
+              {
+                "min_level": 49,
+                "max_level": 51,
+                "species": "SPECIES_BERGMITE"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_SNEASEL"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_DELIBIRD"
+              },
+              {
+                "min_level": 50,
+                "max_level": 52,
+                "species": "SPECIES_VULPIX_ALOLA"
+              },
+              {
+                "min_level": 51,
+                "max_level": 53,
+                "species": "SPECIES_PILOSWINE"
+              },
+              {
+                "min_level": 51,
+                "max_level": 53,
+                "species": "SPECIES_EISCUE"
+              },
+              {
+                "min_level": 52,
+                "max_level": 53,
+                "species": "SPECIES_FROSMOTH"
+              },
+              {
+                "min_level": 53,
+                "max_level": 53,
+                "species": "SPECIES_LAPRAS"
+              }
+            ]
+          }
         }
       ]
     },

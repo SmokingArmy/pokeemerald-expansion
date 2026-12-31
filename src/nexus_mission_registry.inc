@@ -261,4 +261,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Win the GYM badge of AERIE TOWN."),
         .reward = COMPOUND_STRING("A badge shaped like a kite"),
     },
+    {
+        .id = 29, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_FROST_ACTIVE, .completedFlag = FLAG_MISSION_FROST_DONE,
+        .giver = COMPOUND_STRING("The PROFESSOR"), .place = COMPOUND_STRING("NORTH OF AERIE TOWN"),
+        .title = COMPOUND_STRING("LIGHT UNDER THE ICE"),
+        .description = COMPOUND_STRING("A lake in the north is calling."),
+        .objective = COMPOUND_STRING("Follow the light in NORTHVEIL."),
+        .reward = COMPOUND_STRING("An answer, or a bigger question"),
+    },
 };

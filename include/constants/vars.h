@@ -146,8 +146,8 @@
 #define VAR_ROUTE127_STATE                               0x407A // Unused Var
 #define VAR_ROUTE128_STATE                               0x407B
 #define VAR_ROUTE129_STATE                               0x407C // Unused Var
-#define VAR_ROUTE130_STATE                               0x407D // Unused Var
-#define VAR_ROUTE131_STATE                               0x407E // Unused Var
+#define VAR_FROST_CRACKS                                 0x407D // where the snowballs fell into the three cracks
+#define VAR_FROST_STATE                                  0x407E // Chapter 7: 0 not yet, 1 the PROFESSOR has called, 2 been to Northveil, 3 and 4 followed the light, 5 saw the ring under the ice
 #define VAR_WIND_STATE                                   0x407F // Chapter 7: 0 not yet, 1 the friend has called, 2 the turbines run, 3 been to Aerie Town, 4 met the friend at the harp, 5 beat the LEADER, 6 met the friend outside the GYM
 #define VAR_RING_STATE                                   0x4080 // Chapter 6: 0 not yet, 1 called, 2 the smith knows, 3 both bands are cast, 4 the ring is dialling, 5 arrived, 6 walking there, 7 the two are beaten, 8 at the station, 9 father found, 10 on the way home, 11 a cake is waiting, 12 done
 #define VAR_SILVER_STATE                                 0x4081 // Third jump, the lake village: 0 not yet, 1 called, 2 falls, 3 awake there, 4 has the radio, 5 the masts are off, 6 the rain is over, 7 on the way home, 8 back; 9 the ring is dialling

@@ -383,6 +383,10 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_JumpTallGrass = {
     .callback = UpdateJumpImpactEffect,
 };
 
+const struct SpriteFrameImage gPicTable_SnowFootprints[] = {
+    overworld_ascending_frames(gFieldEffectObjectPic_SnowFootprints, 2, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_SandFootprints[] = {
     overworld_ascending_frames(gFieldEffectObjectPic_SandFootprints, 2, 2),
 };

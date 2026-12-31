@@ -347,3 +347,38 @@ NexusCall_Wind_2:
 	.string "Last one there buys the noodles. I have\n"
 	.string "a head start, and I am not sorry!$"
 
+NexusCall_Frost::
+	lockall
+	setflag FLAG_CALL_FROST
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Frost_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Frost_1, MSGBOX_DEFAULT
+	msgbox NexusCall_Frost_2, MSGBOX_DEFAULT
+	setvar VAR_FROST_STATE, 1
+	setflag FLAG_MISSION_FROST_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Frost_0:
+	.string "{PLAYER}! Seven badges, I hear! I would\n"
+	.string "clap, but I am holding a cup of tea and\l"
+	.string "an antenna.$"
+
+NexusCall_Frost_1:
+	.string "Something is calling from the north. A\n"
+	.string "signal, very weak, very old. It comes\l"
+	.string "from under a lake.\p"
+	.string "It is not one of my stations. I have\n"
+	.string "counted them. Twice. In my socks.$"
+
+NexusCall_Frost_2:
+	.string "The long bridge north of AERIE TOWN\n"
+	.string "leads to FROSTLINE PASS. Behind it lies\l"
+	.string "a town: NORTHVEIL.\p"
+	.string "Have a look for me, will you? And put\n"
+	.string "on a scarf. That is not science. That\l"
+	.string "is just good advice.$"
+

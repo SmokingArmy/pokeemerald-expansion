@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fieldmap.h"
+#include "frostline.h"
 #include "windward.h"
 #include "constants/layouts.h"
 #include "data/valley_border.h"
@@ -9,7 +10,7 @@
 bool32 InHighlands(void)
 {
     return gMapHeader.mapLayoutId == LAYOUT_WINDWARD || gMapHeader.mapLayoutId == LAYOUT_AERIE
-        || gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK || gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM;
+        || gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK || gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM || InFrostland();
 }
 
 // The valley goes on past the end of the map, and it has to fit
@@ -19,6 +20,10 @@ u16 GetValleyBorderBlock(s32 x, s32 y)
 
     if (gMapHeader.mapLayoutId == LAYOUT_WINDWARD)
         border = sValleyBorder_Windward;
+    else if (gMapHeader.mapLayoutId == LAYOUT_FROSTLINE_PASS)
+        border = sValleyBorder_FrostlinePass;
+    else if (gMapHeader.mapLayoutId == LAYOUT_NORTHVEIL)
+        border = sValleyBorder_Northveil;
     else if (gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK)
         border = sValleyBorder_AeriePeak;
     else if (gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM)

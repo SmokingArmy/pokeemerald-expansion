@@ -459,6 +459,16 @@
       "respawn_npc": "LOCALID_AERIE_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_NORTHVEIL",
+      "map": "MAP_NORTHVEIL",
+      "x": 24,
+      "y": 19,
+      "respawn_map": "MAP_NORTHVEIL_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_NORTHVEIL_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

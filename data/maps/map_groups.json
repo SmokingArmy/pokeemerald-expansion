@@ -82,7 +82,8 @@
     "gMapGroup_Sky",
     "gMapGroup_Silver",
     "gMapGroup_Mirror",
-    "gMapGroup_Highlands"
+    "gMapGroup_Highlands",
+    "gMapGroup_Frost"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1295,5 +1296,16 @@
     "Aerie_KiteShop",
     "AeriePeak",
     "AerieGym"
+  ],
+  "gMapGroup_Frost": [
+    "FrostlinePass",
+    "FrostlinePass_Hut",
+    "Northveil",
+    "Northveil_PokemonCenter",
+    "Northveil_PokemonCenter_2F",
+    "Northveil_Mart",
+    "Northveil_Cabin",
+    "Northveil_House",
+    "Northveil_Station"
   ]
 }

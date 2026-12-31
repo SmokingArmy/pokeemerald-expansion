@@ -260,3 +260,28 @@ Aerie_Item1::
 	finditem ITEM_PP_UP
 	end
 
+Aerie_NorthBridge::
+	lockall
+	goto_if_eq VAR_FROST_STATE, 0, Aerie_NorthShut
+	playse SE_EXIT
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_FROSTLINE_PASS, 28, 69
+	waitstate
+	releaseall
+	end
+Aerie_NorthShut:
+	msgbox Aerie_NorthShut_0, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Aerie_StepSouth
+	waitmovement 0
+	releaseall
+	end
+Aerie_StepSouth:
+	walk_down
+	step_end
+
+Aerie_NorthShut_0:
+	.string "“To FROSTLINE PASS. Bring a scarf.”\p"
+	.string "Snow lies on the last planks. There is\n"
+	.string "nothing up there for you. Not yet.$"
+
