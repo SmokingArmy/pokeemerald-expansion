@@ -327,6 +327,24 @@
       "var": "VAR_CROWN_STATE",
       "var_value": "0",
       "script": "Crown_AtTheGate"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 52,
+      "elevation": 3,
+      "var": "VAR_CROWN_STATE",
+      "var_value": "0",
+      "script": "Crown_AtTheGate"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 52,
+      "elevation": 3,
+      "var": "VAR_CROWN_STATE",
+      "var_value": "0",
+      "script": "Crown_AtTheGate"
     }
   ],
   "bg_events": [
