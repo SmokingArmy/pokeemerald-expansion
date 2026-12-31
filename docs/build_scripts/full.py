@@ -1,7 +1,7 @@
 """Static check of every map the player can reach"""
 import sys;sys.argv=['x']
 src=open('/home/claude/w/audit.py').read();i=src.find("\nif __name__");exec(src[:i] if i>0 else src)
-import collections,re
+import collections,re,numpy
 SC={n:open(R+f'data/maps/{n}/scripts.inc').read() if os.path.exists(R+f'data/maps/{n}/scripts.inc') else '' for n in NAMES}
 seen=['LittlerootTown'];
 for n in seen:
@@ -10,7 +10,7 @@ for n in seen:
         if t in ID and ID[t] not in seen:seen.append(ID[t])
 print(len(seen),' '.join(seen));open('/tmp/reach.txt','w').write('\n'.join(seen))
 for n in('NeonCity','VerdantExpanse','CorruptedWorld')+tuple(m for m in NAMES if m.startswith(('Neon','Verdant','Corrupted','Dresco','Nebulane','Outer'))):
-    if n in J and n not in seen:seen.append(n)
+    if n in J and n not in seen and not n.startswith('Verdanturf'):seen.append(n)
 for n in seen:
     j=J[n]
     for w in j['warp_events']:

@@ -373,8 +373,7 @@ MountainRoad_Pim_Last:
 
 MountainRoad_Pim_Done:
 	.string "Something old is sleeping in that\n"
-	.string "AMBER. There is a woman in\n"
-	.string "EMBERLINE who bakes stones awake.\p"
+	.string "AMBER.\p"
 	.string "PETRA in EMBERLINE bakes old stones\n"
 	.string "until they wake up. Show it to her!$"
 

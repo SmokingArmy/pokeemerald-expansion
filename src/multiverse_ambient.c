@@ -2805,17 +2805,6 @@ void UpdateMapAmbience(void)
     {
         sStormBreaking = 0;
     }
-    if (sAmbientClock % 16 == 5)
-        UpdateQuestSigns();
-    if (gMapHeader.mapLayoutId == LAYOUT_SKYBREAK_ISLES)
-    {
-        sAmbientClockLong++;
-        UpdateStorm();
-    }
-    else
-    {
-        sStormBreaking = 0;
-    }
 
     if (gMapHeader.mapType == MAP_TYPE_INDOOR)
         return;

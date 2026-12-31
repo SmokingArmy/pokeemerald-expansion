@@ -563,9 +563,9 @@
     {
       "id": "MAPSEC_VICTORY_ROAD",
       "name": "VICTORY ROAD",
-      "x": 27,
-      "y": 9,
-      "width": 1,
+      "x": 10,
+      "y": 3,
+      "width": 4,
       "height": 1
     },
     {
@@ -1777,7 +1777,11 @@
     },
     {
       "id": "MAPSEC_LEAGUE",
-      "name": "THE LEAGUE"
+      "name": "THE LEAGUE",
+      "x": 9,
+      "y": 3,
+      "width": 1,
+      "height": 1
     }
   ]
 }
