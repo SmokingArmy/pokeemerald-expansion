@@ -1584,6 +1584,28 @@ const struct Tileset gTileset_NeonArenaB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_NeonLounge =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_NeonLounge,
+    .palettes = gTilesetPalettes_NeonLounge,
+    .metatiles = gMetatiles_NeonLounge,
+    .metatileAttributes = gMetatileAttributes_NeonLounge,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_NeonLoungeB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_NeonLoungeB,
+    .palettes = gTilesetPalettes_NeonLoungeB,
+    .metatiles = gMetatiles_NeonLoungeB,
+    .metatileAttributes = gMetatileAttributes_NeonLoungeB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereTown =
 {
     .isCompressed = FALSE,

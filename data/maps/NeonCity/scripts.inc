@@ -255,14 +255,6 @@ NeonCity_Welcome::
 	msgbox NeonCity_TextWelcome, MSGBOX_NPC
 	end
 
-NeonCity_HotelDoor::
-	msgbox NeonCity_TextHotelDoor, MSGBOX_SIGN
-	end
-
-NeonCity_KaraokeDoor::
-	msgbox NeonCity_TextKaraokeDoor, MSGBOX_SIGN
-	end
-
 NeonCity_CosmicDoor::
 	msgbox NeonCity_TextCosmicDoor, MSGBOX_SIGN
 	end
@@ -490,18 +482,10 @@ NeonCity_TextWelcome:
 	.string "Welcome to NEON CITY, the biggest\n"
 	.string "city among the stars!$"
 
-NeonCity_TextHotelDoor:
-	.string "HOTEL ORBIT\p"
-	.string "Fully booked tonight.$"
-
-NeonCity_TextKaraokeDoor:
-	.string "KARAOKE BAR\p"
-	.string "Someone is singing very loudly. The\n"
-	.string "door is locked.$"
-
 NeonCity_TextCosmicDoor:
 	.string "COSMIC POKéMON SHOP\p"
-	.string "“Opening soon!”$"
+	.string "“We moved! Find the COSMIC COUNTER in\n"
+	.string "the MART by the south market.”$"
 
 NeonCity_TextApartment:
 	.string "The door is locked.$"

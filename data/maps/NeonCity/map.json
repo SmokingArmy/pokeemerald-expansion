@@ -855,18 +855,24 @@
       "elevation": 0,
       "dest_map": "MAP_NEON_CITY_ARENA",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 13,
+      "elevation": 0,
+      "dest_map": "MAP_NEON_CITY_HOTEL",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 9,
+      "y": 28,
+      "elevation": 0,
+      "dest_map": "MAP_NEON_CITY_KARAOKE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 21,
-      "y": 13,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NeonCity_HotelDoor"
-    },
     {
       "type": "sign",
       "x": 59,
@@ -874,14 +880,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "NeonCity_RaceDoor"
-    },
-    {
-      "type": "sign",
-      "x": 9,
-      "y": 28,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "NeonCity_KaraokeDoor"
     },
     {
       "type": "sign",

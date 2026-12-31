@@ -1742,6 +1742,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/EvermereStarterGrove/scripts.inc"
 	.include "data/maps/EvermereLakeside/scripts.inc"
+	.include "data/maps/NeonCity_Karaoke/scripts.inc"
+	.include "data/maps/NeonCity_Hotel/scripts.inc"
 	.include "data/maps/NeonCity_Arena/scripts.inc"
 	.include "data/maps/Tidehaven_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/Tidehaven_Lighthouse/scripts.inc"

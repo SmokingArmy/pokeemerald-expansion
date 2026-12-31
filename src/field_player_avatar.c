@@ -1623,6 +1623,7 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_JET_PACK_FEMALE:
     case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE:
     case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING:
+    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_JET_PACK:
         return FEMALE;
     default:
         return MALE;
@@ -1686,9 +1687,9 @@ static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 {
     u8 i;
 
+    graphicsId = RemovePlayerOutfit(graphicsId);
     if (graphicsId == OBJ_EVENT_GFX_JET_PACK_MALE || graphicsId == OBJ_EVENT_GFX_JET_PACK_FEMALE)
         return PLAYER_AVATAR_FLAG_SURFING;
-    graphicsId = RemovePlayerOutfit(graphicsId);
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gender][i].graphicsId == graphicsId)

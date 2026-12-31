@@ -5397,6 +5397,24 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleSurfi
     .images = sPicTable_NexusCapeSurfing,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleJetPack = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Surfing,
+    .images = sPicTable_NexusCapeJetPack,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleFieldMove = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE,
@@ -5485,6 +5503,24 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleSur
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Surfing,
     .images = sPicTable_NexusCapeSurfing,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleJetPack = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_PLAYER,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .compressed = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Surfing,
+    .images = sPicTable_NexusCapeJetPack,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleFieldMove = {

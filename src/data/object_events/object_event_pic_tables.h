@@ -22,6 +22,21 @@ static const struct SpriteFrameImage sPicTable_NexusCapeSurfing[] = {
     overworld_frame(gObjectEventPic_NexusCapeSurfing, 4, 4, 5),
 };
 
+static const struct SpriteFrameImage sPicTable_NexusCapeJetPack[] = {
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 1),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 3),
+    overworld_frame(gObjectEventPic_NexusCapeJetPack, 4, 4, 5),
+};
+
 static const struct SpriteFrameImage sPicTable_NexusCapeFieldMove[] = {
     overworld_ascending_frames(gObjectEventPic_NexusCapeFieldMove, 4, 4),
 };

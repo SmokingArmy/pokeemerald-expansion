@@ -10385,6 +10385,28 @@
       "border_filepath": "data/layouts/Crownreach_Pagoda/border.bin",
       "blockdata_filepath": "data/layouts/Crownreach_Pagoda/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_HOTEL",
+      "name": "NeonCity_Hotel_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_NeonLounge",
+      "secondary_tileset": "gTileset_NeonLoungeB",
+      "border_filepath": "data/layouts/NeonCity_Hotel/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Hotel/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEON_CITY_KARAOKE",
+      "name": "NeonCity_Karaoke_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_NeonLounge",
+      "secondary_tileset": "gTileset_NeonLoungeB",
+      "border_filepath": "data/layouts/NeonCity_Karaoke/border.bin",
+      "blockdata_filepath": "data/layouts/NeonCity_Karaoke/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

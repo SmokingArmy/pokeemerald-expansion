@@ -6,6 +6,7 @@
 #include "metatile_behavior.h"
 #include "script.h"
 #include "sky_world.h"
+#include "outfit_menu.h"
 #include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/layouts.h"
@@ -64,7 +65,7 @@ bool32 IsPlayerFacingOpenSky(void)
 
 u16 GetJetPackGraphicsId(void)
 {
-    return gPlayerAvatar.gender == FEMALE ? OBJ_EVENT_GFX_JET_PACK_FEMALE : OBJ_EVENT_GFX_JET_PACK_MALE;
+    return ApplyPlayerOutfit(gPlayerAvatar.gender == FEMALE ? OBJ_EVENT_GFX_JET_PACK_FEMALE : OBJ_EVENT_GFX_JET_PACK_MALE);
 }
 
 const u8 *GetSkyInteractionScript(void)

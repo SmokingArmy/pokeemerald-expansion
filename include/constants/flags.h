@@ -1327,7 +1327,7 @@
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
 #define FLAG_ITEM_MIRROR_2  0x4F9 // Chapter 6
-#define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
+#define FLAG_KARAOKE_PRIZE                                          0x4FA // the THROAT SPRAY for a song of 85 points or more
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
 #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC

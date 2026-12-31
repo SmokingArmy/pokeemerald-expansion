@@ -209,7 +209,9 @@
     "Emberline_Station",
     "Emberline_Gym",
     "EmberlineTunnel",
-    "EmberlineOldLab"
+    "EmberlineOldLab",
+    "NeonCity_Hotel",
+    "NeonCity_Karaoke"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

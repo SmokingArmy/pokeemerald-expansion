@@ -3447,6 +3447,8 @@ static const struct ObjectEventGraphicsInfo *const sOutfitGraphicsInfoPointers[N
     [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_SURFING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleSurfing,
     [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleFieldMove,
     [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleFishing,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleJetPack,
+    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleJetPack,
 };
 
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
