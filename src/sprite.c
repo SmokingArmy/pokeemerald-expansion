@@ -307,6 +307,8 @@ void AnimateSprites(void)
     }
 }
 
+static s8 sOmnexionAheadX, sOmnexionAheadY;
+
 void BuildOamBuffer(void)
 {
     bool32 oamLoadDisabled;
@@ -374,6 +376,10 @@ void BuildOamBuffer(void)
             | (((159 - y) & 0x1FF) << 13)
             | (index << 0);
 
+        // and he himself hangs back a little when they walk away from the camera
+        if (sOmnexionAheadY != 0 && sprite->anims == sAnimTable_Omnexion && sprite->coordOffsetEnabled)
+            sprite->oam.y -= sOmnexionAheadY / 2;
+
         // Omnexion is a big Pokémon: the protagonist is drawn a few pixels ahead of
         // him so he never covers them. Only the picture moves, not the map position,
         // collision or sorting, and it glides there instead of jumping.
@@ -381,7 +387,6 @@ void BuildOamBuffer(void)
          && !(sprite->oam.affineMode & ST_OAM_AFFINE_ON_MASK)
          && gPlayerAvatar.objectEventId < OBJECT_EVENTS_COUNT)
         {
-            static s8 sAheadX, sAheadY;
             s32 toX = 0, toY = 0;
             const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
             const struct ObjectEvent *follower = GetFollowerObject();
@@ -402,17 +407,17 @@ void BuildOamBuffer(void)
                  && mon->anims == sAnimTable_Omnexion)
                 {
                     if (player->facingDirection == DIR_NORTH && dx == 0 && dy == 1)
-                        toY = -10;
+                        toY = -12;
                     else if (player->facingDirection == DIR_WEST && dx == 1 && dy == 0)
                         toX = -8;
                     else if (player->facingDirection == DIR_EAST && dx == -1 && dy == 0)
                         toX = 8;
                 }
             }
-            sAheadX += (sAheadX < toX) - (sAheadX > toX);
-            sAheadY += (sAheadY < toY) - (sAheadY > toY);
-            sprite->oam.x += sAheadX;
-            sprite->oam.y += sAheadY;
+            sOmnexionAheadX += (sOmnexionAheadX < toX) - (sOmnexionAheadX > toX);
+            sOmnexionAheadY += (sOmnexionAheadY < toY) - (sOmnexionAheadY > toY);
+            sprite->oam.x += sOmnexionAheadX;
+            sprite->oam.y += sOmnexionAheadY;
         }
     }
 
