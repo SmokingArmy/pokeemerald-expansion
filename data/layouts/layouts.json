@@ -2116,12 +2116,12 @@
     {
       "id": "LAYOUT_ABANDONED_SHIP_ROOM_B1F",
       "name": "AbandonedShip_Room_B1F_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 9,
+      "height": 8,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_InsideShip",
       "border_filepath": "data/layouts/AbandonedShip_Room_B1F/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/AbandonedShip_Room_B1F/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -2138,12 +2138,12 @@
     {
       "id": "LAYOUT_ABANDONED_SHIP_CAPTAINS_OFFICE",
       "name": "AbandonedShip_CaptainsOffice_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 9,
+      "height": 7,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Facility",
       "border_filepath": "data/layouts/AbandonedShip_CaptainsOffice/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/AbandonedShip_CaptainsOffice/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -10219,6 +10219,17 @@
       "secondary_tileset": "gTileset_CrownGymB",
       "border_filepath": "data/layouts/CrownGym/border.bin",
       "blockdata_filepath": "data/layouts/CrownGym/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STILLWORLD",
+      "name": "Stillworld_Layout",
+      "width": 60,
+      "height": 76,
+      "primary_tileset": "gTileset_Stillworld",
+      "secondary_tileset": "gTileset_StillworldB",
+      "border_filepath": "data/layouts/Stillworld/border.bin",
+      "blockdata_filepath": "data/layouts/Stillworld/map.bin",
       "layout_version": "emerald"
     }
   ]

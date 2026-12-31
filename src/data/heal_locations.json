@@ -479,6 +479,16 @@
       "respawn_npc": "LOCALID_CROWNREACH_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_STILLWORLD",
+      "map": "MAP_STILLWORLD",
+      "x": 13,
+      "y": 61,
+      "respawn_map": "MAP_STILLWORLD_HUT",
+      "respawn_npc": "LOCALID_STILL_IDA",
+      "respawn_x": 4,
+      "respawn_y": 4
     }
   ]
 }

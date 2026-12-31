@@ -84,7 +84,8 @@
     "gMapGroup_Mirror",
     "gMapGroup_Highlands",
     "gMapGroup_Frost",
-    "gMapGroup_Crown"
+    "gMapGroup_Crown",
+    "gMapGroup_Still"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1319,5 +1320,10 @@
     "Crownreach_House",
     "Crownreach_Pagoda",
     "CrownGym"
+  ],
+  "gMapGroup_Still": [
+    "Stillworld",
+    "Stillworld_Hut",
+    "Stillworld_Office"
   ]
 }

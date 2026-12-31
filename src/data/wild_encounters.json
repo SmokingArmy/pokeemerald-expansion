@@ -38609,6 +38609,75 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_STILLWORLD",
+          "base_label": "gStillworld",
+          "land_mons": {
+            "encounter_rate": 16,
+            "mons": [
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_METANG"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_CARBINK"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_SOLROCK"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_LUNATONE"
+              },
+              {
+                "min_level": 56,
+                "max_level": 58,
+                "species": "SPECIES_KLANG"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_PORYGON2"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_RIFTCAIRN"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_SIGILYPH"
+              },
+              {
+                "min_level": 57,
+                "max_level": 59,
+                "species": "SPECIES_MAGNETON"
+              },
+              {
+                "min_level": 58,
+                "max_level": 60,
+                "species": "SPECIES_ASTRORAY"
+              },
+              {
+                "min_level": 55,
+                "max_level": 57,
+                "species": "SPECIES_BELDUM"
+              }
+            ]
+          }
         }
       ]
     },

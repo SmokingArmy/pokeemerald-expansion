@@ -183,6 +183,10 @@ const u16 gMetatiles_CrownGym[] = INCBIN_U16("data/tilesets/primary/crown_gym/me
 const u16 gMetatileAttributes_CrownGym[] = INCBIN_U16("data/tilesets/primary/crown_gym/metatile_attributes.bin");
 const u16 gMetatiles_CrownGymB[] = INCBIN_U16("data/tilesets/secondary/crown_gym_b/metatiles.bin");
 const u16 gMetatileAttributes_CrownGymB[] = INCBIN_U16("data/tilesets/secondary/crown_gym_b/metatile_attributes.bin");
+const u16 gMetatiles_Stillworld[] = INCBIN_U16("data/tilesets/primary/stillworld/metatiles.bin");
+const u16 gMetatileAttributes_Stillworld[] = INCBIN_U16("data/tilesets/primary/stillworld/metatile_attributes.bin");
+const u16 gMetatiles_StillworldB[] = INCBIN_U16("data/tilesets/secondary/stillworld_b/metatiles.bin");
+const u16 gMetatileAttributes_StillworldB[] = INCBIN_U16("data/tilesets/secondary/stillworld_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

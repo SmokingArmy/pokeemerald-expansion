@@ -8,6 +8,7 @@ NebulaneHQ_OnFrame:
 	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
 	map_script_2 VAR_CROWN_STATE, 2, LightHQ_NoCall
 	map_script_2 VAR_CROWN_STATE, 3, LightHQ_Call
+	map_script_2 VAR_CROWN_STATE, 7, KeyHQ_Scene
 	map_script_2 VAR_CROWN_STATE, 4, LightHQ_Scene
 	map_script_2 VAR_FROST_STATE, 5, CrownHQ_Call
 	map_script_2 VAR_FROST_STATE, 6, CrownHQ_Scene
@@ -2079,7 +2080,55 @@ LightHQ_25:
 	.string "There is no down.$"
 
 LightHQ_26:
-	.string "DAD: That gate wants a signature. I am\n"
-	.string "cutting a key for it. It is the hardest\l"
-	.string "one I have ever made. Give me time.$"
+	.string "DAD: Did the key fit? It has to. I\n"
+	.string "measured it with my heart in my mouth.$"
+
+KeyHQ_Scene:
+	lockall
+	delay 30
+	applymovement LOCALID_HQ_DAD, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox KeyHQ_0, MSGBOX_DEFAULT
+	closemessage
+	delay 16
+	playfanfare MUS_OBTAIN_ITEM
+	message KeyHQ_1
+	waitmessage
+	waitfanfare
+	msgbox KeyHQ_2, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox KeyHQ_3, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox KeyHQ_4, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_CROWN_STATE, 8
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+KeyHQ_0:
+	.string "DAD: There you are! Do not touch it, it\n"
+	.string "is still hot.$"
+
+KeyHQ_1:
+	.string "{PLAYER} received the FALSE SIGNATURE!$"
+
+KeyHQ_2:
+	.string "DAD: He always crossed the last letter\n"
+	.string "twice. Vain, that man. The gate will\l"
+	.string "think you are him.$"
+
+KeyHQ_3:
+	.string "Behind it is a world that is on none of\n"
+	.string "our maps. I do not know what you will\l"
+	.string "find. Turn back if it gets too much.$"
+
+KeyHQ_4:
+	.string "It will not get too much. I know\n"
+	.string "{PLAYER}. Go get LUMINEX!$"
 

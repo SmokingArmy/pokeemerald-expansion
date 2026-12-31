@@ -1011,6 +1011,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_Summit,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_STILLWORLD] =
+    {
+        .name = _("Stillworld"),
+        .naturePower = MOVE_POWER_GEM,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_ROCK,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Stillworld),
+        .background = ENVIRONMENT_BACKGROUND(Stillworld),
+        .palette = gBattleEnvironmentPalette_Stillworld,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_FROSTLINE] =
     {
         .name = _("Snow country"),

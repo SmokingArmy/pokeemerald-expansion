@@ -43,6 +43,7 @@ CorruptedWorld_GateSign::
 CorruptedWorld_Gate::
 	lockall
 	goto_if_eq VAR_CROWN_STATE, 6, CorruptedWorld_GateCall
+	goto_if_ge VAR_CROWN_STATE, 8, CorruptedWorld_GateOpen
 	msgbox CorruptedWorld_TextGate, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, CorruptedWorld_StepBack
@@ -354,12 +355,41 @@ CorruptedWorld_Gate_0:
 	.string "only opens for HIS signature.$"
 
 CorruptedWorld_Gate_1:
-	.string "DAD: But I know his handwriting. Give\n"
-	.string "me some time, and I will cut you a key.\p"
-	.string "DAD: Come back to HQ and rest. I will\n"
-	.string "call you when it is ready.$"
+	.string "DAD: But I know his handwriting. I can\n"
+	.string "cut you a key.\p"
+	.string "DAD: Come back to HQ. By the time you\n"
+	.string "are here, it will be ready.$"
 
 CorruptedWorld_Home_0:
 	.string "The ring that leads back to HQ. Go\n"
 	.string "through?$"
+
+CorruptedWorld_GateOpen:
+	call_if_eq VAR_CROWN_STATE, 8, CorruptedWorld_GateFirst
+	playse SE_WARP_IN
+	fadescreen FADE_TO_WHITE
+	warpsilent MAP_STILLWORLD, 30, 70
+	waitstate
+	releaseall
+	end
+CorruptedWorld_GateFirst:
+	msgbox CorruptedWorld_GateOpen_0, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	delay 30
+	playse SE_CLICK
+	delay 20
+	playse SE_CLICK
+	delay 20
+	msgbox CorruptedWorld_GateOpen_1, MSGBOX_DEFAULT
+	closemessage
+	special PortalFlash
+	return
+
+CorruptedWorld_GateOpen_0:
+	.string "You hold up the FALSE SIGNATURE.$"
+
+CorruptedWorld_GateOpen_1:
+	.string "The screen thinks for a very long time.\n"
+	.string "“WELCOME HOME.”$"
 

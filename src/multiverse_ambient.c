@@ -2303,6 +2303,169 @@ static void UpdateSummitland(void)
     }
 }
 
+// ---- Stillworld: searchlights over the yard, and a machine that drinks the light
+
+#define TAG_SEARCHLIGHT 0x5354
+#define TAG_DRONE       0x5355
+#define TAG_CORE        0x5356 // tiles and the palette of everything that glows here
+#define TAG_MOTE        0x5357
+#define TAG_LIGHT_PAL   (TAG_SEARCHLIGHT | BLEND_IMMUNE_FLAG)
+
+static const u32 sSearchlight_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/searchlight.png", ".4bpp");
+static const u16 sSearchlight_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/searchlight.pal", ".gbapal");
+static const u32 sDrone_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/drone.png", ".4bpp");
+static const u16 sDrone_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/drone.pal", ".gbapal");
+static const u32 sCore_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/collector_core.png", ".4bpp");
+static const u16 sCore_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/collector_core.pal", ".gbapal");
+static const u32 sMote_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/light_mote.png", ".4bpp", "-mwidth 1 -mheight 1");
+
+#include "data/stillworld.h"
+
+#define COLLECTOR_X 488
+#define COLLECTOR_Y 312
+
+extern const u8 Still_EventScript_Seen[];
+static EWRAM_DATA u32 sStillClock = 0;
+
+// Where on the map is searchlight i now?
+static void GetSearchlight(u32 i, s32 *x, s32 *y)
+{
+    u32 t = VarGet(VAR_STILL_SEEN) >= 3 ? sStillClock / 2 : sStillClock; // half of the power is gone
+    u32 angle = (t * 256 / sSearchlights[i].period + sSearchlights[i].phase) & 0xFF;
+
+    *x = sSearchlights[i].x + Sin(angle, sSearchlights[i].width);
+    *y = sSearchlights[i].y + Sin((angle * 3) & 0xFF, sSearchlights[i].bob);
+}
+
+static void SpriteCB_Searchlight(struct Sprite *sprite)
+{
+    s32 x, y;
+
+    GetSearchlight(sprite->data[0], &x, &y);
+    if (FlagGet(FLAG_STILL_POWER) || !GetMapSpot(x, y, &x, &y, 60))
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->x = x - gSpriteCoordOffsetX;
+    sprite->y = y - gSpriteCoordOffsetY - (sprite->data[1] ? 46 + ((sStillClock / 16) & 1) : 0);
+}
+
+static void SpriteCB_Core(struct Sprite *sprite)
+{
+    sprite->oam.tileNum = sprite->sBase + (sAmbientClock / 6) % 4 * 16;
+    if (ScreenX(sprite) < -60 || ScreenX(sprite) > DISPLAY_WIDTH + 60 || ScreenY(sprite) < -60 || ScreenY(sprite) > DISPLAY_HEIGHT + 60)
+        DestroySprite(sprite);
+}
+
+// Runs round the ring. data[0]: angle
+static void SpriteCB_RingLight(struct Sprite *sprite)
+{
+    sprite->data[0] += 1 + (sAmbientClock & 1);
+    sprite->x2 = Cos(sprite->data[0] & 0xFF, 41);
+    sprite->y2 = Sin(sprite->data[0] & 0xFF, 41);
+    if (ScreenX(sprite) < -100 || ScreenX(sprite) > DISPLAY_WIDTH + 100 || ScreenY(sprite) < -100 || ScreenY(sprite) > DISPLAY_HEIGHT + 100)
+        DestroySprite(sprite);
+}
+
+// From a crystal into the machine, slowly at first. data[0]: frames, data[1], data[2]: where it began, seen from the machine
+static void SpriteCB_Mote(struct Sprite *sprite)
+{
+    s32 t = ++sprite->data[0], left = 256 * 256 - t * t * 2;
+
+    if (left <= 0)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    left /= 256;
+    sprite->x2 = sprite->data[1] * left / 256;
+    sprite->y2 = sprite->data[2] * left / 256 + Sin((t * 3) & 0xFF, 4) * left / 256;
+    sprite->oam.tileNum = sprite->sBase + ((t / 5) & 1);
+    sprite->invisible = ArePlayerFieldControlsLocked() && ScreenY(sprite) > 104;
+}
+
+static void UpdateStillworld(void)
+{
+    static const struct OamData sOamLight = {.objMode = ST_OAM_OBJ_BLEND, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 2};
+    static const struct OamData sOam16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+    static const struct OamData sOam32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
+    static const struct OamData sOam8 = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1};
+    struct Sprite *player = &gSprites[gPlayerAvatar.spriteId], *sprite;
+    bool32 locked = ArePlayerFieldControlsLocked();
+    u32 i, k, palette, palette2;
+    s32 x, y;
+
+    if (!locked)
+        sStillClock++;
+    if (!FlagGet(FLAG_STILL_POWER))
+    {
+        for (i = 0; i < ARRAY_COUNT(sSearchlights); i++)
+        {
+            bool32 shown = FALSE;
+
+            GetSearchlight(i, &x, &y);
+            if (!GetMapSpot(x, y, &x, &y, 40))
+                continue;
+            if (!locked)
+            {
+                s32 dx = x - (player->x + player->x2 + gSpriteCoordOffsetX), dy = y - (player->y + player->y2 + gSpriteCoordOffsetY + 2);
+
+                if (dx * dx + dy * dy < 22 * 22)
+                {
+                    ScriptContext_SetupScript(Still_EventScript_Seen);
+                    return;
+                }
+            }
+            for (k = 0; k < MAX_SPRITES; k++)
+                shown |= gSprites[k].inUse && gSprites[k].callback == SpriteCB_Searchlight && gSprites[k].data[0] == i;
+            if (shown || !HasRoom(3, 0) || !LoadGfx(sSearchlight_Gfx, sizeof(sSearchlight_Gfx), TAG_SEARCHLIGHT) || !LoadGfx(sDrone_Gfx, sizeof(sDrone_Gfx), TAG_DRONE))
+                continue;
+            palette = LoadPal(sSearchlight_Pal, TAG_LIGHT_PAL);
+            palette2 = LoadPal(sDrone_Pal, TAG_DRONE);
+            if (palette == 0xFF || palette2 == 0xFF)
+                continue;
+            sprite = CreateAmbientSprite(&sOamLight, TAG_SEARCHLIGHT, palette, SpriteCB_Searchlight, x, y, 200);
+            if (sprite != NULL)
+                sprite->data[0] = i;
+            sprite = CreateAmbientSprite(&sOam16, TAG_DRONE, palette2, SpriteCB_Searchlight, x, y - 46, 1);
+            if (sprite != NULL)
+            {
+                sprite->data[0] = i;
+                sprite->data[1] = TRUE;
+            }
+        }
+    }
+    if (sAmbientClock % 8 != 5 || !GetMapSpot(COLLECTOR_X, COLLECTOR_Y, &x, &y, 50) || !LoadGfx(sCore_Gfx, sizeof(sCore_Gfx), TAG_CORE) || !LoadGfx(sMote_Gfx, sizeof(sMote_Gfx), TAG_MOTE))
+        return;
+    palette = LoadPal(sCore_Pal, TAG_CORE);
+    if (palette == 0xFF || !HasRoom(8, 0))
+        return;
+    if (CountSprites(SpriteCB_Core) == 0)
+        CreateAmbientSprite(&sOam32, TAG_CORE, palette, SpriteCB_Core, x, y, 3);
+    if (CountSprites(SpriteCB_RingLight) == 0)
+    {
+        for (i = 0; i < 6; i++)
+        {
+            sprite = CreateAmbientSprite(&sOam8, TAG_MOTE, palette, SpriteCB_RingLight, x, y, 2);
+            if (sprite != NULL)
+                sprite->data[0] = i * 43;
+        }
+    }
+    if (sAmbientClock % 16 == 5 && CountSprites(SpriteCB_Mote) < 9)
+    {
+        i = Random() % ARRAY_COUNT(sCrystals);
+        sprite = CreateAmbientSprite(&sOam8, TAG_MOTE, palette, SpriteCB_Mote, x, y, 4);
+        if (sprite != NULL)
+        {
+            sprite->data[1] = sCrystals[i][0] - COLLECTOR_X;
+            sprite->data[2] = sCrystals[i][1] - COLLECTOR_Y;
+            sprite->x2 = sprite->data[1];
+            sprite->y2 = sprite->data[2];
+        }
+    }
+}
+
 static void UpdateHighlands(void)
 {
     u32 palette = LoadPal(sTurbine_Pal, TAG_BLADE);
@@ -2361,6 +2524,8 @@ void UpdateMapAmbience(void)
         UpdateMirror();
     if (InFrostland())
         UpdateFrostland();
+    else if (gMapHeader.mapLayoutId == LAYOUT_STILLWORLD)
+        UpdateStillworld();
     else if (InSummitland())
         UpdateSummitland();
     else if (InHighlands())
@@ -2396,6 +2561,8 @@ void UpdateMapAmbience(void)
     case MAPSEC_NEBULANE_BASE:
     case MAPSEC_CORRUPTED_WORLD:
         UpdateSpace();
+        return;
+    case MAPSEC_STILLWORLD: // nothing flies here any more
         return;
     case MAPSEC_THALASSA:
         if (gMapHeader.mapLayoutId == LAYOUT_THALASSA)
