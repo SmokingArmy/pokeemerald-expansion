@@ -408,3 +408,13 @@ NexusCall_Crown_1:
 	.string "want to make sure of one more thing.\p"
 	.string "And bring your little star along.$"
 
+
+@ MAP page of the Nexus, START on a town the player knows (src/nexus_travel.c)
+EventScript_NexusTravel::
+	lockall
+	hidefollower
+	delay 8
+	callnative NexusTravel_Go
+	waitstate
+	releaseall
+	end

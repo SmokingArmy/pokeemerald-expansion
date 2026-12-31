@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nexus_travel.h"
 #include "script.h"
 #include "event_data.h"
 #include "field_screen_effect.h"
@@ -434,6 +435,7 @@ void RunOnLoadMapScript(void)
 
 void RunOnTransitionMapScript(void)
 {
+    NexusTravel_EnterMap();
     MapHeaderRunScriptType(MAP_SCRIPT_ON_TRANSITION);
 }
 

@@ -415,6 +415,8 @@ NebulaneHQ_TextGift:
 	.string "even when you're back home.$"
 NebulaneHQ_TextDevice:
 	.string "PROFESSOR: Press START to open it.\p"
+	.string "Its MAP can take you back to any\n"
+	.string "town you have already seen.\p"
 	.string "Your missions are inside. I've\n"
 	.string "already sent you two.\p"
 	.string "The other one is the DRESCO GYM.\n"

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nexus_travel.h"
 #include "config/save.h"
 #include "config/summary_screen.h"
 #include "battle_pike.h"

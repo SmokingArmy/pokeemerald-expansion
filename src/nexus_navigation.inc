@@ -1,5 +1,5 @@
 // Dedicated current-region map: native geography and engine map-section lookup.
-// No movement, Fly unlocks, flags or travel logic are changed.
+// START on a town the player knows leads there (nexus_travel.c); asked once before leaving.
 #define NEXUS_NAV_W 28
 #define NEXUS_NAV_H 15
 EWRAM_DATA static u8 sNexusNavRegion=0,sNexusNavX=0,sNexusNavY=0;
@@ -15,6 +15,11 @@ static const u8 sNexusNavUnknown[] = _("NO MAP RECORD");
 static const u8 sNexusNavControls[] = _("LR PAGE A ZOOM L+A HOME SEL MAP");
 static const u8 sNexusNavZoomLabel[] = _("B BACK");
 static const u8 sNexusNavOverviewLabel[] = _("B BACK");
+static const u8 sNexusNavTravel[] = _("START GO HERE  A ZOOM  LR PAGE");
+static const u8 sNexusNavAskControls[] = _("A YES  B NO");
+static const u8 sNexusNavAskLead[] = _("GO TO ");
+extern const u8 EventScript_NexusTravel[];
+EWRAM_DATA static bool8 sNexusNavAsk=FALSE;
 EWRAM_DATA static bool8 sNexusNavZoom=FALSE;
 EWRAM_DATA static u8 sNexusNavRadarColumn=0; // Reset to 0xFF in NexusNavDraw.
 EWRAM_DATA static u8 sNexusNavOriginX=0,sNexusNavOriginY=0;
@@ -137,6 +142,11 @@ static void NexusNavSelectionPalette(u8 tick)
     colors[4]=NexusTint(RGB(0,22+phase/2,31),NexusThemeId());
     LoadPalette(colors,15*16,32);
 }
+static bool8 NexusNavCanTravel(void)
+{
+    return sNexusNavRegion==REGION_MAP_HOENN && NexusTravel_CanLeave()
+        && NexusTravel_CanGoTo(MultiverseHud_GetMapSection(sNexusNavRegion,sNexusNavX,sNexusNavY));
+}
 static bool8 NexusNavDraw(void)
 {
     mapsec_u16_t section;
@@ -163,8 +173,14 @@ static bool8 NexusNavDraw(void)
     section=MultiverseHud_GetMapSection(sNexusNavRegion,sNexusNavX,sNexusNavY);
     if(NexusKnownMapSection(section) && MultiverseHud_MapSectionVisible(section))GetMapNameGeneric(name,section);
     else StringCopy(name,sNexusNavUnknown);
-    NexusPageTextRole(48,126,name,34,TRUE);
-    NexusPageTextRole(48,139,sNexusNavControls,35,TRUE);
+    if(sNexusNavAsk)
+    {
+        u8 ask[64];
+        StringCopy(ask,sNexusNavAskLead);StringAppend(ask,name);ask[StringLength(ask)+1]=EOS;ask[StringLength(ask)]=CHAR_QUESTION_MARK;
+        NexusPageTextRole(48,126,ask,34,TRUE);
+    }
+    else NexusPageTextRole(48,126,name,34,TRUE);
+    NexusPageTextRole(48,139,sNexusNavAsk?sNexusNavAskControls:NexusNavCanTravel()?sNexusNavTravel:sNexusNavControls,35,TRUE);
     if(sNexusPageOverflow){FREE_AND_SET_NULL(sNexusPageTiles);return FALSE;}
     MvCopy16(sNexusPageTiles,(void *)BG_CHAR_ADDR(2),sNexusPageCount*32);
     NexusLoadOverlayPalette();NexusNavSelectionPalette(sMvNexusLogoTick);NexusNavRadarPalette();MvDrawMap();
@@ -175,6 +191,7 @@ static bool8 NexusNavDraw(void)
 static void NexusNavOpen(void)
 {
     u8 i;
+    sNexusNavAsk=FALSE;
     sMvNavPage=TRUE;sMvNexusLogoTick=0;sNexusNavZoom=FALSE;
     sNexusNavPositionValid=MultiverseHud_GetMapPosition(&sNexusNavPlayerRegion,&sNexusNavPlayerX,&sNexusNavPlayerY);
     sNexusNavRegion=sNexusNavPlayerRegion;
@@ -200,6 +217,18 @@ static bool8 NexusNavInput(void)
     sMvNexusLogoTick=(sMvNexusLogoTick+(NexusReducedMotion()?0:1))%128;
     NexusNavSelectionPalette(sMvNexusLogoTick);
     if((sMvNexusLogoTick&7)==0)NexusRenderLogo(MV_PARTY_LOGO_FIRST,gNexusDriveLogoFrames[sMvNexusLogoTick/8]);
+    if(sNexusNavAsk)
+    {
+        if(JOY_NEW(A_BUTTON))
+        {
+            NexusTravel_Choose(MultiverseHud_GetMapSection(sNexusNavRegion,sNexusNavX,sNexusNavY));
+            sNexusNavAsk=FALSE;PlaySE(SE_SELECT);MvClose();ScriptContext_SetupScript(EventScript_NexusTravel);return TRUE;
+        }
+        if(JOY_NEW(B_BUTTON|START_BUTTON)){sNexusNavAsk=FALSE;PlaySE(SE_SELECT);if(!NexusNavDraw())MvSystemFallback();}
+        return FALSE;
+    }
+    if(JOY_NEW(START_BUTTON) && NexusNavCanTravel())
+    {sNexusNavAsk=TRUE;PlaySE(SE_SELECT);if(!NexusNavDraw())MvSystemFallback();return FALSE;}
     if(JOY_NEW(B_BUTTON|START_BUTTON))
     {sMvNavPage=FALSE;MvSystemReturn();if(sMvActive&&JOY_NEW(START_BUTTON))sMvClosing=TRUE;return FALSE;}
     if(JOY_NEW(SELECT_BUTTON))

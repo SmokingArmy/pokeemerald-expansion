@@ -1,7 +1,7 @@
 {
   "id": "MAP_AERIE_HOUSE",
   "name": "Aerie_House",
-  "layout": "LAYOUT_FORTREE_CITY_HOUSE1",
+  "layout": "LAYOUT_AERIE_HOUSE",
   "music": "MUS_FORTREE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_AERIE_TOWN",

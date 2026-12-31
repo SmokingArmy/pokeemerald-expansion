@@ -1,4 +1,5 @@
 #include "global.h"
+#include "nexus_travel.h"
 #include "sky_world.h"
 #include "blue_world.h"
 #include "silver_world.h"
@@ -2228,6 +2229,7 @@ void CB2_ContinueSavedGame(void)
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
     GiveOutfitBoxIfMissing(); // saves made before the outfit system
+    NexusTravel_CatchUpOldSave();
     // Saves from before Mom handed out the shoes and the Pokedex
     if (VarGet(VAR_EVERMERE_CHAPTER1) >= 1)
         FlagSet(FLAG_SYS_B_DASH);
