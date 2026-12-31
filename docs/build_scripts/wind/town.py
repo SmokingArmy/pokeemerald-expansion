@@ -13,8 +13,20 @@ road(way([(2,25.4),(6,25),(13,26),(18.6,26)],1.2)|way([(22,26),(26,24.6),(31,22.
 steps(66,17.6,2,3)
 bridge(-8,24,2,26);bridge(17,25,24,27);bridge(51,19,60,21);bridge(43,29,45,48)
 X=2240/1500
+def hue(k,w):                                             # the summer Center and Mart in Aerie's own paint (the white ones are snow versions)
+    import colorsys
+    a,m=k;a=a.copy();h,wd=m.shape
+    for y in range(h):
+        for x in range(wd):
+            if not m[y,x]:continue
+            H_,L,S_c=colorsys.rgb_to_hls(*(a[y,x]/255.))
+            if w=='r' and S_c>.3 and (H_<.06 or H_>.9):c=colorsys.hls_to_rgb(.035,min(1,L*1.06),min(1,S_c*1.3))
+            elif w=='b' and S_c>.18 and .5<H_<.62 and y<h*.62:c=colorsys.hls_to_rgb(.45,L*.98,S_c*.95)
+            else:continue
+            a[y,x]=np.array(c)*255//8*8
+    return a,m
 def bld(x0,y0,x1,y1,k):return sh(x0,y0,x1,y1,k)
-CEN=bld(505,193,558,255,1);MRT=bld(570,200,616,255,1);H1=bld(775,384,815,447,1);H2=bld(933,390,975,447,1);H3=bld(597,496,646,560,1);H4=bld(824,384,869,447,1);GYM=even(bld(634,293,727,395,2));CEN=even(CEN);harp0=None
+CEN=hue(bld(376,193,429,255,1),'r');MRT=hue(bld(441,200,487,255,1),'b');H1=bld(775,384,815,447,1);H2=bld(933,390,975,447,1);H3=bld(597,496,646,560,1);H4=bld(824,384,869,447,1);GYM=even(bld(634,293,727,395,2));CEN=even(CEN);harp0=None
 def blue(k,c0,c1):                                          # green roofs become slate
     a,m=k[0].copy(),k[1];q=a.astype(int);g=(q[...,1]>q[...,0]+24)&(q[...,1]>q[...,2]+10)&m;L=q.sum(2)
     P_=[C(h) for h in(c0+c1)];
