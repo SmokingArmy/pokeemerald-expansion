@@ -67,6 +67,7 @@ void InitMapMusic(void)
 
 void MapMusicMain(void)
 {
+    // A script may already have faded the song to a pause; it never counts as stopped then, and a warp would wait for it forever
     switch (sMapMusicState)
     {
     case 0:
@@ -80,14 +81,14 @@ void MapMusicMain(void)
     case 4:
         break;
     case 5:
-        if (IsBGMStopped())
+        if (IsBGMPausedOrStopped())
         {
             sNextMapMusic = 0;
             sMapMusicState = 0;
         }
         break;
     case 6:
-        if (IsBGMStopped() && IsFanfareTaskInactive())
+        if (IsBGMPausedOrStopped() && IsFanfareTaskInactive())
         {
             sCurrentMapMusic = sNextMapMusic;
             sNextMapMusic = 0;
@@ -96,7 +97,7 @@ void MapMusicMain(void)
         }
         break;
     case 7:
-        if (IsBGMStopped() && IsFanfareTaskInactive())
+        if (IsBGMPausedOrStopped() && IsFanfareTaskInactive())
         {
             FadeInNewBGM(sNextMapMusic, sMapMusicFadeInSpeed);
             sCurrentMapMusic = sNextMapMusic;
