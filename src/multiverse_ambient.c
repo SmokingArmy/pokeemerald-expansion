@@ -2050,7 +2050,8 @@ static void SpriteCB_GolemBall(struct Sprite *sprite)
         DestroySprite(sprite);
         return;
     }
-    if (sprite->data[1] / 2 > (s32)(GetStairsEnd(sprite->data[0]) - GetStairsStart(sprite->data[0])) * 16 - 6)
+    GetMapSpot(0, GetStairsEnd(sprite->data[0]) * 16 - 10, &dx, &dy, 0);
+    if (ScreenY(sprite) > dy) // it stays on the steps
         DestroySprite(sprite);
 }
 
