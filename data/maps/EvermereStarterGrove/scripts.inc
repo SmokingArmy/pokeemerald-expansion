@@ -705,6 +705,8 @@ RingHome_Scene::
 	playfanfare MUS_HEAL
 	special HealPlayerParty
 	waitfanfare
+	removeobject LOCALID_RINGHOME_GIFT_1
+	removeobject LOCALID_RINGHOME_GIFT_2
 	setflag FLAG_TEMP_14
 	fadescreen FADE_FROM_BLACK
 	msgbox RingHome_9, MSGBOX_DEFAULT
