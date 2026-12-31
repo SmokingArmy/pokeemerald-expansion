@@ -36,6 +36,7 @@
 #include "caps.h"
 #include "m4a.h"
 #include "mail.h"
+#include "difficulty.h"
 #include "event_data.h"
 #include "pokemon_storage_system.h"
 #include "task.h"
@@ -2209,6 +2210,9 @@ static void Cmd_getexp(void)
                 calculatedExp /= 5;
             else
                 calculatedExp /= 7;
+
+            if (PlayDifficulty() == PLAY_EASY)
+                calculatedExp = (calculatedExp * 130) / 100;
 
             if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                 calculatedExp = (calculatedExp * 150) / 100;

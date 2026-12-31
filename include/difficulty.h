@@ -4,6 +4,14 @@
 #include "constants/difficulty.h"
 #include "script.h"
 
+// What the player picked (gSaveBlock2Ptr->optionsDifficulty). Works on the normal parties,
+// so there are no second and third party tables in the ROM.
+enum { PLAY_NORMAL, PLAY_EASY, PLAY_HARD, PLAY_COUNT };
+u32 PlayDifficulty(void);
+u32 PlayDifficultyTrainerLevel(u32 level);
+u64 PlayDifficultyAiFlags(u64 flags);
+void Script_SetPlayDifficulty(void);
+
 enum DifficultyLevel GetCurrentDifficultyLevel(void);
 void SetCurrentDifficultyLevel(enum DifficultyLevel);
 

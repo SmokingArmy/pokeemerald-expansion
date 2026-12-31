@@ -9713,10 +9713,15 @@ bool32 MoveEffectIsGuaranteed(enum BattlerId battler, enum Ability battlerAbilit
 
 bool32 IsGen6ExpShareEnabled(void)
 {
+#if TESTING
     if (I_EXP_SHARE_FLAG <= TEMP_FLAGS_END)
         return FALSE;
 
     return FlagGet(I_EXP_SHARE_FLAG);
+#else
+    // Multiverse: an option of the player (Nexus > System, Options), on by default
+    return !gSaveBlock2Ptr->optionsExpShareOff;
+#endif
 }
 
 bool32 MoveHasAdditionalEffect(enum Move move, enum MoveEffect moveEffect)

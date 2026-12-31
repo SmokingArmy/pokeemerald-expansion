@@ -66,6 +66,22 @@ static bool8 NexusBagPortrait(enum Item item)
     // palette entry for the projection chamber behind the item, if available.
     for(j=0;j<sizeof(pic);j++)used|=(1<<(pic[j]&15))|(1<<(pic[j]>>4));
     for(x=1;x<16;x++)if(!(used&(1<<x))){fill=x;break;}
+    if(!fill)
+    {
+        // All fifteen colours in use (the discs): the two that look most alike become one.
+        u32 best=0xFFFF;u8 keep=1;
+        for(x=1;x<16;x++)for(y=x+1;y<16;y++)
+        {
+            s32 r=(palette[x]&31)-(palette[y]&31),g=((palette[x]>>5)&31)-((palette[y]>>5)&31),b=((palette[x]>>10)&31)-((palette[y]>>10)&31);
+            u32 d=r*r+g*g+b*b;
+            if(d<best){best=d;keep=x;fill=y;}
+        }
+        for(j=0;j<sizeof(pic);j++)
+        {
+            if((pic[j]&15)==fill)pic[j]=(pic[j]&240)|keep;
+            if((pic[j]>>4)==fill)pic[j]=(pic[j]&15)|(keep<<4);
+        }
+    }
     if(fill)
     {
         palette[fill]=RGB(2,7,12);
@@ -409,8 +425,13 @@ static bool8 NexusCatalogDraw(void)
         struct ItemSlot item=rows[row];
         u8 y=53+row*16;
         NexusPageTextRole(100,y,GetItemName(item.itemId),16,TRUE);
-        NexusPageText(168,y,sNexusCountMark,1);
-        NexusPageNumber(172,y,item.quantity,5);
+        if(GetItemTMHMIndex(item.itemId)) // which move it is matters, the count does not: discs last for ever
+            NexusPageTextRole(120,y,GetMoveName(GetItemTMHMMoveId(item.itemId)),17,TRUE);
+        else
+        {
+            NexusPageText(168,y,sNexusCountMark,1);
+            NexusPageNumber(172,y,item.quantity,5);
+        }
         if(sNexusCatalogOffset+row==sNexusBagCursor)NexusSelectTiles(12,6+row*2,23,7+row*2);
     }
     }

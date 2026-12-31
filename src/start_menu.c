@@ -37,6 +37,7 @@
 #include "contest_effect.h"
 #include "malloc.h"
 #include "debug.h"
+#include "difficulty.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_object_lock.h"
@@ -1750,7 +1751,7 @@ static bool8 MvSystemAvailable(u8 row)
 {
     u8 i;
     if (row==5) return TRUE;
-    if (row==4 && MapHasNoEncounterData()) return FALSE;
+    if (row==3 || row==4) return TRUE; // difficulty, exp share
     for (i=0;i<sNumStartMenuActions;i++)
         if (sCurrentStartMenuActions[i]==sMvSystemActions[row]) return TRUE;
     return FALSE;
@@ -1762,16 +1763,8 @@ static void MvSystemCompose(void)
     for(row=0;row<6;row++)
         for(y=5+row*2;y<7+row*2;y++) for(x=6;x<24;x++)
             if(row==sMvSystemCursor) sMvMap[y*32+x]=(sMvMap[y*32+x]&0x0FFF)|0xF000;
-            else if((row==3 || row==4) && !MvSystemAvailable(row))
-                sMvMap[y*32+x]=gMultiverseSystemLocked[row-3][(y-5-row*2)*18+x-6];
 }
-static void MvSystemDraw(void)
-{
-    MvSystemCompose();
-    NexusLoadOverlayPalette();
-    NexusSelectionPalette(sMvNexusLogoTick);
-    MvDrawMap();
-}
+static void MvSystemDraw(void); // src/nexus_rules.inc
 // Nexus Drive system glass: mark fill pixels only, retaining opaque glyphs,
 // row outlines and borders. Reuse the existing OBJ window tags after freeing
 // the radial glass masks; no sprite palettes are allocated.
@@ -1865,11 +1858,7 @@ static void MvSystemOpen(void)
     for(i=0;i<MV_ICON_COUNT;i++) if(sMvIconSprites[i]<MAX_SPRITES) gSprites[sMvIconSprites[i]].invisible=TRUE;
     for(i=0;i<8;i++) if(sMvHudSprites[i]<MAX_SPRITES) gSprites[sMvHudSprites[i]].invisible=TRUE;
     sMvDexPortrait=FALSE;
-    MvSystemCompose();
-    MvGlassClose();
-    MvCopy16(gMultiverseSystemTiles,(void *)BG_CHAR_ADDR(2),MV_SYSTEM_TILE_COUNT*32);
     MvSystemDraw();
-    if(!MvPanelGlassOpen(gMultiverseSystemTiles,MV_SYSTEM_TILE_COUNT)) MvSystemFallback();
 }
 static void MvSystemReturn(void)
 {
@@ -1902,6 +1891,7 @@ static bool8 FieldSaveNeedsOverwrite(u16 status, bool8 different, bool8 protectD
 static void NexusDisplayOpen(void);
 static void NexusTrainerOpen(void);
 static void NexusGameplayOptionsOpen(void);
+static bool8 NexusRuleChange(u8 row,bool8 left);
 static bool8 MvSystemInput(void)
 {
     u8 i,action;
@@ -1916,6 +1906,11 @@ static bool8 MvSystemInput(void)
     {
         do { sMvSystemCursor=(sMvSystemCursor+(JOY_NEW(DPAD_UP)?5:1))%6; } while(!MvSystemAvailable(sMvSystemCursor));
         PlaySE(SE_SELECT); MvSystemDraw();
+    }
+    if((sMvSystemCursor==3 || sMvSystemCursor==4) && JOY_NEW(A_BUTTON|DPAD_LEFT|DPAD_RIGHT))
+    {
+        if(NexusRuleChange(sMvSystemCursor,JOY_NEW(DPAD_LEFT)!=0)) {PlaySE(SE_SELECT);MvSystemDraw();}
+        return FALSE;
     }
     if(!JOY_NEW(A_BUTTON) || !MvSystemAvailable(sMvSystemCursor)) return FALSE;
     if(sMvSystemCursor==5) { MvSystemReturn(); return FALSE; }
@@ -1937,6 +1932,7 @@ static bool8 MvSystemInput(void)
 #include "nexus_catalog_overlay.inc"
 #include "nexus_navigation.inc"
 #include "nexus_trainer_options.inc"
+#include "nexus_rules.inc"
 #include "nexus_mission_overlay.inc"
 #include "nexus_save_overlay.inc"
 

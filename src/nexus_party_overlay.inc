@@ -5,7 +5,7 @@ EWRAM_DATA static u8 (*sNexusPageTiles)[32] = NULL;
 EWRAM_DATA static u16 sNexusPageCount = 0, sNexusPageBase = 0;
 EWRAM_DATA static bool8 sNexusPageOverflow = FALSE, sNexusSummary = FALSE;
 EWRAM_DATA static u8 sNexusPartyCursor = 0;
-enum { NP_GRID, NP_ACTION, NP_SWITCH, NP_STATS, NP_IDENTITY, NP_MOVES, NP_CONTEST, NP_MOVE_DETAIL, NP_MOVE_SWAP, NP_HELD, NP_TAKE_CONFIRM, NP_HELD_RESULT, NP_RELEARN_LIST, NP_RELEARN_SLOT, NP_RELEARN_CONFIRM, NP_RELEARN_RESULT, NP_FIELD };
+enum { NP_GRID, NP_ACTION, NP_SWITCH, NP_STATS, NP_HIDDEN, NP_IDENTITY, NP_MOVES, NP_CONTEST, NP_MOVE_DETAIL, NP_MOVE_SWAP, NP_HELD, NP_TAKE_CONFIRM, NP_HELD_RESULT, NP_RELEARN_LIST, NP_RELEARN_SLOT, NP_RELEARN_CONFIRM, NP_RELEARN_RESULT, NP_FIELD };
 EWRAM_DATA static u8 sNexusPartyMode=NP_GRID, sNexusPartyAction=0, sNexusPartyOrigin=0;
 // Native field party menu swaps the full Pokemon records (not the battle-order indices).
 static bool8 NexusPartyCanSwap(u8 a,u8 b)
@@ -90,7 +90,7 @@ static void NexusPageTextRole(u8 x, u8 y, const u8 *str, u8 limit, u8 role)
         if ((u16)x+i*4 >= 240) break;
         for(j=0;j<5;j++) for(k=0;k<3;k++)
             if(glyph & (1<<(14-j*3-k)))
-                NexusPagePixel(x+i*4+k+(pass==0),y+j+(pass==0),pass==0?12:(role>=3?(role==3?2:role==4?6:11):role==2?10:(j<2?15:14)));
+                NexusPagePixel(x+i*4+k+(pass==0),y+j+(pass==0),pass==0?12:role==7?1:(role>=3?(role==3?2:role==4?6:11):role==2?10:(j<2?15:14)));
     }
 }
 static void NexusPageText(u8 x,u8 y,const u8 *str,u8 limit) { NexusPageTextRole(x,y,str,limit,FALSE); }
@@ -322,6 +322,20 @@ static const u8 sNPBack[] = _("RETURN");
 static const u8 sNPGridHelp[] = _("A ACTIONS   B BACK   SEL TOOLS");
 static const u8 sNPSwitchHelp[] = _("A SWAP   B CANCEL");
 static const u8 sNPSelectHelp[] = _("A SELECT   B BACK");
+static const u8 sNPHidden[] = _("HIDDEN STATS");
+static const u8 sNPIv[] = _("IV");
+static const u8 sNPEv[] = _("EV");
+static const u8 sNPIvBorn[] = _("IV: BIRTH");
+static const u8 sNPIvBest[] = _("BEST IS 31");
+static const u8 sNPEvTotal[] = _("EV: TRAINED");
+static const u8 sNPEvMax[] = _("/ 510");
+static const u8 sNPStatHp[] = _("HP");
+static const u8 sNPStatAtk[] = _("ATTACK");
+static const u8 sNPStatDef[] = _("DEFENSE");
+static const u8 sNPStatSpa[] = _("SP ATK");
+static const u8 sNPStatSpd[] = _("SP DEF");
+static const u8 sNPStatSpe[] = _("SPEED");
+static const u8 *const sNPStatNames[] = {sNPStatHp,sNPStatAtk,sNPStatDef,sNPStatSpa,sNPStatSpd,sNPStatSpe};
 static const u8 sNPSummaryHelp[] = _("L R PAGES   B BACK   SEL TOOLS");
 static const u8 sNPSource[] = _("FROM");
 static const u8 sNPIdentity[] = _("IDENTITY - ORIGIN");
@@ -377,6 +391,7 @@ static void NexusMoveDescription(const u8 *p)
         while(*p==CHAR_SPACE || *p==CHAR_NEWLINE)p++;
     }
 }
+static const u8 *NexusNumberText(u8 *out,u32 n) {ConvertIntToDecimalStringN(out,n,STR_CONV_MODE_LEFT_ALIGN,3);return out;}
 static void NexusPartyBlank(u8 left,u8 top,u8 right,u8 bottom,u16 tile)
 {
     u8 x,y;
@@ -392,7 +407,7 @@ static void NexusPartyFooter(const u8 *text,u16 blank)
 }
 static void NexusPartyExtraDraw(void)
 {
-    u8 row,x,y,name[POKEMON_NAME_BUFFER_SIZE];
+    u8 row,x,y,name[POKEMON_NAME_BUFFER_SIZE],number[8];
     struct Pokemon *mon=&gParties[B_TRAINER_PLAYER][sNexusPartyCursor];
     static const u8 *const actions[]={sNPView,sNPSwitch,sNPNative,sNPFieldTitle,sNPBack};
     // Use the existing party shell and its verified uniform glass tile, retaining the animated logo.
@@ -535,6 +550,27 @@ static void NexusPartyExtraDraw(void)
         NexusPageSection(116,120,sNPExp,10); NexusPageNumber(116,127,GetMonData(mon,MON_DATA_EXP),7);
         NexusPartyFooter(sNPSummaryHelp,113);
     }
+    else if(sNexusPartyMode==NP_HIDDEN)
+    {
+        // What a stat is worth beyond its number: born with (IV, 0-31), trained (EV, 0-252)
+        static const u8 ivs[]={MON_DATA_HP_IV,MON_DATA_ATK_IV,MON_DATA_DEF_IV,MON_DATA_SPATK_IV,MON_DATA_SPDEF_IV,MON_DATA_SPEED_IV};
+        static const u8 evs[]={MON_DATA_HP_EV,MON_DATA_ATK_EV,MON_DATA_DEF_EV,MON_DATA_SPATK_EV,MON_DATA_SPDEF_EV,MON_DATA_SPEED_EV};
+        u16 total=0;
+        NexusPageSection(51,42,sNPHidden,22);
+        NexusPageTextRole(51,54,name,10,TRUE);
+        NexusPageSection(150,54,sNPIv,2);NexusPageSection(171,54,sNPEv,2);
+        for(row=0;row<6;row++)
+        {
+            u32 iv=GetMonData(mon,ivs[row]),ev=GetMonData(mon,evs[row]);
+            y=64+row*11;total+=ev;
+            NexusPageTextRole(110,y,sNPStatNames[row],8,7);
+            NexusPageTextRole(150,y,NexusNumberText(number,iv),3,iv==31?2:TRUE);
+            NexusPageTextRole(171,y,NexusNumberText(number,ev),3,ev>=252?2:TRUE);
+        }
+        NexusPageSection(51,102,sNPIvBorn,13);NexusPageTextRole(51,109,sNPIvBest,12,TRUE);
+        NexusPageSection(51,119,sNPEvTotal,12);NexusPageNumber(51,126,total,3);NexusPageTextRole(67,126,sNPEvMax,5,TRUE);
+        NexusPartyFooter(sNPSummaryHelp,113);
+    }
     else if(sNexusPartyMode==NP_CONTEST)
     {
         NexusPageSection(51,42,sNPContestTitle,22);
@@ -639,7 +675,7 @@ static void NexusPartyPositions(bool8 compact)
         {
             MvCopy16(tiles,(void *)(OBJ_VRAM0+start*32),512);
             spr->x=sNexusSummary?72:72+(i%3)*48;
-            spr->y=sNexusPartyMode==NP_IDENTITY?78:sNexusSummary?64:64+(i/3)*48;
+            spr->y=sNexusPartyMode==NP_IDENTITY || sNexusPartyMode==NP_HIDDEN?78:sNexusSummary?64:64+(i/3)*48;
         }
         spr->invisible=!compact && ((sNexusPartyMode==NP_ACTION || sNexusPartyMode>=NP_MOVES) || (sNexusSummary && i!=sNexusPartyCursor));
     }
@@ -913,8 +949,8 @@ static bool8 NexusPartyInput(void)
         }
         if(JOY_NEW(L_BUTTON|R_BUTTON|DPAD_LEFT|DPAD_RIGHT))
         {
-            static const u8 pages[]={NP_IDENTITY,NP_STATS,NP_MOVES,NP_CONTEST};
-            u8 page,count=C_HIDE_CONTEST_DATA?3:4;
+            static const u8 pages[]={NP_IDENTITY,NP_STATS,NP_HIDDEN,NP_MOVES,NP_CONTEST};
+            u8 page,count=C_HIDE_CONTEST_DATA?4:5;
             for(page=0;page<count;page++)if(pages[page]==sNexusPartyMode)break;
             page=(page+(JOY_NEW(L_BUTTON|DPAD_LEFT)?count-1:1))%count;
             sNexusMoveCursor=0; PlaySE(SE_SELECT); NexusPartySetMode(pages[page]);

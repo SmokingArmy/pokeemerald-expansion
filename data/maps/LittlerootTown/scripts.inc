@@ -1381,6 +1381,7 @@ Lake_Fisher_Done:
 
 End_DeskFrame::
 	map_script_2 VAR_LEAGUE_STATE, 10, End_Desk
+	map_script_2 VAR_DIFFICULTY_ASKED, 0, Difficulty_Ask
 	.2byte 0
 End_TownFrame:
 	map_script_2 VAR_LEAGUE_STATE, 11, End_Outside
@@ -1512,3 +1513,60 @@ End_6:
 End_7:
 	.string "Ready for another adventure?$"
 
+
+@ Once, in the room where a new game begins. Later: Nexus, System, DIFFICULTY
+Difficulty_Ask::
+	lockall
+	delay 20
+	message Difficulty_Text_Ask
+	waitmessage
+	dynmultichoice 21, 5, TRUE, 3, 1, DYN_MULTICHOICE_CB_NONE, Difficulty_Text_Easy, Difficulty_Text_Normal, Difficulty_Text_Hard
+	setvar VAR_DIFFICULTY_ASKED, 1
+	callnative Script_SetPlayDifficulty
+	call_if_eq VAR_RESULT, 0, Difficulty_SayEasy
+	call_if_eq VAR_RESULT, 1, Difficulty_SayNormal
+	call_if_eq VAR_RESULT, 2, Difficulty_SayHard
+	msgbox Difficulty_Text_Later, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+Difficulty_SayEasy:
+	msgbox Difficulty_Text_AboutEasy, MSGBOX_DEFAULT
+	return
+
+Difficulty_SayNormal:
+	msgbox Difficulty_Text_AboutNormal, MSGBOX_DEFAULT
+	return
+
+Difficulty_SayHard:
+	msgbox Difficulty_Text_AboutHard, MSGBOX_DEFAULT
+	return
+
+Difficulty_Text_Ask:
+	.string "How hard should the battles be?$"
+
+Difficulty_Text_Easy:
+	.string "EASY$"
+
+Difficulty_Text_Normal:
+	.string "NORMAL$"
+
+Difficulty_Text_Hard:
+	.string "HARD$"
+
+Difficulty_Text_AboutEasy:
+	.string "EASY: other TRAINERS are weaker, and\n"
+	.string "your team grows faster.$"
+
+Difficulty_Text_AboutNormal:
+	.string "NORMAL: the way the game is\n"
+	.string "meant to be played.$"
+
+Difficulty_Text_AboutHard:
+	.string "HARD: other TRAINERS are stronger,\n"
+	.string "and they think before they act.$"
+
+Difficulty_Text_Later:
+	.string "You can change this later in the\n"
+	.string "NEXUS menu, under SYSTEM.$"

@@ -5,6 +5,7 @@
 #include "windward.h"
 #include "sky_world.h"
 #include "data.h"
+#include "difficulty.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_frontier.h"
@@ -2368,7 +2369,15 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     for (i = 0; i < monsCount; i++)
     {
         u32 monIndex = monIndices[i];
-        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
+        struct TrainerMon trainerMon = trainer->party[monIndex];
+
+        if (party != gParties[B_TRAINER_PLAYER])
+        {
+            trainerMon.lvl = PlayDifficultyTrainerLevel(trainerMon.lvl);
+            if (PlayDifficulty() == PLAY_HARD)
+                trainerMon.iv = TRAINER_PARTY_IVS(MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS, MAX_PER_STAT_IVS);
+        }
+        GenerateMonFromTrainerMon(&party[i], &trainerMon, trainerGen);
     }
     Free(trainerGen);
 }
