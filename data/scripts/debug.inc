@@ -901,8 +901,8 @@ Debug_EventScript_GoNeonCity::
 
 @ Story jump: a team, the badges, and straight to the chapter
 Debug_StoryJump::
-	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, Debug_Jump_T0, Debug_Jump_T1, Debug_Jump_T2, Debug_Jump_T3, Debug_Jump_T4, Debug_Jump_T6, Debug_Jump_T5
-	goto_if_eq VAR_RESULT, 6, Debug_JumpNo
+	dynmultichoice 0, 0, FALSE, 8, 0, DYN_MULTICHOICE_CB_NONE, Debug_Jump_T0, Debug_Jump_T1, Debug_Jump_T2, Debug_Jump_T3, Debug_Jump_T4, Debug_Jump_T6, Debug_Jump_T7, Debug_Jump_T5
+	goto_if_eq VAR_RESULT, 7, Debug_JumpNo
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_JumpNo
 	copyvar VAR_TEMP_3, VAR_RESULT
 	callnative Debug_StoryTeam
@@ -934,6 +934,7 @@ Debug_StoryJump::
 	goto_if_eq VAR_TEMP_3, 3, Debug_Jump3
 	goto_if_eq VAR_TEMP_3, 4, Debug_Jump4
 	goto_if_eq VAR_TEMP_3, 5, Debug_Jump5
+	goto_if_eq VAR_TEMP_3, 6, Debug_Jump6
 Debug_JumpNo:
 	releaseall
 	end
@@ -1002,3 +1003,12 @@ Debug_Jump5:
 	end
 Debug_Jump_T6:
 	.string "Victory Road$"
+Debug_Jump6:
+	setvar VAR_CROWN_STATE, 18
+	setvar VAR_LEAGUE_STATE, 2
+	warp MAP_PALACE_LOBBY, 10, 14
+	waitstate
+	releaseall
+	end
+Debug_Jump_T7:
+	.string "The LEAGUE$"

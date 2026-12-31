@@ -326,6 +326,16 @@ const u32 gTrainerFrontPic_DragonLeader[] = INCGFX_U32("graphics/trainers/front_
 const u16 gTrainerPalette_DragonLeader[] = INCGFX_U16("graphics/trainers/front_pics/dragon_leader.png", ".gbapal");
 const u32 gTrainerFrontPic_Sevrin[] = INCGFX_U32("graphics/trainers/front_pics/sevrin.png", ".4bpp.smol");
 const u16 gTrainerPalette_Sevrin[] = INCGFX_U16("graphics/trainers/front_pics/sevrin.png", ".gbapal");
+const u32 gTrainerFrontPic_Elara[] = INCGFX_U32("graphics/trainers/front_pics/elara.png", ".4bpp.smol");
+const u16 gTrainerPalette_Elara[] = INCGFX_U16("graphics/trainers/front_pics/elara.png", ".gbapal");
+const u32 gTrainerFrontPic_Luzia[] = INCGFX_U32("graphics/trainers/front_pics/luzia.png", ".4bpp.smol");
+const u16 gTrainerPalette_Luzia[] = INCGFX_U16("graphics/trainers/front_pics/luzia.png", ".gbapal");
+const u32 gTrainerFrontPic_Osric[] = INCGFX_U32("graphics/trainers/front_pics/osric.png", ".4bpp.smol");
+const u16 gTrainerPalette_Osric[] = INCGFX_U16("graphics/trainers/front_pics/osric.png", ".gbapal");
+const u32 gTrainerFrontPic_Thora[] = INCGFX_U32("graphics/trainers/front_pics/thora.png", ".4bpp.smol");
+const u16 gTrainerPalette_Thora[] = INCGFX_U16("graphics/trainers/front_pics/thora.png", ".gbapal");
+const u32 gTrainerFrontPic_Harlan[] = INCGFX_U32("graphics/trainers/front_pics/harlan.png", ".4bpp.smol");
+const u16 gTrainerPalette_Harlan[] = INCGFX_U16("graphics/trainers/front_pics/harlan.png", ".gbapal");
 const u32 gTrainerFrontPic_BlueGhost[] = INCGFX_U32("graphics/trainers/front_pics/blue_ghost.png", ".4bpp.smol");
 const u16 gTrainerPalette_BlueGhost[] = INCGFX_U16("graphics/trainers/front_pics/blue_ghost.png", ".gbapal");
 const u32 gTrainerFrontPic_EmberLeader[] = INCGFX_U32("graphics/trainers/front_pics/ember_leader.png", ".4bpp.smol");
@@ -1083,6 +1093,26 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SEVRIN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Sevrin, gTrainerPalette_Sevrin),
+    },
+    [TRAINER_PIC_ELARA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Elara, gTrainerPalette_Elara),
+    },
+    [TRAINER_PIC_LUZIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Luzia, gTrainerPalette_Luzia),
+    },
+    [TRAINER_PIC_OSRIC] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Osric, gTrainerPalette_Osric),
+    },
+    [TRAINER_PIC_THORA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Thora, gTrainerPalette_Thora),
+    },
+    [TRAINER_PIC_HARLAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Harlan, gTrainerPalette_Harlan),
     },
     [TRAINER_PIC_BLUE_GHOST] =
     {

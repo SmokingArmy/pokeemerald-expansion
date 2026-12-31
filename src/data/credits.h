@@ -1,6 +1,11 @@
 enum
 {
     PAGE_TITLE,
+    PAGE_MV_1,
+    PAGE_MV_2,
+    PAGE_MV_3,
+    PAGE_MV_4,
+    PAGE_MV_5,
     PAGE_DIRECTOR,
     PAGE_ART_DIRECTOR,
     PAGE_WORLD_DIRECTOR,
@@ -63,10 +68,23 @@ enum
 #define ENTRIES_PER_PAGE 5
 
 static const u8 sCreditsText_EmptyString[]                    = _("");
-static const u8 sCreditsText_PkmnEmeraldVersion[]             = _("POKéMON EMERALD VERSION");
+static const u8 sCreditsText_PkmnEmeraldVersion[]             = _("POKéMON MULTIVERSE");
 static const u8 sCreditsText_Credits[]                        = _("Credits");
 static const u8 sCreditsText_ExecutiveDirector[]              = _("Executive Director");
 static const u8 sCreditsText_Director[]                       = _("Director");
+static const u8 sCreditsText_Mv0[] = _("A game by");
+static const u8 sCreditsText_Mv1[] = _("SmokingArmy");
+static const u8 sCreditsText_Mv2[] = _("Worlds, story and new creatures");
+static const u8 sCreditsText_Mv3[] = _("for everyone who looks up at night");
+static const u8 sCreditsText_Mv4[] = _("Built on");
+static const u8 sCreditsText_Mv5[] = _("pret: pokeemerald");
+static const u8 sCreditsText_Mv6[] = _("RHH: pokeemerald-expansion");
+static const u8 sCreditsText_Mv7[] = _("Resources");
+static const u8 sCreditsText_Mv8[] = _("Team Aqua’s Asset Repo");
+static const u8 sCreditsText_Mv9[] = _("Coffee Cup");
+static const u8 sCreditsText_Mv10[] = _("and the tile artists of DeviantArt");
+static const u8 sCreditsText_Mv11[] = _("A fan game. Not for sale.");
+static const u8 sCreditsText_Mv12[] = _("The original game was made by");
 static const u8 sCreditsText_ArtDirector[]                    = _("Art Director");
 static const u8 sCreditsText_BattleDirector[]                 = _("Battle Director");
 static const u8 sCreditsText_MainProgrammer[]                 = _("Main Programmer");
@@ -226,6 +244,19 @@ static const struct CreditsEntry sCreditsEntry_PkmnEmeraldVersion               
 static const struct CreditsEntry sCreditsEntry_Credits                          = {11,  TRUE, sCreditsText_Credits};
 static const struct CreditsEntry sCreditsEntry_ExecutiveDirector                = { 8,  TRUE, sCreditsText_ExecutiveDirector};
 static const struct CreditsEntry sCreditsEntry_Director                         = {12,  TRUE, sCreditsText_Director};
+static const struct CreditsEntry sCreditsEntry_Mv0 = {11, TRUE, sCreditsText_Mv0};
+static const struct CreditsEntry sCreditsEntry_Mv1 = {9, FALSE, sCreditsText_Mv1};
+static const struct CreditsEntry sCreditsEntry_Mv2 = {1, TRUE, sCreditsText_Mv2};
+static const struct CreditsEntry sCreditsEntry_Mv3 = {0, FALSE, sCreditsText_Mv3};
+static const struct CreditsEntry sCreditsEntry_Mv4 = {12, TRUE, sCreditsText_Mv4};
+static const struct CreditsEntry sCreditsEntry_Mv5 = {7, FALSE, sCreditsText_Mv5};
+static const struct CreditsEntry sCreditsEntry_Mv6 = {3, FALSE, sCreditsText_Mv6};
+static const struct CreditsEntry sCreditsEntry_Mv7 = {11, TRUE, sCreditsText_Mv7};
+static const struct CreditsEntry sCreditsEntry_Mv8 = {5, FALSE, sCreditsText_Mv8};
+static const struct CreditsEntry sCreditsEntry_Mv9 = {10, FALSE, sCreditsText_Mv9};
+static const struct CreditsEntry sCreditsEntry_Mv10 = {0, FALSE, sCreditsText_Mv10};
+static const struct CreditsEntry sCreditsEntry_Mv11 = {3, FALSE, sCreditsText_Mv11};
+static const struct CreditsEntry sCreditsEntry_Mv12 = {2, TRUE, sCreditsText_Mv12};
 static const struct CreditsEntry sCreditsEntry_ArtDirector                      = {10,  TRUE, sCreditsText_ArtDirector};
 static const struct CreditsEntry sCreditsEntry_BattleDirector                   = {10,  TRUE, sCreditsText_BattleDirector};
 static const struct CreditsEntry sCreditsEntry_MainProgrammer                   = {10,  TRUE, sCreditsText_MainProgrammer};
@@ -390,6 +421,41 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_Credits,
         _,
         _
+    },
+    [PAGE_MV_1] = {
+        _,
+        &sCreditsEntry_Mv0,
+        &sCreditsEntry_Mv1,
+        _,
+        _,
+    },
+    [PAGE_MV_2] = {
+        _,
+        &sCreditsEntry_Mv2,
+        &sCreditsEntry_Mv3,
+        _,
+        _,
+    },
+    [PAGE_MV_3] = {
+        _,
+        &sCreditsEntry_Mv4,
+        &sCreditsEntry_Mv5,
+        &sCreditsEntry_Mv6,
+        _,
+    },
+    [PAGE_MV_4] = {
+        &sCreditsEntry_Mv7,
+        &sCreditsEntry_Mv8,
+        &sCreditsEntry_Mv9,
+        &sCreditsEntry_Mv10,
+        _,
+    },
+    [PAGE_MV_5] = {
+        _,
+        &sCreditsEntry_Mv11,
+        _,
+        &sCreditsEntry_Mv12,
+        _,
     },
     [PAGE_DIRECTOR] = {
         _,

@@ -864,3 +864,18 @@ const u16 gObjectEventPic_WorkerF[] = INCGFX_U16("graphics/object_events/pics/pe
 
 const u32 gObjectEventPic_Sevrin[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/sevrin.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_Sevrin[] = INCGFX_U16("graphics/object_events/palettes/sevrin.pal", ".gbapal");
+
+const u32 gObjectEventPic_Harlan[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/harlan.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Harlan[] = INCGFX_U16("graphics/object_events/palettes/harlan.pal", ".gbapal");
+
+const u32 gObjectEventPic_Thora[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/thora.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Thora[] = INCGFX_U16("graphics/object_events/palettes/thora.pal", ".gbapal");
+
+const u32 gObjectEventPic_Osric[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/osric.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Osric[] = INCGFX_U16("graphics/object_events/palettes/osric.pal", ".gbapal");
+
+const u32 gObjectEventPic_Luzia[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/luzia.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Luzia[] = INCGFX_U16("graphics/object_events/palettes/luzia.pal", ".gbapal");
+
+const u32 gObjectEventPic_Elara[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/elara.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Elara[] = INCGFX_U16("graphics/object_events/palettes/elara.pal", ".gbapal");

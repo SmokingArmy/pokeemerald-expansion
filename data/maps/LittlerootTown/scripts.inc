@@ -1,6 +1,7 @@
 LittlerootTown_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EvermereTown_Transition
 	map_script MAP_SCRIPT_ON_LOAD, EvermereTown_Load
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, End_TownFrame
 	.byte 0
 
 	@ State descriptions for VAR_LITTLEROOT_TOWN_STATE
@@ -1377,4 +1378,142 @@ Lake_Fisher_Rod:
 Lake_Fisher_Done:
 	.string "You've caught everything I dream of.\n"
 	.string "You are the LAKE CHAMPION!$"
+
+End_DeskFrame::
+	map_script_2 VAR_LEAGUE_STATE, 10, End_Desk
+	.2byte 0
+End_TownFrame:
+	map_script_2 VAR_LEAGUE_STATE, 11, End_Outside
+	.2byte 0
+
+@ The same desk, the same evening light, and nobody has to save anything
+End_Desk::
+	lockall
+	hidefollower
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	delay 90
+	msgbox End_0, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox End_1, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	closemessage
+	delay 40
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox End_2, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_LEAGUE_STATE, 11
+	fadescreen FADE_TO_BLACK
+	playse SE_EXIT
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, End_OutGirl
+	warpsilent MAP_LITTLEROOT_TOWN, 19, 33
+	waitstate
+	end
+End_OutGirl:
+	warpsilent MAP_LITTLEROOT_TOWN, 39, 28
+	waitstate
+	end
+
+End_Outside::
+	lockall
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, End_FriendByBoy
+	call_if_eq VAR_RESULT, FEMALE, End_FriendByGirl
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
+	addobject LOCALID_LITTLEROOT_RIVAL
+	delay 50
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_LITTLEROOT_RIVAL, Common_Movement_FaceLeft
+	waitmovement 0
+	call Friend_FaceHappy
+	msgbox End_3, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox End_4, MSGBOX_DEFAULT
+	call Friend_Face
+	msgbox End_5, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	delay 30
+	fadeoutbgm 1
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_LITTLEROOT_RIVAL, Common_Movement_FaceUp
+	waitmovement 0
+	playbgm MUS_MIRROR_HOME, FALSE
+	delay 60
+	msgbox End_6, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_LITTLEROOT_RIVAL, Common_Movement_FaceLeft
+	waitmovement 0
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox End_7, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	delay 40
+	fadescreenspeed FADE_TO_BLACK, 8
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
+	setvar VAR_LEAGUE_STATE, 12
+	special GameClear
+	waitstate
+	releaseall
+	end
+End_FriendByBoy:
+	call Friend_SetGirl
+	setobjectxyperm LOCALID_LITTLEROOT_RIVAL, 21, 33
+	return
+End_FriendByGirl:
+	call Friend_SetBoy
+	setobjectxyperm LOCALID_LITTLEROOT_RIVAL, 41, 28
+	return
+
+End_0:
+	.string "Your desk. The chair where it all\n"
+	.string "began, with a dream about a man in a\l"
+	.string "hat.\p"
+	.string "You sit down for a moment. Outside the\n"
+	.string "window somebody is laughing.$"
+
+End_1:
+	.string "Congratulations, CHAMPION. The gates\n"
+	.string "are stable. And SEVRIN has found a map\l"
+	.string "with two moons on it.\p"
+	.string "Whatever comes next, remember: there\n"
+	.string "will always be more to discover. Good\l"
+	.string "night, {PLAYER}.$"
+
+End_2:
+	.string "Something small hits the window. A\n"
+	.string "pebble. There is only one person who\l"
+	.string "does that.$"
+
+End_3:
+	.string "CHAMPION! Did you think you could just\n"
+	.string "go to BED?$"
+
+End_4:
+	.string "I was sitting on a chair. That is NOT\n"
+	.string "the same thing.$"
+
+End_5:
+	.string "Your MOM told the whole town. Twice.\n"
+	.string "There is cake. It has your name on it.\l"
+	.string "Spelled wrong.\p"
+	.string "…Hey. Look up.$"
+
+End_6:
+	.string "High above the lake a small light\n"
+	.string "crosses the sky.\p"
+	.string "No storm. No voice. Nobody who needs to\n"
+	.string "be saved. It is only a light, and it is\l"
+	.string "on its way somewhere.$"
+
+End_7:
+	.string "Ready for another adventure?$"
 

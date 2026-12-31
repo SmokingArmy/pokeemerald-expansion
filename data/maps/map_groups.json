@@ -1331,6 +1331,12 @@
   ],
   "gMapGroup_League": [
     "ChampionHalls",
-    "LeagueSquare"
+    "LeagueSquare",
+    "PalaceLobby",
+    "PalaceStone",
+    "PalaceDojo",
+    "PalaceBooks",
+    "PalaceStage",
+    "PalaceGarden"
   ]
 }

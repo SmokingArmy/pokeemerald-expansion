@@ -936,7 +936,7 @@ static u8 GetBattleEnvironmentOverride(void)
         if (trainerClass == TRAINER_CLASS_LEADER)
             return (gBattleEnvironment == BATTLE_ENVIRONMENT_DRESCO_GYM || gBattleEnvironment == BATTLE_ENVIRONMENT_NEON_GYM || gBattleEnvironment == BATTLE_ENVIRONMENT_TIDE_GYM || gBattleEnvironment == BATTLE_ENVIRONMENT_BLOOM_GYM || gBattleEnvironment == BATTLE_ENVIRONMENT_EMBER_GYM || gBattleEnvironment == BATTLE_ENVIRONMENT_STAR_GYM || gBattleEnvironment == BATTLE_ENVIRONMENT_DRAGON_GYM || gBattleEnvironment == BATTLE_ENVIRONMENT_SKY_GYM) ? gBattleEnvironment : BATTLE_ENVIRONMENT_LEADER;
         else if (trainerClass == TRAINER_CLASS_CHAMPION)
-            return BATTLE_ENVIRONMENT_CHAMPION;
+            return gBattleEnvironment == BATTLE_ENVIRONMENT_PALACE_GARDEN ? gBattleEnvironment : BATTLE_ENVIRONMENT_CHAMPION;
     }
 
     if (battleScene == MAP_BATTLE_SCENE_NORMAL)

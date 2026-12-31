@@ -808,6 +808,16 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_FROSTLINE;
     if (gMapHeader.mapLayoutId == LAYOUT_CROWN_GYM)
         return BATTLE_ENVIRONMENT_DRAGON_GYM;
+    if (gMapHeader.mapLayoutId == LAYOUT_PALACE_STONE)
+        return BATTLE_ENVIRONMENT_PALACE_STONE;
+    if (gMapHeader.mapLayoutId == LAYOUT_PALACE_DOJO)
+        return BATTLE_ENVIRONMENT_PALACE_DOJO;
+    if (gMapHeader.mapLayoutId == LAYOUT_PALACE_BOOKS)
+        return BATTLE_ENVIRONMENT_PALACE_BOOKS;
+    if (gMapHeader.mapLayoutId == LAYOUT_PALACE_STAGE)
+        return BATTLE_ENVIRONMENT_PALACE_STAGE;
+    if (gMapHeader.mapLayoutId == LAYOUT_PALACE_GARDEN)
+        return BATTLE_ENVIRONMENT_PALACE_GARDEN;
     if (gMapHeader.mapLayoutId == LAYOUT_CHAMPION_HALLS)
         return BATTLE_ENVIRONMENT_CHAMPION_HALLS;
     if (gMapHeader.mapLayoutId == LAYOUT_LEAGUE_SQUARE)

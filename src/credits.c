@@ -1199,11 +1199,10 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
         gMain.state++;
         break;
     case 2:
-        if (gSaveBlock2Ptr->playerGender == MALE)
+        if (TRUE) // OMNEXION in the middle for both heroes, LUMINEX catches up
         {
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBrendan);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalMay);
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
             LoadSpritePalettes(gSpritePalettes_Credits);
 
             spriteId = CreateIntroBrendanSprite(120, 46);
@@ -1220,7 +1219,6 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
         {
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsMay);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalBrendan);
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
             LoadSpritePalettes(gSpritePalettes_Credits);
 
             spriteId = CreateIntroMaySprite(120, 46);
@@ -1532,7 +1530,7 @@ static void SpriteCB_CreditsMonBg(struct Sprite *sprite)
     }
 
     // Copy sprite data from the associated Pokémon
-    sprite->invisible = gSprites[sprite->sMonSpriteId].invisible;
+    sprite->invisible = TRUE; // no coloured square behind the POKéMON
     sprite->oam.objMode = gSprites[sprite->sMonSpriteId].oam.objMode;
     sprite->oam.affineMode = gSprites[sprite->sMonSpriteId].oam.affineMode;
     sprite->oam.matrixNum = gSprites[sprite->sMonSpriteId].oam.matrixNum;

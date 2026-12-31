@@ -10275,6 +10275,72 @@
       "border_filepath": "data/layouts/LeagueSquare/border.bin",
       "blockdata_filepath": "data/layouts/LeagueSquare/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALACE_LOBBY",
+      "name": "PalaceLobby_Layout",
+      "width": 21,
+      "height": 22,
+      "primary_tileset": "gTileset_PalaceLobby",
+      "secondary_tileset": "gTileset_PalaceLobbyB",
+      "border_filepath": "data/layouts/PalaceLobby/border.bin",
+      "blockdata_filepath": "data/layouts/PalaceLobby/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALACE_STONE",
+      "name": "PalaceStone_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_PalaceStone",
+      "secondary_tileset": "gTileset_PalaceStoneB",
+      "border_filepath": "data/layouts/PalaceStone/border.bin",
+      "blockdata_filepath": "data/layouts/PalaceStone/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALACE_DOJO",
+      "name": "PalaceDojo_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_PalaceDojo",
+      "secondary_tileset": "gTileset_PalaceDojoB",
+      "border_filepath": "data/layouts/PalaceDojo/border.bin",
+      "blockdata_filepath": "data/layouts/PalaceDojo/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALACE_BOOKS",
+      "name": "PalaceBooks_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_PalaceBooks",
+      "secondary_tileset": "gTileset_PalaceBooksB",
+      "border_filepath": "data/layouts/PalaceBooks/border.bin",
+      "blockdata_filepath": "data/layouts/PalaceBooks/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALACE_STAGE",
+      "name": "PalaceStage_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_PalaceStage",
+      "secondary_tileset": "gTileset_PalaceStageB",
+      "border_filepath": "data/layouts/PalaceStage/border.bin",
+      "blockdata_filepath": "data/layouts/PalaceStage/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PALACE_GARDEN",
+      "name": "PalaceGarden_Layout",
+      "width": 17,
+      "height": 22,
+      "primary_tileset": "gTileset_PalaceGarden",
+      "secondary_tileset": "gTileset_PalaceGardenB",
+      "border_filepath": "data/layouts/PalaceGarden/border.bin",
+      "blockdata_filepath": "data/layouts/PalaceGarden/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

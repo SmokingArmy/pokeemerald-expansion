@@ -354,6 +354,21 @@ static const struct SpriteFrameImage sPicTable_DragonLeader[] = {
 static const struct SpriteFrameImage sPicTable_Sevrin[] = {
     overworld_ascending_frames(gObjectEventPic_Sevrin, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Elara[] = {
+    overworld_ascending_frames(gObjectEventPic_Elara, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Luzia[] = {
+    overworld_ascending_frames(gObjectEventPic_Luzia, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Osric[] = {
+    overworld_ascending_frames(gObjectEventPic_Osric, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Thora[] = {
+    overworld_ascending_frames(gObjectEventPic_Thora, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Harlan[] = {
+    overworld_ascending_frames(gObjectEventPic_Harlan, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Snowball[] = {
     overworld_ascending_frames(gObjectEventPic_Snowball, 4, 4),
 };

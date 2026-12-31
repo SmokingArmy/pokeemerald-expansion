@@ -137,8 +137,8 @@ League_Hall::
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
-	call_if_lt VAR_LEAGUE_STATE, 2, League_HallShut
-	call_if_ge VAR_LEAGUE_STATE, 2, League_HallSoon
+	goto_if_ge VAR_LEAGUE_STATE, 2, League_GoIn
+	call League_HallShut
 	closemessage
 	applymovement LOCALID_PLAYER, League_StepBack
 	waitmovement 0
@@ -257,11 +257,11 @@ League_Hall_0:
 	.string "always been.$"
 
 League_Hall_1:
-	.string "GUARD: What a flame! The FOUR are\n"
-	.string "putting on their good shoes. They did\l"
-	.string "not think anybody would come this year.\p"
-	.string "Give them a moment. You have earned\n"
-	.string "one, too.$"
+	.string "GUARD: What a flame! The doors are\n"
+	.string "open. Four of them, one after the\l"
+	.string "other. And then ELARA.\p"
+	.string "There is a nurse inside. Use her. I did\n"
+	.string "not, back then.$"
 
 League_Dragonite_0:
 	.string "DRAGONITE waits with folded wings. Fly\n"
@@ -515,3 +515,10 @@ League_Wiggly_0:
 	.string "WIGGLYTUFF is practising the song for\n"
 	.string "the winner. You feel a little sleepy.$"
 
+League_GoIn:
+	playse SE_DOOR
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_PALACE_LOBBY, 10, 14
+	waitstate
+	releaseall
+	end

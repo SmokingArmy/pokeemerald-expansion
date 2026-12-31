@@ -1089,6 +1089,138 @@ const struct Tileset gTileset_LeagueSquareB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_PalaceLobby =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PalaceLobby,
+    .palettes = gTilesetPalettes_PalaceLobby,
+    .metatiles = gMetatiles_PalaceLobby,
+    .metatileAttributes = gMetatileAttributes_PalaceLobby,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceLobbyB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PalaceLobbyB,
+    .palettes = gTilesetPalettes_PalaceLobbyB,
+    .metatiles = gMetatiles_PalaceLobbyB,
+    .metatileAttributes = gMetatileAttributes_PalaceLobbyB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceStone =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PalaceStone,
+    .palettes = gTilesetPalettes_PalaceStone,
+    .metatiles = gMetatiles_PalaceStone,
+    .metatileAttributes = gMetatileAttributes_PalaceStone,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceStoneB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PalaceStoneB,
+    .palettes = gTilesetPalettes_PalaceStoneB,
+    .metatiles = gMetatiles_PalaceStoneB,
+    .metatileAttributes = gMetatileAttributes_PalaceStoneB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceDojo =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PalaceDojo,
+    .palettes = gTilesetPalettes_PalaceDojo,
+    .metatiles = gMetatiles_PalaceDojo,
+    .metatileAttributes = gMetatileAttributes_PalaceDojo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceDojoB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PalaceDojoB,
+    .palettes = gTilesetPalettes_PalaceDojoB,
+    .metatiles = gMetatiles_PalaceDojoB,
+    .metatileAttributes = gMetatileAttributes_PalaceDojoB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceBooks =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PalaceBooks,
+    .palettes = gTilesetPalettes_PalaceBooks,
+    .metatiles = gMetatiles_PalaceBooks,
+    .metatileAttributes = gMetatileAttributes_PalaceBooks,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceBooksB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PalaceBooksB,
+    .palettes = gTilesetPalettes_PalaceBooksB,
+    .metatiles = gMetatiles_PalaceBooksB,
+    .metatileAttributes = gMetatileAttributes_PalaceBooksB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceStage =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PalaceStage,
+    .palettes = gTilesetPalettes_PalaceStage,
+    .metatiles = gMetatiles_PalaceStage,
+    .metatileAttributes = gMetatileAttributes_PalaceStage,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceStageB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PalaceStageB,
+    .palettes = gTilesetPalettes_PalaceStageB,
+    .metatiles = gMetatiles_PalaceStageB,
+    .metatileAttributes = gMetatileAttributes_PalaceStageB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceGarden =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PalaceGarden,
+    .palettes = gTilesetPalettes_PalaceGarden,
+    .metatiles = gMetatiles_PalaceGarden,
+    .metatileAttributes = gMetatileAttributes_PalaceGarden,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PalaceGardenB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PalaceGardenB,
+    .palettes = gTilesetPalettes_PalaceGardenB,
+    .metatiles = gMetatiles_PalaceGardenB,
+    .metatileAttributes = gMetatileAttributes_PalaceGardenB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

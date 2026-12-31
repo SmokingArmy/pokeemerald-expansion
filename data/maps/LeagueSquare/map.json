@@ -252,6 +252,13 @@
       "elevation": 0,
       "dest_map": "MAP_CHAMPION_HALLS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_PALACE_LOBBY",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [

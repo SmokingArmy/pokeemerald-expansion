@@ -1103,16 +1103,22 @@ static void SpriteCB_Bicycle(struct Sprite *sprite)
 u8 CreateIntroBrendanSprite(s16 x, s16 y)
 {
     u8 playerSpriteId = CreateSprite(&sSpriteTemplate_Brendan, x, y, 2);
-    u8 bicycleSpriteId = CreateSprite(&sSpriteTemplate_BrendanBicycle, x, y + 8, 3);
-    gSprites[bicycleSpriteId].sPlayerSpriteId = playerSpriteId;
+    if (GetSpriteTileStartByTag(TAG_BICYCLE) != 0xFFFF) // no bike in the credits
+    {
+        u8 bicycleSpriteId = CreateSprite(&sSpriteTemplate_BrendanBicycle, x, y + 8, 3);
+        gSprites[bicycleSpriteId].sPlayerSpriteId = playerSpriteId;
+    }
     return playerSpriteId;
 }
 
 u8 CreateIntroMaySprite(s16 x, s16 y)
 {
     u8 playerSpriteId = CreateSprite(&sSpriteTemplate_May, x, y, 2);
-    u8 bicycleSpriteId = CreateSprite(&sSpriteTemplate_MayBicycle, x, y + 8, 3);
-    gSprites[bicycleSpriteId].sPlayerSpriteId = playerSpriteId;
+    if (GetSpriteTileStartByTag(TAG_BICYCLE) != 0xFFFF) // no bike in the credits
+    {
+        u8 bicycleSpriteId = CreateSprite(&sSpriteTemplate_MayBicycle, x, y + 8, 3);
+        gSprites[bicycleSpriteId].sPlayerSpriteId = playerSpriteId;
+    }
     return playerSpriteId;
 }
 

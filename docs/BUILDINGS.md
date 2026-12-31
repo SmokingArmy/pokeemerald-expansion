@@ -59,3 +59,6 @@ Bridges and steps match the road: stone in Evermere, brick steps in Bellin, brow
 - The black house (docs/build_scripts/house): steel hall with four pieces cut out of Northveil, Neon City, Evermere and Tidehaven (drawn from those maps themselves), the room of the field, and the room from the prologue's dream picture
 - Victory Road (docs/build_scripts/league): old sandstone halls in the dark; columns and torches from sheet B (864,894) and (1008,1006)
 - The square of the LEAGUE: golden autumn; marble palace from sheet B (17,2064) in ivory, maples (1456,0) and (1504,0), striped stalls (494,958), winged statues; drawn for it: great bronze bowl, banners
+
+## The palace
+- Lobby: white tile hall, red carpet, nurse and shop counters. Five rooms, each its own look: canyon with a fossil, dojo with tatami, library with a moon floor, theatre with spotlights, glass garden with a pond. Each has its own battle background.

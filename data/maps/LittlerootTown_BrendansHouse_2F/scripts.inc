@@ -1,5 +1,6 @@
 LittlerootTown_BrendansHouse_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_BrendansHouse_2F_EvermereTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, End_DeskFrame
 	.byte 0
 
 LittlerootTown_BrendansHouse_2F_OnTransition:

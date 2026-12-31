@@ -56,6 +56,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorGift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorFeather;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorDad;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sevrin;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Elara;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Luzia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Osric;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Thora;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Harlan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverFisher;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverGran;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverKid;
@@ -508,6 +513,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MIRROR_FEATHER] = &gObjectEventGraphicsInfo_MirrorFeather,
     [OBJ_EVENT_GFX_MIRROR_DAD] = &gObjectEventGraphicsInfo_MirrorDad,
     [OBJ_EVENT_GFX_SEVRIN] = &gObjectEventGraphicsInfo_Sevrin,
+    [OBJ_EVENT_GFX_ELARA] = &gObjectEventGraphicsInfo_Elara,
+    [OBJ_EVENT_GFX_LUZIA] = &gObjectEventGraphicsInfo_Luzia,
+    [OBJ_EVENT_GFX_OSRIC] = &gObjectEventGraphicsInfo_Osric,
+    [OBJ_EVENT_GFX_THORA] = &gObjectEventGraphicsInfo_Thora,
+    [OBJ_EVENT_GFX_HARLAN] = &gObjectEventGraphicsInfo_Harlan,
     [OBJ_EVENT_GFX_SILVER_FISHER] = &gObjectEventGraphicsInfo_SilverFisher,
     [OBJ_EVENT_GFX_SILVER_GRAN] = &gObjectEventGraphicsInfo_SilverGran,
     [OBJ_EVENT_GFX_SILVER_KID] = &gObjectEventGraphicsInfo_SilverKid,

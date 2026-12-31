@@ -2668,6 +2668,60 @@ static void UpdateLeagueSquare(void)
     }
 }
 
+// ---- the palace of the LEAGUE: candles in the library, two lights that wander over the stage
+
+static void SpriteCB_StageLight(struct Sprite *sprite)
+{
+    u32 t = sAmbientClock + sprite->data[0] * 160;
+
+    sprite->x2 = Sin((t * 2 / 3) & 0xFF, 74);
+    sprite->y2 = Sin((t + 40) & 0xFF, 26);
+}
+
+static void UpdatePalace(void)
+{
+    static const u8 sCandles[][2] = {{5, 5}, {11, 5}, {5, 14}, {11, 14}};
+    static const struct OamData sOam16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+    static const struct OamData sOamLight = {.objMode = ST_OAM_OBJ_BLEND, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 2};
+    struct Sprite *sprite;
+    u32 i, k, palette;
+    s32 x, y;
+
+    if (sAmbientClock % 8 != 3)
+        return;
+    if (gMapHeader.mapLayoutId == LAYOUT_PALACE_STAGE)
+    {
+        if (CountSprites(SpriteCB_StageLight) != 0 || !HasRoom(2, 0) || !LoadGfx(sSearchlight_Gfx, sizeof(sSearchlight_Gfx), TAG_SEARCHLIGHT))
+            return;
+        palette = LoadPal(sSearchlight_Pal, TAG_LIGHT_PAL);
+        GetMapSpot(136, 160, &x, &y, 0);
+        for (i = 0; i < 2 && palette != 0xFF; i++)
+        {
+            sprite = CreateAmbientSprite(&sOamLight, TAG_SEARCHLIGHT, palette, SpriteCB_StageLight, x, y, 200);
+            if (sprite != NULL)
+                sprite->data[0] = i;
+        }
+        return;
+    }
+    if (!LoadGfx(sTorchFlame_Gfx, sizeof(sTorchFlame_Gfx), TAG_TORCH_FLAME) || (palette = LoadPal(sTorchFlame_Pal, TAG_TORCH_FLAME)) == 0xFF)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sCandles); i++)
+    {
+        bool32 shown = FALSE;
+
+        for (k = 0; k < MAX_SPRITES; k++)
+            shown |= gSprites[k].inUse && gSprites[k].callback == SpriteCB_TorchFlame && gSprites[k].data[2] == i;
+        if (shown || !HasRoom(1, 0) || !GetMapSpot(sCandles[i][0] * 16 + 8, sCandles[i][1] * 16 - 16, &x, &y, 16))
+            continue;
+        sprite = CreateAmbientSprite(&sOam16, TAG_TORCH_FLAME, palette, SpriteCB_TorchFlame, x, y, 1);
+        if (sprite != NULL)
+        {
+            sprite->data[1] = i;
+            sprite->data[2] = i;
+        }
+    }
+}
+
 static void UpdateHighlands(void)
 {
     u32 palette = LoadPal(sTurbine_Pal, TAG_BLADE);
@@ -2728,6 +2782,8 @@ void UpdateMapAmbience(void)
         UpdateMirror();
     if (InFrostland())
         UpdateFrostland();
+    else if (gMapHeader.mapLayoutId == LAYOUT_PALACE_BOOKS || gMapHeader.mapLayoutId == LAYOUT_PALACE_STAGE)
+        UpdatePalace();
     else if (gMapHeader.mapLayoutId == LAYOUT_CHAMPION_HALLS)
         UpdateTorch();
     else if (gMapHeader.mapLayoutId == LAYOUT_LEAGUE_SQUARE)
