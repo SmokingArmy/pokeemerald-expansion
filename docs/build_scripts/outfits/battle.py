@@ -46,8 +46,9 @@ def ball(a):
         if len(c)<=6 and any(a[max(0,y-2):y+3,max(0,x-2):x+3].ravel().tolist().count(5) for y,x in c):
             for q in c:a[q]=15 if a[q]==8 else 2
     return a
+boy_=lambda g:g=='male'
 def front(n,g):
-    a,_=rd(P+f'front_pics/{F[g]}.png');a=ball(a);o=a.copy();Y,X=np.mgrid[0:64,0:64];boy=g=='male';ct=coat(n,g);lg=legs(n,g)
+    a,_=rd('/home/claude/repo/docs/build_scripts/outfits/brendan_base.png' if boy_(g) else P+f'front_pics/{F[g]}.png');a=ball(a);o=a.copy();Y,X=np.mgrid[0:64,0:64];boy=g=='male';ct=coat(n,g);lg=legs(n,g)
     hip=37;suit=np.isin(a,(6,7,8));top=suit&(Y<hip)&(Y>=15);low=suit&(Y>=hip)
     remap(o,a,top,ct);remap(o,a,low,lg)
     neon=np.isin(a,(9,10,11));hx=neon&(Y>=(16 if boy else 17))&(Y<hip)
@@ -81,7 +82,7 @@ def front(n,g):
     # cuffs, hems and coat tails
     edge_=lambda:None
     if n in('agent','star'):
-        sk=np.isin(a,SKIN)&(Y>18)&(Y<41)
+        sk=np.isin(a,SKIN)&(Y>18)&(Y<41)&(X>26)
         for y,x in np.argwhere(sk):
             for dy,dx in((-1,0),(0,1),(0,-1),(1,0)):
                 q=(y+dy,x+dx)

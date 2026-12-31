@@ -44,7 +44,7 @@ def P_(o,pts,v,ok=None):
     e=np.pad(m,1);i=e[:-2,1:-1]&e[2:,1:-1]&e[1:-1,:-2]&e[1:-1,2:];o[m]=v;o[m&~i]=1;return m&i
 def L_(o,pts,v,m=None,w=1):ln(o,pts,v,m,w)
 def cfront(g):
-    a,_=rd(P+f'front_pics/{F[g]}.png');a=ball(a);o=base(a,g,0);YY,XX=np.mgrid[0:64,0:64];cx=34 if g=='male' else 37
+    a,_=rd('/home/claude/repo/docs/build_scripts/outfits/brendan_base.png' if g=='male' else P+f'front_pics/{F[g]}.png');a=ball(a);o=base(a,g,0);YY,XX=np.mgrid[0:64,0:64];cx=34 if g=='male' else 37
     free=(a==0)|(o==0)
     m=P_(o,[(cx-7,18),(cx+8,18),(cx+13,36),(cx+15,56),(cx+7,58),(cx,54),(cx-8,58),(cx-15,56),(cx-12,36)],7,free)
     o[m&(XX>cx+9)]=6;o[m&(XX<cx-10)]=8;o[m&(YY>=54)]=10

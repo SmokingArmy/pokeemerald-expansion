@@ -72,18 +72,42 @@ static void NexusTrainerBadgeRow(void)
     }
     sMvDexPortrait=TRUE;
 }
+#define NX_PORTRAIT_BACK RGB(2,4,8)
 static bool8 NexusTrainerPortrait(void)
 {
     enum TrainerPicID id=IS_FRLG?(gSaveBlock2Ptr->playerGender==FEMALE?TRAINER_PIC_LEAF:TRAINER_PIC_RED)
         :(gSaveBlock2Ptr->playerGender==FEMALE?TRAINER_PIC_MAY:TRAINER_PIC_BRENDAN);
     const u32 *src=GetTrainerFrontPicData(id);
     const u16 *pal=GetTrainerFrontPicPalette(id);
+    ALIGNED(4) u16 colors[16];
     u8 *pic,x,y;
+    u16 i;
     // Accept only native 64x64 4bpp portraits, never scale or reinterpret other dimensions.
     if(!src || !pal || GetDecompressedDataSize(src)!=2048 || sNexusPageCount+64>MV_TOTAL_TILES)return FALSE;
     pic=AllocUnchecked(2048);if(!pic)return FALSE;
     DecompressDataWithHeaderWram(src,pic);
-    LoadPalette(pal,14*16,32);
+    // Transparent pixels would show the map through the panel. The darkest skin shade (12) joins
+    // the next one (13), and its slot becomes the color of the panel.
+    for(i=0;i<2048;i++)
+    {
+        u8 lo=pic[i]&15,hi=pic[i]>>4;
+        lo=lo==0?12:lo==12?13:lo;hi=hi==0?12:hi==12?13:hi;
+        pic[i]=lo|hi<<4;
+    }
+    // a thin frame behind the hero, like a card photo
+    for(i=0;i<64;i++)
+    {
+        static const u8 sEdge[4]={0,63,0,63};
+        for(x=0;x<4;x++)
+        {
+            u8 px=x<2?sEdge[x]:i,py=x<2?i:sEdge[x];
+            u8 *p=&pic[((py/8)*8+px/8)*32+(py%8)*4+(px%8)/2];
+            u8 shift=(px&1)*4;
+            if(((*p>>shift)&15)==12)*p=(*p&~(15<<shift))|(10<<shift);
+        }
+    }
+    MvCopy16(pal,colors,32);colors[12]=NX_PORTRAIT_BACK;
+    LoadPalette(colors,14*16,32);
     for(y=0;y<8;y++)for(x=0;x<8;x++)
     {
         MvCopy16(pic+(y*8+x)*32,sNexusPageTiles[sNexusPageCount],32);
