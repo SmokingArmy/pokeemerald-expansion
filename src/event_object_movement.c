@@ -688,6 +688,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_People84, OBJ_EVENT_PAL_TAG_PEOPLE_84},
     {gObjectEventPal_NexusCapeMale,         OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE},
     {gObjectEventPal_NexusCapeFemale,       OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE},
+    {gObjectEventPal_RiftRunnerMale,         OBJ_EVENT_PAL_TAG_RIFT_RUNNER_MALE},
+    {gObjectEventPal_RiftRunnerFemale,       OBJ_EVENT_PAL_TAG_RIFT_RUNNER_FEMALE},
     {gObjectEventPal_MultiverseProfessor,   OBJ_EVENT_PAL_TAG_MULTIVERSE_PROFESSOR},
     {gObjectEventPal_NeonLeader,            OBJ_EVENT_PAL_TAG_NEON_LEADER},
     {gObjectEventPal_StarLeader,            OBJ_EVENT_PAL_TAG_STAR_LEADER},
@@ -3453,6 +3455,18 @@ static const struct ObjectEventGraphicsInfo *const sOutfitGraphicsInfoPointers[N
     [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleFishing,
     [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleJetPack,
     [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleJetPack,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_MALE_NORMAL - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerMaleNormal,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_MALE_MACH_BIKE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerMaleMachBike,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_MALE_SURFING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerMaleSurfing,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_MALE_FIELD_MOVE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerMaleFieldMove,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_MALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerMaleFishing,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_FEMALE_NORMAL - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerFemaleNormal,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_FEMALE_MACH_BIKE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerFemaleMachBike,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_FEMALE_SURFING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerFemaleSurfing,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_FEMALE_FIELD_MOVE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerFemaleFieldMove,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_FEMALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerFemaleFishing,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_MALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerMaleJetPack,
+    [OBJ_EVENT_GFX_RIFT_RUNNER_FEMALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_RiftRunnerFemaleJetPack,
 };
 
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
@@ -3560,8 +3574,8 @@ void FreeAndReserveObjectSpritePalettes(void)
 static bool32 IsPlayerPalette(u16 tag)
 {
     if (gSaveBlock2Ptr->playerGender == MALE)
-        return (tag >= OBJ_EVENT_PAL_TAG_MV_MALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_MALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE;
-    return (tag >= OBJ_EVENT_PAL_TAG_MV_FEMALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_FEMALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE;
+        return (tag >= OBJ_EVENT_PAL_TAG_MV_MALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_MALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE || tag == OBJ_EVENT_PAL_TAG_RIFT_RUNNER_MALE;
+    return (tag >= OBJ_EVENT_PAL_TAG_MV_FEMALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_FEMALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE || tag == OBJ_EVENT_PAL_TAG_RIFT_RUNNER_FEMALE;
 }
 
 static const u16 *GetObjectEventPaletteData(u32 index)

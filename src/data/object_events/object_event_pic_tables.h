@@ -572,6 +572,98 @@ static const struct SpriteFrameImage sPicTable_NexusCapeFemaleFishing[] = {
     overworld_ascending_frames(gObjectEventPic_NexusCapeFemaleFishing, 4, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_RiftRunnerMaleNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerMaleNormal, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerFemaleNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerFemaleNormal, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerMaleMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerMaleMachBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerFemaleMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerFemaleMachBike, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerMaleSurfing[] = {
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleSurfing, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerFemaleSurfing[] = {
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleSurfing, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerMaleJetPack[] = {
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RiftRunnerMaleJetPack, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerFemaleJetPack[] = {
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RiftRunnerFemaleJetPack, 4, 4, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerMaleFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerMaleFieldMove, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerFemaleFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerFemaleFieldMove, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerMaleFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerMaleFishing, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_RiftRunnerFemaleFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_RiftRunnerFemaleFishing, 4, 4),
+};
+
 // Multiverse locked protagonist test assets (separate from legacy graphics).
 static const struct SpriteFrameImage sPicTable_MultiverseBrendanNormal[] = {
     overworld_ascending_frames(gObjectEventPic_MultiverseBrendanNormal, 4, 4),

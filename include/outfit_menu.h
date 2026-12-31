@@ -11,6 +11,7 @@ enum PlayerOutfit
 {
     OUTFIT_DEFAULT, // must stay 0: this is what existing saves hold
     OUTFIT_NEXUS_CAPE,
+    OUTFIT_RIFT_RUNNER,
     OUTFIT_COUNT,
 };
 
