@@ -2205,7 +2205,7 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
     if (OW_GFX_COMPRESS)
     {
         // Checking only for compressed here so as not to mess with decorations
-        if (graphicsInfo->compressed)
+        if (graphicsInfo->compressed || IsOmnexionStreamInfo(graphicsInfo))
             spriteTemplate->tileTag = LoadSheetGraphicsInfo(graphicsInfo, graphicsId, NULL);
     }
 
@@ -2222,6 +2222,9 @@ u8 CreateObjectGraphicsSpriteWithTag(u16 graphicsId, void (*callback)(struct Spr
     spriteId = CreateSprite(spriteTemplate, x, y, subpriority);
 
     Free(spriteTemplate);
+
+    if (spriteId != MAX_SPRITES && IsOmnexionStreamInfo(graphicsInfo))
+        gSprites[spriteId].images = graphicsInfo->images; // its frames come in one at a time
 
     if (spriteId != MAX_SPRITES && subspriteTables != NULL)
     {

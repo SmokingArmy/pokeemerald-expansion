@@ -358,3 +358,138 @@ NeonArena_TextSTAR3:
 
 NeonArena_TextSTAR3Lose:
 	.string "They're cheering for you!$"
+
+@ ---- LIVE ARENA: battles in real time (src/live_arena.c) ----
+NeonArena_Live::
+	lock
+	faceplayer
+	goto_if_eq VAR_LIVE_ARENA_BEST, 0, NeonArena_LiveFirst
+	buffernumberstring STR_VAR_1, VAR_LIVE_ARENA_BEST
+	msgbox NeonArena_TextLiveAgain, MSGBOX_DEFAULT
+	goto NeonArena_LiveChoose
+NeonArena_LiveFirst:
+	msgbox NeonArena_TextLive, MSGBOX_DEFAULT
+NeonArena_LiveChoose:
+	dynmultichoice 14, 3, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, NeonArena_OptEnter, NeonArena_OptRules, NeonArena_OptNo
+	switch VAR_RESULT
+	case 0, NeonArena_LiveEnter
+	case 1, NeonArena_LiveRules
+	goto NeonArena_LiveNo
+
+NeonArena_LiveRules:
+	msgbox NeonArena_TextLiveRules, MSGBOX_DEFAULT
+	goto NeonArena_LiveChoose
+
+NeonArena_LiveNo:
+	msgbox NeonArena_TextLiveNo, MSGBOX_DEFAULT
+	release
+	end
+
+NeonArena_LiveEnter:
+	msgbox NeonArena_TextLiveWho, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, NeonArena_LiveNo
+	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+	goto_if_eq VAR_RESULT, SPECIES_EGG, NeonArena_LiveEgg
+	callnative Script_LiveArena
+	waitstate
+	copyvar VAR_0x8006, VAR_RESULT
+	buffernumberstring STR_VAR_1, VAR_0x8006
+	msgbox NeonArena_TextLiveScore, MSGBOX_DEFAULT
+	goto_if_eq VAR_LIVE_ARENA_PRIZES, 0, NeonArena_LivePrize1
+	goto_if_eq VAR_LIVE_ARENA_PRIZES, 1, NeonArena_LivePrize2
+	goto_if_eq VAR_LIVE_ARENA_PRIZES, 2, NeonArena_LivePrize3
+	release
+	end
+NeonArena_LiveEgg:
+	msgbox NeonArena_TextLiveEgg, MSGBOX_DEFAULT
+	release
+	end
+
+NeonArena_LivePrize1:
+	goto_if_lt VAR_LIVE_ARENA_BEST, 1000, NeonArena_LiveNext1
+	msgbox NeonArena_TextLivePrize, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY, 3
+	goto_if_eq VAR_RESULT, FALSE, NeonArena_LiveFull
+	setvar VAR_LIVE_ARENA_PRIZES, 1
+NeonArena_LivePrize2:
+	goto_if_lt VAR_LIVE_ARENA_BEST, 4000, NeonArena_LiveNext2
+	msgbox NeonArena_TextLivePrize, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_CAPSULE
+	goto_if_eq VAR_RESULT, FALSE, NeonArena_LiveFull
+	setvar VAR_LIVE_ARENA_PRIZES, 2
+NeonArena_LivePrize3:
+	goto_if_lt VAR_LIVE_ARENA_BEST, 10000, NeonArena_LiveNext3
+	msgbox NeonArena_TextLivePrize, MSGBOX_DEFAULT
+	giveitem ITEM_ABILITY_PATCH
+	goto_if_eq VAR_RESULT, FALSE, NeonArena_LiveFull
+	setvar VAR_LIVE_ARENA_PRIZES, 3
+	msgbox NeonArena_TextLiveAll, MSGBOX_DEFAULT
+	release
+	end
+NeonArena_LiveNext1:
+	msgbox NeonArena_TextLiveNext1, MSGBOX_DEFAULT
+	release
+	end
+NeonArena_LiveNext2:
+	msgbox NeonArena_TextLiveNext2, MSGBOX_DEFAULT
+	release
+	end
+NeonArena_LiveNext3:
+	msgbox NeonArena_TextLiveNext3, MSGBOX_DEFAULT
+	release
+	end
+NeonArena_LiveFull:
+	msgbox NeonArena_TextLiveFull, MSGBOX_DEFAULT
+	release
+	end
+
+NeonArena_OptEnter:
+	.string "Enter$"
+NeonArena_OptRules:
+	.string "Rules$"
+NeonArena_TextLive:
+	.string "Tired of waiting for your turn?\n"
+	.string "Welcome to the LIVE ARENA!\p"
+	.string "One POKéMON, no turns, no breaks.\n"
+	.string "And you steer it yourself!$"
+NeonArena_TextLiveAgain:
+	.string "Back for more LIVE ARENA?\n"
+	.string "Your best score is {STR_VAR_1}.$"
+NeonArena_TextLiveRules:
+	.string "Walk with the D-pad. Your four moves\n"
+	.string "are on A, B, L and R.\p"
+	.string "A physical move is a lunge. Nothing\n"
+	.string "can hurt you while you fly!\p"
+	.string "A special move is a shot. It goes for\n"
+	.string "whoever you are looking at.\p"
+	.string "A move that hits everybody bursts in\n"
+	.string "all directions. A status move is your\l"
+	.string "shield.\p"
+	.string "See a red mark over a foe? Get out of\n"
+	.string "the way! Every fifth wave is a big one.$"
+NeonArena_TextLiveNo:
+	.string "The ring is always open!$"
+NeonArena_TextLiveWho:
+	.string "Who goes in?$"
+NeonArena_TextLiveEgg:
+	.string "Ha! Let that one hatch first.$"
+NeonArena_TextLiveScore:
+	.string "What a show! {STR_VAR_1} points!$"
+NeonArena_TextLivePrize:
+	.string "That score wins you a prize!$"
+NeonArena_TextLiveNext1:
+	.string "There is a prize at 1000 points.$"
+NeonArena_TextLiveNext2:
+	.string "The next prize waits at 4000 points.$"
+NeonArena_TextLiveNext3:
+	.string "The big prize waits at 10000 points!$"
+NeonArena_TextLiveAll:
+	.string "You have won everything we have.\n"
+	.string "The crowd still wants more, though!$"
+NeonArena_TextLiveFull:
+	.string "Your BAG is full! I will keep it\n"
+	.string "for you.$"

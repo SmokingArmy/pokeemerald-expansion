@@ -105,7 +105,9 @@
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
 #define VAR_VERDANTURF_TOWN_STATE                        0x4055 // Unused Var
+#define VAR_LIVE_ARENA_PRIZES VAR_VERDANTURF_TOWN_STATE // how many of the three prizes were given
 #define VAR_PACIFIDLOG_TOWN_STATE                        0x4056 // Unused Var
+#define VAR_LIVE_ARENA_BEST VAR_PACIFIDLOG_TOWN_STATE // best LIVE ARENA score
 #define VAR_PETALBURG_CITY_STATE                         0x4057
 #define VAR_SLATEPORT_CITY_STATE                         0x4058
 #define VAR_MAUVILLE_CITY_STATE                          0x4059 // Unused Var

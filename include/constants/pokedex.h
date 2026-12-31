@@ -1171,6 +1171,22 @@ enum NationalDexOrder
     F(SEEDOT) \
     F(NUZLEAF) \
     F(SHIFTRY) \
+    F(HOOTHOOT) \
+    F(NOCTOWL) \
+    F(SPINARAK) \
+    F(ARIADOS) \
+    F(KRICKETOT) \
+    F(KRICKETUNE) \
+    F(ZUBAT) \
+    F(GOLBAT) \
+    F(CROBAT) \
+    F(MURKROW) \
+    F(HONCHKROW) \
+    F(GASTLY) \
+    F(HAUNTER) \
+    F(GENGAR) \
+    F(PHANTUMP) \
+    F(TREVENANT) \
     F(AZURILL) \
     F(MARILL) \
     F(AZUMARILL) \
@@ -1197,15 +1213,17 @@ enum NationalDexOrder
     F(FLAREON) \
     F(LEAFEON) \
     F(GLACEON) \
+    F(VOLBEAT) \
+    F(ILLUMISE) \
+    F(CLEFFA) \
+    F(CLEFAIRY) \
+    F(CLEFABLE) \
     F(DRIFTRAY) \
     F(ASTRORAY) \
     F(POLIWAG) \
     F(POLIWHIRL) \
     F(POLIWRATH) \
     F(POLITOED) \
-    F(ZUBAT) \
-    F(GOLBAT) \
-    F(CROBAT) \
     F(ROGGENROLA) \
     F(BOLDORE) \
     F(GIGALITH) \
@@ -1227,9 +1245,6 @@ enum NationalDexOrder
     F(FIZLI) \
     F(ARCORE) \
     F(VOLTARIS) \
-    F(CLEFFA) \
-    F(CLEFAIRY) \
-    F(CLEFABLE) \
     F(MINIOR) \
     F(MURKLUME) \
     F(MOURILUME) \
@@ -1261,6 +1276,17 @@ enum NationalDexOrder
     F(PACHIRISU) \
     F(SANDYGAST) \
     F(PALOSSAND) \
+    F(VENONAT) \
+    F(VENOMOTH) \
+    F(HOUNDOUR) \
+    F(HOUNDOOM) \
+    F(INKAY) \
+    F(MALAMAR) \
+    F(STUNKY) \
+    F(SKUNTANK) \
+    F(MISDREAVUS) \
+    F(MISMAGIUS) \
+    F(UMBREON) \
     F(TENTACOOL) \
     F(TENTACRUEL) \
     F(MANTYKE) \
@@ -1297,6 +1323,18 @@ enum NationalDexOrder
     F(SMOLIV) \
     F(DOLLIV) \
     F(ARBOLIVA) \
+    F(ODDISH) \
+    F(GLOOM) \
+    F(VILEPLUME) \
+    F(BELLOSSOM) \
+    F(PUMPKABOO) \
+    F(GOURGEIST) \
+    F(JOLTIK) \
+    F(GALVANTULA) \
+    F(GOTHITA) \
+    F(GOTHORITA) \
+    F(GOTHITELLE) \
+    F(MIMIKYU) \
     F(BUNNELBY) \
     F(DIGGERSBY) \
     F(BUDEW) \
@@ -1348,6 +1386,17 @@ enum NationalDexOrder
     F(GARCHOMP) \
     F(WOOBAT) \
     F(SWOOBAT) \
+    F(GLIGAR) \
+    F(GLISCOR) \
+    F(DUSKULL) \
+    F(DUSCLOPS) \
+    F(DUSKNOIR) \
+    F(LITWICK) \
+    F(LAMPENT) \
+    F(CHANDELURE) \
+    F(LARVITAR) \
+    F(PUPITAR) \
+    F(TYRANITAR) \
     F(GEODUDE) \
     F(GRAVELER) \
     F(GOLEM) \
@@ -1393,8 +1442,6 @@ enum NationalDexOrder
     F(NATU) \
     F(XATU) \
     F(EMOLGA) \
-    F(HOOTHOOT) \
-    F(NOCTOWL) \
     F(WOOPER) \
     F(QUAGSIRE) \
     F(CLODSIRE) \
@@ -1415,6 +1462,7 @@ enum NationalDexOrder
     F(CORVISQUIRE) \
     F(CORVIKNIGHT) \
     F(HAWLUCHA) \
+    F(ABSOL) \
     F(ELGYEM) \
     F(BEHEEYEM) \
     F(LUNATONE) \
@@ -1440,6 +1488,7 @@ enum NationalDexOrder
     F(SNOM) \
     F(FROSMOTH) \
     F(LAPRAS) \
+    F(FROSLASS) \
     F(BAGON) \
     F(SHELGON) \
     F(SALAMENCE) \
@@ -1458,10 +1507,6 @@ enum NationalDexOrder
     F(PORYGON2) \
     F(PORYGON_Z) \
     F(SIGILYPH) \
-    F(DUSKULL) \
-    F(DUSCLOPS) \
-    F(DUSKNOIR) \
-    F(ABSOL) \
     F(PIDGEY) \
     F(PIDGEOTTO) \
     F(PIDGEOT) \
@@ -1472,8 +1517,6 @@ enum NationalDexOrder
     F(MEOWTH) \
     F(PERSIAN) \
     F(PERRSERKER) \
-    F(VOLBEAT) \
-    F(ILLUMISE) \
     F(TOGEPI) \
     F(TOGETIC) \
     F(TOGEKISS) \
@@ -1482,11 +1525,6 @@ enum NationalDexOrder
     F(DRAGONITE) \
     F(GOLETT) \
     F(GOLURK) \
-    F(LITWICK) \
-    F(LAMPENT) \
-    F(CHANDELURE) \
-    F(MURKROW) \
-    F(HONCHKROW) \
     F(RUFFLET) \
     F(BRAVIARY) \
     F(CHARCADET) \
