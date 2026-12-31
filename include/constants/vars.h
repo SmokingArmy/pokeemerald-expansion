@@ -108,6 +108,8 @@
 #define VAR_LIVE_ARENA_PRIZES VAR_VERDANTURF_TOWN_STATE // how many of the three prizes were given
 #define VAR_PACIFIDLOG_TOWN_STATE                        0x4056 // Unused Var
 #define VAR_LIVE_ARENA_BEST VAR_PACIFIDLOG_TOWN_STATE // best LIVE ARENA score
+#define VAR_LIVE_ARENA_BEST_TIME VAR_ROUTE105_STATE // the same for the time attack
+#define VAR_LIVE_ARENA_BEST_BOSSES VAR_ROUTE106_STATE // and for the boss rush
 #define VAR_PETALBURG_CITY_STATE                         0x4057
 #define VAR_SLATEPORT_CITY_STATE                         0x4058
 #define VAR_MAUVILLE_CITY_STATE                          0x4059 // Unused Var

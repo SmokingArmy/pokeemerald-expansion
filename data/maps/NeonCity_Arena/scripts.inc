@@ -370,11 +370,35 @@ NeonArena_Live::
 NeonArena_LiveFirst:
 	msgbox NeonArena_TextLive, MSGBOX_DEFAULT
 NeonArena_LiveChoose:
-	dynmultichoice 14, 3, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, NeonArena_OptEnter, NeonArena_OptRules, NeonArena_OptNo
+	goto_if_ge VAR_LIVE_ARENA_BEST, 3000, NeonArena_LiveChooseAll
+	dynmultichoice 13, 1, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, NeonArena_OptSurvival, NeonArena_OptTraining, NeonArena_OptRules, NeonArena_OptNo
 	switch VAR_RESULT
-	case 0, NeonArena_LiveEnter
-	case 1, NeonArena_LiveRules
+	case 0, NeonArena_LiveSurvival
+	case 1, NeonArena_LiveTraining
+	case 2, NeonArena_LiveRules
 	goto NeonArena_LiveNo
+NeonArena_LiveChooseAll:
+	dynmultichoice 13, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, NeonArena_OptSurvival, NeonArena_OptTime, NeonArena_OptBosses, NeonArena_OptTraining, NeonArena_OptRules, NeonArena_OptNo
+	switch VAR_RESULT
+	case 0, NeonArena_LiveSurvival
+	case 1, NeonArena_LiveTime
+	case 2, NeonArena_LiveBosses
+	case 3, NeonArena_LiveTraining
+	case 4, NeonArena_LiveRules
+	goto NeonArena_LiveNo
+
+NeonArena_LiveSurvival:
+	setvar VAR_0x8007, 0
+	goto NeonArena_LiveEnter
+NeonArena_LiveTime:
+	setvar VAR_0x8007, 1
+	goto NeonArena_LiveEnter
+NeonArena_LiveBosses:
+	setvar VAR_0x8007, 2
+	goto NeonArena_LiveEnter
+NeonArena_LiveTraining:
+	setvar VAR_0x8007, 3
+	goto NeonArena_LiveEnter
 
 NeonArena_LiveRules:
 	msgbox NeonArena_TextLiveRules, MSGBOX_DEFAULT
@@ -394,14 +418,20 @@ NeonArena_LiveEnter:
 	goto_if_ge VAR_0x8004, PARTY_SIZE, NeonArena_LiveNo
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, NeonArena_LiveEgg
+	copyvar VAR_0x8005, VAR_0x8007
 	callnative Script_LiveArena
 	waitstate
 	copyvar VAR_0x8006, VAR_RESULT
+	goto_if_eq VAR_0x8007, 3, NeonArena_LiveTrained
 	buffernumberstring STR_VAR_1, VAR_0x8006
 	msgbox NeonArena_TextLiveScore, MSGBOX_DEFAULT
 	goto_if_eq VAR_LIVE_ARENA_PRIZES, 0, NeonArena_LivePrize1
 	goto_if_eq VAR_LIVE_ARENA_PRIZES, 1, NeonArena_LivePrize2
 	goto_if_eq VAR_LIVE_ARENA_PRIZES, 2, NeonArena_LivePrize3
+	release
+	end
+NeonArena_LiveTrained:
+	msgbox NeonArena_TextLiveTrained, MSGBOX_DEFAULT
 	release
 	end
 NeonArena_LiveEgg:
@@ -447,28 +477,42 @@ NeonArena_LiveFull:
 	release
 	end
 
-NeonArena_OptEnter:
-	.string "Enter$"
+NeonArena_OptSurvival:
+	.string "Survival$"
+NeonArena_OptTime:
+	.string "Time Attack$"
+NeonArena_OptBosses:
+	.string "Boss Rush$"
+NeonArena_OptTraining:
+	.string "Training$"
+NeonArena_TextLiveTrained:
+	.string "That is how you learn! Come back when\n"
+	.string "you want it for real.$"
 NeonArena_OptRules:
 	.string "Rules$"
 NeonArena_TextLive:
 	.string "Tired of waiting for your turn?\n"
 	.string "Welcome to the LIVE ARENA!\p"
 	.string "One POKéMON, no turns, no breaks.\n"
-	.string "And you steer it yourself!$"
+	.string "And you steer it yourself!\p"
+	.string "It is all NEXUS light: the ring makes\n"
+	.string "the foes, and nobody really gets hurt.\p"
+	.string "Try TRAINING first if you like. Score\n"
+	.string "3000 and I open two more games!$"
 NeonArena_TextLiveAgain:
 	.string "Back for more LIVE ARENA?\n"
 	.string "Your best score is {STR_VAR_1}.$"
 NeonArena_TextLiveRules:
 	.string "Walk with the D-pad. Your four moves\n"
 	.string "are on A, B, L and R.\p"
-	.string "A physical move is a lunge. Nothing\n"
-	.string "can hurt you while you fly!\p"
-	.string "A special move is a shot. It goes for\n"
-	.string "whoever you are looking at.\p"
-	.string "A move that hits everybody bursts in\n"
-	.string "all directions. A status move is your\l"
-	.string "shield.\p"
+	.string "Physical moves are lunges, special\n"
+	.string "moves are shots, and status moves\l"
+	.string "heal, strengthen, weaken or shield.\p"
+	.string "Tap the D-pad twice, or press SELECT,\n"
+	.string "to dodge. Every type has its own way:\p"
+	.string "Electric zips, Rock charges, Psychic\n"
+	.string "teleports, Ice slides…\l"
+	.string "Their attacks differ as well!\p"
 	.string "See a red mark over a foe? Get out of\n"
 	.string "the way! Every fifth wave is a big one.$"
 NeonArena_TextLiveNo:

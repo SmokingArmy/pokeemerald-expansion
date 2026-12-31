@@ -44,13 +44,24 @@
 #define TAG_WARNING  0x5601
 #define TAG_SHADOW   0x5602
 #define TAG_SHIELD   0x5603
+#define TAG_NUMBERS  0x5604
+#define TAG_SIGNS    0x5605
+#define TAG_SPARK    0x5606
+
+// Colours of the ring picture that the game turns: 4 x 6 lights on the edge, 8 rows of the scoreboard
+#define LIGHT_EDGE   112
+#define LIGHT_BOARD  136
+#define CROWD_OTHER  20 // so many rows further down: the crowd in its other pose
 
 #define MAX_FOES     4
 #define FIGHTERS     (MAX_FOES + 1) // the player's POKéMON is number 0
-#define SHOTS        14
+#define SHOTS        20
 #define FLASHES      6
+#define NUMBERS      5
+#define SPARKS       7
 #define FOE_FX       2
-#define FX_SLOTS     (MAX_MON_MOVES + FOE_FX)
+#define FX_BODY      (MAX_MON_MOVES + FOE_FX) // what the player's POKéMON itself leaves behind
+#define FX_SLOTS     (FX_BODY + 1)
 
 // Where the feet may be
 #define RING_LEFT    20
@@ -61,12 +72,16 @@
 
 #define SHIELD_TIME  130
 #define BOSS_EVERY   5
+#define BOOST_TIME   420
+#define TIME_ATTACK  (90 * 60)
 
 enum { WIN_TOP, WIN_MOVES, WIN_BIG };
-enum { STATE_ANNOUNCE, STATE_FIGHT, STATE_CLEARED, STATE_OVER, STATE_LEAVING };
+enum { STATE_ANNOUNCE, STATE_FIGHT, STATE_CLEARED, STATE_OVER, STATE_LEAVING, STATE_PAUSED };
 enum { FOE_APPEARS, FOE_MOVES, FOE_WINDS_UP, FOE_DASHES, FOE_FALLS };
-enum { KIND_CHASER, KIND_SHOOTER, KIND_DASHER };
-enum { ACT_NONE, ACT_STRIKE, ACT_SHOT, ACT_BURST, ACT_SHIELD };
+enum { KIND_CHASER, KIND_SHOOTER, KIND_DASHER, KIND_GUARD };
+enum { ACT_NONE, ACT_STRIKE, ACT_SHOT, ACT_BURST, ACT_SHIELD, ACT_HEX, ACT_BOOST, ACT_HEAL };
+// In the order of signs.png
+enum { AIL_NONE, AIL_BURN, AIL_POISON, AIL_PARALYSIS, AIL_SLEEP, AIL_FREEZE, AIL_WEAK, AIL_CONFUSED, SIGN_STRONG };
 
 struct Fx
 {
@@ -103,13 +118,23 @@ struct Fighter
     s16 wait;
     s32 x, y;       // 24.8, the feet
     s32 vx, vy;     // 24.8, only while it is thrown or dashes
+    u8 ailment;
+    u8 guard;       // frames it still holds its guard up
+    u8 sign;
+    u16 ailmentTime;
+};
+
+struct Spark
+{
+    u8 sprite;
+    u8 timer;
+    bool8 ours;
 };
 
 struct Shot
 {
     bool8 used;
     bool8 ours;
-    bool8 pierces;
     u8 fx;
     u8 life;
     u8 type;
@@ -117,6 +142,9 @@ struct Shot
     u8 struck;      // bits of the fighters it has gone through
     s16 power;
     s32 x, y, vx, vy;
+    u16 flags;
+    u8 range;       // frames it lives, 0 for as far as it goes
+    s8 orbit;       // where on the circle around its owner, -1 once it is off
 };
 
 struct Slot
@@ -163,6 +191,30 @@ struct LiveArena
     u16 tilemaps[2][0x400];
     s16 usualHit;   // what a good hit of this POKéMON takes off: sets how much the others can take
     s16 walkSpeed;
+    u8 mode;
+    bool8 bossCame;
+    u8 pausedState;
+    u8 buffered;    // a button pressed a little too early, 1 to 4
+    u8 bufferTimer;
+    u8 shake;
+    u8 bestCombo;
+    u8 numberSprites[NUMBERS];
+    u8 numberTimers[NUMBERS];
+    struct Spark sparks[SPARKS];
+    u16 boost;      // frames left
+    u8 boostKind;
+    u8 crowdPose;
+    u16 clock;      // time attack: what is left
+    u16 beaten;
+    u32 played;     // frames
+    // How this kind of body moves, see sBodies
+    s32 walkX, walkY;
+    u8 body;        // its type
+    u8 dodge;       // frames left of a dodge
+    u8 dodgeTime;
+    u8 dodgeWait;
+    u8 tapKey;
+    u8 tapTimer;
 };
 
 static EWRAM_DATA struct LiveArena *sArena = NULL;
@@ -174,6 +226,9 @@ static const u32 sBar_Gfx[] = INCGFX_U32("graphics/live_arena/hp_bar.png", ".4bp
 static const u32 sWarning_Gfx[] = INCGFX_U32("graphics/live_arena/warning.png", ".4bpp");
 static const u32 sShadow_Gfx[] = INCGFX_U32("graphics/live_arena/shadow.png", ".4bpp");
 static const u32 sShield_Gfx[] = INCGFX_U32("graphics/live_arena/shield.png", ".4bpp");
+static const u32 sDigits_Gfx[] = INCGFX_U32("graphics/live_arena/digits.png", ".4bpp");
+static const u32 sSigns_Gfx[] = INCGFX_U32("graphics/live_arena/signs.png", ".4bpp");
+static const u32 sSpark_Gfx[] = INCGFX_U32("graphics/live_arena/spark.png", ".4bpp");
 static const u16 sProps_Pal[] = INCGFX_U16("graphics/live_arena/props.pal", ".gbapal");
 
 // 1 panel, 2 bright edge, 3 white, 4 text shadow, 5 empty bar, 6 green, 7 yellow, 8 red, 9 ready, 10 charging, 11 grey
@@ -198,7 +253,7 @@ static const struct WindowTemplate sWindowTemplates[] =
 {
     [WIN_TOP] =   {.bg = 0, .tilemapLeft = 0, .tilemapTop = 0,  .width = 30, .height = 2, .paletteNum = 15, .baseBlock = 1},
     [WIN_MOVES] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 17, .width = 30, .height = 3, .paletteNum = 15, .baseBlock = 61},
-    [WIN_BIG] =   {.bg = 0, .tilemapLeft = 5, .tilemapTop = 7,  .width = 20, .height = 7, .paletteNum = 15, .baseBlock = 151},
+    [WIN_BIG] =   {.bg = 0, .tilemapLeft = 5, .tilemapTop = 6,  .width = 20, .height = 8, .paletteNum = 15, .baseBlock = 151},
     DUMMY_WIN_TEMPLATE,
 };
 
@@ -208,6 +263,9 @@ static const struct SpriteSheet sSheets[] =
     {sWarning_Gfx, sizeof(sWarning_Gfx), TAG_WARNING},
     {sShadow_Gfx, sizeof(sShadow_Gfx), TAG_SHADOW},
     {sShield_Gfx, sizeof(sShield_Gfx), TAG_SHIELD},
+    {sBar_Gfx, NUMBERS * 4 * TILE_SIZE_4BPP, TAG_NUMBERS}, // only holds the place: numbers are drawn into it
+    {sSigns_Gfx, sizeof(sSigns_Gfx), TAG_SIGNS},
+    {sSpark_Gfx, sizeof(sSpark_Gfx), TAG_SPARK},
     {}
 };
 static const struct SpritePalette sPropsPalette = {sProps_Pal, TAG_PROPS};
@@ -215,6 +273,7 @@ static const struct SpritePalette sPropsPalette = {sProps_Pal, TAG_PROPS};
 static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
 static const struct OamData sOam_16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
 static const struct OamData sOam_32x8 = {.shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .priority = 1};
+static const struct OamData sOam_8x8 = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1};
 static const struct OamData sOam_16x8 = {.shape = SPRITE_SHAPE(16x8), .size = SPRITE_SIZE(16x8), .priority = 1};
 
 // What a move of this type looks like in the air: the same pictures as in every other battle
@@ -245,15 +304,159 @@ static const struct Fx sTypeFx[NUMBER_OF_MON_TYPES] =
 };
 
 // From the first wave to the last ones
+// And how it sounds
+static const u16 sTypeSounds[NUMBER_OF_MON_TYPES] =
+{
+    [TYPE_FIGHTING] = SE_M_VITAL_THROW,  [TYPE_FLYING] = SE_M_GUST,          [TYPE_POISON] = SE_M_BUBBLE3,
+    [TYPE_GROUND] = SE_M_SAND_ATTACK,    [TYPE_ROCK] = SE_M_ROCK_THROW,      [TYPE_BUG] = SE_M_RAZOR_WIND2,
+    [TYPE_GHOST] = SE_M_CONFUSE_RAY,     [TYPE_STEEL] = SE_M_SWORDS_DANCE,   [TYPE_FIRE] = SE_M_EMBER,
+    [TYPE_WATER] = SE_M_BUBBLE,          [TYPE_GRASS] = SE_M_RAZOR_WIND,     [TYPE_ELECTRIC] = SE_M_THUNDER_WAVE,
+    [TYPE_PSYCHIC] = SE_M_PSYBEAM,       [TYPE_ICE] = SE_M_ICY_WIND,         [TYPE_DRAGON] = SE_M_DRAGON_RAGE,
+    [TYPE_DARK] = SE_M_FAINT_ATTACK,     [TYPE_FAIRY] = SE_M_CHARM,          [TYPE_COSMIC] = SE_M_MOONLIGHT,
+};
+
+// ---- every type fights its own way ----
+
+enum
+{
+    SHOT_PIERCES = 1 << 0,
+    SHOT_HOMES = 1 << 1,    // follows whoever is near
+    SHOT_RETURNS = 1 << 2,  // comes back, and hits again
+    SHOT_CHAINS = 1 << 3,   // jumps over to the next one
+    SHOT_STAYS = 1 << 4,    // lies where it lands
+    SHOT_ORBITS = 1 << 5,   // goes round its owner first
+    SHOT_SHOVES = 1 << 6,
+    SHOT_ONCE = 1 << 7,     // one of a burst: whoever is hit by one is not hit by the others
+};
+
+struct ShotStyle
+{
+    u8 count;   // side by side
+    u8 speed;   // 8 is usual
+    u8 range;   // frames, 0 for as far as it goes
+    u8 power;   // each, 16 is all of it
+    u8 flags;
+};
+
+static const struct ShotStyle sShotStyles[NUMBER_OF_MON_TYPES] =
+{
+    [TYPE_NONE]     = {1, 8, 0, 16, 0},
+    [TYPE_NORMAL]   = {1, 8, 0, 16, 0},
+    [TYPE_FIGHTING] = {1, 11, 26, 20, 0},                           // a fist of air, short and hard
+    [TYPE_FLYING]   = {1, 11, 0, 13, SHOT_PIERCES | SHOT_SHOVES},   // wind that blows them all away
+    [TYPE_POISON]   = {1, 7, 20, 9, SHOT_STAYS | SHOT_PIERCES},     // a puddle that stays
+    [TYPE_GROUND]   = {1, 6, 40, 20, SHOT_PIERCES | SHOT_SHOVES},
+    [TYPE_ROCK]     = {1, 5, 0, 22, SHOT_PIERCES | SHOT_SHOVES},    // slow, and it goes on
+    [TYPE_BUG]      = {3, 9, 60, 7, SHOT_HOMES},                    // a swarm
+    [TYPE_GHOST]    = {1, 6, 0, 14, SHOT_HOMES | SHOT_PIERCES},
+    [TYPE_STEEL]    = {1, 13, 0, 14, SHOT_PIERCES},                 // a bullet
+    [TYPE_MYSTERY]  = {1, 8, 0, 16, 0},
+    [TYPE_FIRE]     = {3, 7, 24, 9, 0},                             // a breath: all three only up close
+    [TYPE_WATER]    = {2, 7, 0, 9, SHOT_SHOVES},
+    [TYPE_GRASS]    = {2, 9, 56, 7, SHOT_RETURNS | SHOT_PIERCES},   // blades that come back
+    [TYPE_ELECTRIC] = {1, 15, 0, 13, SHOT_CHAINS},
+    [TYPE_PSYCHIC]  = {1, 6, 0, 16, SHOT_HOMES},
+    [TYPE_ICE]      = {3, 9, 44, 7, SHOT_PIERCES},                  // a fan of shards
+    [TYPE_DRAGON]   = {1, 10, 0, 17, SHOT_PIERCES},
+    [TYPE_DARK]     = {2, 12, 30, 11, SHOT_PIERCES},
+    [TYPE_FAIRY]    = {2, 6, 0, 10, SHOT_HOMES},
+    [TYPE_STELLAR]  = {3, 8, 120, 8, SHOT_ORBITS | SHOT_PIERCES},
+    [TYPE_COSMIC]   = {3, 8, 120, 8, SHOT_ORBITS | SHOT_PIERCES},   // stars that circle first
+};
+
+enum { STRIKE_THROUGH = 1, STRIKE_QUAKE = 2, STRIKE_RUSH = 4 };
+
+struct StrikeStyle
+{
+    u8 speed;   // 8 is usual
+    u8 time;    // frames, 11 is usual
+    u8 flags;
+};
+
+static const struct StrikeStyle sStrikeStyles[NUMBER_OF_MON_TYPES] =
+{
+    [TYPE_NONE]     = {8, 11, 0},
+    [TYPE_NORMAL]   = {8, 11, 0},
+    [TYPE_FIGHTING] = {9, 9, STRIKE_RUSH},      // one after the other
+    [TYPE_FLYING]   = {9, 14, STRIKE_THROUGH},
+    [TYPE_POISON]   = {8, 10, 0},
+    [TYPE_GROUND]   = {6, 12, STRIKE_QUAKE},
+    [TYPE_ROCK]     = {6, 12, STRIKE_QUAKE},    // everybody near feels it
+    [TYPE_BUG]      = {10, 8, STRIKE_RUSH},
+    [TYPE_GHOST]    = {8, 13, STRIKE_THROUGH},
+    [TYPE_STEEL]    = {7, 12, STRIKE_QUAKE},
+    [TYPE_MYSTERY]  = {8, 11, 0},
+    [TYPE_FIRE]     = {9, 11, 0},
+    [TYPE_WATER]    = {8, 14, STRIKE_THROUGH},
+    [TYPE_GRASS]    = {8, 11, 0},
+    [TYPE_ELECTRIC] = {12, 10, STRIKE_THROUGH},
+    [TYPE_PSYCHIC]  = {10, 9, 0},
+    [TYPE_ICE]      = {8, 15, STRIKE_THROUGH},
+    [TYPE_DRAGON]   = {9, 14, STRIKE_THROUGH},
+    [TYPE_DARK]     = {11, 9, 0},
+    [TYPE_FAIRY]    = {8, 11, 0},
+    [TYPE_STELLAR]  = {8, 12, STRIKE_THROUGH},
+    [TYPE_COSMIC]   = {8, 12, STRIKE_THROUGH},
+};
+
+enum { DODGE_DASH, DODGE_ZIP, DODGE_TRAIL, DODGE_GLIDE, DODGE_LEAP, DODGE_CHARGE, DODGE_BLINK };
+
+// How a body of this type moves. grip: 16 turns on the spot, 2 is a slide on ice.
+struct Body
+{
+    u8 walk;        // in a hundred of what its SPEED gives
+    u8 grip;
+    u8 dodge;
+    const u8 *dodgeName;
+};
+
+static const struct Body sBodies[NUMBER_OF_MON_TYPES] =
+{
+    [TYPE_NONE]     = {100, 11, DODGE_DASH,   COMPOUND_STRING("DASH")},
+    [TYPE_NORMAL]   = {100, 11, DODGE_DASH,   COMPOUND_STRING("DASH")},
+    [TYPE_FIGHTING] = {106, 14, DODGE_DASH,   COMPOUND_STRING("SIDESTEP")},
+    [TYPE_FLYING]   = {112,  6, DODGE_LEAP,   COMPOUND_STRING("SOAR")},
+    [TYPE_POISON]   = { 94,  8, DODGE_TRAIL,  COMPOUND_STRING("TOXIC STEP")},
+    [TYPE_GROUND]   = { 86,  5, DODGE_CHARGE, COMPOUND_STRING("EARTH CHARGE")},
+    [TYPE_ROCK]     = { 78,  3, DODGE_CHARGE, COMPOUND_STRING("ROCK CHARGE")},
+    [TYPE_BUG]      = {110, 14, DODGE_LEAP,   COMPOUND_STRING("HOP")},
+    [TYPE_GHOST]    = { 98,  4, DODGE_BLINK,  COMPOUND_STRING("VANISH")},
+    [TYPE_STEEL]    = { 80,  4, DODGE_CHARGE, COMPOUND_STRING("IRON CHARGE")},
+    [TYPE_MYSTERY]  = {100, 11, DODGE_DASH,   COMPOUND_STRING("DASH")},
+    [TYPE_FIRE]     = {102,  9, DODGE_TRAIL,  COMPOUND_STRING("FLAME DASH")},
+    [TYPE_WATER]    = { 98,  5, DODGE_GLIDE,  COMPOUND_STRING("WAVE RIDE")},
+    [TYPE_GRASS]    = { 96, 10, DODGE_LEAP,   COMPOUND_STRING("VINE SWING")},
+    [TYPE_ELECTRIC] = {120, 16, DODGE_ZIP,    COMPOUND_STRING("ZIP")},
+    [TYPE_PSYCHIC]  = { 94,  8, DODGE_BLINK,  COMPOUND_STRING("TELEPORT")},
+    [TYPE_ICE]      = {106,  2, DODGE_GLIDE,  COMPOUND_STRING("ICE SLIDE")},
+    [TYPE_DRAGON]   = {100,  6, DODGE_LEAP,   COMPOUND_STRING("DRAGON LEAP")},
+    [TYPE_DARK]     = {108, 12, DODGE_ZIP,    COMPOUND_STRING("SHADOW STEP")},
+    [TYPE_FAIRY]    = {100,  8, DODGE_BLINK,  COMPOUND_STRING("TWINKLE")},
+    [TYPE_STELLAR]  = {102,  5, DODGE_BLINK,  COMPOUND_STRING("WARP")},
+    [TYPE_COSMIC]   = {102,  5, DODGE_BLINK,  COMPOUND_STRING("WARP")},
+};
+
+static const struct { u8 time; u8 wait; u16 speed; } sDodges[] =
+{
+    [DODGE_DASH]   = { 9,  60, 0x440},
+    [DODGE_ZIP]    = { 6,  34, 0x800},
+    [DODGE_TRAIL]  = {11,  75, 0x3C0},
+    [DODGE_GLIDE]  = {18,  70, 0x340},
+    [DODGE_LEAP]   = {22,  70, 0x2C0},
+    [DODGE_CHARGE] = {18, 100, 0x2C0},
+    [DODGE_BLINK]  = { 8,  80, 0},
+};
+
 static const struct Foe sFoes[] =
 {
     {SPECIES_RATTATA, KIND_CHASER},   {SPECIES_ODDISH, KIND_SHOOTER},   {SPECIES_SHINX, KIND_DASHER},
-    {SPECIES_VULPIX, KIND_SHOOTER},   {SPECIES_MACHOP, KIND_CHASER},    {SPECIES_GASTLY, KIND_SHOOTER},
+    {SPECIES_VULPIX, KIND_SHOOTER},   {SPECIES_SANDSHREW, KIND_GUARD}, {SPECIES_MACHOP, KIND_CHASER},    {SPECIES_GASTLY, KIND_SHOOTER},
     {SPECIES_SNEASEL, KIND_DASHER},   {SPECIES_MAGNETON, KIND_SHOOTER}, {SPECIES_SCYTHER, KIND_DASHER},
-    {SPECIES_LUDICOLO, KIND_SHOOTER}, {SPECIES_LAIRON, KIND_CHASER},    {SPECIES_HOUNDOOM, KIND_SHOOTER},
+    {SPECIES_LUDICOLO, KIND_SHOOTER}, {SPECIES_LAIRON, KIND_GUARD},    {SPECIES_HOUNDOOM, KIND_SHOOTER},
     {SPECIES_ABSOL, KIND_DASHER},     {SPECIES_GENGAR, KIND_SHOOTER},   {SPECIES_HERACROSS, KIND_CHASER},
-    {SPECIES_ALAKAZAM, KIND_SHOOTER}, {SPECIES_ZANGOOSE, KIND_DASHER},  {SPECIES_ELECTIVIRE, KIND_CHASER},
+    {SPECIES_SLOWBRO, KIND_GUARD}, {SPECIES_ALAKAZAM, KIND_SHOOTER}, {SPECIES_ZANGOOSE, KIND_DASHER},  {SPECIES_ELECTIVIRE, KIND_CHASER},
 };
+enum { BOOST_POWER = 1, BOOST_BODY = 2, BOOST_SPEED = 4 };
 static const u16 sBosses[] = {SPECIES_ARCANINE, SPECIES_TYRANITAR, SPECIES_METAGROSS, SPECIES_SALAMENCE, SPECIES_GARCHOMP};
 
 // Eight ways, 1/64
@@ -377,6 +580,139 @@ static void UpdateFlashes(void)
     }
 }
 
+static void Spark(s32 x, s32 y, bool32 ours)
+{
+    for (u32 i = 0; i < SPARKS; i++)
+    {
+        struct Spark *spark = &sArena->sparks[i];
+        struct Sprite *sprite = &gSprites[spark->sprite];
+
+        if (spark->timer != 0)
+            continue;
+        spark->timer = 15;
+        spark->ours = ours;
+        sprite->x = x;
+        sprite->y = y;
+        sprite->subpriority = 205;
+        return;
+    }
+}
+
+static void UpdateSparks(void)
+{
+    for (u32 i = 0; i < SPARKS; i++)
+    {
+        struct Spark *spark = &sArena->sparks[i];
+        struct Sprite *sprite = &gSprites[spark->sprite];
+
+        if (spark->timer != 0)
+            spark->timer--;
+        sprite->invisible = spark->timer == 0;
+        sprite->oam.tileNum = sprite->sheetTileStart + (spark->ours ? 0 : 3) + 2 - spark->timer / 5;
+    }
+}
+
+// What a hit took off goes up from it. color is one of the props' colours.
+static void ShowNumber(s32 value, u32 color, s32 x, s32 y)
+{
+    u32 pixels[4 * 8] = {0};
+    u8 digits[4];
+    u32 count = 0, slot = 0;
+    struct Sprite *sprite;
+
+    for (u32 i = 1; i < NUMBERS; i++)
+    {
+        if (sArena->numberTimers[i] < sArena->numberTimers[slot])
+            slot = i;
+    }
+    value = Clamp(value, 1, 999);
+    do
+    {
+        digits[count++] = value % 10;
+        value /= 10;
+    } while (value != 0);
+    for (u32 i = 0; i < count; i++)
+    {
+        const u32 *digit = &sDigits_Gfx[digits[count - 1 - i] * 8];
+        u32 left = 16 - count * 5 / 2 - 1 + i * 5;
+
+        for (u32 row = 0; row < 8; row++)
+        {
+            for (u32 column = 0; column < 7; column++)
+            {
+                u32 pixel = (digit[row] >> (column * 4)) & 0xF;
+                u32 at = left + column;
+                u32 *target = &pixels[at / 8 * 8 + row];
+                u32 shift = at % 8 * 4;
+
+                if (pixel == 2)
+                    *target = (*target & ~(0xF << shift)) | (color << shift);
+                else if (pixel != 0 && ((*target >> shift) & 0xF) == 0)
+                    *target |= pixel << shift;
+            }
+        }
+    }
+    sprite = &gSprites[sArena->numberSprites[slot]];
+    sprite->oam.tileNum = sprite->sheetTileStart + slot * 4;
+    CpuCopy32(pixels, (void *)(OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP), sizeof(pixels));
+    sprite->x = Clamp(x, 14, 226);
+    sprite->y = max(y, 24);
+    sprite->subpriority = 0;
+    sArena->numberTimers[slot] = 34;
+}
+
+static void UpdateNumbers(void)
+{
+    for (u32 i = 0; i < NUMBERS; i++)
+    {
+        struct Sprite *sprite = &gSprites[sArena->numberSprites[i]];
+
+        if (sArena->numberTimers[i] != 0 && --sArena->numberTimers[i] > 18 && sprite->y > 22)
+            sprite->y--;
+        sprite->invisible = sArena->numberTimers[i] == 0;
+    }
+}
+
+static void SetLight(u32 color, u16 value)
+{
+    gPlttBufferUnfaded[color] = value;
+    gPlttBufferFaded[color] = value;
+}
+
+// The edge runs, the scoreboard plays, the crowd jumps (more so when it goes well), and a heavy hit shakes the floor
+static void UpdateHall(void)
+{
+    u32 cheer = sArena->state == STATE_CLEARED || sArena->combo >= 4 ? 10 : sArena->combo >= 2 ? 18 : 32;
+
+    if (!gPaletteFade.active)
+    {
+        if (sArena->timer % 5 == 0)
+        {
+            u32 step = sArena->timer / 5;
+
+            for (u32 i = 0; i < 24; i++)
+                SetLight(LIGHT_EDGE + i / 6 * 6 + (i + step) % 6, sRing_Pal[LIGHT_EDGE + i - 16]);
+        }
+        if (sArena->timer % 7 == 0)
+        {
+            u32 level = 2 + Random() % 6;
+
+            for (u32 i = 0; i < 8; i++)
+                SetLight(LIGHT_BOARD + i, i <= level ? sRing_Pal[LIGHT_BOARD + i - 16] : RGB(2, 3, 6));
+        }
+    }
+    if (sArena->timer % cheer == 0)
+    {
+        sArena->crowdPose ^= 1;
+        CpuCopy16(&sRing_Map[(1 + (sArena->crowdPose ? CROWD_OTHER : 0)) * 32], &sArena->tilemaps[1][1 * 32], 4 * 32 * sizeof(u16));
+        ScheduleBgCopyTilemapToVram(1);
+    }
+    if (sArena->shake != 0)
+        sArena->shake--;
+    SetGpuReg(REG_OFFSET_BG1HOFS, sArena->shake == 0 ? 0 : sArena->shake & 2 ? 2 : -2);
+    SetGpuReg(REG_OFFSET_BG1VOFS, sArena->shake & 1);
+}
+
 // ---- panels ----
 
 static void DrawPanel(u32 window)
@@ -412,9 +748,21 @@ static void DrawTop(void)
     FillWindowPixelRect(WIN_TOP, PIXEL_FILL(5), 64, 6, HP_WIDTH, 4);
     FillWindowPixelRect(WIN_TOP, PIXEL_FILL(width > HP_WIDTH / 2 ? 6 : width > HP_WIDTH / 5 ? 7 : 8), 64, 6, width, 4);
     sArena->shownHp = width;
-    ConvertIntToDecimalStringN(gStringVar1, sArena->wave, STR_CONV_MODE_LEFT_ALIGN, 2);
-    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("WAVE {STR_VAR_1}"));
-    Print(WIN_TOP, FONT_NARROW, 134, 1, sTextColor_Bright, gStringVar4);
+    if (sArena->mode == LIVE_ARENA_TIME)
+    {
+        u32 seconds = (sArena->clock + 59) / 60;
+
+        ConvertIntToDecimalStringN(gStringVar1, seconds / 60, STR_CONV_MODE_LEFT_ALIGN, 1);
+        ConvertIntToDecimalStringN(gStringVar2, seconds % 60, STR_CONV_MODE_LEADING_ZEROS, 2);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("TIME {STR_VAR_1}:{STR_VAR_2}"));
+        Print(WIN_TOP, FONT_NARROW, 134, 1, seconds <= 10 ? sTextColor_Gold : sTextColor_Bright, gStringVar4);
+    }
+    else
+    {
+        ConvertIntToDecimalStringN(gStringVar1, sArena->wave, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(gStringVar4, sArena->mode == LIVE_ARENA_TRAINING ? COMPOUND_STRING("TRAINING") : sArena->mode == LIVE_ARENA_BOSSES ? COMPOUND_STRING("BOSS {STR_VAR_1}") : COMPOUND_STRING("WAVE {STR_VAR_1}"));
+        Print(WIN_TOP, FONT_NARROW, 134, 1, sTextColor_Bright, gStringVar4);
+    }
     ConvertIntToDecimalStringN(gStringVar1, sArena->score, STR_CONV_MODE_LEADING_ZEROS, 5);
     Print(WIN_TOP, FONT_NARROW, 236 - GetStringWidth(FONT_NARROW, gStringVar1, 0), 1, sTextColor_White, gStringVar1);
     if (sArena->combo > 1)
@@ -531,22 +879,48 @@ static void HideBig(void)
     CopyWindowToVram(WIN_BIG, COPYWIN_MAP);
 }
 
+static bool32 IsBossWave(void)
+{
+    return sArena->mode == LIVE_ARENA_BOSSES || (sArena->mode == LIVE_ARENA_SURVIVAL && sArena->wave % BOSS_EVERY == 0);
+}
+
+static u32 RecordVar(void)
+{
+    static const u16 sVars[] = {VAR_LIVE_ARENA_BEST, VAR_LIVE_ARENA_BEST_TIME, VAR_LIVE_ARENA_BEST_BOSSES};
+
+    return sVars[min(sArena->mode, ARRAY_COUNT(sVars) - 1)];
+}
+
 static void DrawAnnouncement(void)
 {
     DrawPanel(WIN_BIG);
     ConvertIntToDecimalStringN(gStringVar1, sArena->wave, STR_CONV_MODE_LEFT_ALIGN, 2);
-    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("WAVE {STR_VAR_1}"));
-    PrintCentered(8, sTextColor_Bright, gStringVar4);
-    if (sArena->wave % BOSS_EVERY == 0)
+    StringExpandPlaceholders(gStringVar4, sArena->mode == LIVE_ARENA_TIME ? COMPOUND_STRING("TIME ATTACK")
+                                        : sArena->mode == LIVE_ARENA_TRAINING ? COMPOUND_STRING("TRAINING")
+                                        : sArena->mode == LIVE_ARENA_BOSSES ? COMPOUND_STRING("BOSS {STR_VAR_1}") : COMPOUND_STRING("WAVE {STR_VAR_1}"));
+    PrintCentered(6, sTextColor_Bright, gStringVar4);
+    if (IsBossWave())
     {
         StringCopy(gStringVar1, GetSpeciesName(sArena->foes[0].species));
         StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} enters the ring!"));
         PrintCentered(28, sTextColor_Gold, gStringVar4);
     }
+    else if (sArena->mode == LIVE_ARENA_TIME)
+    {
+        PrintCentered(24, sTextColor_White, COMPOUND_STRING("90 seconds. Beat as many"));
+        PrintCentered(38, sTextColor_White, COMPOUND_STRING("as you can!"));
+    }
+    else if (sArena->mode == LIVE_ARENA_TRAINING)
+    {
+        PrintCentered(21, sTextColor_White, COMPOUND_STRING("Nothing can hurt you here."));
+        PrintCentered(34, sTextColor_White, COMPOUND_STRING("D-pad twice, or SELECT:"));
+        PrintCentered(46, sTextColor_Gold, sBodies[sArena->body].dodgeName);
+    }
     else if (sArena->wave == 1)
     {
-        PrintCentered(26, sTextColor_White, COMPOUND_STRING("Move with the D-pad."));
-        PrintCentered(38, sTextColor_White, COMPOUND_STRING("Attack with A, B, L and R."));
+        PrintCentered(21, sTextColor_White, COMPOUND_STRING("Attack with A, B, L and R."));
+        PrintCentered(34, sTextColor_White, COMPOUND_STRING("D-pad twice, or SELECT:"));
+        PrintCentered(46, sTextColor_Gold, sBodies[sArena->body].dodgeName);
     }
     else
     {
@@ -555,17 +929,54 @@ static void DrawAnnouncement(void)
     ShowBig();
 }
 
-static void DrawResult(void)
+static void DrawPause(void)
 {
     DrawPanel(WIN_BIG);
-    PrintCentered(4, sTextColor_Bright, sArena->newBest ? COMPOUND_STRING("NEW RECORD!") : COMPOUND_STRING("What a fight!"));
-    ConvertIntToDecimalStringN(gStringVar1, sArena->wave, STR_CONV_MODE_LEFT_ALIGN, 2);
-    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Wave {STR_VAR_1}"));
-    PrintCentered(20, sTextColor_White, gStringVar4);
-    ConvertIntToDecimalStringN(gStringVar1, sArena->score, STR_CONV_MODE_LEFT_ALIGN, 5);
-    ConvertIntToDecimalStringN(gStringVar2, VarGet(VAR_LIVE_ARENA_BEST), STR_CONV_MODE_LEFT_ALIGN, 5);
-    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Score {STR_VAR_1}   Best {STR_VAR_2}"));
-    PrintCentered(36, sTextColor_Gold, gStringVar4);
+    PrintCentered(6, sTextColor_Bright, COMPOUND_STRING("PAUSED"));
+    PrintCentered(24, sTextColor_White, COMPOUND_STRING("START: back to the fight"));
+    PrintCentered(36, sTextColor_White, COMPOUND_STRING("SELECT: leave the ring"));
+    ConvertIntToDecimalStringN(gStringVar1, VarGet(RecordVar()), STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Best score {STR_VAR_1}"));
+    if (sArena->mode != LIVE_ARENA_TRAINING)
+        PrintCentered(48, sTextColor_Gold, gStringVar4);
+    ShowBig();
+}
+
+static const u8 *RankName(u32 score)
+{
+    return score >= 18000 ? COMPOUND_STRING("NEXUS RANK") : score >= 10000 ? COMPOUND_STRING("PLATINUM RANK") : score >= 6000 ? COMPOUND_STRING("GOLD RANK")
+         : score >= 3000 ? COMPOUND_STRING("SILVER RANK") : score >= 1000 ? COMPOUND_STRING("BRONZE RANK") : COMPOUND_STRING("What a fight!");
+}
+
+static void PrintBoth(u32 y, const u8 *color, const u8 *format, u32 first, u32 second)
+{
+    ConvertIntToDecimalStringN(gStringVar1, first, STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(gStringVar2, second, STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringExpandPlaceholders(gStringVar4, format);
+    PrintCentered(y, color, gStringVar4);
+}
+
+static void DrawResult(void)
+{
+    u32 seconds = sArena->played / 60;
+
+    DrawPanel(WIN_BIG);
+    if (sArena->mode == LIVE_ARENA_TRAINING)
+        PrintCentered(3, sTextColor_Bright, COMPOUND_STRING("Good training!"));
+    else if (sArena->newBest)
+        PrintCentered(3, sTextColor_Bright, COMPOUND_STRING("NEW RECORD!"));
+    else
+        PrintCentered(3, sTextColor_Bright, RankName(sArena->score));
+    if (sArena->newBest && sArena->mode == LIVE_ARENA_SURVIVAL && sArena->score >= 1000)
+        PrintCentered(15, sTextColor_Gold, RankName(sArena->score));
+    else if (sArena->mode != LIVE_ARENA_TRAINING)
+        PrintBoth(15, sTextColor_Dim, COMPOUND_STRING("Best score {STR_VAR_1}"), VarGet(RecordVar()), 0);
+    PrintBoth(27, sTextColor_Gold, COMPOUND_STRING("Score {STR_VAR_1}   Wave {STR_VAR_2}"), sArena->score, sArena->wave);
+    PrintBoth(38, sTextColor_White, COMPOUND_STRING("Beaten {STR_VAR_1}   Best combo x{STR_VAR_2}"), sArena->beaten, sArena->bestCombo);
+    ConvertIntToDecimalStringN(gStringVar1, seconds / 60, STR_CONV_MODE_LEFT_ALIGN, 2);
+    ConvertIntToDecimalStringN(gStringVar2, seconds % 60, STR_CONV_MODE_LEADING_ZEROS, 2);
+    StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Time {STR_VAR_1}:{STR_VAR_2}"));
+    PrintCentered(49, sTextColor_White, gStringVar4);
     ShowBig();
 }
 
@@ -589,6 +1000,7 @@ static void AddFighterSprites(struct Fighter *fighter, u32 graphicsId)
         CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, ST_OAM_AFFINE_DOUBLE);
     }
     fighter->shadow = AddSprite(TAG_SHADOW, TAG_PROPS, &sOam_16x8);
+    fighter->sign = AddSprite(TAG_SIGNS, TAG_PROPS, &sOam_8x8);
     fighter->bar = fighter->warning = MAX_SPRITES;
     if (fighter != &sArena->fighters[0])
     {
@@ -608,6 +1020,7 @@ static void RemoveFighter(struct Fighter *fighter)
     }
     DestroySprite(sprite);
     DestroySprite(&gSprites[fighter->shadow]);
+    DestroySprite(&gSprites[fighter->sign]);
     if (fighter->bar != MAX_SPRITES)
         DestroySprite(&gSprites[fighter->bar]);
     if (fighter->warning != MAX_SPRITES)
@@ -628,6 +1041,14 @@ static void PoseFighter(struct Fighter *fighter)
         StartSpriteAnim(sprite, anim);
     sprite->x = x;
     sprite->y = y + 2 - height / 2;
+    if (fighter == &sArena->fighters[0] && sArena->dodge != 0)
+    {
+        u32 kind = sBodies[sArena->body].dodge;
+
+        if (kind == DODGE_LEAP)
+            sprite->y -= gSineTable[sArena->dodge * 128 / sArena->dodgeTime] * 26 / 256;
+        blink = kind == DODGE_BLINK || (kind == DODGE_ZIP && (sArena->dodge & 1));
+    }
     if (fighter->boss)
     {
         s32 scale = 160; // bigger than life
@@ -645,6 +1066,17 @@ static void PoseFighter(struct Fighter *fighter)
     shadow->y = y;
     shadow->subpriority = 210;
     shadow->invisible = FALSE;
+    {
+        struct Sprite *sign = &gSprites[fighter->sign];
+        bool32 us = fighter == &sArena->fighters[0];
+        u32 shown = fighter->ailment != AIL_NONE ? fighter->ailment : us && sArena->boost != 0 ? SIGN_STRONG : 0;
+
+        sign->x = us ? x : x + 20;
+        sign->y = max(fighter->boss ? y - height * 8 / 5 + 8 : y - height + 2 - (us ? 3 : 0), 24);
+        sign->subpriority = 0;
+        sign->oam.tileNum = sign->sheetTileStart + (shown != 0 ? shown - 1 : 0);
+        sign->invisible = shown == 0 || fighter->state == FOE_FALLS || (us && fighter->ailment == AIL_NONE && sArena->boost < 60 && (sArena->boost & 4));
+    }
     if (fighter->bar != MAX_SPRITES)
     {
         struct Sprite *bar = &gSprites[fighter->bar];
@@ -659,7 +1091,8 @@ static void PoseFighter(struct Fighter *fighter)
         warning->x = x;
         warning->y = max(top - 11, 24);
         warning->subpriority = 0;
-        warning->invisible = fighter->state != FOE_WINDS_UP;
+        warning->oam.tileNum = warning->sheetTileStart + (fighter->guard != 0 ? 4 : 0);
+        warning->invisible = fighter->state != FOE_WINDS_UP && fighter->guard == 0;
     }
 }
 
@@ -694,6 +1127,12 @@ static s32 Quickness(u32 species)
     return Clamp(gSpeciesInfo[species].baseSpeed * 16 / 80, 9, 24);
 }
 
+// How far on the fight is. The boss rush starts where it hurts.
+static s32 Heat(void)
+{
+    return sArena->mode == LIVE_ARENA_BOSSES ? 3 + sArena->wave * 2 : sArena->wave;
+}
+
 static s32 ForDifficulty(s32 value)
 {
     return PlayDifficulty() == PLAY_EASY ? value * 3 / 4 : PlayDifficulty() == PLAY_HARD ? value * 5 / 4 : value;
@@ -705,80 +1144,250 @@ static void AddScore(u32 points)
     sArena->scoreShown = FALSE;
 }
 
-static void HurtFoe(u32 i, s32 power, u32 moveType, s32 fromX, s32 fromY)
+// ---- ailments: burn and poison wear it down, paralysis slows it, sleep and ice stop it for a moment ----
+
+static u32 AilmentOf(u32 moveEffect)
+{
+    switch (moveEffect)
+    {
+    case MOVE_EFFECT_BURN:
+        return AIL_BURN;
+    case MOVE_EFFECT_POISON:
+    case MOVE_EFFECT_TOXIC:
+        return AIL_POISON;
+    case MOVE_EFFECT_PARALYSIS:
+        return AIL_PARALYSIS;
+    case MOVE_EFFECT_SLEEP:
+        return AIL_SLEEP;
+    case MOVE_EFFECT_FREEZE:
+        return AIL_FREEZE;
+    case MOVE_EFFECT_CONFUSION:
+        return AIL_CONFUSED;
+    default:
+        return AIL_NONE;
+    }
+}
+
+// What the move does besides, and how often in a hundred
+static u32 MoveAilment(u32 move, u32 *chance)
+{
+    *chance = 100;
+    if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+    {
+        u32 ailment = AilmentOf(GetMoveNonVolatileStatus(move));
+
+        if (ailment != AIL_NONE)
+            return ailment;
+        if (GetMoveEffect(move) == EFFECT_CONFUSE)
+            return AIL_CONFUSED;
+        if (GetMoveEffect(move) == EFFECT_LEECH_SEED)
+            return AIL_POISON;
+    }
+    for (u32 i = 0; i < GetMoveAdditionalEffectCount(move); i++)
+    {
+        const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, i);
+        u32 ailment = AilmentOf(effect->moveEffect);
+
+        if (effect->self)
+            continue;
+        if (effect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
+            ailment = AIL_WEAK;
+        if (ailment == AIL_NONE)
+            continue;
+        if (effect->chance != 0)
+            *chance = effect->chance + 5;
+        return ailment;
+    }
+    return AIL_NONE;
+}
+
+static bool32 HasType(u32 species, u32 type)
+{
+    return gSpeciesInfo[species].types[0] == type || gSpeciesInfo[species].types[1] == type;
+}
+
+static void Afflict(struct Fighter *fighter, u32 ailment)
+{
+    static const u16 sTimes[] = {[AIL_BURN] = 300, [AIL_POISON] = 360, [AIL_PARALYSIS] = 300, [AIL_SLEEP] = 140, [AIL_FREEZE] = 90, [AIL_WEAK] = 300, [AIL_CONFUSED] = 150};
+    bool32 us = fighter == &sArena->fighters[0];
+
+    if (ailment == AIL_NONE || fighter->ailment != AIL_NONE || fighter->hp <= 0)
+        return;
+    if ((ailment == AIL_BURN && HasType(fighter->species, TYPE_FIRE)) || (ailment == AIL_FREEZE && HasType(fighter->species, TYPE_ICE))
+     || (ailment == AIL_PARALYSIS && HasType(fighter->species, TYPE_ELECTRIC))
+     || (ailment == AIL_POISON && (HasType(fighter->species, TYPE_POISON) || HasType(fighter->species, TYPE_STEEL))))
+        return;
+    if ((us || fighter->boss) && (ailment == AIL_SLEEP || ailment == AIL_FREEZE || ailment == AIL_CONFUSED))
+        ailment = AIL_PARALYSIS; // nobody takes the pad out of the player's hands, or the big one out of the fight
+    fighter->ailment = ailment;
+    fighter->ailmentTime = us ? 200 : sTimes[ailment];
+    if (!us && (ailment == AIL_SLEEP || ailment == AIL_FREEZE))
+    {
+        fighter->state = FOE_MOVES;
+        fighter->guard = 0;
+        fighter->wait = fighter->slowness;
+    }
+}
+
+static void FoeFalls(struct Fighter *foe)
+{
+    foe->hp = 0;
+    foe->state = FOE_FALLS;
+    foe->timer = 0;
+    foe->guard = 0;
+    foe->ailment = AIL_NONE;
+    foe->moving = FALSE;
+    PlayCry_Normal(foe->species, 0);
+    sArena->beaten++;
+    sArena->combo = min(sArena->combo + 1, 9);
+    sArena->bestCombo = max(sArena->bestCombo, sArena->combo);
+    sArena->comboTimer = 150;
+    if (foe->boss)
+        sArena->shake = 24;
+    AddScore((foe->boss ? 500 : 50 + sArena->wave * 5) * sArena->combo);
+}
+
+// Every so often a burn or poison takes its share
+static void AilmentWorks(struct Fighter *fighter)
+{
+    bool32 us = fighter == &sArena->fighters[0];
+
+    if (fighter->ailment == AIL_NONE)
+        return;
+    if (--fighter->ailmentTime == 0)
+    {
+        fighter->ailment = AIL_NONE;
+        return;
+    }
+    if ((fighter->ailment == AIL_BURN || fighter->ailment == AIL_POISON) && fighter->ailmentTime % 45 == 0)
+    {
+        s32 share = max(1, fighter->maxHp / (us ? 40 : fighter->boss ? 60 : fighter->ailment == AIL_POISON ? 16 : 22));
+
+        if (us)
+        {
+            fighter->hp = max(min(1, fighter->hp), fighter->hp - share);
+            return;
+        }
+        fighter->hp -= share;
+        ShowNumber(share, fighter->ailment == AIL_BURN ? 11 : 10, fighter->x >> 8, (fighter->y >> 8) - 22);
+        if (fighter->hp <= 0)
+            FoeFalls(fighter);
+    }
+}
+
+// move is what hit it; without power it only carries its ailment
+static void HurtFoe(u32 i, s32 power, u32 type, u32 move, bool32 shoves, s32 fromX, s32 fromY)
 {
     struct Fighter *foe = &sArena->fighters[i];
-    u32 modifier = TypeModifier(moveType, foe->species);
+    u32 modifier = TypeModifier(type, foe->species), chance = 0;
     s32 dx = (foe->x - fromX) >> 8, dy = (foe->y - fromY) >> 8;
     s32 distance = max(1, Distance(dx, dy));
-    s32 push = foe->boss ? 0x100 : 0x300;
+    s32 push = foe->boss ? 0x100 : foe->guard != 0 ? 0x80 : 0x300;
+    u32 ailment = move == MOVE_NONE ? AIL_NONE : MoveAilment(move, &chance);
 
-    foe->hp -= max(1, power * (s32)modifier / 16);
+    if (shoves)
+        push = push * 2;
+    if (power != 0)
+    {
+        if (sArena->boost != 0 && (sArena->boostKind & BOOST_POWER))
+            power = power * 3 / 2;
+        if (foe->ailment == AIL_WEAK)
+            power = power * 5 / 4;
+        if (foe->ailment == AIL_SLEEP || foe->ailment == AIL_FREEZE)
+        {
+            power = power * 3 / 2;
+            foe->ailment = AIL_NONE;
+        }
+        power = max(1, power * (s32)modifier / 16);
+        if (foe->guard != 0)
+            power = max(1, power / 4);
+        foe->hp -= power;
+        ShowNumber(power, foe->guard != 0 ? 13 : modifier > 16 ? 4 : modifier < 16 ? 13 : 2, foe->x >> 8, (foe->y >> 8) - 24);
+        if (power * 3 >= foe->maxHp || modifier > 16)
+            sArena->shake = max(sArena->shake, 8);
+    }
     foe->hurt = 12;
     foe->vx = dx * push / distance;
     foe->vy = dy * push / distance;
     Flash(foe->x >> 8, (foe->y >> 8) - 12);
-    PlaySE(modifier > 16 ? SE_SUPER_EFFECTIVE : modifier < 16 ? SE_NOT_EFFECTIVE : SE_EFFECTIVE);
+    if (foe->guard != 0)
+        PlaySE(SE_M_REFLECT);
+    else
+        PlaySE(modifier > 16 ? SE_SUPER_EFFECTIVE : modifier < 16 ? SE_NOT_EFFECTIVE : SE_EFFECTIVE);
     // Only a heavy hit breaks what it was about to do, and never what the big one does
-    if (!foe->boss && power * (s32)modifier / 16 * 5 >= foe->maxHp * 2 && (foe->state == FOE_WINDS_UP || foe->state == FOE_DASHES))
+    if (!foe->boss && power * 5 >= foe->maxHp * 2 && (foe->state == FOE_WINDS_UP || foe->state == FOE_DASHES))
     {
         foe->state = FOE_MOVES;
         foe->wait = foe->slowness;
     }
     if (foe->hp <= 0)
+        FoeFalls(foe);
+    else if (foe->guard == 0 && Random() % 100 < chance)
+        Afflict(foe, ailment);
+}
+
+static void EndRun(void)
+{
+    struct Fighter *us = &sArena->fighters[0];
+
+    if (sArena->mode != LIVE_ARENA_TRAINING)
     {
-        foe->hp = 0;
-        foe->state = FOE_FALLS;
-        foe->timer = 0;
-        foe->moving = FALSE;
-        PlayCry_Normal(foe->species, 0);
-        sArena->combo = min(sArena->combo + 1, 9);
-        sArena->comboTimer = 150;
-        AddScore((foe->boss ? 500 : 50 + sArena->wave * 5) * sArena->combo);
+        sArena->newBest = sArena->score > VarGet(RecordVar());
+        if (sArena->newBest)
+            VarSet(RecordVar(), sArena->score);
     }
+    sArena->state = STATE_OVER;
+    sArena->timer = 0;
+    us->moving = FALSE;
+    FadeOutBGM(3);
 }
 
 static void HurtUs(const struct Fighter *foe, s32 power, u32 moveType, s32 fromX, s32 fromY)
 {
+    static const u8 sTypeAilments[NUMBER_OF_MON_TYPES] = {[TYPE_FIRE] = AIL_BURN, [TYPE_ELECTRIC] = AIL_PARALYSIS, [TYPE_ICE] = AIL_PARALYSIS, [TYPE_POISON] = AIL_POISON};
     struct Fighter *us = &sArena->fighters[0];
     s32 dx = (us->x - fromX) >> 8, dy = (us->y - fromY) >> 8;
     s32 distance = max(1, Distance(dx, dy));
 
-    if (us->hurt != 0 || sArena->strike != 0 || us->hp <= 0 || sArena->state != STATE_FIGHT)
+    if (us->hurt != 0 || sArena->strike != 0 || sArena->dodge != 0 || us->hp <= 0 || sArena->state != STATE_FIGHT)
         return;
-    us->vx = dx * 0x280 / distance;
-    us->vy = dy * 0x280 / distance;
+    // The heavy ones hardly move
+    us->vx = dx * (sBodies[sArena->body].dodge == DODGE_CHARGE ? 0xC0 : 0x280) / distance;
+    us->vy = dy * (sBodies[sArena->body].dodge == DODGE_CHARGE ? 0xC0 : 0x280) / distance;
     if (sArena->shield != 0)
     {
         us->hurt = 16;
         PlaySE(SE_M_REFLECT);
         return;
     }
-    us->hp = max(0, us->hp - power * (s32)TypeModifier(moveType, us->species) / 16);
+    power = max(1, power * (s32)TypeModifier(moveType, us->species) / 16);
+    if (sArena->boost != 0 && (sArena->boostKind & BOOST_BODY))
+        power = max(1, power * 2 / 3);
     us->hurt = 50;
     sArena->combo = 0;
     sArena->scoreShown = FALSE;
+    sArena->shake = max(sArena->shake, 10);
     Flash(us->x >> 8, (us->y >> 8) - 12);
     PlaySE(SE_EFFECTIVE);
+    if (sArena->mode == LIVE_ARENA_TRAINING)
+        return;
+    us->hp = max(0, us->hp - power);
+    ShowNumber(power, 5, us->x >> 8, (us->y >> 8) - 26);
     if (us->hp == 0)
     {
-        u32 best = VarGet(VAR_LIVE_ARENA_BEST);
-
-        sArena->newBest = sArena->score > best;
-        if (sArena->newBest)
-            VarSet(VAR_LIVE_ARENA_BEST, sArena->score);
-        sArena->state = STATE_OVER;
-        sArena->timer = 0;
         us->state = FOE_FALLS;
-        us->moving = FALSE;
-        FadeOutBGM(3);
+        EndRun();
         PlayCry_Normal(us->species, 0);
+    }
+    else if (Random() % 6 == 0)
+    {
+        Afflict(us, sTypeAilments[moveType]);
     }
 }
 
-// ---- shots ----
+// ---- what flies ----
 
-static void Shoot(bool32 ours, u32 fx, u32 type, s32 power, bool32 pierces, s32 x, s32 y, s32 vx, s32 vy)
+static struct Shot *Shoot(bool32 ours, u32 fx, u32 type, s32 power, u32 flags, s32 x, s32 y, s32 vx, s32 vy)
 {
     for (u32 i = 0; i < SHOTS; i++)
     {
@@ -787,23 +1396,24 @@ static void Shoot(bool32 ours, u32 fx, u32 type, s32 power, bool32 pierces, s32 
 
         if (shot->used)
             continue;
+        CpuFill16(0, shot, sizeof(*shot));
         shot->sprite = AddSprite(look->tag, look->tag, look->size == 4 ? &sOam_32x32 : &sOam_16x16);
         if (shot->sprite == MAX_SPRITES)
-            return;
+            return NULL;
         shot->used = TRUE;
         shot->ours = ours;
-        shot->pierces = pierces;
+        shot->flags = flags;
+        shot->orbit = -1;
         shot->fx = fx;
         shot->type = type;
         shot->power = power;
-        shot->life = 0;
-        shot->struck = 0;
         shot->x = x;
         shot->y = y;
         shot->vx = vx;
         shot->vy = vy;
-        return;
+        return shot;
     }
+    return NULL;
 }
 
 static void RemoveShot(struct Shot *shot)
@@ -812,8 +1422,85 @@ static void RemoveShot(struct Shot *shot)
     shot->used = FALSE;
 }
 
+static bool32 CanBeHit(const struct Fighter *foe)
+{
+    return foe->used && foe->state != FOE_APPEARS && foe->state != FOE_FALLS;
+}
+
+// The nearest one to hit, not counting those in the mask; 0 is nobody
+static u32 Nearest(s32 x, s32 y, u32 not, s32 within)
+{
+    u32 nearest = 0;
+
+    for (u32 i = 1; i < FIGHTERS; i++)
+    {
+        struct Fighter *foe = &sArena->fighters[i];
+        s32 distance;
+
+        if (!CanBeHit(foe) || (not & (1 << i)))
+            continue;
+        distance = Distance((foe->x - x) >> 8, (foe->y - y) >> 8);
+        if (distance < within)
+        {
+            within = distance;
+            nearest = i;
+        }
+    }
+    return nearest;
+}
+
+// Turns a shot a little towards a point; keeps its speed
+static void Steer(struct Shot *shot, s32 x, s32 y, s32 strength)
+{
+    s32 dx = (x - shot->x) >> 8, dy = (y - shot->y) >> 8;
+    s32 distance = max(1, Distance(dx, dy)), speed = max(1, Distance(shot->vx, shot->vy)), now;
+
+    shot->vx += dx * strength / distance;
+    shot->vy += dy * strength / distance;
+    now = max(1, Distance(shot->vx, shot->vy));
+    shot->vx = shot->vx * speed / now;
+    shot->vy = shot->vy * speed / now;
+}
+
+static void ShotHits(struct Shot *shot, u32 j)
+{
+    u32 move = shot->fx < MAX_MON_MOVES ? sArena->slots[shot->fx].move : MOVE_NONE;
+
+    shot->struck |= 1 << j;
+    if (shot->flags & SHOT_ONCE)
+    {
+        for (u32 i = 0; i < SHOTS; i++)
+        {
+            struct Shot *other = &sArena->shots[i];
+
+            if (other->used && other->ours && (other->flags & SHOT_ONCE) && other->fx == shot->fx)
+                other->struck |= 1 << j;
+        }
+    }
+    HurtFoe(j, shot->power, shot->type, move, shot->flags & SHOT_SHOVES, shot->x - shot->vx * 4, shot->y - shot->vy * 4);
+    if (shot->flags & SHOT_CHAINS)
+    {
+        u32 next = Nearest(shot->x, shot->y, shot->struck, 110);
+
+        if (next != 0)
+        {
+            struct Fighter *foe = &sArena->fighters[next];
+            s32 dx = (foe->x - shot->x) >> 8, dy = (foe->y - shot->y) >> 8, distance = max(1, Distance(dx, dy));
+
+            shot->power = max(1, shot->power * 2 / 3);
+            shot->vx = dx * 0x700 / distance;
+            shot->vy = dy * 0x700 / distance;
+            return;
+        }
+    }
+    if (!(shot->flags & (SHOT_PIERCES | SHOT_STAYS)))
+        RemoveShot(shot);
+}
+
 static void UpdateShots(void)
 {
+    struct Fighter *us = &sArena->fighters[0];
+
     for (u32 i = 0; i < SHOTS; i++)
     {
         struct Shot *shot = &sArena->shots[i];
@@ -823,12 +1510,57 @@ static void UpdateShots(void)
 
         if (!shot->used)
             continue;
-        shot->x += shot->vx;
-        shot->y += shot->vy;
         shot->life++;
+        if (shot->orbit >= 0)
+        {
+            u32 angle = (shot->orbit * 2 + shot->life * 6) & 0xFF;
+
+            shot->x = us->x + gSineTable[angle + 64] * 28;
+            shot->y = us->y + gSineTable[angle] * 20;
+            if (shot->life % 24 == 0)
+                shot->struck = 0;
+            if (shot->life >= 72)
+            {
+                // Off they go
+                u32 target = Nearest(shot->x, shot->y, 0, 200);
+                s32 dx = target != 0 ? (sArena->fighters[target].x - shot->x) >> 8 : sFourWays[us->facing][0];
+                s32 dy = target != 0 ? (sArena->fighters[target].y - shot->y) >> 8 : sFourWays[us->facing][1];
+                s32 distance = max(1, Distance(dx, dy));
+
+                shot->orbit = -1;
+                shot->struck = 0;
+                shot->vx = dx * 0x480 / distance;
+                shot->vy = dy * 0x480 / distance;
+            }
+        }
+        else
+        {
+            if (shot->flags & SHOT_HOMES)
+            {
+                u32 target = Nearest(shot->x, shot->y, shot->struck, 120);
+
+                if (target != 0)
+                    Steer(shot, sArena->fighters[target].x, sArena->fighters[target].y, 70);
+            }
+            if ((shot->flags & SHOT_RETURNS) && shot->life >= shot->range / 2)
+            {
+                if (shot->life == shot->range / 2)
+                    shot->struck = 0;
+                Steer(shot, us->x, us->y, 200);
+            }
+            shot->x += shot->vx;
+            shot->y += shot->vy;
+        }
+        if ((shot->flags & SHOT_STAYS) && shot->life >= shot->range)
+        {
+            shot->vx = shot->vy = 0;
+            if (shot->life % 28 == 0)
+                shot->struck = 0;
+        }
         x = shot->x >> 8;
         y = shot->y >> 8;
-        if (x < 6 || x > 234 || y < RING_TOP - 10 || y > RING_BOTTOM + 8 || shot->life > 120)
+        if ((shot->orbit < 0 && (x < 6 || x > 234 || y < RING_TOP - 10 || y > RING_BOTTOM + 8))
+         || shot->life > (shot->range == 0 ? 150 : shot->flags & SHOT_STAYS ? shot->range + 110 : shot->range))
         {
             RemoveShot(shot);
             continue;
@@ -836,31 +1568,24 @@ static void UpdateShots(void)
         look = &sArena->fx[shot->fx];
         sprite = &gSprites[shot->sprite];
         sprite->x = x;
-        sprite->y = y - 10;
+        sprite->y = shot->flags & SHOT_STAYS && shot->vx == 0 && shot->vy == 0 ? y - 3 : y - 10;
         sprite->subpriority = 199 - y;
         sprite->oam.tileNum = sprite->sheetTileStart + shot->life / 4 % look->frames * look->size * look->size;
-        sprite->invisible = FALSE;
+        sprite->invisible = (shot->flags & SHOT_STAYS) && shot->life > shot->range + 85 && (shot->life & 2);
+        if (shot->life % 5 == 2 && (shot->vx != 0 || shot->vy != 0))
+            Spark(x, y - 9, shot->ours);
         if (shot->ours)
         {
-            for (u32 j = 1; j < FIGHTERS; j++)
+            for (u32 j = 1; j < FIGHTERS && shot->used; j++)
             {
                 struct Fighter *foe = &sArena->fighters[j];
                 s32 reach = foe->boss ? 24 : 15;
 
-                if (!foe->used || foe->state == FOE_APPEARS || foe->state == FOE_FALLS || (shot->struck & (1 << j)))
-                    continue;
-                if (abs((foe->x >> 8) - x) >= reach || abs((foe->y >> 8) - y) >= reach)
-                    continue;
-                shot->struck |= 1 << j;
-                HurtFoe(j, shot->power, shot->type, shot->x - shot->vx * 4, shot->y - shot->vy * 4);
-                if (!shot->pierces)
-                {
-                    RemoveShot(shot);
-                    break;
-                }
+                if (CanBeHit(foe) && !(shot->struck & (1 << j)) && abs((foe->x >> 8) - x) < reach && abs((foe->y >> 8) - y) < reach)
+                    ShotHits(shot, j);
             }
         }
-        else if (abs((sArena->fighters[0].x >> 8) - x) < 10 && abs((sArena->fighters[0].y >> 8) - y) < 10)
+        else if (abs((us->x >> 8) - x) < 10 && abs((us->y >> 8) - y) < 10 && sArena->dodge == 0)
         {
             HurtUs(NULL, shot->power, shot->type, shot->x - shot->vx * 4, shot->y - shot->vy * 4);
             RemoveShot(shot);
@@ -901,6 +1626,8 @@ static void UseSlot(u32 i)
 {
     struct Slot *slot = &sArena->slots[i];
     struct Fighter *us = &sArena->fighters[0];
+    const struct StrikeStyle *strike = &sStrikeStyles[slot->type < NUMBER_OF_MON_TYPES ? slot->type : TYPE_NORMAL];
+    const struct ShotStyle *style = &sShotStyles[slot->type < NUMBER_OF_MON_TYPES ? slot->type : TYPE_NORMAL];
     s32 dx, dy;
 
     Aim(&dx, &dy);
@@ -908,20 +1635,61 @@ static void UseSlot(u32 i)
     switch (slot->action)
     {
     case ACT_STRIKE:
-        sArena->strike = 11;
+        sArena->strike = strike->time;
         sArena->strikeSlot = i;
         sArena->struck = 0;
-        us->vx = dx * 9 / 2;
-        us->vy = dy * 9 / 2;
-        PlaySE(SE_M_JUMP_KICK);
+        us->vx = dx * strike->speed * 9 / 16;
+        us->vy = dy * strike->speed * 9 / 16;
+        if (GetMovePriority(slot->move) > 0 || GetMovePower(slot->move) <= 50)
+        {
+            // Light and quick ones reach further
+            us->vx = us->vx * 5 / 4;
+            us->vy = us->vy * 5 / 4;
+        }
+        PlaySE(slot->type == TYPE_NORMAL || sTypeSounds[slot->type] == 0 ? SE_M_JUMP_KICK : sTypeSounds[slot->type]);
         break;
     case ACT_SHOT:
-        Shoot(TRUE, slot->fx, slot->type, slot->power, GetMovePower(slot->move) >= 100, us->x, us->y, dx * 4, dy * 4);
-        PlaySE(SE_M_SWIFT);
+    {
+        // A strong one is a little slower, and goes through everybody
+        s32 power = GetMovePower(slot->move), speed = style->speed * (power >= 100 ? 7 : power <= 65 ? 9 : 8);
+        u32 flags = style->flags | (power >= 100 && !(style->flags & SHOT_CHAINS) ? SHOT_PIERCES : 0);
+
+        for (s32 k = 0; k < style->count; k++)
+        {
+            s32 turn = style->count == 1 ? 0 : k * 2 - (style->count - 1); // -1 1, or -2 0 2
+            struct Shot *shot = Shoot(TRUE, slot->fx, slot->type, max(1, slot->power * style->power / 16), flags, us->x, us->y,
+                                      (dx - dy * turn / 7) * speed / 16, (dy + dx * turn / 7) * speed / 16);
+
+            if (shot == NULL)
+                break;
+            shot->range = style->range;
+            if (flags & SHOT_ORBITS)
+                shot->orbit = k * 128 / style->count;
+        }
+        PlaySE(sTypeSounds[slot->type] == 0 ? SE_M_SWIFT : sTypeSounds[slot->type]);
+        break;
+    }
+    case ACT_HEX:
+        for (u32 j = 0; j < 8; j++)
+            Shoot(TRUE, slot->fx, slot->type, 0, SHOT_PIERCES | SHOT_ONCE, us->x, us->y, sEightWays[j][0] * 9, sEightWays[j][1] * 9);
+        PlaySE(sTypeSounds[slot->type] == 0 ? SE_M_STAT_DECREASE : sTypeSounds[slot->type]);
+        break;
+    case ACT_BOOST:
+        sArena->boost = BOOST_TIME;
+        sArena->boostKind = slot->power;
+        Flash(us->x >> 8, (us->y >> 8) - 12);
+        PlaySE(SE_M_STAT_INCREASE);
+        break;
+    case ACT_HEAL:
+        us->hp = min(us->maxHp, us->hp + us->maxHp * 2 / 5);
+        us->ailment = AIL_NONE;
+        ShowNumber(us->maxHp * 2 / 5, 3, us->x >> 8, (us->y >> 8) - 26);
+        PlaySE(SE_M_HEAL_BELL);
         break;
     case ACT_BURST:
         for (u32 j = 0; j < 8; j++)
-            Shoot(TRUE, slot->fx, slot->type, slot->power, TRUE, us->x, us->y, sEightWays[j][0] * 13, sEightWays[j][1] * 13);
+            Shoot(TRUE, slot->fx, slot->type, slot->power, SHOT_PIERCES | SHOT_ONCE, us->x, us->y, sEightWays[j][0] * 13, sEightWays[j][1] * 13);
+        sArena->shake = max(sArena->shake, 6);
         PlaySE(SE_M_HYPER_BEAM2);
         break;
     case ACT_SHIELD:
@@ -930,6 +1698,109 @@ static void UseSlot(u32 i)
         PlaySE(SE_M_REFLECT);
         break;
     }
+}
+
+static void StartDodge(s32 dx, s32 dy)
+{
+    struct Fighter *us = &sArena->fighters[0];
+    u32 kind = sBodies[sArena->body].dodge;
+    s32 speed = sDodges[kind].speed;
+
+    if (dx == 0 && dy == 0)
+    {
+        dx = sFourWays[us->facing][0];
+        dy = sFourWays[us->facing][1];
+    }
+    if (dx != 0 && dy != 0)
+        speed = speed * 3 / 4;
+    sArena->dodge = sArena->dodgeTime = sDodges[kind].time;
+    sArena->dodgeWait = sDodges[kind].wait;
+    sArena->struck = 0;
+    us->vx = dx * speed;
+    us->vy = dy * speed;
+    switch (kind)
+    {
+    case DODGE_BLINK:
+        Flash(us->x >> 8, (us->y >> 8) - 12);
+        us->x += dx * (dy != 0 ? 0x2C00 : 0x3C00);
+        us->y += dy * (dx != 0 ? 0x2000 : 0x2C00);
+        KeepInside(&us->x, &us->y);
+        Flash(us->x >> 8, (us->y >> 8) - 12);
+        PlaySE(SE_M_TELEPORT);
+        break;
+    case DODGE_ZIP:
+        PlaySE(sArena->body == TYPE_ELECTRIC ? SE_M_THUNDER_WAVE : SE_M_FAINT_ATTACK);
+        break;
+    case DODGE_CHARGE:
+        PlaySE(SE_M_ROCK_THROW);
+        break;
+    case DODGE_LEAP:
+        PlaySE(SE_LEDGE);
+        break;
+    default:
+        PlaySE(sTypeSounds[sArena->body] == 0 ? SE_M_RAZOR_WIND2 : sTypeSounds[sArena->body]);
+        break;
+    }
+}
+
+static void UpdateDodge(void)
+{
+    struct Fighter *us = &sArena->fighters[0];
+    u32 kind = sBodies[sArena->body].dodge;
+
+    sArena->dodge--;
+    us->moving = TRUE;
+    if (sArena->dodge % 3 == 0 && kind != DODGE_LEAP)
+        Spark(us->x >> 8, (us->y >> 8) - 6, TRUE);
+    if (kind == DODGE_TRAIL && sArena->dodge % 4 == 1)
+    {
+        struct Shot *shot = Shoot(TRUE, FX_BODY, sArena->body, max(1, sArena->usualHit / 4), SHOT_STAYS | SHOT_PIERCES, us->x, us->y, 0, 0);
+
+        if (shot != NULL)
+            shot->range = 1;
+    }
+    if (kind == DODGE_CHARGE)
+    {
+        for (u32 i = 1; i < FIGHTERS; i++)
+        {
+            struct Fighter *foe = &sArena->fighters[i];
+
+            if (!CanBeHit(foe) || (sArena->struck & (1 << i)) || abs(foe->x - us->x) >> 8 >= 22 || abs(foe->y - us->y) >> 8 >= 20)
+                continue;
+            sArena->struck |= 1 << i;
+            sArena->shake = max(sArena->shake, 10);
+            HurtFoe(i, max(1, sArena->usualHit / 2), sArena->body, MOVE_NONE, TRUE, us->x, us->y);
+        }
+    }
+    if (sArena->dodge == 0)
+    {
+        // Ice and water glide on, the others stand
+        sArena->walkX = kind == DODGE_GLIDE ? us->vx / 2 : 0;
+        sArena->walkY = kind == DODGE_GLIDE ? us->vy / 2 : 0;
+        us->vx = us->vy = 0;
+        us->hurt = max(us->hurt, 6);
+    }
+}
+
+// Twice the same way on the D-pad, or SELECT
+static bool32 WantsDodge(void)
+{
+    u32 key = gMain.newKeys & DPAD_ANY;
+
+    if (sArena->tapTimer != 0)
+        sArena->tapTimer--;
+    if (JOY_NEW(SELECT_BUTTON))
+        return TRUE;
+    if (key == 0)
+        return FALSE;
+    if (sArena->tapTimer != 0 && sArena->tapKey == key)
+    {
+        sArena->tapTimer = 0;
+        return TRUE;
+    }
+    sArena->tapKey = key;
+    sArena->tapTimer = 14;
+    return FALSE;
 }
 
 static void UpdateUs(void)
@@ -942,9 +1813,34 @@ static void UpdateUs(void)
         us->hurt--;
     if (sArena->shield != 0)
         sArena->shield--;
-    if (sArena->strike != 0)
+    if (sArena->boost != 0)
+        sArena->boost--;
+    if (sArena->state == STATE_FIGHT)
+        AilmentWorks(us);
+    // A press a moment too early still counts
+    if (sArena->bufferTimer != 0 && --sArena->bufferTimer == 0)
+        sArena->buffered = 0;
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (JOY_NEW(sButtons[i]))
+        {
+            sArena->buffered = i + 1;
+            sArena->bufferTimer = 14;
+        }
+    }
+    if (sArena->dodgeWait != 0)
+        sArena->dodgeWait--;
+    if (sArena->dodge != 0)
+    {
+        UpdateDodge();
+    }
+    else if (sArena->strike != 0)
     {
         struct Slot *slot = &sArena->slots[sArena->strikeSlot];
+        u32 style = sStrikeStyles[slot->type].flags;
+
+        if (sArena->strike % 3 == 0)
+            Spark(us->x >> 8, (us->y >> 8) - 6, TRUE);
 
         sArena->strike--;
         for (u32 i = 1; i < FIGHTERS; i++)
@@ -957,12 +1853,30 @@ static void UpdateUs(void)
             if (abs(foe->x - us->x) >> 8 < reach && abs(foe->y - us->y) >> 8 < reach)
             {
                 sArena->struck |= 1 << i;
-                HurtFoe(i, slot->power, slot->type, us->x, us->y);
+                HurtFoe(i, slot->power, slot->type, slot->move, FALSE, us->x, us->y);
+                if (style & STRIKE_RUSH)
+                    slot->wait = min(slot->wait, 14); // the next one comes at once
+                if (style & STRIKE_QUAKE)
+                {
+                    // The floor carries it on to everybody near
+                    sArena->shake = max(sArena->shake, 12);
+                    for (u32 j = 1; j < FIGHTERS; j++)
+                    {
+                        struct Fighter *other = &sArena->fighters[j];
+
+                        if (!CanBeHit(other) || (sArena->struck & (1 << j)) || Distance((other->x - us->x) >> 8, (other->y - us->y) >> 8) > 52)
+                            continue;
+                        sArena->struck |= 1 << j;
+                        HurtFoe(j, max(1, slot->power / 2), slot->type, MOVE_NONE, TRUE, us->x, us->y);
+                    }
+                }
+                us->hurt = max(us->hurt, 14);
+                if (style & STRIKE_THROUGH)
+                    continue;
                 // Bounces off, out of its reach
                 us->vx = -us->vx / 3;
                 us->vy = -us->vy / 3;
                 sArena->strike = min(sArena->strike, 5);
-                us->hurt = max(us->hurt, 14);
             }
         }
         if (sArena->strike == 0)
@@ -974,21 +1888,34 @@ static void UpdateUs(void)
         s32 dx = JOY_HELD(DPAD_LEFT) ? -1 : JOY_HELD(DPAD_RIGHT) ? 1 : 0;
         s32 dy = JOY_HELD(DPAD_UP) ? -1 : JOY_HELD(DPAD_DOWN) ? 1 : 0;
         s32 speed = dx != 0 && dy != 0 ? sArena->walkSpeed * 3 / 4 : sArena->walkSpeed;
+        s32 grip = sBodies[sArena->body].grip;
 
-        us->x += dx * speed;
-        us->y += dy * speed;
+        if (us->ailment == AIL_PARALYSIS)
+            speed = speed * 2 / 3;
+        if (sArena->boost != 0 && (sArena->boostKind & BOOST_SPEED))
+            speed = speed * 5 / 4;
+        // The grip decides how soon it goes the way it should
+        sArena->walkX += (dx * speed - sArena->walkX) * grip / 16;
+        sArena->walkY += (dy * speed - sArena->walkY) * grip / 16;
+        us->x += sArena->walkX;
+        us->y += sArena->walkY;
         us->moving = dx != 0 || dy != 0;
         // Going diagonally it keeps looking where it looked, if that is still one of the two ways
         if (us->moving && !(dx != 0 && dx == sFourWays[us->facing][0]) && !(dy != 0 && dy == sFourWays[us->facing][1]))
             us->facing = dx < 0 ? DIR_WEST : dx > 0 ? DIR_EAST : dy < 0 ? DIR_NORTH : DIR_SOUTH;
         us->vx = us->vx * 7 / 8;
         us->vy = us->vy * 7 / 8;
-        if (sArena->state == STATE_FIGHT)
+        if (WantsDodge() && sArena->dodgeWait == 0 && sArena->state == STATE_FIGHT)
+        {
+            StartDodge(dx, dy);
+        }
+        else if (sArena->state == STATE_FIGHT)
         {
             for (u32 i = 0; i < MAX_MON_MOVES; i++)
             {
-                if (JOY_HELD(sButtons[i]) && sArena->slots[i].action != ACT_NONE && sArena->slots[i].wait == 0)
+                if ((JOY_HELD(sButtons[i]) || sArena->buffered == i + 1) && sArena->slots[i].action != ACT_NONE && sArena->slots[i].wait == 0)
                 {
+                    sArena->buffered = 0;
                     UseSlot(i);
                     break;
                 }
@@ -1006,24 +1933,38 @@ static void UpdateUs(void)
 
 // ---- the others ----
 
+static s32 FoePower(const struct Fighter *foe, s32 power)
+{
+    power = ForDifficulty(power * Strength(foe->species) / 16);
+    if (foe->ailment == AIL_BURN || foe->ailment == AIL_WEAK)
+        power = power * 2 / 3;
+    return max(1, power);
+}
+
+// The big one, once half of it is gone: faster, and it charges again and again
+static bool32 Rages(const struct Fighter *foe)
+{
+    return foe->boss && foe->hp * 2 < foe->maxHp;
+}
+
 static void FoeAttacks(struct Fighter *foe, s32 dx, s32 dy, s32 distance)
 {
     struct Fighter *us = &sArena->fighters[0];
     u32 type = gSpeciesInfo[foe->species].types[0];
-    s32 power = ForDifficulty((9 + sArena->wave) * Strength(foe->species) / 16);
+    s32 power = FoePower(foe, 8 + Heat() * 3 / 2);
 
     foe->state = FOE_MOVES;
-    foe->wait = foe->slowness;
+    foe->wait = Rages(foe) ? foe->slowness / 2 : foe->slowness;
     if (foe->boss && (Random() & 1))
     {
         for (u32 i = 0; i < 8; i++)
-            Shoot(FALSE, foe->fx, type, power, FALSE, foe->x, foe->y, sEightWays[i][0] * 7, sEightWays[i][1] * 7);
+            Shoot(FALSE, foe->fx, type, power, 0, foe->x, foe->y, sEightWays[i][0] * 7, sEightWays[i][1] * 7);
         PlaySE(SE_M_HYPER_BEAM2);
     }
     else if (foe->kind == KIND_SHOOTER)
     {
-        Shoot(FALSE, foe->fx, type, power, FALSE, foe->x, foe->y, dx * 0x1E0 / distance, dy * 0x1E0 / distance);
-        PlaySE(SE_M_SWIFT);
+        Shoot(FALSE, foe->fx, type, power, 0, foe->x, foe->y, dx * 0x1E0 / distance, dy * 0x1E0 / distance);
+        PlaySE(sTypeSounds[type] == 0 ? SE_M_SWIFT : sTypeSounds[type]);
     }
     else
     {
@@ -1046,6 +1987,19 @@ static void UpdateFoe(u32 i)
 
     if (foe->hurt != 0)
         foe->hurt--;
+    if (foe->guard != 0)
+        foe->guard--;
+    if (foe->state != FOE_FALLS && foe->state != FOE_APPEARS)
+        AilmentWorks(foe);
+    if (foe->ailment == AIL_PARALYSIS || foe->guard != 0)
+        speed /= 2;
+    if (Rages(foe))
+        speed = speed * 4 / 3;
+    if (foe->state == FOE_MOVES && (foe->ailment == AIL_SLEEP || foe->ailment == AIL_FREEZE))
+    {
+        foe->moving = FALSE;
+        return;
+    }
     switch (foe->state)
     {
     case FOE_APPEARS:
@@ -1070,6 +2024,17 @@ static void UpdateFoe(u32 i)
             mx = i & 1 ? dy : -dy; // and goes round
             my = i & 1 ? -dx : dx;
         }
+        else if (foe->kind != KIND_SHOOTER && !foe->boss && Quickness(foe->species) >= 18 && distance > 44)
+        {
+            // The quick ones do not run into what comes their way: they swing round to the side
+            mx = dx * 3 / 4 + (i & 1 ? dy : -dy);
+            my = dy * 3 / 4 + (i & 1 ? -dx : dx);
+        }
+        if (foe->ailment == AIL_CONFUSED)
+        {
+            mx = -mx;
+            my = -my;
+        }
         // Not all in one spot
         for (u32 j = 1; j < FIGHTERS; j++)
         {
@@ -1092,10 +2057,16 @@ static void UpdateFoe(u32 i)
         if (foe->wait > 0)
             foe->wait--;
         distance = max(1, Distance(dx, dy));
+        if (foe->wait == 0 && foe->kind == KIND_GUARD && foe->guard == 0 && !foe->boss && Random() % 3 != 0)
+        {
+            foe->guard = 75;
+            foe->wait = 80;
+        }
         if (foe->wait == 0 && (foe->kind != KIND_CHASER || foe->boss) && (foe->kind == KIND_SHOOTER || foe->boss || distance < 100) && us->hp > 0)
         {
             foe->state = FOE_WINDS_UP;
-            foe->timer = foe->boss ? 34 : 38 - Quickness(foe->species) * 2 / 3; // the fast ones give less warning
+            foe->guard = 0;
+            foe->timer = foe->boss ? (Rages(foe) ? 22 : 32) : max(38 - Quickness(foe->species) * 2 / 3 - sArena->wave / 3, 16); // the fast ones give less warning
             foe->moving = FALSE;
             foe->facing = FacingFrom(dx, dy);
         }
@@ -1111,6 +2082,12 @@ static void UpdateFoe(u32 i)
         {
             foe->state = FOE_MOVES;
             foe->vx = foe->vy = 0;
+            if (Rages(foe) && Random() % 3 != 0)
+            {
+                foe->state = FOE_WINDS_UP; // and again
+                foe->timer = 14;
+                foe->facing = FacingFrom(dx, dy);
+            }
         }
         break;
     case FOE_FALLS:
@@ -1135,15 +2112,15 @@ static void UpdateFoe(u32 i)
         s32 reach = foe->boss ? 20 : 13;
 
         if (foe->hurt == 0 && abs(dx) < reach && abs(dy) < reach)
-            HurtUs(foe, ForDifficulty(((foe->state == FOE_DASHES ? 12 : 7) + sArena->wave) * Strength(foe->species) / 16), gSpeciesInfo[foe->species].types[0], foe->x, foe->y);
+            HurtUs(foe, FoePower(foe, (foe->state == FOE_DASHES ? 11 : 6) + Heat() * 3 / 2), gSpeciesInfo[foe->species].types[0], foe->x, foe->y);
     }
 }
 
 static void AddFoe(void)
 {
     struct Fighter *us = &sArena->fighters[0];
-    bool32 boss = sArena->wave % BOSS_EVERY == 0;
-    u32 kind = boss ? 0 : sArena->toCome % sArena->foeCount;
+    bool32 boss = IsBossWave() && !sArena->bossCame;
+    u32 kind = IsBossWave() ? !boss : sArena->toCome % sArena->foeCount;
 
     for (u32 i = 1; i < FIGHTERS; i++)
     {
@@ -1154,13 +2131,14 @@ static void AddFoe(void)
         CpuFill16(0, foe, sizeof(*foe));
         foe->used = TRUE;
         foe->boss = boss;
+        sArena->bossCame |= boss;
         foe->species = sArena->foes[kind].species;
         foe->kind = sArena->foes[kind].kind;
         foe->fx = MAX_MON_MOVES + kind;
-        // An average one takes three good hits in the first waves and five much later, whoever
-        // fights: frail ones fall sooner, and heavy ones stand longer
-        foe->maxHp = foe->hp = ForDifficulty(sArena->usualHit * (33 + min(sArena->wave, 20) * 4 / 5) / 10 * Toughness(foe->species) / 16 * (boss ? 5 : 1));
-        foe->slowness = boss ? 64 : 104 - Quickness(foe->species) * 2 + Random() % 40;
+        // An average one takes three good hits in the first waves and six much later, whoever
+        // fights: frail ones fall sooner, and heavy ones stand longer. A big one is worth eight.
+        foe->maxHp = foe->hp = ForDifficulty(sArena->usualHit * (31 + min(Heat(), 30) * 3 / 2) / 10 * Toughness(foe->species) / 16 * (boss ? 8 : 1));
+        foe->slowness = boss ? 48 : max(104 - Quickness(foe->species) * 2 - sArena->wave * 3, 30) + Random() % 40;
         foe->wait = Random() % 20; // strikes soon after it comes in
         // Somewhere away from the player
         for (u32 tries = 0; tries < 8; tries++)
@@ -1207,12 +2185,15 @@ static void NextWave(void)
 {
     FreeFoePictures();
     sArena->wave++;
-    if (sArena->wave % BOSS_EVERY == 0)
+    if (IsBossWave())
     {
-        sArena->foeCount = 1;
-        sArena->foes[0].species = sBosses[(sArena->wave / BOSS_EVERY - 1) % ARRAY_COUNT(sBosses)];
+        sArena->foes[0].species = sBosses[(sArena->mode == LIVE_ARENA_BOSSES ? sArena->wave - 1 : sArena->wave / BOSS_EVERY - 1) % ARRAY_COUNT(sBosses)];
         sArena->foes[0].kind = KIND_DASHER;
-        sArena->toCome = 1;
+        // It does not come alone
+        sArena->foeCount = 2;
+        sArena->foes[1] = sFoes[min(sArena->wave / 2 + Random() % 3, ARRAY_COUNT(sFoes) - 1)];
+        sArena->bossCame = FALSE;
+        sArena->toCome = 1 + min(1 + sArena->wave / BOSS_EVERY, 4);
     }
     else
     {
@@ -1226,14 +2207,21 @@ static void NextWave(void)
         sArena->foeCount = 2;
         sArena->foes[0] = sFoes[first];
         sArena->foes[1] = sFoes[second];
-        sArena->toCome = min(3 + sArena->wave / 2, 8);
+        sArena->toCome = min(3 + sArena->wave * 2 / 3, 12);
     }
     for (u32 i = 0; i < sArena->foeCount; i++)
         LoadFx(MAX_MON_MOVES + i, gSpeciesInfo[sArena->foes[i].species].types[0]);
-    sArena->state = STATE_ANNOUNCE;
     sArena->timer = 0;
     sArena->nextFoe = 0;
-    DrawAnnouncement();
+    if (sArena->wave != 1 && (sArena->mode == LIVE_ARENA_TIME || sArena->mode == LIVE_ARENA_TRAINING))
+    {
+        sArena->state = STATE_FIGHT; // straight on
+    }
+    else
+    {
+        sArena->state = STATE_ANNOUNCE;
+        DrawAnnouncement();
+    }
     DrawTop();
 }
 
@@ -1251,6 +2239,31 @@ static void UpdateWave(void)
         }
         break;
     case STATE_FIGHT:
+        sArena->played++;
+        if (sArena->mode == LIVE_ARENA_TIME)
+        {
+            if (sArena->clock % 60 == 0)
+            {
+                sArena->scoreShown = FALSE;
+                if (sArena->clock <= 5 * 60)
+                    PlaySE(SE_SELECT);
+            }
+            if (--sArena->clock == 0)
+            {
+                sArena->scoreShown = FALSE;
+                PlaySE(SE_APPLAUSE);
+                EndRun();
+                break;
+            }
+        }
+        if (JOY_NEW(START_BUTTON))
+        {
+            sArena->pausedState = sArena->state;
+            sArena->state = STATE_PAUSED;
+            PlaySE(SE_WIN_OPEN);
+            DrawPause();
+            break;
+        }
         if (sArena->comboTimer != 0 && --sArena->comboTimer == 0)
         {
             sArena->combo = 0;
@@ -1261,19 +2274,26 @@ static void UpdateWave(void)
         if (sArena->toCome != 0 && sArena->nextFoe == 0 && sArena->alive < min(2 + sArena->wave / 3, MAX_FOES))
         {
             AddFoe();
-            sArena->nextFoe = 50;
+            sArena->nextFoe = IsBossWave() ? 420 : max(50 - (s32)sArena->wave * 2, 24);
         }
         if (sArena->toCome == 0 && sArena->alive == 0)
         {
             sArena->state = STATE_CLEARED;
             sArena->timer = 0;
             AddScore(100 * sArena->wave);
-            us->hp = min(us->maxHp, us->hp + us->maxHp / 4);
+            us->hp = min(us->maxHp, us->hp + us->maxHp / (sArena->mode == LIVE_ARENA_BOSSES ? 3 : 4));
             PlaySE(SE_APPLAUSE);
+            if (sArena->mode == LIVE_ARENA_SURVIVAL || sArena->mode == LIVE_ARENA_BOSSES)
+            {
+                DrawPanel(WIN_BIG);
+                PrintBoth(12, sTextColor_Bright, sArena->mode == LIVE_ARENA_BOSSES ? COMPOUND_STRING("BOSS {STR_VAR_1} DOWN!") : COMPOUND_STRING("WAVE {STR_VAR_1} CLEAR!"), sArena->wave, 0);
+                PrintBoth(32, sTextColor_Gold, COMPOUND_STRING("+{STR_VAR_1} points"), 100 * sArena->wave, 0);
+                ShowBig();
+            }
         }
         break;
     case STATE_CLEARED:
-        if (sArena->timer == 70)
+        if (sArena->timer >= (sArena->mode == LIVE_ARENA_TIME || sArena->mode == LIVE_ARENA_TRAINING ? 20 : 80))
         {
             for (u32 i = 0; i < SHOTS; i++)
             {
@@ -1287,7 +2307,8 @@ static void UpdateWave(void)
         us->timer++;
         if (sArena->timer == 50)
         {
-            gSprites[us->sprite].invisible = TRUE;
+            if (us->hp == 0)
+                gSprites[us->sprite].invisible = TRUE;
             DrawResult();
             PlayFanfare(sArena->newBest ? MUS_OBTAIN_ITEM : MUS_LEVEL_UP);
         }
@@ -1322,6 +2343,22 @@ static void CloseArena(void)
     SetMainCallback2(exitCallback);
 }
 
+static void UpdatePause(void)
+{
+    if (JOY_NEW(START_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        HideBig();
+        sArena->state = sArena->pausedState;
+    }
+    else if (JOY_NEW(SELECT_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        HideBig();
+        EndRun();
+    }
+}
+
 static void CB2_RunArena(void)
 {
     if (sArena->state == STATE_LEAVING && !gPaletteFade.active)
@@ -1329,7 +2366,11 @@ static void CB2_RunArena(void)
         CloseArena();
         return;
     }
-    if (sArena->state != STATE_LEAVING)
+    if (sArena->state == STATE_PAUSED)
+    {
+        UpdatePause();
+    }
+    else if (sArena->state != STATE_LEAVING)
     {
         if (sArena->timer < 0xFFF0)
             sArena->timer++;
@@ -1342,9 +2383,12 @@ static void CB2_RunArena(void)
         }
         UpdateShots();
         UpdateFlashes();
+        UpdateSparks();
+        UpdateNumbers();
+        UpdateHall();
         for (u32 i = 0; i < FIGHTERS; i++)
         {
-            if (sArena->fighters[i].used && !(i == 0 && sArena->state == STATE_OVER && sArena->timer >= 50))
+            if (sArena->fighters[i].used && !(i == 0 && sArena->fighters[0].hp == 0 && sArena->state == STATE_OVER && sArena->timer >= 50))
                 PoseFighter(&sArena->fighters[i]);
         }
         UpdateBars();
@@ -1356,6 +2400,46 @@ static void CB2_RunArena(void)
     BuildOamBuffer();
     DoScheduledBgTilemapCopiesToVram();
     UpdatePaletteFade();
+}
+
+// Status moves do what they do elsewhere: heal, strengthen, or put something on everybody around. What is left is a shield.
+static void InitStatusSlot(struct Slot *slot)
+{
+    u32 chance;
+
+    slot->power = 0;
+    slot->fullWait = 420;
+    slot->action = ACT_SHIELD;
+    if (IsHealingMove(slot->move) && GetMoveTarget(slot->move) == TARGET_USER)
+    {
+        slot->action = ACT_HEAL;
+        slot->fullWait = 720;
+        return;
+    }
+    if (MoveAilment(slot->move, &chance) != AIL_NONE)
+    {
+        slot->action = ACT_HEX;
+        slot->fullWait = 360;
+        return;
+    }
+    for (u32 i = 0; i < GetMoveAdditionalEffectCount(slot->move); i++)
+    {
+        const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(slot->move, i);
+
+        if (effect->moveEffect != STAT_CHANGE_EFFECT_PLUS)
+            continue;
+        if (effect->attack != 0 || effect->spAtk != 0)
+            slot->power |= BOOST_POWER;
+        if (effect->defense != 0 || effect->spDef != 0 || effect->evasion != 0)
+            slot->power |= BOOST_BODY;
+        if (effect->speed != 0)
+            slot->power |= BOOST_SPEED;
+    }
+    if (slot->power != 0)
+    {
+        slot->action = ACT_BOOST;
+        slot->fullWait = 840;
+    }
 }
 
 static void InitSlots(struct Pokemon *mon)
@@ -1385,10 +2469,7 @@ static void InitSlots(struct Pokemon *mon)
         if (slot->type == gSpeciesInfo[species].types[0] || slot->type == gSpeciesInfo[species].types[1])
             slot->power = slot->power * 3 / 2;
         if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
-        {
-            slot->action = ACT_SHIELD;
-            slot->fullWait = 420;
-        }
+            InitStatusSlot(slot);
         else if (target == TARGET_BOTH || target == TARGET_FOES_AND_ALLY || target == TARGET_ALL_BATTLERS)
         {
             slot->action = ACT_BURST;
@@ -1405,7 +2486,7 @@ static void InitSlots(struct Pokemon *mon)
             slot->fullWait = 16 + power / 3;
         }
         slot->fullWait = slot->fullWait * 48 / (32 + Quickness(species));
-        if (slot->action != ACT_SHIELD)
+        if (slot->action == ACT_STRIKE || slot->action == ACT_SHOT || slot->action == ACT_BURST)
         {
             if (slot->power > best)
                 second = best, best = slot->power;
@@ -1413,7 +2494,7 @@ static void InitSlots(struct Pokemon *mon)
                 second = slot->power;
         }
         slot->fx = i;
-        if (slot->action == ACT_SHOT || slot->action == ACT_BURST)
+        if (slot->action == ACT_SHOT || slot->action == ACT_BURST || slot->action == ACT_HEX)
             LoadFx(i, slot->type);
     }
     // Halfway between this POKéMON and an average one: a strong one still feels strong,
@@ -1441,7 +2522,9 @@ static void InitArena(void)
     us->x = 120 << 8;
     us->y = 92 << 8;
     us->maxHp = us->hp = Clamp(bulk * 100 / (20 + level * 11 / 2), 75, 150);
-    sArena->walkSpeed = 0x150 + Quickness(us->species) * 5;
+    sArena->body = gSpeciesInfo[us->species].types[0] < NUMBER_OF_MON_TYPES ? gSpeciesInfo[us->species].types[0] : TYPE_NORMAL;
+    sArena->walkSpeed = (0x150 + Quickness(us->species) * 5) * sBodies[sArena->body].walk / 100;
+    LoadFx(FX_BODY, sArena->body);
     graphicsId = us->species + OBJ_EVENT_MON;
     if (IsMonShiny(mon))
         graphicsId += OBJ_EVENT_MON_SHINY;
@@ -1449,6 +2532,11 @@ static void InitArena(void)
     InitSlots(mon);
     for (u32 i = 0; i < FLASHES; i++)
         sArena->flashSprites[i] = AddSprite(ANIM_TAG_IMPACT, ANIM_TAG_IMPACT, &sOam_32x32);
+    for (u32 i = 0; i < NUMBERS; i++)
+        sArena->numberSprites[i] = AddSprite(TAG_NUMBERS, TAG_PROPS, &sOam_32x8);
+    for (u32 i = 0; i < SPARKS; i++)
+        sArena->sparks[i].sprite = AddSprite(TAG_SPARK, TAG_PROPS, &sOam_8x8);
+    sArena->clock = TIME_ATTACK;
     sArena->shieldSprite = AddSprite(TAG_SHIELD, TAG_PROPS, &sOam_32x32);
     PutWindowTilemap(WIN_TOP);
     PutWindowTilemap(WIN_MOVES);
@@ -1512,7 +2600,7 @@ static void CB2_LoadArena(void)
     }
 }
 
-void StartLiveArena(MainCallback exitCallback, u32 partySlot)
+void StartLiveArena(MainCallback exitCallback, u32 partySlot, u32 mode)
 {
     sArena = AllocZeroed(sizeof(*sArena));
     if (sArena == NULL)
@@ -1523,6 +2611,7 @@ void StartLiveArena(MainCallback exitCallback, u32 partySlot)
     }
     sArena->exitCallback = exitCallback;
     sArena->partySlot = min(partySlot, PARTY_SIZE - 1);
+    sArena->mode = min(mode, LIVE_ARENA_TRAINING);
     gMain.state = 0;
     SetMainCallback2(CB2_LoadArena);
 }
@@ -1533,11 +2622,11 @@ static void Task_StartFromField(u8 taskId)
     {
         CleanupOverworldWindowsAndTilemaps();
         DestroyTask(taskId);
-        StartLiveArena(CB2_ReturnToFieldContinueScriptPlayMapMusic, gSpecialVar_0x8004);
+        StartLiveArena(CB2_ReturnToFieldContinueScriptPlayMapMusic, gSpecialVar_0x8004, gSpecialVar_0x8005);
     }
 }
 
-// callnative Script_LiveArena, then waitstate. VAR_0x8004 is the party slot.
+// callnative Script_LiveArena, then waitstate. VAR_0x8004 is the party slot, VAR_0x8005 the mode.
 // VAR_RESULT comes back holding the score; the best is kept in VAR_LIVE_ARENA_BEST.
 void Script_LiveArena(void)
 {
