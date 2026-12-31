@@ -514,3 +514,435 @@ RiverRoad_SignTown_Text:
 	.string "WILLOWMERE, just around the bend.\n"
 	.string "Honk for fresh bread.$"
 
+RiverRoad_Camp18::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun18
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun18:
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp19::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun19
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun19:
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp20::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun20
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun20:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp21::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun21
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun21:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp22::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun22
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun22:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp23::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun23
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun23:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp24::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun24
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun24:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp25::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun25
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun25:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp26::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun26
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun26:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp27::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun27
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun27:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp28::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun28
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun28:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp29::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun29
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun29:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp30::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun30
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun30:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp31::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun31
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun31:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp32::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun32
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun32:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp33::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun33
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun33:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp34::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun34
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun34:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp35::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun35
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun35:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp36::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun36
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun36:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp37::
+	lockall
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun37
+	waitmovement 0
+	goto RiverRoad_CampCalled
+
+RiverRoad_CampRun37:
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+RiverRoad_Camp9::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_RIVER_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun9
+	waitmovement 0
+	goto RiverRoad_CampTalk
+
+RiverRoad_CampRun9:
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	step_end
+
+RiverRoad_Camp10::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_RIVER_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, RiverRoad_CampRun10
+	waitmovement 0
+	goto RiverRoad_CampTalk
+
+RiverRoad_CampRun10:
+	walk_down
+	walk_right
+	walk_right
+	step_end
+
+RiverRoad_CampCalled:
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_RIVER_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, RiverRoad_CampWalk17
+	waitmovement 0
+	goto RiverRoad_CampTalk
+

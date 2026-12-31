@@ -79,7 +79,7 @@ EmberStation_Ride:
 	case 1, EmberStation_RideRoute
 	goto EmberStation_RideNo
 EmberStation_RideEast:
-	setvar VAR_MERIDIAN_STATE, 1
+	call_if_eq VAR_MERIDIAN_STATE, 0, EmberStation_FirstRide
 	msgbox EmberStation_Clerk_East, MSGBOX_DEFAULT
 	closemessage
 	playse SE_RG_SS_ANNE_HORN
@@ -93,6 +93,10 @@ EmberStation_RideEast:
 	waitstate
 	release
 	end
+EmberStation_FirstRide:
+	setvar VAR_MERIDIAN_STATE, 1
+	return
+
 EmberStation_RideRoute:
 	msgbox EmberStation_Clerk_Go, MSGBOX_DEFAULT
 	closemessage

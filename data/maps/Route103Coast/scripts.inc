@@ -470,3 +470,445 @@ CoastRoute_Ranger_After:
 	.string "You will smell WILLOWMERE before you\l"
 	.string "see it. Fresh bread and hay.$"
 
+CoastRoute_RiverEdge::
+	lockall
+	goto_if_ge VAR_SIGNAL_STATE, 6, CoastRoute_RiverEdgeOpen
+	msgbox CoastRoute_RiverEdge_Text, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, CoastRoute_StepBack
+	waitmovement 0
+	releaseall
+	end
+
+CoastRoute_RiverEdgeOpen:
+	setvar VAR_RIVER_STATE, 1
+	releaseall
+	end
+
+CoastRoute_RiverEdge_Text:
+	.string "The bridge up ahead is still being\n"
+	.string "repaired, and the river runs wild.$"
+
+CoastRoute_Friend22::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk22
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk22:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend23::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk23
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk23:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend24::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk24
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk24:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend25::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk25
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk25:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend26::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk26
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk26:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend27::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk27
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk27:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	face_left
+	step_end
+
+CoastRoute_Friend35::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk35
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk35:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend36::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk36
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk36:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend37::
+	lockall
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk37
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk37:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend38::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 30, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk38
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk38:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend39::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 31, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk39
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk39:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend40::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 32, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk40
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk40:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend41::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 33, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk41
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk41:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend42::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 34, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk42
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk42:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend43::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 35, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk43
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk43:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend44::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 36, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk44
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk44:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+CoastRoute_Friend45::
+	lockall
+	removeobject LOCALID_ROUTE103_FRIEND
+	clearflag FLAG_TEMP_12
+	setobjectxyperm LOCALID_ROUTE103_FRIEND, 37, 24
+	addobject LOCALID_ROUTE103_FRIEND
+	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playse SE_PIN
+	applymovement LOCALID_ROUTE103_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_ROUTE103_FRIEND, CoastRoute_FriendWalk45
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto CoastRoute_FriendTalk
+
+CoastRoute_FriendWalk45:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	step_end
+

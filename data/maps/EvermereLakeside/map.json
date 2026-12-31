@@ -212,6 +212,15 @@
       "var": "VAR_TEMP_7",
       "var_value": "0",
       "script": "EvermereLakeside_SouthClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 36,
+      "elevation": 0,
+      "var": "VAR_TEMP_7",
+      "var_value": "0",
+      "script": "EvermereLakeside_SouthClosed"
     }
   ],
   "bg_events": [

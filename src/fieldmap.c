@@ -55,6 +55,44 @@ static const struct MapConnection *GetIncomingConnection(enum Connection directi
 static bool8 IsPosInIncomingConnectingMap(enum Connection direction, s32 x, s32 y, const struct MapConnection *connection);
 static bool8 IsCoordInIncomingConnectingMap(s32 coord, s32 srcMax, s32 destMax, s32 offset);
 
+// Past the edge of these maps the land goes on: a frame seven tiles wide, written by docs/build_scripts/frame.py
+static const u16 sFrame_Route102[] = INCBIN_U16("data/layouts/Route102/frame.bin");
+static const u16 sFrame_Route103Coast[] = INCBIN_U16("data/layouts/Route103Coast/frame.bin");
+static const u16 sFrame_RiverRoad[] = INCBIN_U16("data/layouts/RiverRoad/frame.bin");
+static const u16 sFrame_Tidehaven[] = INCBIN_U16("data/layouts/Tidehaven/frame.bin");
+
+static const u16 *GetMapFrame(u32 layoutId)
+{
+    switch (layoutId)
+    {
+    case LAYOUT_ROUTE102:
+        return sFrame_Route102;
+    case LAYOUT_ROUTE103_COAST:
+        return sFrame_Route103Coast;
+    case LAYOUT_RIVER_ROAD:
+        return sFrame_RiverRoad;
+    case LAYOUT_TIDEHAVEN:
+        return sFrame_Tidehaven;
+    }
+    return NULL;
+}
+
+static u16 GetFrameBlock(const u16 *frame, s32 x, s32 y)
+{
+    s32 width = gMapHeader.mapLayout->width, height = gMapHeader.mapLayout->height;
+    s32 full = width + MAP_OFFSET_W;
+
+    x = min(max(x, 0), full - 1);
+    y = min(max(y, 0), height + MAP_OFFSET_H - 1);
+    if (y < MAP_OFFSET)
+        return frame[y * full + x] | MAPGRID_IMPASSABLE;
+    frame += MAP_OFFSET * full;
+    y -= MAP_OFFSET;
+    if (y >= height)
+        return frame[height * MAP_OFFSET_W + (y - height) * full + x] | MAPGRID_IMPASSABLE;
+    return frame[y * MAP_OFFSET_W + (x < MAP_OFFSET ? x : x - width)] | MAPGRID_IMPASSABLE;
+}
+
 static inline u16 GetBorderBlockAt(int x, int y)
 {
     const struct MapLayout *mapLayout = gMapHeader.mapLayout;
@@ -81,6 +119,11 @@ static inline u16 GetBorderBlockAt(int x, int y)
         return mapLayout->border[xprime + yprime * mapLayout->borderWidth] | MAPGRID_COLLISION_MASK;
     }
 
+    {
+        const u16 *frame = GetMapFrame(gMapHeader.mapLayoutId);
+        if (frame != NULL)
+            return GetFrameBlock(frame, x, y);
+    }
     int i = (x + 1) & 1;
     i += ((y + 1) & 1) * 2;
     return gMapHeader.mapLayout->border[i] | MAPGRID_IMPASSABLE;
