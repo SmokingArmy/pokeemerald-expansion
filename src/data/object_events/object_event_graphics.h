@@ -1,10 +1,16 @@
 // Alternate player outfits (see src/outfit_menu.c)
-const u32 gObjectEventPic_NexusCapeNormal[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_normal.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_NexusCapeMachBike[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_machbike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_NexusCapeSurfing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_NexusCapeJetPack[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_jet.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_NexusCapeFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_fieldmove.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u32 gObjectEventPic_NexusCapeFishing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeMaleNormal[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_male_normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFemaleNormal[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_female_normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeMaleMachBike[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_male_machbike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFemaleMachBike[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_female_machbike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeMaleSurfing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_male_surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFemaleSurfing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_female_surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeMaleJetPack[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_male_jet.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFemaleJetPack[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_female_jet.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeMaleFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_male_fieldmove.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFemaleFieldMove[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_female_fieldmove.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeMaleFishing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_male_fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NexusCapeFemaleFishing[] = INCGFX_U32("graphics/object_events/pics/people/costumes/nexus_cape_female_fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_NexusCapeMale[] = INCGFX_U16("graphics/object_events/palettes/nexus_cape_male.pal", ".gbapal");
 const u16 gObjectEventPal_NexusCapeFemale[] = INCGFX_U16("graphics/object_events/palettes/nexus_cape_female.pal", ".gbapal");
 // Multiverse locked protagonist test assets (separate from legacy graphics).

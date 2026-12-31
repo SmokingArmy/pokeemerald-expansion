@@ -11,6 +11,10 @@ A fan game by AllSmoke. Free, not for sale.
 - **Coffee Cup**: trainer sprites
 - **Team Aqua**: Team Aqua's Asset Repo
 
+## Inspiration
+
+- **Pokémon Unbound**: visual quality inspiration
+
 ## Built on
 
 - **pret**: pokeemerald decompilation

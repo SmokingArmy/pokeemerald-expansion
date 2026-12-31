@@ -5358,7 +5358,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleNorma
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_BrendanMayNormal,
-    .images = sPicTable_NexusCapeNormal,
+    .images = sPicTable_NexusCapeMaleNormal,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleMachBike = {
@@ -5376,7 +5376,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleMachB
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_NexusCapeMachBike,
+    .images = sPicTable_NexusCapeMaleMachBike,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleSurfing = {
@@ -5394,7 +5394,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleSurfi
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Surfing,
-    .images = sPicTable_NexusCapeSurfing,
+    .images = sPicTable_NexusCapeMaleSurfing,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleJetPack = {
@@ -5412,7 +5412,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleJetPa
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Surfing,
-    .images = sPicTable_NexusCapeJetPack,
+    .images = sPicTable_NexusCapeMaleJetPack,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleFieldMove = {
@@ -5430,7 +5430,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleField
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_FieldMove,
-    .images = sPicTable_NexusCapeFieldMove,
+    .images = sPicTable_NexusCapeMaleFieldMove,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleFishing = {
@@ -5448,7 +5448,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeMaleFishi
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Fishing,
-    .images = sPicTable_NexusCapeFishing,
+    .images = sPicTable_NexusCapeMaleFishing,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleNormal = {
@@ -5466,7 +5466,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleNor
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_BrendanMayNormal,
-    .images = sPicTable_NexusCapeNormal,
+    .images = sPicTable_NexusCapeFemaleNormal,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleMachBike = {
@@ -5484,7 +5484,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleMac
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_NexusCapeMachBike,
+    .images = sPicTable_NexusCapeFemaleMachBike,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleSurfing = {
@@ -5502,7 +5502,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleSur
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Surfing,
-    .images = sPicTable_NexusCapeSurfing,
+    .images = sPicTable_NexusCapeFemaleSurfing,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleJetPack = {
@@ -5520,7 +5520,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleJet
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Surfing,
-    .images = sPicTable_NexusCapeJetPack,
+    .images = sPicTable_NexusCapeFemaleJetPack,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleFieldMove = {
@@ -5538,7 +5538,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleFie
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_FieldMove,
-    .images = sPicTable_NexusCapeFieldMove,
+    .images = sPicTable_NexusCapeFemaleFieldMove,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleFishing = {
@@ -5556,7 +5556,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NexusCapeFemaleFis
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Fishing,
-    .images = sPicTable_NexusCapeFishing,
+    .images = sPicTable_NexusCapeFemaleFishing,
 };
 
 #if IS_FRLG

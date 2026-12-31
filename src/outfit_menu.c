@@ -98,7 +98,7 @@ static const struct Outfit sOutfits[OUTFIT_COUNT] =
     [OUTFIT_NEXUS_CAPE] =
     {
         .name = COMPOUND_STRING("Nexus Cape"),
-        .description = COMPOUND_STRING("A visored helm and neon cape."),
+        .description = COMPOUND_STRING("A star helm and a cape of night."),
         .gfx = sNexusCapeGfx,
         .gfxCount = ARRAY_COUNT(sNexusCapeGfx),
     },
