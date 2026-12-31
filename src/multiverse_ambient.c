@@ -23,6 +23,7 @@ void Rift_KeepOpen(s32 mapX, s32 mapY, s32 right);
 #include "constants/event_object_movement.h"
 #include "silver_world.h"
 #include "jet_pads.h"
+#include "luminex.h"
 #include "random.h"
 #include "rtc.h"
 #include "script.h"
@@ -2222,7 +2223,10 @@ void SetWallScreen(void)
     {
         if (!LoadGfx(sWallScreen_Gfx, sizeof(sWallScreen_Gfx), TAG_WALL_SCREEN) || (palette = LoadPal(sWallScreen_Pal, TAG_WALL_SCREEN)) == 0xFF)
             return;
-        GetMapSpot(136, 10, &x, &y, 0);
+        if (gMapHeader.mapLayoutId == LAYOUT_STILL_CONTROL)
+            GetMapSpot(56, 16, &x, &y, 0);
+        else
+            GetMapSpot(136, 10, &x, &y, 0);
         for (i = 0; i < 3; i++)
         {
             struct Sprite *sprite = CreateAmbientSprite(i == 2 ? &sOam_WallSmall : &sOam_WallBig, TAG_WALL_SCREEN, palette, SpriteCB_WallScreen, x + (i == 2 ? 144 : 32 + i * 64), y + 32, 220);
@@ -2436,6 +2440,8 @@ static void UpdateStillworld(void)
             }
         }
     }
+    if (VarGet(VAR_CROWN_STATE) >= 15) // the machine has given it back
+        return;
     if (sAmbientClock % 8 != 5 || !GetMapSpot(COLLECTOR_X, COLLECTOR_Y, &x, &y, 50) || !LoadGfx(sCore_Gfx, sizeof(sCore_Gfx), TAG_CORE) || !LoadGfx(sMote_Gfx, sizeof(sMote_Gfx), TAG_MOTE))
         return;
     palette = LoadPal(sCore_Pal, TAG_CORE);
@@ -2520,6 +2526,8 @@ void UpdateMapAmbience(void)
         Rift_KeepOpen(21, 4, 8);
     if (gMapHeader.mapLayoutId == LAYOUT_SILVER_LAKE)
         UpdateLakeVillage();
+    if (sAmbientClock % 16 == 1 && gMapHeader.mapLayoutId == LAYOUT_STILL_HOUSE && VarGet(VAR_CROWN_STATE) < 12)
+        Luminex_KeepField(1);
     if (InMirrorWorld())
         UpdateMirror();
     if (InFrostland())
@@ -2562,8 +2570,10 @@ void UpdateMapAmbience(void)
     case MAPSEC_CORRUPTED_WORLD:
         UpdateSpace();
         return;
-    case MAPSEC_STILLWORLD: // nothing flies here any more
-        return;
+    case MAPSEC_STILLWORLD: // nothing flies here until the planet turns again
+        if (VarGet(VAR_CROWN_STATE) < 15)
+            return;
+        break;
     case MAPSEC_THALASSA:
         if (gMapHeader.mapLayoutId == LAYOUT_THALASSA)
             UpdateWater();

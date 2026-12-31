@@ -9,6 +9,7 @@ NebulaneHQ_OnFrame:
 	map_script_2 VAR_CROWN_STATE, 2, LightHQ_NoCall
 	map_script_2 VAR_CROWN_STATE, 3, LightHQ_Call
 	map_script_2 VAR_CROWN_STATE, 7, KeyHQ_Scene
+	map_script_2 VAR_CROWN_STATE, 16, HomeHQ_Scene
 	map_script_2 VAR_CROWN_STATE, 4, LightHQ_Scene
 	map_script_2 VAR_FROST_STATE, 5, CrownHQ_Call
 	map_script_2 VAR_FROST_STATE, 6, CrownHQ_Scene
@@ -136,6 +137,7 @@ NebulaneHQ_LookDown:
 NebulaneHQ_Professor::
 	lock
 	faceplayer
+	goto_if_ge VAR_CROWN_STATE, 16, HomeHQ_Professor
 	goto_if_ge VAR_CROWN_STATE, 5, LightHQ_Professor
 	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_GiveAgain
 	call_if_ge VAR_THALASSA_STATE, 4, KantoHQ_Check
@@ -1163,6 +1165,7 @@ RingHQ_Wait:
 RingHQ_Friend::
 	lock
 	faceplayer
+	goto_if_ge VAR_CROWN_STATE, 16, HomeHQ_Friend
 	goto_if_ge VAR_CROWN_STATE, 5, LightHQ_Friend
 	call Friend_FaceSet
 	msgbox RingHQ_1, MSGBOX_DEFAULT
@@ -1945,6 +1948,7 @@ LightHQ_Friend:
 LightHQ_Dad::
 	lock
 	faceplayer
+	goto_if_ge VAR_CROWN_STATE, 16, HomeHQ_Dad
 	goto_if_ge VAR_CROWN_STATE, 7, LightHQ_DadKey
 	msgbox LightHQ_25, MSGBOX_DEFAULT
 	release
@@ -2131,4 +2135,91 @@ KeyHQ_3:
 KeyHQ_4:
 	.string "It will not get too much. I know\n"
 	.string "{PLAYER}. Go get LUMINEX!$"
+
+HomeHQ_Scene:
+	lockall
+	delay 40
+	msgbox HomeHQ_0, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox HomeHQ_1, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	playmoncry SPECIES_OMNEXION, CRY_MODE_NORMAL
+	waitmoncry
+	mugshot MUGSHOT_PROFESSOR
+	msgbox HomeHQ_2, MSGBOX_DEFAULT
+	hidemugshot
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox HomeHQ_3, MSGBOX_DEFAULT
+	hidemugshot
+	call Friend_FaceSet
+	msgbox HomeHQ_4, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_HAPPY
+	msgbox HomeHQ_5, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_CROWN_STATE, 17
+	setflag FLAG_MISSION_HOME_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 34
+	releaseall
+	end
+HomeHQ_Professor:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox HomeHQ_6, MSGBOX_DEFAULT
+	release
+	end
+HomeHQ_Friend:
+	call Friend_FaceHappy
+	msgbox HomeHQ_7, MSGBOX_DEFAULT
+	release
+	end
+HomeHQ_Dad:
+	msgbox HomeHQ_8, MSGBOX_DEFAULT
+	release
+	end
+
+HomeHQ_0:
+	.string "DAD: Green. Every lamp on this wall is\n"
+	.string "green. I have never seen that before.$"
+
+HomeHQ_1:
+	.string "{PLAYER}! You are back! And that…\n"
+	.string "Is that really your little star?$"
+
+HomeHQ_2:
+	.string "OMNEXION. I have only ever read about\n"
+	.string "it. In a footnote.\p"
+	.string "He thought freedom means that every\n"
+	.string "door is open. But it is this: you may\l"
+	.string "choose which ones you leave shut.\p"
+	.string "It is not a tool, {PLAYER}. It goes\n"
+	.string "where it wants to go.$"
+
+HomeHQ_3:
+	.string "It wants to go with me. I asked.$"
+
+HomeHQ_4:
+	.string "Good. Then ask it if it is ready for\n"
+	.string "the LEAGUE! I have eight badges, too.\l"
+	.string "Do not think I will go easy on you!$"
+
+HomeHQ_5:
+	.string "The LEAGUE can wait one more evening.\n"
+	.string "Your MOM has called four times.\p"
+	.string "I told her you were “out for a walk”. I\n"
+	.string "do not think she believed me. Go home,\l"
+	.string "{PLAYER}.$"
+
+HomeHQ_6:
+	.string "SEVRIN sits in the archive and draws\n"
+	.string "star maps. Two moons. We have eleven\l"
+	.string "worlds to try. We knock first.$"
+
+HomeHQ_7:
+	.string "I am training for the LEAGUE. Do not\n"
+	.string "look! It is a secret plan.$"
+
+HomeHQ_8:
+	.string "DAD: I made him a sandwich. SEVRIN. He\n"
+	.string "did not say anything. But he ate it.$"
 

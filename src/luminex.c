@@ -3,11 +3,13 @@
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "fieldmap.h"
 #include "luminex.h"
 #include "main.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
+#include "script_pokemon_util.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "trig.h"
@@ -105,6 +107,73 @@ void Luminex_Take(void)
     gSpecialVar_Result = able;
 }
 
+#define RETURN_LEVEL 60 // all the light that was fed to it has made it strong
+
+// callnative. VAR_RESULT: TRUE it is back in the party, FALSE there is no room for it
+void Luminex_GiveBack(void)
+{
+    struct BoxPokemon *kept = GetKeptLuminex();
+    struct Pokemon *mon;
+    u32 species;
+
+    CalculatePlayerPartyCount();
+    gSpecialVar_Result = FALSE;
+    if (gPartiesCount[B_TRAINER_PLAYER] >= PARTY_SIZE)
+        return;
+    gSpecialVar_Result = TRUE;
+    if (!IsOne(kept, SPECIES_LUMINEX)) // the one from the lab
+    {
+        ScriptGiveMon(SPECIES_LUMINEX, RETURN_LEVEL, ITEM_NONE);
+        gSpecialVar_Result = TRUE;
+        return;
+    }
+    mon = &gParties[B_TRAINER_PLAYER][gPartiesCount[B_TRAINER_PLAYER]];
+    BoxMonToMon(kept, mon);
+    if (GetMonData(mon, MON_DATA_LEVEL) < RETURN_LEVEL)
+    {
+        species = GetMonData(mon, MON_DATA_SPECIES);
+        SetMonData(mon, MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[species].growthRate][RETURN_LEVEL]);
+        CalculateMonStats(mon);
+    }
+    CpuFill32(0, kept, sizeof(*kept));
+    CalculatePlayerPartyCount();
+}
+
+// callnative. The POKeMON in slot VAR_0x8004 goes to the PC. VAR_RESULT: did that work?
+void Luminex_MakeRoom(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+
+    gSpecialVar_Result = FALSE;
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || CopyMonToPC(mon) != MON_GIVEN_TO_PC)
+        return;
+    ZeroMonData(mon);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+    gSpecialVar_Result = TRUE;
+}
+
+// ---- the black house: pieces of other worlds
+
+#include "data/still_house.h"
+
+// callnative. The first VAR_HOUSE_PIECES pieces have gone home: only the bare floor is left where they were
+void House_DrawPieces(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sPieces); i++)
+    {
+        for (u32 y = sPieces[i][1]; y < sPieces[i][1] + PIECE_HEIGHT; y++)
+        {
+            for (u32 x = sPieces[i][0]; x < sPieces[i][0] + PIECE_WIDTH; x++)
+            {
+                u16 block = i < VarGet(VAR_HOUSE_PIECES) ? PIECE_FLOOR : gMapHeader.mapLayout->map[y * gMapHeader.mapLayout->width + x];
+
+                gBackupMapLayout.map[(y + MAP_OFFSET) * gBackupMapLayout.width + x + MAP_OFFSET] = block;
+            }
+        }
+    }
+}
+
 // ---- the field that closes around it
 
 #define TAG_FIELD 0x5352
@@ -162,4 +231,41 @@ void Luminex_FieldOff(void)
     for (u32 i = 0; i < MAX_SPRITES; i++)
         if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Field)
             DestroySpriteAndFreeResources(&gSprites[i]);
+}
+
+// Every now and then in the black house: LUMINEX is held there until VAR_CROWN_STATE is 12
+void Luminex_KeepField(u32 localId)
+{
+    u32 i, var = gSpecialVar_0x8004;
+    u8 object;
+
+    if (TryGetObjectEventIdByLocalIdAndMap(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &object))
+    {
+        Luminex_FieldOff();
+        return;
+    }
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Field)
+            return;
+    gSpecialVar_0x8004 = localId;
+    Luminex_FieldOn();
+    gSpecialVar_0x8004 = var;
+}
+
+// callnative, for the story jump of the debug menu: fills the party up to four POKeMON that can do the job
+void Debug_StoryTeam(void)
+{
+    static const u16 sTeam[] = {SPECIES_DRACINDER, SPECIES_GARDEVOIR, SPECIES_SWAMPERT, SPECIES_METAGROSS};
+
+    CalculatePlayerPartyCount();
+    for (u32 i = 0; i < ARRAY_COUNT(sTeam) && gPartiesCount[B_TRAINER_PLAYER] < 4; i++)
+        ScriptGiveMon(sTeam[i], 64, ITEM_NONE);
+}
+
+// callnative: one LUMINEX, if there is none yet
+void Debug_StoryLuminex(void)
+{
+    Luminex_Find();
+    if (gSpecialVar_Result != 2)
+        Luminex_GiveBack();
 }

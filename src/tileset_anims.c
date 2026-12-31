@@ -1284,9 +1284,11 @@ extern const u32 gTilesetTiles_Northveil[];
 extern const u32 gTilesetTiles_AeriePeak[];
 extern const u32 gTilesetTiles_AerieGym[];
 
+static EWRAM_DATA u16 sValleyDrift = 0; // the sea of Stillworld, when it moves again
+
 static void AnimateValley(const u32 *tiles)
 {
-    u32 x = ((s16)gTotalCameraPixelOffsetX >> 1) & (SKY_WIDTH * 8 - 1);
+    u32 x = (((s16)gTotalCameraPixelOffsetX >> 1) + sValleyDrift) & (SKY_WIDTH * 8 - 1);
     u32 y = ((s16)gTotalCameraPixelOffsetY >> 1) & (SKY_HEIGHT * 8 - 1);
     u32 seen = 1 + x + y * 256;
 
@@ -1398,6 +1400,8 @@ void InitTilesetAnim_CrownGym(void)
 
 static void TilesetAnim_Stillworld(u16 timer)
 {
+    if (VarGet(VAR_CROWN_STATE) >= 15 && timer % 8 == 0)
+        sValleyDrift++;
     AnimateValley(gTilesetTiles_Stillworld);
 }
 

@@ -1324,6 +1324,8 @@
   "gMapGroup_Still": [
     "Stillworld",
     "Stillworld_Hut",
-    "Stillworld_Office"
+    "Stillworld_Office",
+    "StillHouse",
+    "StillControl"
   ]
 }

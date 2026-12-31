@@ -10231,6 +10231,28 @@
       "border_filepath": "data/layouts/Stillworld/border.bin",
       "blockdata_filepath": "data/layouts/Stillworld/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STILL_HOUSE",
+      "name": "StillHouse_Layout",
+      "width": 33,
+      "height": 50,
+      "primary_tileset": "gTileset_StillHouse",
+      "secondary_tileset": "gTileset_StillHouseB",
+      "border_filepath": "data/layouts/StillHouse/border.bin",
+      "blockdata_filepath": "data/layouts/StillHouse/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STILL_CONTROL",
+      "name": "StillControl_Layout",
+      "width": 17,
+      "height": 26,
+      "primary_tileset": "gTileset_StillControl",
+      "secondary_tileset": "gTileset_StillControlB",
+      "border_filepath": "data/layouts/StillControl/border.bin",
+      "blockdata_filepath": "data/layouts/StillControl/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

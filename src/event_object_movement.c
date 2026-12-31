@@ -693,6 +693,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_KantoRed,            OBJ_EVENT_PAL_TAG_KANTO_RED},
     {gObjectEventPal_MirrorFeather, OBJ_EVENT_PAL_TAG_MIRROR_FEATHER},
     {gObjectEventPal_MirrorDad, OBJ_EVENT_PAL_TAG_MIRROR_DAD},
+    {gObjectEventPal_Sevrin, OBJ_EVENT_PAL_TAG_SEVRIN},
     {gObjectEventPal_SilverFisher, OBJ_EVENT_PAL_TAG_SILVER_FISHER},
     {gObjectEventPal_SilverGran, OBJ_EVENT_PAL_TAG_SILVER_GRAN},
     {gObjectEventPal_SilverKid, OBJ_EVENT_PAL_TAG_SILVER_KID},

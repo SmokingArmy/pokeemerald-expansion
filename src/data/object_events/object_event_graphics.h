@@ -862,3 +862,5 @@ const u16 gObjectEventPic_WorkerM[] = INCGFX_U16("graphics/object_events/pics/pe
 const u16 gObjectEventPic_WorkerF[] = INCGFX_U16("graphics/object_events/pics/people/worker_f.png", ".4bpp", "-mwidth 4 -mheight 4");
 #endif
 
+const u32 gObjectEventPic_Sevrin[] = INCGFX_U32("graphics/object_events/pics/people/multiverse_test/sevrin.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Sevrin[] = INCGFX_U16("graphics/object_events/palettes/sevrin.pal", ".gbapal");

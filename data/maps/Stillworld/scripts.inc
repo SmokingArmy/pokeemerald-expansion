@@ -1,4 +1,5 @@
 Stillworld_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Still_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, Still_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Still_OnFrame
 	.byte 0
@@ -14,6 +15,7 @@ Still_Open:
 
 Still_OnFrame:
 	map_script_2 VAR_CROWN_STATE, 8, Still_Arrive
+	map_script_2 VAR_CROWN_STATE, 15, Still_Turns
 	.2byte 0
 
 Still_Arrive:
@@ -109,7 +111,14 @@ Still_Door::
 	hidemugshot
 	setvar VAR_CROWN_STATE, 10
 Still_DoorEnd:
+	msgbox Still_Door_2, MSGBOX_DEFAULT
 	closemessage
+	playse SE_M_CHARGE
+	delay 30
+	playse SE_DOOR
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_STILL_HOUSE, 16, 46
+	waitstate
 	releaseall
 	end
 
@@ -151,13 +160,11 @@ Still_Home_0:
 Still_Door_0:
 	.string "A round door, black and without a\n"
 	.string "handle. In the middle a light turns\l"
-	.string "very slowly.\p"
-	.string "NEXUS: LOCK FOUND. OPENING. PLEASE\n"
-	.string "WAIT.$"
+	.string "very slowly.$"
 
 Still_Door_1:
 	.string "That was LUMINEX! It is in there. Hold\n"
-	.string "on. This door will open, and if I have\l"
+	.string "on! This door will open, and if I have\l"
 	.string "to stand here all night!$"
 
 Still_Train::
@@ -306,4 +313,101 @@ Still_Basil_Out:
 
 Still_Basil_After:
 	.string "Go on. I will tell him I blinked.$"
+
+Still_OnTransition:
+	setflag FLAG_TEMP_11
+	call_if_eq VAR_CROWN_STATE, 15, Still_ShowAll
+	end
+Still_ShowAll:
+	clearflag FLAG_TEMP_11
+	return
+
+@ The machine has let go of the planet
+Still_Turns::
+	lockall
+	hidefollower
+	fadeoutbgm 1
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	delay 90
+	msgbox Still_Turns_0, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	playse SE_M_GUST
+	delay 60
+	msgbox Still_Turns_1, MSGBOX_DEFAULT
+	closemessage
+	playbgm MUS_ROUTE101, TRUE
+	delay 20
+	msgbox Still_Turns_2, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox Still_Turns_3, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox Still_Turns_4, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox Still_Turns_5, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox Still_Turns_6, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	mugshot MUGSHOT_PROFESSOR
+	msgbox Still_Turns_7, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox Still_Turns_8, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_HAPPY
+	msgbox Still_Turns_9, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_CROWN_STATE, 16
+	playse SE_WARP_OUT
+	fadescreen FADE_TO_WHITE
+	warpsilent MAP_NEBULANE_BASE_HQ, 21, 9
+	waitstate
+	releaseall
+	end
+
+Still_Door_2:
+	.string "NEXUS: LOCK OPEN. YOU ARE WELCOME.$"
+
+Still_Turns_0:
+	.string "Something touches your face.$"
+
+Still_Turns_1:
+	.string "Wind.\p"
+	.string "And down there, slowly, as if it had to\n"
+	.string "remember how it goes: a wave.$"
+
+Still_Turns_2:
+	.string "IDA: It moves! Child, the sea MOVES! I\n"
+	.string "have beans to plant! I have washing to\l"
+	.string "hang out!$"
+
+Still_Turns_3:
+	.string "There you are, SEVRIN. Twenty years I\n"
+	.string "have been looking for you.$"
+
+Still_Turns_4:
+	.string "SEVRIN: You locked the gates, old\n"
+	.string "friend. You were very proud of it.\p"
+	.string "My home was on the other side.$"
+
+Still_Turns_5:
+	.string "… You never told us.$"
+
+Still_Turns_6:
+	.string "SEVRIN: You never asked.$"
+
+Still_Turns_7:
+	.string "Then I am asking now. Which world is\n"
+	.string "it? We will look for it. All of us.\p"
+	.string "By knocking, SEVRIN. Not with a saw.$"
+
+Still_Turns_8:
+	.string "SEVRIN: … It had two moons. And my\n"
+	.string "mother left the lamp on at night.$"
+
+Still_Turns_9:
+	.string "NEBULANE will look after him, and after\n"
+	.string "this place. And you two come with me.\p"
+	.string "{PLAYER}? Thank you. Really.$"
 

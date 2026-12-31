@@ -306,4 +306,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Go through the ring at HQ."),
         .reward = COMPOUND_STRING("LUMINEX"),
     },
+    {
+        .id = 34, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_HOME_ACTIVE, .completedFlag = FLAG_MISSION_HOME_DONE,
+        .giver = COMPOUND_STRING("The PROFESSOR"), .place = COMPOUND_STRING("NEBULANE BASE"),
+        .title = COMPOUND_STRING("FOUR MISSED CALLS"),
+        .description = COMPOUND_STRING("All of them were from MOM."),
+        .objective = COMPOUND_STRING("Go home to EVERMERE."),
+        .reward = COMPOUND_STRING("MOM"),
+    },
 };

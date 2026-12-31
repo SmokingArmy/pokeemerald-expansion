@@ -55,6 +55,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoRed;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorGift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorFeather;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MirrorDad;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sevrin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverFisher;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverGran;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SilverKid;
@@ -506,6 +507,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MIRROR_GIFT] = &gObjectEventGraphicsInfo_MirrorGift,
     [OBJ_EVENT_GFX_MIRROR_FEATHER] = &gObjectEventGraphicsInfo_MirrorFeather,
     [OBJ_EVENT_GFX_MIRROR_DAD] = &gObjectEventGraphicsInfo_MirrorDad,
+    [OBJ_EVENT_GFX_SEVRIN] = &gObjectEventGraphicsInfo_Sevrin,
     [OBJ_EVENT_GFX_SILVER_FISHER] = &gObjectEventGraphicsInfo_SilverFisher,
     [OBJ_EVENT_GFX_SILVER_GRAN] = &gObjectEventGraphicsInfo_SilverGran,
     [OBJ_EVENT_GFX_SILVER_KID] = &gObjectEventGraphicsInfo_SilverKid,

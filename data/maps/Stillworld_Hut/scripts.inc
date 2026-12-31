@@ -4,6 +4,7 @@ Stillworld_Hut_MapScripts::
 StillHut_Ida::
 	lock
 	faceplayer
+	goto_if_ge VAR_CROWN_STATE, 16, StillHut_After
 	msgbox StillHut_Ida_0, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -45,4 +46,20 @@ StillHut_Mon::
 StillHut_Mon_0:
 	.string "ROSELIA grows towards a small lamp. IDA\n"
 	.string "turns it by hand, once a day.$"
+
+StillHut_After:
+	msgbox StillHut_After_0, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+StillHut_After_0:
+	.string "I hung the washing out this morning.\n"
+	.string "This MORNING! We have mornings again!\p"
+	.string "Sit down, sit down. Tea?$"
 

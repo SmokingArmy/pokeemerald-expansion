@@ -187,6 +187,14 @@ const u16 gMetatiles_Stillworld[] = INCBIN_U16("data/tilesets/primary/stillworld
 const u16 gMetatileAttributes_Stillworld[] = INCBIN_U16("data/tilesets/primary/stillworld/metatile_attributes.bin");
 const u16 gMetatiles_StillworldB[] = INCBIN_U16("data/tilesets/secondary/stillworld_b/metatiles.bin");
 const u16 gMetatileAttributes_StillworldB[] = INCBIN_U16("data/tilesets/secondary/stillworld_b/metatile_attributes.bin");
+const u16 gMetatiles_StillHouse[] = INCBIN_U16("data/tilesets/primary/still_house/metatiles.bin");
+const u16 gMetatileAttributes_StillHouse[] = INCBIN_U16("data/tilesets/primary/still_house/metatile_attributes.bin");
+const u16 gMetatiles_StillHouseB[] = INCBIN_U16("data/tilesets/secondary/still_house_b/metatiles.bin");
+const u16 gMetatileAttributes_StillHouseB[] = INCBIN_U16("data/tilesets/secondary/still_house_b/metatile_attributes.bin");
+const u16 gMetatiles_StillControl[] = INCBIN_U16("data/tilesets/primary/still_control/metatiles.bin");
+const u16 gMetatileAttributes_StillControl[] = INCBIN_U16("data/tilesets/primary/still_control/metatile_attributes.bin");
+const u16 gMetatiles_StillControlB[] = INCBIN_U16("data/tilesets/secondary/still_control_b/metatiles.bin");
+const u16 gMetatileAttributes_StillControlB[] = INCBIN_U16("data/tilesets/secondary/still_control_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

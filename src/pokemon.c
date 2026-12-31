@@ -5160,6 +5160,8 @@ u16 GetBattleBGM(void)
         else
             trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
 
+        if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SEVRIN)
+            return MUS_VS_RAYQUAZA;
         switch (trainerClass)
         {
         case TRAINER_CLASS_AQUA_LEADER:

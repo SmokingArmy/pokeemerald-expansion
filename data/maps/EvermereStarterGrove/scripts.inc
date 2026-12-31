@@ -378,6 +378,7 @@ EvermereChapter1_MomWalksBack:
 EvermereChapter1_Mom::
     lock
     faceplayer
+    goto_if_eq VAR_CROWN_STATE, 17, HomeMom_Scene
     goto_if_set FLAG_SYS_POKEMON_GET, EvermereChapter1_MomAfter
     goto_if_unset FLAG_SET_WALL_CLOCK, EvermereChapter1_MomClock
     goto_if_eq VAR_EVERMERE_CHAPTER1, 1, EvermereChapter1_MomRepeat
@@ -810,4 +811,60 @@ RingHome_13:
 RingHome_14:
 	.string "The table is too small again. I have\n"
 	.string "missed that so much.$"
+
+HomeMom_Scene:
+	mugshot MUGSHOT_MOM
+	msgbox HomeMom_0, MSGBOX_DEFAULT
+	hidemugshot
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox HomeMom_1, MSGBOX_DEFAULT
+	hidemugshot
+	mugshot MUGSHOT_MOM
+	msgbox HomeMom_2, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	mugshot MUGSHOT_MOM
+	msgbox HomeMom_3, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_CROWN_STATE, 18
+	setflag FLAG_MISSION_HOME_DONE
+	playfanfare MUS_OBTAIN_ITEM
+	message HomeMom_4
+	waitmessage
+	waitfanfare
+	closemessage
+	release
+	end
+
+HomeMom_0:
+	.string "{PLAYER}. Four times I called.\p"
+	.string "A walk, he says! With THOSE shoes? And\n"
+	.string "what is that big, beautiful thing in my\l"
+	.string "living room?$"
+
+HomeMom_1:
+	.string "That is OMNEXION, MOM. It was a small\n"
+	.string "star once. We saved… it is a long\l"
+	.string "story.$"
+
+HomeMom_2:
+	.string "Then sit down. There is soup. For you\n"
+	.string "too, big one. Mind the lamp.$"
+
+HomeMom_3:
+	.string "You have come a long way from that trip\n"
+	.string "to the store in BELLIN.\p"
+	.string "But you are always welcome here. And\n"
+	.string "now go and finish what you started. I\l"
+	.string "will watch the LEAGUE on TV!$"
+
+HomeMom_4:
+	.string "The MULTIVERSE is safe. Only the LEAGUE\n"
+	.string "is left.$"
 

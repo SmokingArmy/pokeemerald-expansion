@@ -1001,6 +1001,50 @@ const struct Tileset gTileset_StillworldB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_StillHouse =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_StillHouse,
+    .palettes = gTilesetPalettes_StillHouse,
+    .metatiles = gMetatiles_StillHouse,
+    .metatileAttributes = gMetatileAttributes_StillHouse,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_StillHouseB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_StillHouseB,
+    .palettes = gTilesetPalettes_StillHouseB,
+    .metatiles = gMetatiles_StillHouseB,
+    .metatileAttributes = gMetatileAttributes_StillHouseB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_StillControl =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_StillControl,
+    .palettes = gTilesetPalettes_StillControl,
+    .metatiles = gMetatiles_StillControl,
+    .metatileAttributes = gMetatileAttributes_StillControl,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_StillControlB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_StillControlB,
+    .palettes = gTilesetPalettes_StillControlB,
+    .metatiles = gMetatiles_StillControlB,
+    .metatileAttributes = gMetatileAttributes_StillControlB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

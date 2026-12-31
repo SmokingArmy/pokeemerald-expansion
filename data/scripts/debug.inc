@@ -898,3 +898,90 @@ Debug_EventScript_GoNeonCity::
 	warp MAP_NEON_CITY, 32, 60
 	waitstate
 	end
+
+@ Story jump: a team, the badges, and straight to the chapter
+Debug_StoryJump::
+	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Debug_Jump_T0, Debug_Jump_T1, Debug_Jump_T2, Debug_Jump_T3, Debug_Jump_T4, Debug_Jump_T5
+	goto_if_eq VAR_RESULT, 5, Debug_JumpNo
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_JumpNo
+	copyvar VAR_TEMP_3, VAR_RESULT
+	callnative Debug_StoryTeam
+	setflag FLAG_BADGE01_GET
+	setflag FLAG_BADGE02_GET
+	setflag FLAG_BADGE03_GET
+	setflag FLAG_BADGE04_GET
+	setflag FLAG_BADGE05_GET
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_BADGE07_GET
+	setflag FLAG_BADGE08_GET
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_SYS_POKEDEX_GET
+	setflag FLAG_SYS_B_DASH
+	setflag FLAG_NEXUS_DEVICE
+	setflag FLAG_HOVERBOARD
+	additem ITEM_NEXUS_DEVICE
+	additem ITEM_HOVERBOARD
+	additem ITEM_FULL_RESTORE, 20
+	additem ITEM_ULTRA_BALL, 20
+	setvar VAR_EVERMERE_CHAPTER1, 9
+	setvar VAR_NEBULANE_HQ_STATE, 3
+	setvar VAR_WIND_STATE, 6
+	setvar VAR_FROST_STATE, 7
+	setvar VAR_RING_STATE, 12
+	goto_if_eq VAR_TEMP_3, 0, Debug_Jump0
+	goto_if_eq VAR_TEMP_3, 1, Debug_Jump1
+	goto_if_eq VAR_TEMP_3, 2, Debug_Jump2
+	goto_if_eq VAR_TEMP_3, 3, Debug_Jump3
+	goto_if_eq VAR_TEMP_3, 4, Debug_Jump4
+Debug_JumpNo:
+	releaseall
+	end
+Debug_Jump0:
+	clearflag FLAG_BADGE08_GET
+	setvar VAR_CROWN_STATE, 0
+	warp MAP_CROWNREACH, 38, 58
+	waitstate
+	releaseall
+	end
+Debug_Jump1:
+	setvar VAR_CROWN_STATE, 4
+	warp MAP_NEBULANE_BASE_HQ, 21, 9
+	waitstate
+	releaseall
+	end
+Debug_Jump2:
+	clearflag FLAG_STILL_POWER
+	setvar VAR_STILL_SEEN, 0
+	setvar VAR_CROWN_STATE, 9
+	warp MAP_STILLWORLD, 30, 68
+	waitstate
+	releaseall
+	end
+Debug_Jump3:
+	setvar VAR_HOUSE_PIECES, 0
+	setvar VAR_CROWN_STATE, 10
+	warp MAP_STILL_HOUSE, 16, 46
+	waitstate
+	releaseall
+	end
+Debug_Jump4:
+	setvar VAR_HOUSE_PIECES, 4
+	callnative Debug_StoryLuminex
+	setvar VAR_CROWN_STATE, 12
+	warp MAP_STILL_CONTROL, 8, 15
+	waitstate
+	releaseall
+	end
+Debug_Jump_T0:
+	.string "Crownreach (day before)$"
+Debug_Jump_T1:
+	.string "LUMINEX is taken$"
+Debug_Jump_T2:
+	.string "Stillworld$"
+Debug_Jump_T3:
+	.string "The black house$"
+Debug_Jump_T4:
+	.string "The room in the dream$"
+Debug_Jump_T5:
+	.string "Cancel$"
+

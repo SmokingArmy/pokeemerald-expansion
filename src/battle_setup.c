@@ -810,6 +810,10 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_DRAGON_GYM;
     if (gMapHeader.mapLayoutId == LAYOUT_STILLWORLD)
         return BATTLE_ENVIRONMENT_STILLWORLD;
+    if (gMapHeader.mapLayoutId == LAYOUT_STILL_HOUSE)
+        return BATTLE_ENVIRONMENT_SERVICE_TUNNEL;
+    if (gMapHeader.mapLayoutId == LAYOUT_STILL_CONTROL)
+        return BATTLE_ENVIRONMENT_STILL_CONTROL;
     if (InSummitland())
         return BATTLE_ENVIRONMENT_SUMMIT;
     if (InHighlands())

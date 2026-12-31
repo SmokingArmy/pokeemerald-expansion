@@ -142,10 +142,10 @@
 #define VAR_ROUTE123_STATE                               0x4076 // Unused Var
 #define VAR_ROUTE124_STATE                               0x4077 // Unused Var
 #define VAR_ROUTE125_STATE                               0x4078 // Unused Var
-#define VAR_ROUTE126_STATE                               0x4079 // Unused Var
+#define VAR_HOUSE_PIECES                                 0x4079 // how many pieces of the black house have gone home (4: all)
 #define VAR_STILL_SEEN                                   0x407A // how often a searchlight of Stillworld has caught the player
 #define VAR_ROUTE128_STATE                               0x407B
-#define VAR_CROWN_STATE                                  0x407C // Chapter 8: 0 not yet, 1 fought the friend before the gate of Crownreach, 2 beat the LEADER, 3 was called to HQ, 4 in front of the ring, 5 LUMINEX is gone, 6 came to the Corrupted World, 7 found the gate shut, 8 has the key, 9 came to Stillworld, 10 stood in front of the round door
+#define VAR_CROWN_STATE                                  0x407C // Chapter 8: 0 not yet, 1 fought the friend before the gate of Crownreach, 2 beat the LEADER, 3 was called to HQ, 4 in front of the ring, 5 LUMINEX is gone, 6 came to the Corrupted World, 7 found the gate shut, 8 has the key, 9 came to Stillworld, 10 stood in front of the round door, 11 is in the black house, 12 LUMINEX is back, 13 it became OMNEXION, 14 beat SEVRIN, 15 the planet turns, 16 back at HQ, 17 was sent home, 18 has seen MOM
 #define VAR_FROST_CRACKS                                 0x407D // where the snowballs fell into the three cracks
 #define VAR_FROST_STATE                                  0x407E // Chapter 7: 0 not yet, 1 the PROFESSOR has called, 2 been to Northveil, 3 and 4 followed the light, 5 saw the ring under the ice, 6 in front of the window at HQ, 7 saw the man on it
 #define VAR_WIND_STATE                                   0x407F // Chapter 7: 0 not yet, 1 the friend has called, 2 the turbines run, 3 been to Aerie Town, 4 met the friend at the harp, 5 beat the LEADER, 6 met the friend outside the GYM

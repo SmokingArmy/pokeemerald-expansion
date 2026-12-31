@@ -1822,6 +1822,8 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Northveil_PokemonCenter/scripts.inc"
 	.include "data/maps/Northveil/scripts.inc"
 	.include "data/maps/Stillworld_Office/scripts.inc"
+	.include "data/maps/StillControl/scripts.inc"
+	.include "data/maps/StillHouse/scripts.inc"
 	.include "data/maps/Stillworld_Hut/scripts.inc"
 	.include "data/maps/Stillworld/scripts.inc"
 	.include "data/maps/Crownreach_Pagoda/scripts.inc"
