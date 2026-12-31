@@ -231,6 +231,20 @@
       "elevation": 0,
       "dest_map": "MAP_CROWNREACH_PAGODA",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 37,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_CROWN_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 38,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_CROWN_GYM",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [
@@ -290,22 +304,6 @@
     }
   ],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 37,
-      "y": 14,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Crown_GymDoor"
-    },
-    {
-      "type": "sign",
-      "x": 38,
-      "y": 14,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Crown_GymDoor"
-    },
     {
       "type": "sign",
       "x": 14,

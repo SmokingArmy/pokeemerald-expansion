@@ -3,10 +3,14 @@ Crownreach_MapScripts::
 	.byte 0
 
 Crown_OnTransition:
+	call_if_eq VAR_CROWN_STATE, 1, Crown_GymMission
 	setflag FLAG_TEMP_2
 	setflag FLAG_TEMP_3
 	call_if_eq VAR_CROWN_STATE, 0, Crown_ShowFriend
 	end
+Crown_GymMission:
+	setflag FLAG_MISSION_DRAGYM_ACTIVE
+	return
 Crown_ShowFriend:
 	clearflag FLAG_TEMP_2
 	checkplayergender
@@ -52,6 +56,8 @@ Crown_FriendDone:
 	special HealPlayerParty
 	setvar VAR_CROWN_STATE, 1
 	setflag FLAG_MISSION_CROWN_DONE
+	setflag FLAG_MISSION_DRAGYM_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 31
 	call Friend_FaceHappy
 	msgbox Crown_Friend_3, MSGBOX_DEFAULT
 	call Friend_Face
@@ -159,14 +165,13 @@ Crown_DragonairNo:
 Crown_Guard::
 	lock
 	faceplayer
+	goto_if_set FLAG_BADGE08_GET, Crown_GuardWon
 	msgbox Crown_Guard_0, MSGBOX_DEFAULT
 	release
 	end
-
-Crown_GymDoor::
-	lockall
-	msgbox Crown_GymDoor_0, MSGBOX_DEFAULT
-	releaseall
+Crown_GuardWon:
+	msgbox Crown_Guard_1, MSGBOX_DEFAULT
+	release
 	end
 
 Crown_Bell_0:
@@ -195,13 +200,14 @@ Crown_Dragonair_0:
 Crown_Guard_0:
 	.string "You come to challenge the DRAGON GYM.\n"
 	.string "It is an honour.\p"
-	.string "But not now. Do you hear the drums? The\n"
-	.string "LEADER is up on the roof with the old\l"
-	.string "dragon. It will not be long.$"
+	.string "Do you hear the drums? The old dragon\n"
+	.string "is awake. Speak softly, and wipe your\l"
+	.string "shoes before you step on its back.$"
 
-Crown_GymDoor_0:
-	.string "Drums beat somewhere high up in the\n"
-	.string "tower. The doors are still closed.$"
+Crown_Guard_1:
+	.string "You walked over the back of the old\n"
+	.string "dragon, and it let you. Not many can\l"
+	.string "say that.$"
 
 Crown_BellWoman::
 	msgbox Crown_BellWoman_0, MSGBOX_NPC

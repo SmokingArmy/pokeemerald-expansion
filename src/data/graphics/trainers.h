@@ -322,6 +322,8 @@ const u32 gTrainerFrontPic_StarLeader[] = INCGFX_U32("graphics/trainers/front_pi
 const u16 gTrainerPalette_StarLeader[] = INCGFX_U16("graphics/trainers/front_pics/star_leader.png", ".gbapal");
 const u32 gTrainerFrontPic_SkyLeader[] = INCGFX_U32("graphics/trainers/front_pics/sky_leader.png", ".4bpp.smol");
 const u16 gTrainerPalette_SkyLeader[] = INCGFX_U16("graphics/trainers/front_pics/sky_leader.png", ".gbapal");
+const u32 gTrainerFrontPic_DragonLeader[] = INCGFX_U32("graphics/trainers/front_pics/dragon_leader.png", ".4bpp.smol");
+const u16 gTrainerPalette_DragonLeader[] = INCGFX_U16("graphics/trainers/front_pics/dragon_leader.png", ".gbapal");
 const u32 gTrainerFrontPic_BlueGhost[] = INCGFX_U32("graphics/trainers/front_pics/blue_ghost.png", ".4bpp.smol");
 const u16 gTrainerPalette_BlueGhost[] = INCGFX_U16("graphics/trainers/front_pics/blue_ghost.png", ".gbapal");
 const u32 gTrainerFrontPic_EmberLeader[] = INCGFX_U32("graphics/trainers/front_pics/ember_leader.png", ".4bpp.smol");
@@ -1071,6 +1073,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SKY_LEADER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SkyLeader, gTrainerPalette_SkyLeader),
+    },
+    [TRAINER_PIC_DRAGON_LEADER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DragonLeader, gTrainerPalette_DragonLeader),
     },
     [TRAINER_PIC_BLUE_GHOST] =
     {

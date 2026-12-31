@@ -279,4 +279,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Climb SUMMIT ROAD to CROWNREACH."),
         .reward = COMPOUND_STRING("The last badge is close"),
     },
+    {
+        .id = 31, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_DRAGYM_ACTIVE, .completedFlag = FLAG_MISSION_DRAGYM_DONE,
+        .giver = COMPOUND_STRING("Your friend"), .place = COMPOUND_STRING("CROWNREACH"),
+        .title = COMPOUND_STRING("THE LAST BADGE"),
+        .description = COMPOUND_STRING("Drums beat in the black tower."),
+        .objective = COMPOUND_STRING("Win the badge of CROWNREACH."),
+        .reward = COMPOUND_STRING("The way to the LEAGUE"),
+    },
 };

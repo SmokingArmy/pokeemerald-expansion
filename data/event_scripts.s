@@ -1828,6 +1828,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Crownreach_PokemonCenter_2F/scripts.inc"
 	.include "data/maps/Crownreach_PokemonCenter/scripts.inc"
 	.include "data/maps/Crownreach/scripts.inc"
+	.include "data/maps/CrownGym/scripts.inc"
 	.include "data/maps/SummitRoad/scripts.inc"
 	.include "data/maps/FrostlinePass_Hut/scripts.inc"
 	.include "data/maps/FrostlinePass/scripts.inc"

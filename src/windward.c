@@ -27,6 +27,8 @@ u16 GetValleyBorderBlock(s32 x, s32 y)
         border = sValleyBorder_Northveil;
     else if (gMapHeader.mapLayoutId == LAYOUT_SUMMIT_ROAD)
         border = sValleyBorder_SummitRoad;
+    else if (gMapHeader.mapLayoutId == LAYOUT_CROWN_GYM)
+        border = sValleyBorder_CrownGym;
     else if (gMapHeader.mapLayoutId == LAYOUT_CROWNREACH)
         border = sValleyBorder_Crownreach;
     else if (gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK)

@@ -2251,11 +2251,50 @@ void SetWallScreen(void)
     FreeSpritePaletteByTag(TAG_WALL_SCREEN);
 }
 
+// ---- paper lanterns in the Dragon Gym
+
+#define TAG_LANTERN 0x5351
+
+static const u32 sPaperLantern_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/paper_lantern.png", ".4bpp");
+static const u16 sPaperLantern_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/paper_lantern.pal", ".gbapal");
+static const struct OamData sOam_Lantern = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+
+// data[0]: frames, data[1]: phase, data[2]: frames per pixel
+static void SpriteCB_PaperLantern(struct Sprite *sprite)
+{
+    if (++sprite->data[0] % sprite->data[2] == 0)
+        sprite->y--;
+    sprite->x2 = Sin((sprite->data[0] + sprite->data[1]) & 0xFF, 5);
+    sprite->invisible = ArePlayerFieldControlsLocked() && ScreenY(sprite) > 100;
+    if (ScreenY(sprite) < -12 || ScreenY(sprite) > DISPLAY_HEIGHT + 60 || ScreenX(sprite) < -40 || ScreenX(sprite) > DISPLAY_WIDTH + 40)
+        DestroySprite(sprite);
+}
+
+static void UpdatePaperLanterns(void)
+{
+    u32 palette;
+    struct Sprite *sprite;
+
+    if (sAmbientClock % 80 != 7 || CountSprites(SpriteCB_PaperLantern) >= 4 || !HasRoom(2, 0) || !LoadGfx(sPaperLantern_Gfx, sizeof(sPaperLantern_Gfx), TAG_LANTERN))
+        return;
+    palette = LoadPal(sPaperLantern_Pal, TAG_LANTERN);
+    if (palette == 0xFF)
+        return;
+    sprite = CreateAmbientSprite(&sOam_Lantern, TAG_LANTERN, palette, SpriteCB_PaperLantern, Random() % DISPLAY_WIDTH, DISPLAY_HEIGHT + 12, 1);
+    if (sprite != NULL)
+    {
+        sprite->data[1] = Random() & 0xFF;
+        sprite->data[2] = 2 + Random() % 2;
+    }
+}
+
 static void UpdateSummitland(void)
 {
     sAmbientClockLong++;
     if (gMapHeader.mapLayoutId == LAYOUT_SUMMIT_ROAD)
         UpdateRollingStones();
+    else if (gMapHeader.mapLayoutId == LAYOUT_CROWN_GYM)
+        UpdatePaperLanterns();
     else
     {
         UpdateBell();

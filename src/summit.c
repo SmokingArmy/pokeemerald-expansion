@@ -13,7 +13,8 @@ EWRAM_DATA u8 gTumblePath[24] = {0};
 
 bool32 InSummitland(void)
 {
-    return gMapHeader.mapLayoutId == LAYOUT_SUMMIT_ROAD || gMapHeader.mapLayoutId == LAYOUT_CROWNREACH;
+    return gMapHeader.mapLayoutId == LAYOUT_SUMMIT_ROAD || gMapHeader.mapLayoutId == LAYOUT_CROWNREACH
+        || gMapHeader.mapLayoutId == LAYOUT_CROWN_GYM;
 }
 
 // Which flight is this row of the map part of? -1: none

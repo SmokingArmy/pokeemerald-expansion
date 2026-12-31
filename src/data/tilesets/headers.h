@@ -957,6 +957,28 @@ const struct Tileset gTileset_CrownreachB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_CrownGym =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CrownGym,
+    .palettes = gTilesetPalettes_CrownGym,
+    .metatiles = gMetatiles_CrownGym,
+    .metatileAttributes = gMetatileAttributes_CrownGym,
+    .callback = InitTilesetAnim_CrownGym,
+};
+
+const struct Tileset gTileset_CrownGymB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CrownGymB,
+    .palettes = gTilesetPalettes_CrownGymB,
+    .metatiles = gMetatiles_CrownGymB,
+    .metatileAttributes = gMetatileAttributes_CrownGymB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

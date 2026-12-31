@@ -806,6 +806,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_SKY_GYM;
     if (InFrostland())
         return BATTLE_ENVIRONMENT_FROSTLINE;
+    if (gMapHeader.mapLayoutId == LAYOUT_CROWN_GYM)
+        return BATTLE_ENVIRONMENT_DRAGON_GYM;
     if (InSummitland())
         return BATTLE_ENVIRONMENT_SUMMIT;
     if (InHighlands())

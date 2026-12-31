@@ -799,6 +799,19 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_StarGym,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_DRAGON_GYM] =
+    {
+        .name = _("Dragon Gym"),
+        .naturePower = MOVE_DRAGON_PULSE,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_DRAGON,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(DragonGym),
+        .background = ENVIRONMENT_BACKGROUND(DragonGym),
+        .palette = gBattleEnvironmentPalette_DragonGym,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_SKY_GYM] =
     {
         .name = _("Flying Gym"),

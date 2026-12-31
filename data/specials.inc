@@ -662,3 +662,4 @@ gSpecials::
 	def_special Thalassa_IsClamOpen
 	def_special StartBellGame
 	def_special SetWallScreen
+	def_special DragonGym_Call

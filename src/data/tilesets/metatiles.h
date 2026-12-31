@@ -179,6 +179,10 @@ const u16 gMetatiles_Crownreach[] = INCBIN_U16("data/tilesets/primary/crownreach
 const u16 gMetatileAttributes_Crownreach[] = INCBIN_U16("data/tilesets/primary/crownreach/metatile_attributes.bin");
 const u16 gMetatiles_CrownreachB[] = INCBIN_U16("data/tilesets/secondary/crownreach_b/metatiles.bin");
 const u16 gMetatileAttributes_CrownreachB[] = INCBIN_U16("data/tilesets/secondary/crownreach_b/metatile_attributes.bin");
+const u16 gMetatiles_CrownGym[] = INCBIN_U16("data/tilesets/primary/crown_gym/metatiles.bin");
+const u16 gMetatileAttributes_CrownGym[] = INCBIN_U16("data/tilesets/primary/crown_gym/metatile_attributes.bin");
+const u16 gMetatiles_CrownGymB[] = INCBIN_U16("data/tilesets/secondary/crown_gym_b/metatiles.bin");
+const u16 gMetatileAttributes_CrownGymB[] = INCBIN_U16("data/tilesets/secondary/crown_gym_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

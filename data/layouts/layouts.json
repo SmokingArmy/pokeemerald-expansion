@@ -10209,6 +10209,17 @@
       "border_filepath": "data/layouts/Crownreach/border.bin",
       "blockdata_filepath": "data/layouts/Crownreach/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CROWN_GYM",
+      "name": "CrownGym_Layout",
+      "width": 26,
+      "height": 50,
+      "primary_tileset": "gTileset_CrownGym",
+      "secondary_tileset": "gTileset_CrownGymB",
+      "border_filepath": "data/layouts/CrownGym/border.bin",
+      "blockdata_filepath": "data/layouts/CrownGym/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
