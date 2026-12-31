@@ -141,16 +141,7 @@ def put(k,cx,by,over=0,foot=None,solid=1,sw=None):
 def even(k,frm=0):                                         # right half = left half turned over: costs half the tiles
     a,m=k;h,w=m.shape;n=(w+15)//16*16;A=np.zeros((h,n,3),np.uint8);M=np.zeros((h,n),bool);o=(n-w)//2;A[:,o:o+w]=a;M[:,o:o+w]=m;A[frm:,n//2:]=A[frm:,:n//2][:,::-1];M[frm:,n//2:]=M[frm:,:n//2][:,::-1];return A,M
 S_=[sh(579,420,599,440,0),sh(600.5,420,620,440,0),sh(621,420,642,440,0)]
-def pine():                                                # a tree the wind has combed to the east
-    a=np.zeros((44,48,3),np.uint8);m=np.zeros((44,48),bool);Y,X=np.mgrid[0:44,0:48];G=[C(c) for c in('b8c868','80a048','587838','385028','283820')]
-    for y in range(18,43):
-        x=int(12+(42-y)*.34);w=3 if y>30 else 2;m[y,x:x+w]=1;a[y,x:x+w]=C('705038');a[y,x]=C('a07850');a[y,x+w-1]=C('403020')
-    for cx,cy,rx,ry in((22,20,13,7),(30,13,14,7),(20,11,9,6),(35,20,10,5)):
-        d=np.hypot((X-cx)/rx,(Y-cy-(X-cx)*-.18)/ry)<1;m|=d
-        v=((Y-cy+(X-cx)*.18)/ry+1)*1.7+((X*3+Y*5)%7==0)*1;
-        for q in range(4):a[d&(v>=q)]=G[q]
-    b=m&~nd.binary_erosion(m);b[34:]=0;a[b&(Y>8)]=G[4];return a,m
-PINE=pine()
+PINE=sh(529,43,568,92,0)                                  # the cloud-crowned tree of the tile sheet
 def boulder(i,x,y):put(S_[i],x*16,y*16,foot=16)
 def turbine():
     h=84;a=np.zeros((h,28,3),np.uint8);m=np.zeros((h,28),bool);Y,X=np.mgrid[0:h,0:28];w=2+(Y/h)*3.6;d=np.abs(X-13.5);t=(d<w)&(Y>8);m|=t;a[t]=C('e8e8f0');a[t&(X-13.5>w*.25)]=C('b8c0d0');a[t&(X-13.5>w*.7)]=C('8890a8');a[t&(X-13.5<-w*.6)]=C('f8f8f8')
