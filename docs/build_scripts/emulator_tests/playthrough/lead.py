@@ -1,3 +1,5 @@
+import os,sys # MATCH: a state only fits the ROM it was made with
+os.environ.setdefault('ROMX','/home/claude/emu/keep.gba');os.environ.setdefault('SYMX','/home/claude/emu/keep.sym')
 import sys
 IN,OUT=sys.argv[1:3];TODO=sys.argv[3:]
 exec(open('ch1.py').read().replace("'n0.st'","'"+IN+"'").split("ships()\ndo(")[0])

@@ -41,10 +41,11 @@ def live():
     m=b.map;c={(m,x-7,y-7) for l,(x,y),p,g in b.objs() if not p and l!=254};px,py=b.pos
     old={t for t in MEM.get(m,()) if abs(t[1]-px)>6 or abs(t[2]-py)>4};MEM[m]=c|old
     return set().union(*MEM.values()) if len(MEM)<40 else c
+ROT=[0]
 def weak():
     m=SYM['gBattleMons']
     if 1<b.u16(m+182)<900 and 1<=b.rd(m+184,1)[0]<=100:b.wr(m+182,b'\1\0')
-    if 0<b.u16(m+42)<=b.u16(m+46):b.wr(m+42,b.rd(m+46,2));b.wr(m+37,b'\x14\x14\x14\x14');b.wr(m+80,b'\0\0\0\0');b.wr(m+12,struct.pack('<4H',53,57,129,85))
+    if 0<b.u16(m+42)<=b.u16(m+46):b.wr(m+42,b.rd(m+46,2));b.wr(m+37,b'\x14\x14\x14\x14');b.wr(m+80,b'\0\0\0\0');b.wr(m+12,struct.pack('<4H',*[(53,57,129,85)[(z+ROT[0])%4] for z in range(4)]))
 def battle():
     P('  battle in',b.map)
     f=0
@@ -55,6 +56,7 @@ def battle():
         b.tap('A',3,10)
         if i%12==11:b.tap('B',3,10)
         if i==200:b.img().save('/tmp/fr/longbattle.png')
+        if i%40==39:ROT[0]+=1
         if i%100==99:b.tap('UP',3,6);b.tap('LEFT',3,6)
     if not b.ow:b.img().save('/tmp/fr/stuck_battle.png');P('  !! battle does not end');return False
     return True
