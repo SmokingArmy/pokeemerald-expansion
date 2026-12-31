@@ -28,8 +28,9 @@ def draw(n,g):
     if g=='boy':keep|=skin&(YY<59);keep|=(YY<=53)&(XX>=26)&(XX<=46)&(a==1)&(YY<53);cx=39
     else:
         keep|=skin&(YY<60);keep|=(YY<=53)&(XX>=33)&(XX<=49)&(a==1)
-        keep|=(XX<=21)&(YY<=61)&~np.isin(a,(2,))          # her ponytail and the strands beside the face
-        keep|=(XX>=54)&(YY<=54)&(a!=6)&~np.isin(a,(5,10,12)) ;cx=43
+        bd={49:31,50:30,51:23,52:22,53:22,54:21,55:20,56:18,57:18,58:18}          # her ponytail and the strands beside the face, up to where the hood began
+        for y_,x_ in bd.items():keep[y_,:x_]=a[y_,:x_]!=6
+        keep|=(XX>=50)&(YY<=51)&~np.isin(a,(5,6,7,10,12));cx=43
     b=np.full((64,64),C['bg'])
     s=cx-39
     # shoulders
@@ -40,7 +41,7 @@ def draw(n,g):
         poly(b,sh([(31,50),(45,50),(47,64),(34,64)]),W if g=='girl' else G);line(b,sh([(37,58),(41,61),(44,58)]),G if g=='girl' else D2)
         poly(b,sh([(27,48),(32,50),(38,64),(26,64),(20,55)]),X);poly(b,sh([(49,48),(46,50),(45,64),(54,64),(55,54)]),X)     # collar and open fronts
         line(b,sh([(26,52),(31,63)]),Y,2);line(b,sh([(52,52),(50,63)]),Y,2)
-        line(b,sh([(15,60),(18,63)]),Y,1);line(b,sh([(58,58),(57,63)]),Y,1)
+        line(b,sh([(15,60),(18,63)]),Y,1);line(b,sh([(58-s,58),(57-s,63)]),Y,1)
     if n=='agent':
         poly(b,sh([(30,50),(46,50),(47,64),(34,64)]),D)
         poly(b,sh([(26,47),(31,49),(38,64),(27,64),(20,55)]),X);poly(b,sh([(50,47),(46,50),(45,64),(54,64),(56,54)]),X)
@@ -69,7 +70,7 @@ def draw(n,g):
         poly(b,sh([(51,51),(57,49),(63,52),(63,57),(57,55),(51,56)]),S);line(b,sh([(54,53),(58,52),(62,54)]),T,1)
     # face, neck and hair back in front
     o[:]=b;nk=keep.copy()
-    if n in('frost','rift'):nk&=(YY<(53 if g=='boy' else 54))|((XX<=21)&(g=='girl'))
+    if n in('frost','rift'):nk&=(YY<(53 if g=='boy' else 54))|((XX<=30)&(YY<=58)&(g=='girl')&keep)
     o[nk]=a[nk]
     if n=='agent':                                       # the mask: chin and mouth
         lo,hi=(43,53) if g=='boy' else (44,54)
