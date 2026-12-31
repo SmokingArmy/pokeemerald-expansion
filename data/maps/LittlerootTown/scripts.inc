@@ -1410,13 +1410,7 @@ End_Desk::
 	setvar VAR_LEAGUE_STATE, 11
 	fadescreen FADE_TO_BLACK
 	playse SE_EXIT
-	checkplayergender
-	goto_if_eq VAR_RESULT, FEMALE, End_OutGirl
-	warpsilent MAP_LITTLEROOT_TOWN, 19, 33
-	waitstate
-	end
-End_OutGirl:
-	warpsilent MAP_LITTLEROOT_TOWN, 39, 28
+	warpsilent MAP_LITTLEROOT_TOWN, 19, 33 @ the staircase house belongs to the player, boy or girl
 	waitstate
 	end
 
@@ -1460,6 +1454,7 @@ End_Outside::
 	fadescreenspeed FADE_TO_BLACK, 8
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
 	setvar VAR_LEAGUE_STATE, 12
+	special EnableNationalPokedex @ champions see the pages of every POKéMON
 	special GameClear
 	waitstate
 	releaseall
@@ -1470,7 +1465,7 @@ End_FriendByBoy:
 	return
 End_FriendByGirl:
 	call Friend_SetBoy
-	setobjectxyperm LOCALID_LITTLEROOT_RIVAL, 41, 28
+	setobjectxyperm LOCALID_LITTLEROOT_RIVAL, 21, 33
 	return
 
 End_0:

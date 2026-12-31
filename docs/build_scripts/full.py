@@ -8,6 +8,10 @@ for n in seen:
     j=J[n];to=[w['dest_map'] for w in j['warp_events']]+[c['map'] for c in (j['connections'] or [])]+re.findall(r'\bwarp\w*\s+(MAP_\w+)',SC[n])
     for t in to:
         if t in ID and ID[t] not in seen:seen.append(ID[t])
+# maps the ship, the dreams and the C code lead to: every map of our own counts
+import subprocess
+own=subprocess.run(['git','diff','--name-only','--diff-filter=A','3f765d33c','--','data/maps'],cwd=R,capture_output=True,text=True).stdout
+seen+=[x.split('/')[2] for x in own.split() if x.endswith('map.json') and x.split('/')[2] in J and x.split('/')[2] not in seen]
 print(len(seen),' '.join(seen));open('/tmp/reach.txt','w').write('\n'.join(seen))
 for n in('NeonCity','VerdantExpanse','CorruptedWorld')+tuple(m for m in NAMES if m.startswith(('Neon','Verdant','Corrupted','Dresco','Nebulane','Outer'))):
     if n in J and n not in seen and not n.startswith('Verdanturf'):seen.append(n)

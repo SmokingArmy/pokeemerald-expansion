@@ -1837,6 +1837,12 @@ u16 GetSpritePaletteTagByPaletteNum(u8 paletteNum)
     return sSpritePaletteTags[paletteNum];
 }
 
+// The Nexus menu lends itself colour slots of people who cannot be seen, and hands them back
+void SetSpritePaletteTagByPaletteNum(u8 paletteNum, u16 tag)
+{
+    sSpritePaletteTags[paletteNum] = tag;
+}
+
 void FreeSpritePaletteByTag(u16 tag)
 {
     u8 index = IndexOfSpritePaletteTag(tag);

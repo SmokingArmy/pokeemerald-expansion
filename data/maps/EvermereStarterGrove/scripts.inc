@@ -350,6 +350,8 @@ EvermereChapter1_MomCallsOver:
     end
 EvermereChapter1_StartErrand:
     setvar VAR_EVERMERE_CHAPTER1, 1
+    call EvermereChapter1_MomShoes
+    closemessage
     return
 EvermereChapter1_PlayerComesDown:
     walk_down
@@ -388,8 +390,30 @@ EvermereChapter1_Mom::
     mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMom, MSGBOX_DEFAULT
     setvar VAR_EVERMERE_CHAPTER1, 1
+    call EvermereChapter1_MomShoes
     release
     end
+EvermereChapter1_MomShoes:
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomShoes, MSGBOX_DEFAULT
+    hidemugshot
+    playfanfare MUS_OBTAIN_ITEM
+    message EvermereChapter1_TextGotShoes
+    waitmessage
+    waitfanfare
+    setflag FLAG_SYS_B_DASH
+    setflag FLAG_RECEIVED_RUNNING_SHOES
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomRun, MSGBOX_DEFAULT
+    return
+EvermereChapter1_TextMomShoes:
+    .string "MOM: Wait, your RUNNING SHOES!\n"
+    .string "You always forget them.$"
+EvermereChapter1_TextGotShoes:
+    .string "{PLAYER} put on the RUNNING SHOES!$"
+EvermereChapter1_TextMomRun:
+    .string "MOM: Hold the B BUTTON to run.\n"
+    .string "Just not in the house, please!$"
 EvermereChapter1_MomRepeat:
     mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomFriendReminder, MSGBOX_DEFAULT
@@ -500,6 +524,15 @@ EvermereChapter1_MomScene:
     setflag FLAG_MISSION_RED_DOOR_ACTIVE
     giveitem ITEM_POKE_BALL, 5
     giveitem ITEM_POTION, 3
+    mugshot MUGSHOT_MOM
+    msgbox EvermereChapter1_TextMomDex, MSGBOX_DEFAULT
+    hidemugshot
+    playfanfare MUS_OBTAIN_ITEM
+    message EvermereChapter1_TextGotDex
+    waitmessage
+    waitfanfare
+    setflag FLAG_SYS_POKEDEX_GET
+    special SetUnlockedPokedexFlags
     special HealPlayerParty
     mugshot MUGSHOT_MOM
     msgbox EvermereChapter1_TextMomGoOn, MSGBOX_DEFAULT
@@ -573,6 +606,13 @@ EvermereChapter1_TextMomDirections:
     .string "Keep going north to ROUTE 102 and\n"
     .string "follow the road west to DRESCO.\p"
     .string "And take these with you.$"
+EvermereChapter1_TextMomDex:
+    .string "MOM: And one more thing.\p"
+    .string "I've kept this in the drawer for the\n"
+    .string "day you'd bring a partner home.$"
+EvermereChapter1_TextGotDex:
+    .string "{PLAYER} received the POKéDEX!\p"
+    .string "Every POKéMON you meet gets a page.$"
 EvermereChapter1_TextMomGoOn:
     .string "MOM: Come home whenever you need\n"
     .string "a rest, okay?\p"

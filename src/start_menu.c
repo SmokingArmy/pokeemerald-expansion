@@ -17,6 +17,7 @@
 #include "data.h"
 #include "battle_main.h"
 #include "decompress.h"
+#include "constants/event_objects.h"
 #include "constants/characters.h"
 #include "constants/moves.h"
 #include "constants/egg_ids.h"
@@ -614,7 +615,119 @@ EWRAM_DATA static bool8 sMvHudBorrowed[8] = {0};
 EWRAM_DATA static u16 sMvHudSavedPal[8][16] = {0};
 EWRAM_DATA static u16 sMvHudSavedFaded[8][16] = {0};
 EWRAM_DATA static u16 sMvHudExpectedPal[8][16] = {0};
+// Busy places leave too few colour slots for the pictures in the menu. While it is open it
+// takes the slots of people standing outside the picture; if that is still not enough, the people
+// closest to the middle, behind the menu, step out of sight. MvReturnSlots undoes all of it.
+#define MV_LENT_MAX 10
+struct NexusLentSlots
+{
+    u16 colors[MV_LENT_MAX][32]; // unfaded, then faded
+    u16 tags[MV_LENT_MAX];
+    u8 slots[MV_LENT_MAX];
+    u8 count;
+    u32 hidden; // object events the menu made invisible
+};
+EWRAM_DATA static struct NexusLentSlots *sMvLent = NULL;
 static bool8 MvIconPaletteUsed(u8 pal, u8 except);
+static u8 MvFreeSlots(void)
+{
+    u8 i, n = 0;
+    for (i = 1; i < 16; i++)
+        if (i < gReservedSpritePaletteCount ? !MvIconPaletteUsed(i, MAX_SPRITES) : GetSpritePaletteTagByPaletteNum(i) == TAG_NONE)
+            n++;
+    return n;
+}
+// 0xFFFF: somebody else needs this slot. Otherwise how far its nearest user is from the middle, 1000 outside the picture
+static u16 MvSlotDistance(u8 pal)
+{
+    u16 best = 0xFFFF;
+    u8 i, j;
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        const struct Sprite *s = &gSprites[i];
+        s16 x, y;
+        u16 d;
+        if (!s->inUse || (s->oam.paletteNum != pal && !s->oam.bpp)) continue;
+        for (j = 0; j < OBJECT_EVENTS_COUNT; j++)
+            if (gObjectEvents[j].active && gObjectEvents[j].spriteId == i) break;
+        if (j == OBJECT_EVENTS_COUNT || j == gPlayerAvatar.objectEventId || gObjectEvents[j].localId == OBJ_EVENT_ID_FOLLOWER) return 0xFFFF;
+        x = s->x + s->x2 + (s->coordOffsetEnabled ? gSpriteCoordOffsetX : 0) - 120;
+        y = s->y + s->y2 + (s->coordOffsetEnabled ? gSpriteCoordOffsetY : 0) - 80;
+        if (x < 0) x = -x;
+        if (y < 0) y = -y;
+        d = (gObjectEvents[j].invisible || x >= 120 + 32 || y >= 80 + 32) ? 1000 : x + y;
+        if (d < best) best = d;
+    }
+    return best;
+}
+static void MvLendSlot(u8 pal)
+{
+    u8 i, n = sMvLent->count++;
+    sMvLent->slots[n] = pal;
+    sMvLent->tags[n] = GetSpritePaletteTagByPaletteNum(pal);
+    MvCopy16(gPlttBufferUnfaded + OBJ_PLTT_ID(pal), sMvLent->colors[n], 32);
+    MvCopy16(gPlttBufferFaded + OBJ_PLTT_ID(pal), sMvLent->colors[n] + 16, 32);
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (gObjectEvents[i].active && !gObjectEvents[i].invisible && gSprites[gObjectEvents[i].spriteId].oam.paletteNum == pal)
+        {
+            gObjectEvents[i].invisible = TRUE;
+            gSprites[gObjectEvents[i].spriteId].invisible = TRUE;
+            sMvLent->hidden |= 1u << i;
+        }
+    SetSpritePaletteTagByPaletteNum(pal, TAG_NONE);
+}
+static void MvBorrowSlots(void)
+{
+    u8 want = min(MV_ICON_COUNT + CalculatePlayerPartyCount() + 1, 15);
+    sMvLent = AllocZeroed(sizeof(*sMvLent));
+    if (sMvLent == NULL) return;
+    while (sMvLent->count < MV_LENT_MAX && MvFreeSlots() < want)
+    {
+        u8 pal, pick = 0;
+        u16 rank = 0xFFFF;
+        for (pal = max(1, gReservedSpritePaletteCount); pal < 16; pal++)
+        {
+            u16 d;
+            if (GetSpritePaletteTagByPaletteNum(pal) == TAG_NONE) continue;
+            d = MvSlotDistance(pal);
+            if (d == 0xFFFF) continue;
+            d = d == 1000 ? 0 : d + 1; // people nobody can see come first
+            if (d < rank) { rank = d; pick = pal; }
+        }
+        if (pick == 0) break;
+        MvLendSlot(pick);
+    }
+}
+static void MvReturnSlots(void)
+{
+    u8 i, j;
+    if (sMvLent == NULL) return;
+    for (i = 0; i < sMvLent->count; i++)
+    {
+        u8 pal = sMvLent->slots[i];
+        if (GetSpritePaletteTagByPaletteNum(pal) != TAG_NONE) // taken meanwhile: move to another free slot
+        {
+            u8 to;
+            for (to = max(1, gReservedSpritePaletteCount); to < 16; to++)
+                if (GetSpritePaletteTagByPaletteNum(to) == TAG_NONE) break;
+            if (to == 16) continue;
+            for (j = 0; j < OBJECT_EVENTS_COUNT; j++)
+                if (gObjectEvents[j].active && gSprites[gObjectEvents[j].spriteId].oam.paletteNum == pal)
+                    gSprites[gObjectEvents[j].spriteId].oam.paletteNum = to;
+            pal = to;
+        }
+        SetSpritePaletteTagByPaletteNum(pal, sMvLent->tags[i]);
+        MvCopy16(sMvLent->colors[i], gPlttBufferUnfaded + OBJ_PLTT_ID(pal), 32);
+        MvCopy16(sMvLent->colors[i] + 16, gPlttBufferFaded + OBJ_PLTT_ID(pal), 32);
+    }
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (sMvLent->hidden & (1u << i))
+        {
+            gObjectEvents[i].invisible = FALSE;
+            gSprites[gObjectEvents[i].spriteId].invisible = FALSE;
+        }
+    FREE_AND_SET_NULL(sMvLent);
+}
 static bool8 MvHudSprite(u8 i, const void *tiles, const u16 *pal, s16 x, s16 y)
 {
     struct SpriteSheet sheet = {tiles,512,MV_HUD_TAG(i)};
@@ -1514,6 +1627,7 @@ static bool8 MvOpen(void)
     MvGlassPrepare();
     for (i=0;i<8;i++) { sMvHudSprites[i]=MAX_SPRITES; sMvHudBorrowed[i]=FALSE; }
     for (i=0;i<MV_ICON_COUNT;i++) { sMvIconSprites[i]=MAX_SPRITES; sMvIconBorrowed[i]=0xFF; }
+    MvBorrowSlots();
     if (!MvIconsOpen() || !MvHudOpen() || !MvGlassOpen())
     {
         MvClose();
@@ -1536,6 +1650,7 @@ static void MvClose(void)
     MvGlassClose();
     MvHudClose();
     MvIconsClose();
+    MvReturnSlots();
     map = GetBgTilemapBuffer(0);
     MvCopy16(sMvFieldBackup->tiles, (void *)BG_CHAR_ADDR(2), MV_TILE_BYTES);
     if (map != NULL) MvCopy16(sMvFieldBackup->map, map, sizeof(sMvFieldBackup->map));
@@ -2093,12 +2208,7 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 
     do
     {
-        if (sNexusReject && FlagGet(FLAG_NEXUS_DEVICE) && sCurrentStartMenuActions[index] == MENU_ACTION_EXIT)
-        {
-            u8 code[] = {CHAR_N, CHAR_X, CHAR_SPACE, CHAR_0 + sNexusReject / 10, CHAR_0 + sNexusReject % 10, EOS};
-            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, code, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
-        }
-        else if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
+        if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
         {
             PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
         }

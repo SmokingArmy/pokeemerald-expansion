@@ -2228,6 +2228,11 @@ void CB2_ContinueSavedGame(void)
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
     GiveOutfitBoxIfMissing(); // saves made before the outfit system
+    // Saves from before Mom handed out the shoes and the Pokedex
+    if (VarGet(VAR_EVERMERE_CHAPTER1) >= 1)
+        FlagSet(FLAG_SYS_B_DASH);
+    if (VarGet(VAR_EVERMERE_CHAPTER1) >= 5)
+        FlagSet(FLAG_SYS_POKEDEX_GET);
     // Saves from before the new bedroom would wake up inside its wall
     if (gSaveBlock1Ptr->lastHealLocation.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
      && gSaveBlock1Ptr->lastHealLocation.x == 4 && gSaveBlock1Ptr->lastHealLocation.y == 2)
