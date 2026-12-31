@@ -9,8 +9,11 @@ A fan game by AllSmoke. Free, not for sale.
 - **Kyle-Dove**: tileset artwork
 - **ACSE10**: dialogue mugshot collection
 - **Coffee Cup**: trainer sprites
-- **Sid Sadboi**: HGSS-style overworld people
 - **Team Aqua**: Team Aqua's Asset Repo
+
+## Official art
+
+- **GAME FREAK**: overworld people from Pokémon HeartGold, SoulSilver and Platinum
 
 ## Inspiration
 

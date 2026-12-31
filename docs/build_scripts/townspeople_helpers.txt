@@ -1,0 +1,64 @@
+exec(open('/tmp/of.py').read())
+RR=json.load(open('/tmp/of.json'))
+NUM={}
+for k in OF:
+    m=re.match(r'NPC_(\d+)',k)
+    if m:NUM.setdefault(m[1],[]).append(k)
+FIX='''NinjaBoy 059|Twin 061|Liza 061|Tate 062|Girl1 025|Woman3Frlg 025|Girl2 044|BeautyFrlg 044|Beauty 045|LittleBoy 060|LittleBoyFrlg 060|RubySapphireLittleBoy 060|Boy3 097|RichBoy 042|PokefanF 083|Man2 089|Cook 067|Chef 067|OldMan 075|Woman5 055|BugCatcher 014|BugCatcherFrlg 013|PsychicM 103|HexManiac 092|Channeler 092|Maniac 053|PokeManiacFrlg 084|SwimmerF 030|SwimmerFWater 030|SwimmerFLand 045|SwimmerMLand 028|TuberF 032|TuberFFrlg 032|TuberM 031|TuberMSwimming 031|TuberMWater 031|TuberMLand 031|Man4 084|Lucy 026|ReporterM 022|ReporterF 108|Storyteller 100|Giddy 100|UnusedMauvilleOldMan1 100|UnusedMauvilleOldMan2 100|Bard 069|Hipster 069|Trader 034|Artist 070|Cameraman 021|DevonEmployee 054|AquaMemberM 184|AquaMemberF 185|MagmaMemberM 184|MagmaMemberF 185|RocketM 184|RocketF 185|Phoebe 144|Drake 118|Roxanne 058|Brawly 159|Wattson 100|Flannery 177|Wallace 123|Steven 182|Wally 059|ContestJudge 102|Archie 017|Maxie 091|Juan 129|Anabel 156|Tucker 141|Spenser 129|Noland 142|Brandon 081|Policeman 088|CrushGirl 009|WorkerF 111|OldMan2 100|OldWomanFrlg 077|CamperFrlg 015|PicnickerFrlg 016|CooltrainerF 006|CooltrainerM 005|Brock 148|Misty 149|LtSurge 150|Erika 151|Koga 172|Sabrina 153|Blaine 154|Giovanni 190|Lance 181|Bruno 173|Agatha 079|Lorelei 183|ProfOak 136|Bill 121|Daisy 125|Blue 179|Red 180|Rocker 133|Sidney 133|Glacia 043|Winona 165|Nurse 115|NurseFrlg 115|Leaf 041|CyclingTriathleteM 018|CyclingTriathleteF 018|Biker 018|Celio 093|GymGuy 102|MrFuji 074|Greta 098|LassFrlg 052|CableClubReceptionist 117|UnionRoomReceptionist 117|MomFrlg 127|Woman2Frlg 051|TeachyTVHost 095|OldManLyingDown 034|Hipster2 069'''
+P={}
+for e in FIX.split('|'):
+    n,k=e.split()
+    if n in I:P[n]=sorted(NUM[k])[-1] if k=='115' else sorted(NUM[k])[0]
+for n in I:
+    if n not in P:
+        P[n]=RR[n][2]
+exec(open('/tmp/inf.py').read())
+import numpy as np,os,glob
+from scipy import ndimage as nd
+OF={}
+for f in sorted(glob.glob('/tmp/packs/All Official Overworlds/**/*.png',recursive=True)):
+    i=Image.open(f).convert('RGBA');q=np.array(i)
+    if i.size==(256,256):
+        s=q[::2,::2];ok=(s.repeat(2,0).repeat(2,1)==q).all();cells=[[s[y*32:y*32+32,x*32:x*32+32] for x in range(4)] for y in range(4)]
+        OF[os.path.basename(f)[:-4]]=(cells,ok)
+def game(v):
+    im=Image.open(v['png']);a=np.array(im);q=np.array(im.convert('RGBA'));q[...,3]=(a>0)*255;return [q[:32,x:x+32] for x in range(0,im.width,32)]
+def crop(c):
+    m=c[...,3]>127;y,x=np.nonzero(m)
+    if len(y)<40:return None
+    return c[y.min():y.max()+1,x.min():x.max()+1]
+def sim(a,b):
+    """same drawing? share of pixels in place with the same 5 bit colour, best shift; and by shape alone"""
+    A,B=np.zeros((40,40,4),int),np.zeros((40,40,4),int);a,b=crop(a),crop(b)
+    if a is None or b is None or abs(a.shape[0]-b.shape[0])>4 or abs(a.shape[1]-b.shape[1])>4:return 0,0
+    A[38-a.shape[0]:38,2:2+a.shape[1]]=a;best=(0,0)
+    for dy in(-1,0,1):
+        for dx in(-2,-1,0,1,2):
+            B[:]=0;B[38-b.shape[0]+dy:38+dy,2+dx:2+dx+b.shape[1]]=b;ma,mb=A[...,3]>127,B[...,3]>127;u=(ma|mb).sum()
+            near=(abs(A[...,:3]-B[...,:3]).max(-1)<=16)&ma&mb;s=near.sum()/u;best=max(best,(s,(ma&mb).sum()/u))
+    return best
+import re,json,glob,collections,sys
+sys.argv=['x'];exec(open('/tmp/cnt.py').read().replace("print(","(lambda *a:0)("))
+t=open('src/data/object_events/object_event_graphics_info.h').read();pic=open('src/data/object_events/object_event_pic_tables.h').read();gr=open('src/data/object_events/object_event_graphics.h').read()
+from PIL import Image
+I={}
+for m in re.finditer(r'gObjectEventGraphicsInfo_(\w+) = \{(.*?)\n\};',t,re.S):
+    if 'UNBOUND' not in m[2]:continue
+    f=lambda k:re.search(r'\.'+k+r' = &?(\w+)',m[2])[1]
+    b=re.search(r'\b'+f('images')+r'\[\] = \{(.*?)\};',pic,re.S)[1];g=re.search(r'gObjectEventPic_\w+',b)[0];p=re.sub(r'\.4bpp.*','.png',re.search(g+r'\[\] = \w+\("([^"]+)"',gr)[1])
+    I[m[1]]=dict(w=int(f('width')),h=int(f('height')),pal=f('paletteTag'),an=f('anims'),tb=f('images'),pic=g,png=p,size=Image.open(p).size,frames=len(re.findall('overworld_frame|obj_frame',b)) or 'asc',n=c.get(m[1],0))
+import re,glob,json,collections
+S='''NinjaBoy .70 Twin .69 LittleGirl .72 RichBoy .75 PokefanF 0 Woman2 .76 Man2 .71 Woman3 .79 PokefanM .74 LinkReceptionist .71 Woman5 .73 PsychicM .71 HexManiac .54 BlackBelt .67 RunningTriathleteM .74 RunningTriathleteF .68 CyclingTriathleteM .72 CyclingTriathleteF .61 Bard .48 Hipster .48 Trader .48 Storyteller .6 Giddy .6 UnusedMauvilleOldMan1 .6 UnusedMauvilleOldMan2 .6 RooftopSaleWoman .78 Artist .56 Cameraman .45 AquaMemberM .46 AquaMemberF .46 MagmaMemberM .44 MagmaMemberF .44 Sidney .57 Phoebe 0 Glacia .68 Drake .68 Roxanne .57 Brawly .69 Flannery .4 Winona .7 Liza .7 Tate .6 Wallace .66 Steven .64 Wally .69 ContestJudge .61 Archie 0 Maxie .7 Juan .68 MysteryEventDeliveryman .68 Red .74 Anabel .67 Tucker .46 Spenser .62 LittleGirlFrlg .72 LassFrlg .75 Woman2Frlg .76 WorkerM .78 WorkerF .58 OldWomanFrlg .6 CamperFrlg .7 PicnickerFrlg .62 Channeler .63 RocketF .79 SwimmerMLand .68 BlackBeltFrlg .67 Biker .71 GymGuy .66 ProfOak .68 Rocker .57 Bruno .67 OldManLyingDown 0 MGDeliveryman .71 CableClubReceptionist .59 UnionRoomReceptionist .59 Celio .6 Misty .6 Erika .7 Giovanni .57 Blaine .68 Daisy .73 Lorelei .68 Lance .55 Blue .53 MomFrlg .79'''.split()
+no=set(S[::2])
+t=open('src/data/object_events/object_event_graphics_info.h').read();u=set()
+for m in re.finditer(r'gObjectEventGraphicsInfo_(\w+) = \{(.*?)\n\};',t,re.S):
+    if 'UNBOUND' in m[2]:u.add(m[1])
+p=open('src/data/object_events/object_event_graphics_info_pointers.h').read()+open('src/event_object_movement.c').read()
+ids={a:b for a,b in re.findall(r'\[(OBJ_EVENT_GFX_\w+)\]\s*=\s*&gObjectEventGraphicsInfo_(\w+)',p) if b in u}
+reach=set(open('docs/build_scripts/reachable_maps.txt').read().split());c=collections.Counter()
+for f in glob.glob('data/maps/*/map.json'):
+    if f.split('/')[2] in reach:
+        for o in json.load(open(f)).get('object_events') or []:
+            if o.get('graphics_id') in ids:c[ids[o['graphics_id']]]+=1
+y={k:v for k,v in c.items() if k not in no};n={k:v for k,v in c.items() if k in no}
+print('total',sum(c.values()),'pack',sum(y.values()),len(y),'other',sum(n.values()),len(n));print(sorted(n.items(),key=lambda q:-q[1]))
