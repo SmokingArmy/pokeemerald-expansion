@@ -72,12 +72,30 @@ NebulaneHQ_Briefing::
 	delay 10
 	mugshot MUGSHOT_PROFESSOR
 	msgbox NebulaneHQ_TextDevice, MSGBOX_DEFAULT
+	call NebulaneHQ_GiveCape
 	mugshot MUGSHOT_PROFESSOR
 	msgbox NebulaneHQ_TextGate, MSGBOX_DEFAULT
 	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
 	msgbox NebulaneHQ_TextHero, MSGBOX_DEFAULT
 	releaseall
 	end
+NebulaneHQ_GiveCape:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox NebulaneHQ_TextCape, MSGBOX_DEFAULT
+	hidemugshot
+	bufferstring STR_VAR_1, NebulaneHQ_TextCapeName
+	call Outfit_Received
+	return
+
+NebulaneHQ_TextCape:
+	.string "PROFESSOR: Oh, and this. My travelling\n"
+	.string "cape, helm and all. I wore it on my\l"
+	.string "first walk between the worlds.\p"
+	.string "It never fit me. It should fit you.$"
+
+NebulaneHQ_TextCapeName:
+	.string "NEXUS CAPE$"
+
 NebulaneHQ_NoRoom:
 	@ Key item pocket full: he keeps it and offers it again when spoken to.
 	setvar VAR_NEBULANE_HQ_STATE, 2
@@ -233,6 +251,7 @@ NebulaneHQ_GiveAgain:
 	setvar VAR_NEBULANE_HQ_STATE, 1
 	mugshot MUGSHOT_PROFESSOR
 	msgbox NebulaneHQ_TextDevice, MSGBOX_DEFAULT
+	call NebulaneHQ_GiveCape
 	mugshot MUGSHOT_PROFESSOR
 	msgbox NebulaneHQ_TextGate, MSGBOX_DEFAULT
 	release
@@ -776,7 +795,10 @@ KantoHQ_Back:
 	msgbox KantoHQ_10, MSGBOX_DEFAULT
 	mugshot MUGSHOT_PROFESSOR
 	msgbox KantoHQ_11, MSGBOX_DEFAULT
+	msgbox KantoHQ_Coat, MSGBOX_DEFAULT
 	hidemugshot
+	bufferstring STR_VAR_1, KantoHQ_CoatName
+	call Outfit_Received
 	closemessage
 	setflag FLAG_MISSION_KANTO_DONE
 	fadedefaultbgm
@@ -844,6 +866,16 @@ KantoHQ_11:
 	.string "PROFESSOR: …Had he a name?\p"
 	.string "No? Then keep that between us two for\n"
 	.string "now. I do not like it at all.$"
+
+KantoHQ_Coat:
+	.string "PROFESSOR: You are shivering. Here,\n"
+	.string "take this coat and the scarf.\p"
+	.string "I had them woven for people who fall\n"
+	.string "through rifts. You are the first one\l"
+	.string "who came back to wear them.$"
+
+KantoHQ_CoatName:
+	.string "RIFT RUNNER$"
 
 KantoHQ_12:
 	.string "PROFESSOR: Two doors left, and one of\n"

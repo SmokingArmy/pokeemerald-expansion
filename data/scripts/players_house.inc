@@ -670,6 +670,9 @@ EvermereBedroom_TextBooks:
 @ The mirror by the TV: pick an outfit and its colours
 EvermereBedroom_Mirror::
 	lockall
+	goto_if_set FLAG_SYS_POKEMON_GET, EvermereBedroom_MirrorAsk
+	goto_if_unset FLAG_CHANGED_CLOTHES, EvermereBedroom_MirrorMorning
+EvermereBedroom_MirrorAsk:
 	msgbox EvermereBedroom_TextMirror, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EvermereBedroom_MirrorEnd
 	closemessage
@@ -680,6 +683,70 @@ EvermereBedroom_MirrorEnd:
 	closemessage
 	releaseall
 	end
+
+@ The first morning: out of the training suit, and the player learns where the outfits are
+EvermereBedroom_MirrorMorning:
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox EvermereBedroom_TextMorning, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadescreen FADE_TO_BLACK
+	callnative Script_OpenWardrobe
+	waitstate
+	goto_if_unset FLAG_CHANGED_CLOTHES, EvermereBedroom_MirrorEnd
+	delay 20
+	mugshot MUGSHOT_PLAYER, MUGSHOT_HAPPY
+	msgbox EvermereBedroom_TextDressed, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox EvermereBedroom_TextOutfitBox, MSGBOX_DEFAULT
+	goto EvermereBedroom_MirrorEnd
+
+@ Second trigger on the stairs, only while the training suit is on (VAR_PLAYER_OUTFIT is 0)
+EvermereBedroom_RequireClothes::
+	goto_if_set FLAG_SYS_POKEMON_GET, EvermereBedroom_ClockGateEnd
+	goto_if_set FLAG_CHANGED_CLOTHES, EvermereBedroom_ClockGateEnd
+	lockall
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox EvermereBedroom_TextRequireClothes, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	applymovement LOCALID_PLAYER, EvermereBedroom_MovementLeaveStairs
+	waitmovement LOCALID_PLAYER
+	releaseall
+	end
+
+@ Someone hands over an outfit: its name in STR_VAR_1
+Outfit_Received::
+	playfanfare MUS_OBTAIN_ITEM
+	message Outfit_TextReceived
+	waitmessage
+	waitfanfare
+	msgbox Outfit_TextWhere, MSGBOX_DEFAULT
+	return
+
+Outfit_TextReceived:
+	.string "{PLAYER} got a new outfit:\n"
+	.string "{STR_VAR_1}!$"
+
+Outfit_TextWhere:
+	.string "It went into the OUTFIT BOX.$"
+
+EvermereBedroom_TextMorning:
+	.string "{PLAYER}: Look at me. I trained all\n"
+	.string "evening and fell asleep in my suit.\p"
+	.string "Time for some clean clothes.$"
+
+EvermereBedroom_TextDressed:
+	.string "{PLAYER}: Much better!$"
+
+EvermereBedroom_TextOutfitBox:
+	.string "You can change here at the mirror, or\n"
+	.string "anywhere with the OUTFIT BOX in your\l"
+	.string "BAG.$"
+
+EvermereBedroom_TextRequireClothes:
+	.string "{PLAYER}: Not in this sweaty suit!\n"
+	.string "I'll change at the mirror first.$"
 
 EvermereBedroom_TextMirror:
 	.string "It's your mirror.\n"

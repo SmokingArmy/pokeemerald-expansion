@@ -2,6 +2,7 @@
 #include "decompress.h"
 #include "gpu_regs.h"
 #include "mugshot.h"
+#include "outfit_pics.h"
 #include "palette.h"
 #include "player_colors.h"
 #include "script.h"
@@ -147,6 +148,7 @@ static const struct SubspriteTable sSubspriteTable_Frame[] = {{ARRAY_COUNT(sSubs
 
 static EWRAM_DATA u8 sFieldMugshotId = 0;
 static EWRAM_DATA bool8 sFieldMugshotShown = FALSE;
+static EWRAM_DATA bool8 sInCostume = FALSE; // not while choosing a hero, before there is a save
 
 static void SpriteCB_Mugshot(struct Sprite *sprite)
 {
@@ -179,17 +181,31 @@ static u32 ResolveMugshot(u32 who)
     return who;
 }
 
+static const struct OutfitMugshot *GetCostume(u32 who)
+{
+    if (!sInCostume || who != (gSaveBlock2Ptr->playerGender == MALE ? MUGSHOT_BOY : MUGSHOT_GIRL))
+        return NULL;
+    return GetOutfitMugshot();
+}
+
 static const u32 *GetMugshotImage(u32 who, u32 expression)
 {
+    const struct OutfitMugshot *costume = GetCostume(who);
+
     if (expression >= MUGSHOT_EXPRESSION_COUNT || sMugshots[who].images[expression] == NULL)
         expression = MUGSHOT_NEUTRAL;
+    if (costume != NULL)
+        return DressMugshot(sMugshots[who].images[expression], costume);
     return sMugshots[who].images[expression];
 }
 
 static const u16 *GetMugshotPalette(u32 who)
 {
     if (who == (gSaveBlock2Ptr->playerGender == MALE ? MUGSHOT_BOY : MUGSHOT_GIRL))
-        return RecolorPlayerPalette(sMugshots[who].palette, gSaveBlock2Ptr->playerGender);
+    {
+        const struct OutfitMugshot *costume = GetCostume(who);
+        return RecolorPlayerPalette(costume != NULL ? costume->palette : sMugshots[who].palette, gSaveBlock2Ptr->playerGender);
+    }
     return sMugshots[who].palette;
 }
 
@@ -228,11 +244,12 @@ static u8 CreatePart(u16 tileTag, u16 palTag, const struct OamData *oam, void (*
     return CreateSprite(&template, x, y, subpriority);
 }
 
-u8 CreateMugshot(u32 who, u32 expression, s16 x, s16 y)
+static u8 CreateMugshotIn(bool32 costume, u32 who, u32 expression, s16 x, s16 y)
 {
     u8 spriteId, frameId;
     u16 tag;
 
+    sInCostume = costume;
     who = ResolveMugshot(who);
     tag = TAG_MUGSHOT + who;
 
@@ -263,6 +280,11 @@ u8 CreateMugshot(u32 who, u32 expression, s16 x, s16 y)
         }
     }
     return spriteId;
+}
+
+u8 CreateMugshot(u32 who, u32 expression, s16 x, s16 y)
+{
+    return CreateMugshotIn(FALSE, who, expression, x, y);
 }
 
 void SetMugshotExpression(u8 spriteId, u32 expression)
@@ -347,7 +369,7 @@ void ShowFieldMugshot(u32 who, u32 expression)
         return;
     }
     HideFieldMugshot();
-    sFieldMugshotId = CreateMugshot(who, expression, FIELD_MUGSHOT_X, FIELD_MUGSHOT_Y);
+    sFieldMugshotId = CreateMugshotIn(TRUE, who, expression, FIELD_MUGSHOT_X, FIELD_MUGSHOT_Y);
     sFieldMugshotShown = (sFieldMugshotId != MAX_SPRITES);
 }
 

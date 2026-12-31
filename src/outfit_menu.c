@@ -15,6 +15,7 @@
 #include "menu.h"
 #include "menu_helpers.h"
 #include "outfit_menu.h"
+#include "outfit_pics.h"
 #include "overworld.h"
 #include "script.h"
 #include "palette.h"
@@ -41,19 +42,10 @@ enum { BG_TEXT, BG_FRAME, BG_BACKDROP };
 enum { PREVIEW_FRONT, PREVIEW_BACK, PREVIEW_COUNT };
 enum { TAG_OUTFIT_CURSOR = 0x9000, TAG_OUTFIT_WORN };
 
-struct OutfitGfx
-{
-    u16 from;
-    u16 to;
-};
-
 struct Outfit
 {
     const u8 *name;
-    const u8 *description;
-    // Player sprites this outfit replaces. Anything not listed keeps the default look.
-    const struct OutfitGfx *gfx;
-    u8 gfxCount;
+    const u8 *hint; // where to get it, shown while it is locked
 };
 
 struct OutfitMenu
@@ -72,38 +64,29 @@ struct OutfitMenu
 
 static EWRAM_DATA struct OutfitMenu *sOutfitMenu = NULL;
 
-static const struct OutfitGfx sNexusCapeGfx[] =
+// The hero's own pictures in the order of enum OutfitState, boy and girl
+static const u16 sHeroGfx[GENDER_COUNT][NUM_OUTFIT_STATES] =
 {
-    {OBJ_EVENT_GFX_BRENDAN_NORMAL,     OBJ_EVENT_GFX_NEXUS_CAPE_MALE_NORMAL},
-    {OBJ_EVENT_GFX_BRENDAN_MACH_BIKE,  OBJ_EVENT_GFX_NEXUS_CAPE_MALE_MACH_BIKE},
-    {OBJ_EVENT_GFX_BRENDAN_SURFING,    OBJ_EVENT_GFX_NEXUS_CAPE_MALE_SURFING},
-    {OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_NEXUS_CAPE_MALE_FIELD_MOVE},
-    {OBJ_EVENT_GFX_BRENDAN_FISHING,    OBJ_EVENT_GFX_NEXUS_CAPE_MALE_FISHING},
-    {OBJ_EVENT_GFX_MAY_NORMAL,         OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_NORMAL},
-    {OBJ_EVENT_GFX_MAY_MACH_BIKE,      OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_MACH_BIKE},
-    {OBJ_EVENT_GFX_MAY_SURFING,        OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_SURFING},
-    {OBJ_EVENT_GFX_MAY_FIELD_MOVE,     OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE},
-    {OBJ_EVENT_GFX_MAY_FISHING,        OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING},
-    {OBJ_EVENT_GFX_JET_PACK_MALE,      OBJ_EVENT_GFX_NEXUS_CAPE_MALE_JET_PACK},
-    {OBJ_EVENT_GFX_JET_PACK_FEMALE,    OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_JET_PACK},
+    [MALE] = {OBJ_EVENT_GFX_BRENDAN_NORMAL, OBJ_EVENT_GFX_BRENDAN_MACH_BIKE, OBJ_EVENT_GFX_BRENDAN_SURFING, OBJ_EVENT_GFX_BRENDAN_FIELD_MOVE, OBJ_EVENT_GFX_BRENDAN_FISHING, OBJ_EVENT_GFX_JET_PACK_MALE, OBJ_EVENT_GFX_BRENDAN_ACRO_BIKE},
+    [FEMALE] = {OBJ_EVENT_GFX_MAY_NORMAL, OBJ_EVENT_GFX_MAY_MACH_BIKE, OBJ_EVENT_GFX_MAY_SURFING, OBJ_EVENT_GFX_MAY_FIELD_MOVE, OBJ_EVENT_GFX_MAY_FISHING, OBJ_EVENT_GFX_JET_PACK_FEMALE, OBJ_EVENT_GFX_MAY_ACRO_BIKE},
 };
 
 static const struct Outfit sOutfits[OUTFIT_COUNT] =
 {
-    [OUTFIT_DEFAULT] =
-    {
-        .name = COMPOUND_STRING("Street Look"),
-        .description = COMPOUND_STRING("Your everyday clothes."),
-    },
-    [OUTFIT_NEXUS_CAPE] =
-    {
-        .name = COMPOUND_STRING("Nexus Cape"),
-        .description = COMPOUND_STRING("A star helm and a cape of night."),
-        .gfx = sNexusCapeGfx,
-        .gfxCount = ARRAY_COUNT(sNexusCapeGfx),
-    },
+    [OUTFIT_DEFAULT] = {COMPOUND_STRING("Training Suit"), NULL},
+    [OUTFIT_EVERYDAY] = {COMPOUND_STRING("Everyday Clothes"), NULL},
+    [OUTFIT_NEXUS_CAPE] = {COMPOUND_STRING("Nexus Cape"), COMPOUND_STRING("It waits in a base among stars.")},
+    [OUTFIT_FROST_NOVA] = {COMPOUND_STRING("Frost Nova"), COMPOUND_STRING("Somebody up north can sew.")},
+    [OUTFIT_RIFT_RUNNER] = {COMPOUND_STRING("Rift Runner"), COMPOUND_STRING("For those who fell and came back.")},
+    [OUTFIT_DARK_AGENT] = {COMPOUND_STRING("Dark Agent"), COMPOUND_STRING("NEON CITY's arena gives it away.")},
+    [OUTFIT_STAR_WALKER] = {COMPOUND_STRING("Star Walker"), COMPOUND_STRING("Only a CHAMPION wears this.")},
 };
 
+// The rows of the list, in the order the story hands them out
+static const u8 sOrder[OUTFIT_COUNT] = {OUTFIT_DEFAULT, OUTFIT_EVERYDAY, OUTFIT_NEXUS_CAPE, OUTFIT_FROST_NOVA, OUTFIT_RIFT_RUNNER, OUTFIT_DARK_AGENT, OUTFIT_STAR_WALKER};
+
+static const u8 sText_Unknown[] = _("? ? ?");
+static const u8 sText_NotYet[] = _("You don't have this one yet.");
 static const u8 sText_Wearing[] = _("Now wearing this outfit!");
 static const u8 sText_NextPart[] = _("SELECT: Next");
 static const u8 sText_ColorLine[] = _("{LEFT_ARROW} {STR_VAR_1}: {STR_VAR_2} {RIGHT_ARROW}");
@@ -156,18 +139,17 @@ static const struct SpriteTemplate sWornTemplate =
     .callback = SpriteCallbackDummy,
 };
 
-static u32 GetWornOutfit(void)
-{
-    u32 outfit = VarGet(VAR_PLAYER_OUTFIT);
-    return outfit < OUTFIT_COUNT ? outfit : OUTFIT_DEFAULT;
-}
-
 static u16 GetOutfitGraphicsId(u32 outfit, u16 graphicsId)
 {
-    for (u32 i = 0; i < sOutfits[outfit].gfxCount; i++)
+    if (outfit == OUTFIT_DEFAULT)
+        return graphicsId;
+    for (u32 gender = 0; gender < GENDER_COUNT; gender++)
     {
-        if (sOutfits[outfit].gfx[i].from == graphicsId)
-            return sOutfits[outfit].gfx[i].to;
+        for (u32 state = 0; state < NUM_OUTFIT_STATES; state++)
+        {
+            if (sHeroGfx[gender][state] == graphicsId)
+                return OBJ_EVENT_GFX_OUTFITS_START + ((outfit - 1) * GENDER_COUNT + gender) * NUM_OUTFIT_STATES + state;
+        }
     }
     return graphicsId;
 }
@@ -181,15 +163,11 @@ u16 ApplyPlayerOutfit(u16 graphicsId)
 // Any outfit's graphics id -> the default player graphics id
 u16 RemovePlayerOutfit(u16 graphicsId)
 {
-    for (u32 outfit = 0; outfit < OUTFIT_COUNT; outfit++)
-    {
-        for (u32 i = 0; i < sOutfits[outfit].gfxCount; i++)
-        {
-            if (sOutfits[outfit].gfx[i].to == graphicsId)
-                return sOutfits[outfit].gfx[i].from;
-        }
-    }
-    return graphicsId;
+    u32 id = graphicsId - OBJ_EVENT_GFX_OUTFITS_START;
+
+    if (graphicsId < OBJ_EVENT_GFX_OUTFITS_START || id >= NUM_OBJ_EVENT_GFX_OUTFITS)
+        return graphicsId;
+    return sHeroGfx[(id / NUM_OUTFIT_STATES) % GENDER_COUNT][id % NUM_OUTFIT_STATES];
 }
 
 void GiveOutfitBoxIfMissing(void)
@@ -203,8 +181,14 @@ void GiveOutfitBoxIfMissing(void)
 static void PrintOutfitText(const u8 *description)
 {
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
-    AddTextPrinterParameterized4(0, FONT_NORMAL, 4, 0, 0, 0, sTextColors, 0, sOutfits[sOutfitMenu->selected].name);
-    AddTextPrinterParameterized4(0, FONT_SMALL, 184 - 4 - GetStringWidth(FONT_SMALL, sText_NextPart, 0), 1, 0, 0, sTextColors, 0, sText_NextPart);
+    u32 outfit = sOrder[sOutfitMenu->selected];
+    bool32 unlocked = IsOutfitUnlocked(outfit);
+
+    AddTextPrinterParameterized4(0, FONT_NORMAL, 4, 0, 0, 0, sTextColors, 0, unlocked ? sOutfits[outfit].name : sText_Unknown);
+    if (!unlocked && description == NULL)
+        description = sOutfits[outfit].hint;
+    if (unlocked)
+        AddTextPrinterParameterized4(0, FONT_SMALL, 184 - 4 - GetStringWidth(FONT_SMALL, sText_NextPart, 0), 1, 0, 0, sTextColors, 0, sText_NextPart);
     if (description == NULL)
     {
         // The colour being changed
@@ -217,6 +201,13 @@ static void PrintOutfitText(const u8 *description)
     CopyWindowToVram(0, COPYWIN_FULL);
 }
 
+// Only its shape. Every costume has a palette of its own.
+static void HideLockedOutfit(u32 outfit, u32 spriteId)
+{
+    if (!IsOutfitUnlocked(outfit))
+        FillPalette(RGB(9, 9, 16), OBJ_PLTT_ID(gSprites[spriteId].oam.paletteNum), PLTT_SIZE_4BPP);
+}
+
 static u8 CreateOutfitSprite(u32 outfit, s16 x, s16 y, u32 anim)
 {
     u16 graphicsId = GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gSaveBlock2Ptr->playerGender);
@@ -225,6 +216,7 @@ static u8 CreateOutfitSprite(u32 outfit, s16 x, s16 y, u32 anim)
     gSprites[spriteId].subspriteMode = SUBSPRITES_OFF;
     gSprites[spriteId].oam.priority = 2;
     StartSpriteAnim(&gSprites[spriteId], anim);
+    HideLockedOutfit(outfit, spriteId);
     return spriteId;
 }
 
@@ -233,7 +225,7 @@ static void CreatePreviews(void)
     for (u32 i = 0; i < PREVIEW_COUNT; i++)
     {
         u32 anim = (i == PREVIEW_FRONT) ? ANIM_STD_GO_SOUTH : ANIM_STD_GO_NORTH;
-        u8 spriteId = CreateOutfitSprite(sOutfitMenu->selected, (i == PREVIEW_FRONT) ? 59 : 149, PREVIEW_Y, anim);
+        u8 spriteId = CreateOutfitSprite(sOrder[sOutfitMenu->selected], (i == PREVIEW_FRONT) ? 59 : 149, PREVIEW_Y, anim);
         struct Sprite *sprite = &gSprites[spriteId];
 
         // Draw at double size
@@ -261,9 +253,9 @@ static void CreateListIcons(void)
 {
     for (u32 row = 0; row < VISIBLE_ROWS; row++)
     {
-        u32 outfit = sOutfitMenu->top + row;
-        if (outfit < OUTFIT_COUNT)
-            sOutfitMenu->iconSpriteIds[row] = CreateOutfitSprite(outfit, LIST_X, LIST_Y(row), ANIM_STD_FACE_SOUTH);
+        u32 index = sOutfitMenu->top + row;
+        if (index < OUTFIT_COUNT)
+            sOutfitMenu->iconSpriteIds[row] = CreateOutfitSprite(sOrder[index], LIST_X, LIST_Y(row), ANIM_STD_FACE_SOUTH);
         else
             sOutfitMenu->iconSpriteIds[row] = SPRITE_NONE;
     }
@@ -278,9 +270,18 @@ static void DestroyListIcons(void)
     }
 }
 
+static u32 GetRow(u32 outfit)
+{
+    u32 row = 0;
+
+    while (row < OUTFIT_COUNT - 1 && sOrder[row] != outfit)
+        row++;
+    return row;
+}
+
 static void UpdateListMarkers(void)
 {
-    u32 worn = GetWornOutfit();
+    u32 worn = GetRow(GetWornOutfit());
     struct Sprite *marker = &gSprites[sOutfitMenu->wornSpriteId];
 
     gSprites[sOutfitMenu->cursorSpriteId].y = LIST_Y(sOutfitMenu->selected - sOutfitMenu->top);
@@ -321,7 +322,15 @@ static void WearSelectedOutfit(void)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
 
-    VarSet(VAR_PLAYER_OUTFIT, sOutfitMenu->selected);
+    if (!IsOutfitUnlocked(sOrder[sOutfitMenu->selected]))
+    {
+        PrintOutfitText(sText_NotYet);
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    VarSet(VAR_PLAYER_OUTFIT, sOrder[sOutfitMenu->selected]);
+    if (sOrder[sOutfitMenu->selected] != OUTFIT_DEFAULT)
+        FlagSet(FLAG_CHANGED_CLOTHES);
     // The field recreates the player's sprite from this id on return, whatever they are riding
     player->graphicsId = ApplyPlayerOutfit(RemovePlayerOutfit(player->graphicsId));
     UpdateListMarkers();
@@ -357,12 +366,22 @@ static void Task_HandleInput(u8 taskId)
     }
     else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT | L_BUTTON | R_BUTTON))
     {
+        if (!IsOutfitUnlocked(sOrder[sOutfitMenu->selected]))
+        {
+            PlaySE(SE_FAILURE);
+            return;
+        }
         ChangePlayerColor(sOutfitMenu->colorPart, JOY_NEW(DPAD_LEFT | L_BUTTON) ? -1 : 1);
         RefreshPlayerObjectPalettes();
+        for (u32 row = 0; row < VISIBLE_ROWS; row++)
+        {
+            if (sOutfitMenu->iconSpriteIds[row] != SPRITE_NONE)
+                HideLockedOutfit(sOrder[sOutfitMenu->top + row], sOutfitMenu->iconSpriteIds[row]);
+        }
         PrintOutfitText(NULL);
         PlaySE(SE_SELECT);
     }
-    else if (JOY_NEW(SELECT_BUTTON))
+    else if (JOY_NEW(SELECT_BUTTON) && IsOutfitUnlocked(sOrder[sOutfitMenu->selected]))
     {
         sOutfitMenu->colorPart = (sOutfitMenu->colorPart + 1) % PLAYER_COLOR_COUNT;
         PrintOutfitText(NULL);
@@ -475,7 +494,9 @@ void OpenOutfitMenu(MainCallback exitCallback)
         return;
     }
     sOutfitMenu->exitCallback = exitCallback;
-    sOutfitMenu->selected = GetWornOutfit();
+    sOutfitMenu->selected = GetRow(GetWornOutfit());
+    if (!FlagGet(FLAG_CHANGED_CLOTHES) && !FlagGet(FLAG_SYS_POKEMON_GET))
+        sOutfitMenu->selected = GetRow(OUTFIT_EVERYDAY); // the first morning
     if (sOutfitMenu->selected >= VISIBLE_ROWS)
         sOutfitMenu->top = sOutfitMenu->selected - VISIBLE_ROWS + 1;
     SetMainCallback2(CB2_InitOutfitMenu);

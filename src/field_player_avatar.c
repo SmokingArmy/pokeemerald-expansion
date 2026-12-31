@@ -1600,6 +1600,9 @@ u16 GetPlayerAvatarGraphicsIdByStateId(u8 state)
 
 enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
 {
+    if (gfxId >= OBJ_EVENT_GFX_OUTFITS_START && gfxId < OBJ_EVENT_GFX_OUTFITS_START + NUM_OBJ_EVENT_GFX_OUTFITS)
+        return ((gfxId - OBJ_EVENT_GFX_OUTFITS_START) / NUM_OUTFIT_STATES) & 1 ? FEMALE : MALE;
+
     switch (gfxId)
     {
     case OBJ_EVENT_GFX_MAY_NORMAL:
@@ -1617,13 +1620,7 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_GREEN_FISH:
     case OBJ_EVENT_GFX_GREEN_VS_SEEKER:
     case OBJ_EVENT_GFX_GREEN_VS_SEEKER_BIKE:
-    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_NORMAL:
-    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_MACH_BIKE:
-    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_SURFING:
     case OBJ_EVENT_GFX_JET_PACK_FEMALE:
-    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE:
-    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING:
-    case OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_JET_PACK:
         return FEMALE;
     default:
         return MALE;

@@ -261,6 +261,7 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 };
 
 #include "data/object_events/object_event_graphics.h"
+#include "data/object_events/outfit_palettes.h"
 
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
@@ -497,12 +498,25 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_anims.h"
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
+#include "data/object_events/outfits.h"
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 
 static const u16 sVanillaReactionPalette[] = INCGFX_U16("graphics/field_effects/pics/emotion_vanilla.pal", ".gbapal");
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
+    {gObjectEventPal_NexusCapeMale, OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE},
+    {gObjectEventPal_NexusCapeFemale, OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE},
+    {gObjectEventPal_EverydayMale, OBJ_EVENT_PAL_TAG_EVERYDAY_MALE},
+    {gObjectEventPal_EverydayFemale, OBJ_EVENT_PAL_TAG_EVERYDAY_FEMALE},
+    {gObjectEventPal_RiftRunnerMale, OBJ_EVENT_PAL_TAG_RIFT_RUNNER_MALE},
+    {gObjectEventPal_RiftRunnerFemale, OBJ_EVENT_PAL_TAG_RIFT_RUNNER_FEMALE},
+    {gObjectEventPal_StarWalkerMale, OBJ_EVENT_PAL_TAG_STAR_WALKER_MALE},
+    {gObjectEventPal_StarWalkerFemale, OBJ_EVENT_PAL_TAG_STAR_WALKER_FEMALE},
+    {gObjectEventPal_FrostNovaMale, OBJ_EVENT_PAL_TAG_FROST_NOVA_MALE},
+    {gObjectEventPal_FrostNovaFemale, OBJ_EVENT_PAL_TAG_FROST_NOVA_FEMALE},
+    {gObjectEventPal_DarkAgentMale, OBJ_EVENT_PAL_TAG_DARK_AGENT_MALE},
+    {gObjectEventPal_DarkAgentFemale, OBJ_EVENT_PAL_TAG_DARK_AGENT_FEMALE},
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
@@ -686,8 +700,6 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_People82, OBJ_EVENT_PAL_TAG_PEOPLE_82},
     {gObjectEventPal_People83, OBJ_EVENT_PAL_TAG_PEOPLE_83},
     {gObjectEventPal_People84, OBJ_EVENT_PAL_TAG_PEOPLE_84},
-    {gObjectEventPal_NexusCapeMale,         OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE},
-    {gObjectEventPal_NexusCapeFemale,       OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE},
     {gObjectEventPal_MultiverseProfessor,   OBJ_EVENT_PAL_TAG_MULTIVERSE_PROFESSOR},
     {gObjectEventPal_NeonLeader,            OBJ_EVENT_PAL_TAG_NEON_LEADER},
     {gObjectEventPal_StarLeader,            OBJ_EVENT_PAL_TAG_STAR_LEADER},
@@ -3439,26 +3451,10 @@ static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite 
     }
 }
 
-static const struct ObjectEventGraphicsInfo *const sOutfitGraphicsInfoPointers[NUM_OBJ_EVENT_GFX_OUTFITS] =
-{
-    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_NORMAL - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleNormal,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_MACH_BIKE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleMachBike,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_SURFING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleSurfing,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_FIELD_MOVE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleFieldMove,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleFishing,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_NORMAL - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleNormal,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_MACH_BIKE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleMachBike,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_SURFING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleSurfing,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FIELD_MOVE - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleFieldMove,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_FISHING - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleFishing,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_MALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeMaleJetPack,
-    [OBJ_EVENT_GFX_NEXUS_CAPE_FEMALE_JET_PACK - OBJ_EVENT_GFX_OUTFITS_START] = &gObjectEventGraphicsInfo_NexusCapeFemaleJetPack,
-};
-
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 {
     if (graphicsId >= OBJ_EVENT_GFX_OUTFITS_START && graphicsId < OBJ_EVENT_GFX_OUTFITS_START + NUM_OBJ_EVENT_GFX_OUTFITS)
-        return sOutfitGraphicsInfoPointers[graphicsId - OBJ_EVENT_GFX_OUTFITS_START];
+        return &sOutfitGraphicsInfos[graphicsId - OBJ_EVENT_GFX_OUTFITS_START];
 
     if (graphicsId >= OBJ_EVENT_GFX_VARS && graphicsId <= OBJ_EVENT_GFX_VAR_F)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
@@ -3559,6 +3555,8 @@ void FreeAndReserveObjectSpritePalettes(void)
 // The player's palettes, in the colours picked in the Outfit Box
 static bool32 IsPlayerPalette(u16 tag)
 {
+    if (tag >= OBJ_EVENT_PAL_TAG_EVERYDAY_MALE && tag <= OBJ_EVENT_PAL_TAG_DARK_AGENT_FEMALE) // boy even, girl odd
+        return (tag & 1) == (gSaveBlock2Ptr->playerGender != MALE);
     if (gSaveBlock2Ptr->playerGender == MALE)
         return (tag >= OBJ_EVENT_PAL_TAG_MV_MALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_MALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_MALE;
     return (tag >= OBJ_EVENT_PAL_TAG_MV_FEMALE_NORMAL && tag <= OBJ_EVENT_PAL_TAG_MV_FEMALE_FISHING) || tag == OBJ_EVENT_PAL_TAG_NEXUS_CAPE_FEMALE;

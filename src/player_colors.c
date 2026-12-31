@@ -3,9 +3,11 @@
 #include "global.h"
 #include "event_data.h"
 #include "graphics.h"
+#include "outfit_pics.h"
 #include "player_colors.h"
 #include "palette.h"
 #include "constants/rgb.h"
+#include "constants/trainers.h"
 
 extern const u16 gTrainerPalette_Brendan[];
 extern const u16 gTrainerPalette_May[];
@@ -148,6 +150,9 @@ const u16 *RecolorPlayerPalette(const u16 *palette, u32 gender)
 const u16 *RecolorTrainerPicPalette(const u16 *palette)
 {
     if (gSaveBlock2Ptr != NULL && palette == (gSaveBlock2Ptr->playerGender == MALE ? gTrainerPalette_Brendan : gTrainerPalette_May))
-        return RecolorPlayerPalette(palette, gSaveBlock2Ptr->playerGender);
+    {
+        const struct OutfitBattlePics *outfit = GetHeroOutfitBattlePics(gSaveBlock2Ptr->playerGender == MALE ? TRAINER_PIC_BRENDAN : TRAINER_PIC_MAY);
+        return RecolorPlayerPalette(outfit != NULL ? outfit->palette : palette, gSaveBlock2Ptr->playerGender);
+    }
     return palette;
 }

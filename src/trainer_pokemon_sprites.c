@@ -363,7 +363,7 @@ u16 PlayerGenderToFrontTrainerPicId_Debug(enum Gender gender, bool8 getClass)
 
 void CopyTrainerBackspriteFramesToDest(enum TrainerPicID trainerPicId, u8 *dest)
 {
-    const struct SpriteFrameImage *frame = GetTrainerBackPicImage(trainerPicId);
+    const struct SpriteFrameImage *frame = &gTrainerPicInfo[trainerPicId].backPic->image; // plain pictures only
     // y_offset is repurposed to indicates how many frames does the trainer pic have.
     u32 size = (frame->size * GetTrainerBackPicCoords(trainerPicId)->y_offset);
     CpuSmartCopy16(frame->data, dest, size);

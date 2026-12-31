@@ -1403,6 +1403,11 @@ End_Desk::
 	call Nexus_HangUp
 	closemessage
 	delay 40
+	msgbox End_StarWalker, MSGBOX_DEFAULT
+	bufferstring STR_VAR_1, End_StarWalkerName
+	call Outfit_Received
+	closemessage
+	delay 40
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
@@ -1489,6 +1494,15 @@ End_2:
 	.string "pebble. There is only one person who\l"
 	.string "does that.$"
 
+End_StarWalker:
+	.string "Next to the mirror hangs a coat you\n"
+	.string "have never seen. Black, with gold\l"
+	.string "seams, and a small card.\p"
+	.string "“For the CHAMPION. Love, MOM.”$"
+
+End_StarWalkerName:
+	.string "STAR WALKER$"
+
 End_3:
 	.string "CHAMPION! Did you think you could just\n"
 	.string "go to BED?$"
@@ -1528,8 +1542,22 @@ Difficulty_Ask::
 	call_if_eq VAR_RESULT, 2, Difficulty_SayHard
 	msgbox Difficulty_Text_Later, MSGBOX_DEFAULT
 	closemessage
+	goto_if_set FLAG_SYS_POKEMON_GET, Difficulty_End
+	goto_if_set FLAG_CHANGED_CLOTHES, Difficulty_End
+	delay 30
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox Morning_TextSuit, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+Difficulty_End:
 	releaseall
 	end
+
+Morning_TextSuit:
+	.string "{PLAYER}: …Huh? I fell asleep at the\n"
+	.string "desk. Still in my training suit!\p"
+	.string "Good thing there is a mirror and a box\n"
+	.string "full of clean clothes.$"
 
 Difficulty_SayEasy:
 	msgbox Difficulty_Text_AboutEasy, MSGBOX_DEFAULT

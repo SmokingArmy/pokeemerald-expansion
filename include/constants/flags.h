@@ -527,7 +527,7 @@
 #define FLAG_ITEM_GLIMMER_MOON_STONE         0x1DE
 #define FLAG_ITEM_GLIMMER_ESCAPE_ROPE        0x1DF
 #define FLAG_TIDE_TM_RECEIVED                0x1E0
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
+#define FLAG_CHANGED_CLOTHES                 0x1E1 // out of the training suit, first morning
 #define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
 
@@ -1334,7 +1334,7 @@
 #define FLAG_DEFEATED_ELITE_4_GLACIA                                0x4FD
 #define FLAG_DEFEATED_ELITE_4_DRAKE                                 0x4FE
 
-#define FLAG_UNUSED_0x4FF                                           0x4FF // Unused Flag
+#define FLAG_OUTFIT_FROST_NOVA                                      0x4FF // the coat from Northveil
 
 // Trainer Flags
 // Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused

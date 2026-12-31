@@ -1,6 +1,7 @@
 #ifndef GUARD_DATA_H
 #define GUARD_DATA_H
 
+#include "outfit_pics.h"
 #include "player_colors.h"
 #include "constants/moves.h"
 #include "constants/trainers.h"
@@ -389,7 +390,8 @@ static inline enum TrainerPicID SanitizeBackTrainerPic(enum TrainerPicID trainer
 
 static inline const u32 *GetTrainerFrontPicData(enum TrainerPicID trainerPic)
 {
-    return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->imageData;
+    const struct OutfitBattlePics *outfit = GetHeroOutfitBattlePics(trainerPic);
+    return outfit != NULL ? outfit->front : gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->imageData;
 }
 
 static inline const u16 *GetTrainerFrontPicPalette(enum TrainerPicID trainerPic)
@@ -414,7 +416,8 @@ static inline const struct MonCoords *GetTrainerBackPicCoords(enum TrainerPicID 
 
 static inline const struct SpriteFrameImage *GetTrainerBackPicImage(enum TrainerPicID trainerPic)
 {
-    return &gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->image;
+    const struct OutfitBattlePics *outfit = GetHeroOutfitBattlePics(trainerPic);
+    return outfit != NULL ? &outfit->back : &gTrainerPicInfo[SanitizeBackTrainerPic(trainerPic)].backPic->image;
 }
 
 static inline const union AnimCmd *const *GetTrainerBackPicAnims(enum TrainerPicID trainerPic)

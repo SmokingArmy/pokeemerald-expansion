@@ -480,98 +480,6 @@ static const struct SpriteFrameImage sPicTable_Town_MvCook[] = {
 };
 
 // Alternate player outfits
-static const struct SpriteFrameImage sPicTable_NexusCapeMaleNormal[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeMaleNormal, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeFemaleNormal[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeFemaleNormal, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeMaleMachBike[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeMaleMachBike, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeFemaleMachBike[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeFemaleMachBike, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeMaleSurfing[] = {
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 1),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 3),
-    overworld_frame(gObjectEventPic_NexusCapeMaleSurfing, 4, 4, 5),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeFemaleSurfing[] = {
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 1),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 3),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleSurfing, 4, 4, 5),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeMaleJetPack[] = {
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 1),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 3),
-    overworld_frame(gObjectEventPic_NexusCapeMaleJetPack, 4, 4, 5),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeFemaleJetPack[] = {
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 0),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 2),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 4),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 1),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 3),
-    overworld_frame(gObjectEventPic_NexusCapeFemaleJetPack, 4, 4, 5),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeMaleFieldMove[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeMaleFieldMove, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeFemaleFieldMove[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeFemaleFieldMove, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeMaleFishing[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeMaleFishing, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NexusCapeFemaleFishing[] = {
-    overworld_ascending_frames(gObjectEventPic_NexusCapeFemaleFishing, 4, 4),
-};
-
 // Multiverse locked protagonist test assets (separate from legacy graphics).
 static const struct SpriteFrameImage sPicTable_MultiverseBrendanNormal[] = {
     overworld_ascending_frames(gObjectEventPic_MultiverseBrendanNormal, 4, 4),
@@ -672,14 +580,6 @@ static const struct SpriteFrameImage sPicTable_BrendanNormal[] = {
 
 static const struct SpriteFrameImage sPicTable_BrendanMachBike[] = {
     overworld_ascending_frames(gObjectEventPic_BrendanMachBike, 4, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_MultiverseBrendanHoverboard[] = {
-    overworld_ascending_frames(gObjectEventPic_MultiverseBrendanHoverboard, 8, 8),
-};
-
-static const struct SpriteFrameImage sPicTable_MultiverseMayHoverboard[] = {
-    overworld_ascending_frames(gObjectEventPic_MultiverseMayHoverboard, 8, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_BrendanAcroBike[] = {

@@ -1,0 +1,12 @@
+const u16 gObjectEventPal_NexusCapeMale[] = INCGFX_U16("graphics/object_events/palettes/nexus_cape_male.pal", ".gbapal");
+const u16 gObjectEventPal_NexusCapeFemale[] = INCGFX_U16("graphics/object_events/palettes/nexus_cape_female.pal", ".gbapal");
+const u16 gObjectEventPal_EverydayMale[] = INCGFX_U16("graphics/object_events/palettes/everyday_male.pal", ".gbapal");
+const u16 gObjectEventPal_EverydayFemale[] = INCGFX_U16("graphics/object_events/palettes/everyday_female.pal", ".gbapal");
+const u16 gObjectEventPal_RiftRunnerMale[] = INCGFX_U16("graphics/object_events/palettes/rift_runner_male.pal", ".gbapal");
+const u16 gObjectEventPal_RiftRunnerFemale[] = INCGFX_U16("graphics/object_events/palettes/rift_runner_female.pal", ".gbapal");
+const u16 gObjectEventPal_StarWalkerMale[] = INCGFX_U16("graphics/object_events/palettes/star_walker_male.pal", ".gbapal");
+const u16 gObjectEventPal_StarWalkerFemale[] = INCGFX_U16("graphics/object_events/palettes/star_walker_female.pal", ".gbapal");
+const u16 gObjectEventPal_FrostNovaMale[] = INCGFX_U16("graphics/object_events/palettes/frost_nova_male.pal", ".gbapal");
+const u16 gObjectEventPal_FrostNovaFemale[] = INCGFX_U16("graphics/object_events/palettes/frost_nova_female.pal", ".gbapal");
+const u16 gObjectEventPal_DarkAgentMale[] = INCGFX_U16("graphics/object_events/palettes/dark_agent_male.pal", ".gbapal");
+const u16 gObjectEventPal_DarkAgentFemale[] = INCGFX_U16("graphics/object_events/palettes/dark_agent_female.pal", ".gbapal");

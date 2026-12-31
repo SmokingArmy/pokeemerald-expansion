@@ -835,11 +835,36 @@ void ProcessSpriteCopyRequests(void)
     }
 }
 
+// Frames made of shared tiles are put together here, one after the other, and are copied to VRAM at the next VBlank.
+static EWRAM_DATA ALIGNED(4) u8 sTiledFrameBuffer[8 * 512] = {0};
+static EWRAM_DATA u16 sTiledFramePos = 0;
+
+static const void *BuildTiledFrame(const struct SpriteFrameImage *image, u32 index)
+{
+    const struct TiledFrames *frames = image->data;
+    u32 count = image->size / TILE_SIZE_4BPP;
+    const u16 *map = &frames->map[index * count];
+    u8 *dest;
+
+    if (sTiledFramePos + image->size > sizeof(sTiledFrameBuffer))
+        sTiledFramePos = 0;
+    dest = &sTiledFrameBuffer[sTiledFramePos];
+    sTiledFramePos += image->size;
+    for (u32 i = 0; i < count; i++)
+        CpuFastCopy(&frames->tiles[map[i] * (TILE_SIZE_4BPP / 4)], dest + i * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
+    return dest;
+}
+
 void RequestSpriteFrameImageCopy(u16 index, u16 tileNum, const struct SpriteFrameImage *images)
 {
     if (sSpriteCopyRequestCount < MAX_SPRITE_COPY_REQUESTS)
     {
-        if (!images[0].relativeFrames)
+        if (images[0].relativeFrames == TILED_FRAMES)
+        {
+            sSpriteCopyRequests[sSpriteCopyRequestCount].src = BuildTiledFrame(&images[0], index);
+            sSpriteCopyRequests[sSpriteCopyRequestCount].size = images[0].size;
+        }
+        else if (!images[0].relativeFrames)
         {
             sSpriteCopyRequests[sSpriteCopyRequestCount].src = images[index].data;
             sSpriteCopyRequests[sSpriteCopyRequestCount].size = images[index].size;

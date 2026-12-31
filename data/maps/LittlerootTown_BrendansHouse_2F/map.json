@@ -244,6 +244,15 @@
       "var": "FLAG_SET_WALL_CLOCK",
       "var_value": "0",
       "script": "EvermereBedroom_RequireClock"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "var": "VAR_UNUSED_0x40F8",
+      "var_value": "0",
+      "script": "EvermereBedroom_RequireClothes"
     }
   ],
   "bg_events": [

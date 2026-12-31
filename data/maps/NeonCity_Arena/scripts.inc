@@ -457,6 +457,9 @@ NeonArena_LivePrize3:
 	giveitem ITEM_ABILITY_PATCH
 	goto_if_eq VAR_RESULT, FALSE, NeonArena_LiveFull
 	setvar VAR_LIVE_ARENA_PRIZES, 3
+	msgbox NeonArena_TextAgent, MSGBOX_DEFAULT
+	bufferstring STR_VAR_1, NeonArena_TextAgentName
+	call Outfit_Received
 	msgbox NeonArena_TextLiveAll, MSGBOX_DEFAULT
 	release
 	end
@@ -531,6 +534,13 @@ NeonArena_TextLiveNext2:
 	.string "The next prize waits at 4000 points.$"
 NeonArena_TextLiveNext3:
 	.string "The big prize waits at 10000 points!$"
+NeonArena_TextAgent:
+	.string "One more thing. Somebody left this\n"
+	.string "behind after a night fight: a black\l"
+	.string "coat and a mask. Nobody came back\l"
+	.string "for them. They suit a winner.$"
+NeonArena_TextAgentName:
+	.string "DARK AGENT$"
 NeonArena_TextLiveAll:
 	.string "You have won everything we have.\n"
 	.string "The crowd still wants more, though!$"

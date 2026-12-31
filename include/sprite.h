@@ -27,8 +27,18 @@ struct SpriteFrameImage
 {
     const void *data;
     u16 size;
-    bool8 relativeFrames;
+    u8 relativeFrames; // FALSE, TRUE or TILED_FRAMES
 };
+
+// Frames put together from shared 8x8 tiles: map holds one tile number for every tile of every frame
+struct TiledFrames
+{
+    const u32 *tiles;
+    const u16 *map;
+};
+
+#define TILED_FRAMES 2 // for relativeFrames
+#define overworld_tiled_frames(frames, width, height) {.data = &frames, .size = (width * height * 64)/2, .relativeFrames = TILED_FRAMES}
 
 #define obj_frame_tiles(ptr) {.data = (u8 *)ptr, .size = sizeof ptr}
 
