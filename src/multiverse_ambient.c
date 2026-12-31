@@ -12,6 +12,11 @@
 #include "palette.h"
 #include "quest_signs.h"
 #include "mirror_world.h"
+#include "field_player_avatar.h"
+#include "field_screen_effect.h"
+#include "script.h"
+#include "windward.h"
+#include "constants/event_object_movement.h"
 #include "silver_world.h"
 #include "jet_pads.h"
 #include "random.h"
@@ -1618,6 +1623,268 @@ static void UpdateMirror(void)
     }
 }
 
+// ---------------------------------------------------------------- the highlands
+
+#define TAG_BLADE  0x5346
+#define TAG_HUB    0x5347
+#define TAG_STREAK 0x5348
+#define TAG_KITE   0x5349
+
+#define CALM_TIME 380
+#define GUST_TIME 170
+#define SHOVE_TIME 34 // frames between two steps you did not want to take
+#define BLADE_REACH 30 // from the hub to the middle of a blade
+
+static const u32 sBlade_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/turbine_blade.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sHub_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/turbine_hub.png", ".4bpp", "-mwidth 2 -mheight 2");
+static const u32 sStreak_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/wind_streak.png", ".4bpp", "-mwidth 4 -mheight 1");
+static const u32 sKite_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/kites.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sTurbine_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/turbine.pal", ".gbapal");
+static const struct OamData sOam_Blade = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1};
+static const struct OamData sOam_Hub = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+static const struct OamData sOam_Streak = {.shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .priority = 1};
+static const struct OamData sOam_Kite = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
+
+// Middle of the rotor, in pixels from the corner of the map. A flag: it stands still until somebody releases the brake
+static const struct {s16 x, y; u16 flag;} sTurbines[] =
+{
+    {270, 397, FLAG_TURBINE_1},
+    {606, 405, FLAG_TURBINE_2},
+    {894, 325, FLAG_TURBINE_3},
+    {686, 85, 0},
+    {1126, 309, 0},
+};
+
+// Where nothing breaks the wind, in map cells
+static const struct {u8 left, top, right, bottom;} sLanes[] =
+{
+    {42, 34, 58, 41},
+    {31, 14, 56, 19},
+    {67, 7, 75, 11},
+};
+
+static const struct {s16 x, y; u8 look;} sKites[] = {{1012, 268, 0}, {1120, 330, 1}, {464, 330, 2}, {830, 190, 0}};
+
+extern const u8 Windward_EventScript_Shove[];
+
+static EWRAM_DATA u16 sWindClock = 0;
+static EWRAM_DATA u16 sShoveClock = 0;
+static EWRAM_DATA u16 sRotorAngle = 0; // of 256 * 16
+static EWRAM_DATA u8 sRotorMatrix[6] = {0}; // three blades that turn, three that stand
+
+#define IsGusting() (sWindClock >= CALM_TIME)
+
+// callnative: VAR_RESULT
+void ScriptIsGusting(void)
+{
+    gSpecialVar_Result = IsGusting();
+}
+
+static bool32 GetMapSpot(s32 x, s32 y, s32 *screenX, s32 *screenY, s32 margin)
+{
+    s16 originX, originY;
+
+    SetSpritePosToMapCoords(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, &originX, &originY);
+    *screenX = originX + x - (gSaveBlock1Ptr->pos.x - MAP_OFFSET) * 16 + gSpriteCoordOffsetX;
+    *screenY = originY + y - (gSaveBlock1Ptr->pos.y - MAP_OFFSET) * 16 + gSpriteCoordOffsetY;
+    return *screenX > -margin && *screenX < DISPLAY_WIDTH + margin && *screenY > -margin && *screenY < DISPLAY_HEIGHT + margin;
+}
+
+static u32 GetBladeAngle(u32 blade, bool32 turning)
+{
+    return ((turning ? sRotorAngle / 16 : 20) + blade * 85) & 0xFF;
+}
+
+// data[0]: turbine, data[1]: blade, data[2], data[3]: hub
+static void SpriteCB_Blade(struct Sprite *sprite)
+{
+    bool32 turning = sTurbines[sprite->data[0]].flag == 0 || FlagGet(sTurbines[sprite->data[0]].flag);
+    u32 angle = GetBladeAngle(sprite->data[1], turning);
+    s32 x = ScreenX(sprite), y = ScreenY(sprite);
+
+    sprite->oam.matrixNum = sRotorMatrix[sprite->data[1] + (turning ? 0 : 3)];
+    sprite->x2 = gSineTable[angle + 64] * BLADE_REACH / 256;
+    sprite->y2 = gSineTable[angle] * BLADE_REACH / 256;
+    sprite->invisible = ScreenY(sprite) < -32 || ScreenY(sprite) > DISPLAY_HEIGHT + 32 || ScreenX(sprite) < -32 || ScreenX(sprite) > DISPLAY_WIDTH + 32;
+    if (x < -90 || x > DISPLAY_WIDTH + 90 || y < -90 || y > DISPLAY_HEIGHT + 90)
+        DestroySprite(sprite);
+}
+
+static void SpriteCB_Hub(struct Sprite *sprite)
+{
+    s32 x = ScreenX(sprite), y = ScreenY(sprite);
+
+    sprite->invisible = y < -8 || y > DISPLAY_HEIGHT + 8;
+    if (x < -90 || x > DISPLAY_WIDTH + 90 || y < -90 || y > DISPLAY_HEIGHT + 90)
+        DestroySprite(sprite);
+}
+
+static bool32 HasRotorMatrices(void)
+{
+    if (CountSprites(SpriteCB_Hub) != 0)
+        return TRUE;
+    for (u32 i = 0; i < ARRAY_COUNT(sRotorMatrix); i++)
+    {
+        u32 matrix = AllocOamMatrix();
+
+        if (matrix == 0xFF)
+        {
+            while (i-- != 0)
+                FreeOamMatrix(sRotorMatrix[i]);
+            return FALSE;
+        }
+        sRotorMatrix[i] = matrix;
+    }
+    return TRUE;
+}
+
+static void UpdateRotors(u32 palette)
+{
+    bool32 any = CountSprites(SpriteCB_Hub) != 0;
+
+    sRotorAngle = (sRotorAngle + (IsGusting() ? 44 : 15)) % (256 * 16);
+    if (sAmbientClock % 4 == 1)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sTurbines); i++)
+        {
+            s32 x, y;
+            struct Sprite *hub;
+            bool32 shown = FALSE;
+
+            if (!GetMapSpot(sTurbines[i].x, sTurbines[i].y, &x, &y, 80))
+                continue;
+            for (u32 k = 0; k < MAX_SPRITES; k++)
+                shown |= gSprites[k].inUse && gSprites[k].callback == SpriteCB_Hub && gSprites[k].data[0] == i;
+            if (shown || !HasRoom(5, 0) || !LoadGfx(sBlade_Gfx, sizeof(sBlade_Gfx), TAG_BLADE) || !LoadGfx(sHub_Gfx, sizeof(sHub_Gfx), TAG_HUB) || !HasRotorMatrices())
+                continue;
+            hub = CreateAmbientSprite(&sOam_Hub, TAG_HUB, palette, SpriteCB_Hub, x, y, 2);
+            if (hub == NULL)
+                continue;
+            hub->data[0] = i;
+            any = TRUE;
+            for (u32 blade = 0; blade < 3; blade++)
+            {
+                struct Sprite *sprite = CreateAmbientSprite(&sOam_Blade, TAG_BLADE, palette, SpriteCB_Blade, x, y, 3);
+
+                if (sprite == NULL)
+                    break;
+                sprite->data[0] = i;
+                sprite->data[1] = blade;
+                sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+                SpriteCB_Blade(sprite);
+            }
+        }
+    }
+    if (!any)
+        return;
+    for (u32 i = 0; i < ARRAY_COUNT(sRotorMatrix); i++)
+    {
+        u32 angle = GetBladeAngle(i % 3, i < 3);
+        s32 sin = gSineTable[angle], cos = gSineTable[angle + 64];
+
+        SetOamMatrix(sRotorMatrix[i], cos, sin, -sin, cos);
+    }
+}
+
+static void SpriteCB_Streak(struct Sprite *sprite)
+{
+    sprite->x += sprite->data[0];
+    sprite->invisible = ScreenY(sprite) > 104 && ArePlayerFieldControlsLocked(); // not across a text box
+    sprite->y2 = Sin((sprite->x * 2) & 0xFF, 3);
+    if (ScreenX(sprite) > DISPLAY_WIDTH + 24)
+        DestroySprite(sprite);
+}
+
+static bool32 IsInTheOpen(void)
+{
+    s32 x = gSaveBlock1Ptr->pos.x, y = gSaveBlock1Ptr->pos.y;
+
+    if (gMapHeader.mapLayoutId != LAYOUT_WINDWARD)
+        return FALSE;
+    for (u32 i = 0; i < ARRAY_COUNT(sLanes); i++)
+    {
+        if (x >= sLanes[i].left && x < sLanes[i].right && y >= sLanes[i].top && y < sLanes[i].bottom)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// A gust pushes you one step to the east, unless a rock or a tree stands right behind you
+static void TryShovePlayer(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 x = player->currentCoords.x, y = player->currentCoords.y;
+
+    if (sShoveClock != 0)
+        sShoveClock--;
+    if (!IsGusting() || sShoveClock != 0 || ArePlayerFieldControlsLocked() || !IsInTheOpen()
+     || !IsPlayerStandingStill() || MapGridGetCollisionAt(x - 1, y) != 0 || GetCollisionAtCoords(player, x + 1, y, DIR_EAST) != COLLISION_NONE)
+        return;
+    sShoveClock = SHOVE_TIME;
+    ScriptContext_SetupScript(Windward_EventScript_Shove);
+}
+
+// data[0]: which
+static void SpriteCB_Kite(struct Sprite *sprite)
+{
+    u32 t = sAmbientClockLong + sprite->data[0] * 77;
+    s32 x = ScreenX(sprite), y = ScreenY(sprite);
+
+    sprite->x2 = Sin((t / 2) & 0xFF, 14) + (IsGusting() ? 4 : 0);
+    sprite->y2 = Cos((t / 3 * 2) & 0xFF, 8);
+    sprite->invisible = y < -16 || y > DISPLAY_HEIGHT + 16 || (y > 90 && ArePlayerFieldControlsLocked());
+    if (x < -70 || x > DISPLAY_WIDTH + 70 || y < -70 || y > DISPLAY_HEIGHT + 70)
+        DestroySprite(sprite);
+}
+
+static void UpdateKites(u32 palette)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sKites); i++)
+    {
+        s32 x, y;
+        bool32 shown = FALSE;
+        struct Sprite *sprite;
+
+        if (!GetMapSpot(sKites[i].x, sKites[i].y, &x, &y, 40))
+            continue;
+        for (u32 k = 0; k < MAX_SPRITES; k++)
+            shown |= gSprites[k].inUse && gSprites[k].callback == SpriteCB_Kite && gSprites[k].data[0] == i;
+        if (shown || !HasRoom(2, 0) || !LoadGfx(sKite_Gfx, sizeof(sKite_Gfx), TAG_KITE))
+            continue;
+        sprite = CreateAmbientSprite(&sOam_Kite, TAG_KITE, palette, SpriteCB_Kite, x, y, 1);
+        if (sprite != NULL)
+        {
+            sprite->data[0] = i;
+            sprite->oam.tileNum += sKites[i].look * 16;
+        }
+    }
+}
+
+static void UpdateHighlands(void)
+{
+    u32 palette = LoadPal(sTurbine_Pal, TAG_BLADE);
+
+    sAmbientClockLong++;
+    if (++sWindClock >= CALM_TIME + GUST_TIME)
+        sWindClock = 0;
+    if (sWindClock == CALM_TIME && !ArePlayerFieldControlsLocked() && gMapHeader.mapLayoutId == LAYOUT_WINDWARD)
+        PlaySE(SE_M_GUST);
+    if (palette == 0xFF)
+        return;
+    if (gMapHeader.mapLayoutId == LAYOUT_WINDWARD)
+        UpdateRotors(palette);
+    else if (sAmbientClock % 8 == 3)
+        UpdateKites(palette);
+    if (sAmbientClock % (IsGusting() ? 7 : 71) == 3 && CountSprites(SpriteCB_Streak) < 7 && HasRoom(3, 0) && LoadGfx(sStreak_Gfx, sizeof(sStreak_Gfx), TAG_STREAK))
+    {
+        struct Sprite *sprite = CreateAmbientSprite(&sOam_Streak, TAG_STREAK, palette, SpriteCB_Streak, -20, Random() % DISPLAY_HEIGHT, 1);
+
+        if (sprite != NULL)
+            sprite->data[0] = IsGusting() ? 7 + Random() % 3 : 3;
+    }
+    TryShovePlayer();
+}
+
 void UpdateMapAmbience(void)
 {
     u32 section = gMapHeader.regionMapSectionId;
@@ -1640,6 +1907,8 @@ void UpdateMapAmbience(void)
         UpdateLakeVillage();
     if (InMirrorWorld())
         UpdateMirror();
+    if (InHighlands())
+        UpdateHighlands();
     if (sAmbientClock % 16 == 9)
         UpdateJetPads();
     if (gMapHeader.mapLayoutId == LAYOUT_SKYBREAK_ISLES)

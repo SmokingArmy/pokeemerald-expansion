@@ -958,6 +958,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_Mirror,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+
+    [BATTLE_ENVIRONMENT_HIGHLANDS] =
+    {
+        .name = _("Highlands"),
+        .naturePower = MOVE_AIR_SLASH,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_FLYING,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Highlands),
+        .background = ENVIRONMENT_BACKGROUND(Highlands),
+        .palette = gBattleEnvironmentPalette_Highlands,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_NEON_STREET] =
     {
         .name = _("Neon Street"),

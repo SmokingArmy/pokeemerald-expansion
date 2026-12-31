@@ -81,7 +81,8 @@
     "gMapGroup_Blue",
     "gMapGroup_Sky",
     "gMapGroup_Silver",
-    "gMapGroup_Mirror"
+    "gMapGroup_Mirror",
+    "gMapGroup_Highlands"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1283,5 +1284,14 @@
   "gMapGroup_Mirror": [
     "MirrorPlain",
     "MirrorStation"
+  ],
+  "gMapGroup_Highlands": [
+    "Windward",
+    "Aerie",
+    "Aerie_PokemonCenter",
+    "Aerie_PokemonCenter_2F",
+    "Aerie_Mart",
+    "Aerie_House",
+    "Aerie_KiteShop"
   ]
 }

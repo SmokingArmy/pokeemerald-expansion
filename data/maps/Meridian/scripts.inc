@@ -735,3 +735,28 @@ Meridian_Voice_Wrong:
 	.string "That does not fit the verse. The song\n"
 	.string "starts again from the top.$"
 
+Meridian_EastGate::
+	lockall
+	goto_if_eq VAR_WIND_STATE, 0, Meridian_EastGateShut
+	playse SE_EXIT
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_WINDWARD, 8, 31
+	waitstate
+	releaseall
+	end
+Meridian_EastGateShut:
+	msgbox Meridian_EastGate_0, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Meridian_StepWest
+	waitmovement 0
+	releaseall
+	end
+Meridian_StepWest:
+	walk_left
+	step_end
+
+Meridian_EastGate_0:
+	.string "A chain hangs across the gate. “Storm\n"
+	.string "over WINDWARD HIGHLANDS. Your hat will\l"
+	.string "be in the sea before you are.”$"
+

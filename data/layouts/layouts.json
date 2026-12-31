@@ -10121,6 +10121,28 @@
       "border_filepath": "data/layouts/MirrorStation/border.bin",
       "blockdata_filepath": "data/layouts/MirrorStation/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WINDWARD",
+      "name": "Windward_Layout",
+      "width": 84,
+      "height": 56,
+      "primary_tileset": "gTileset_Windward",
+      "secondary_tileset": "gTileset_WindwardB",
+      "border_filepath": "data/layouts/Windward/border.bin",
+      "blockdata_filepath": "data/layouts/Windward/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_AERIE",
+      "name": "Aerie_Layout",
+      "width": 90,
+      "height": 48,
+      "primary_tileset": "gTileset_Aerie",
+      "secondary_tileset": "gTileset_AerieB",
+      "border_filepath": "data/layouts/Aerie/border.bin",
+      "blockdata_filepath": "data/layouts/Aerie/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

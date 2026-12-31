@@ -8,16 +8,16 @@ MStat_OnLoad:
 	call_if_ge VAR_RING_STATE, 10, MStat_Mended
 	end
 MStat_Mended:
-	setmetatile 29, 14, 398, FALSE
-	setmetatile 30, 14, 399, FALSE
-	setmetatile 31, 14, 400, FALSE
-	setmetatile 32, 14, 401, FALSE
-	setmetatile 29, 15, 402, FALSE
-	setmetatile 32, 15, 403, FALSE
-	setmetatile 29, 16, 404, TRUE
-	setmetatile 32, 16, 405, TRUE
-	setmetatile 29, 17, 406, TRUE
-	setmetatile 32, 17, 407, TRUE
+	setmetatile 29, 14, 388, FALSE
+	setmetatile 30, 14, 389, FALSE
+	setmetatile 31, 14, 390, FALSE
+	setmetatile 32, 14, 391, FALSE
+	setmetatile 29, 15, 392, FALSE
+	setmetatile 32, 15, 393, FALSE
+	setmetatile 29, 16, 394, TRUE
+	setmetatile 32, 16, 395, TRUE
+	setmetatile 29, 17, 396, TRUE
+	setmetatile 32, 17, 397, TRUE
 	return
 
 MStat_OnTransition:

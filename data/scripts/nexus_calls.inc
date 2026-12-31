@@ -316,3 +316,34 @@ NexusCall_Ring_2:
 	.string "You know a town with a very big bell.\n"
 	.string "Please ask the smith in EMBERLINE.$"
 
+NexusCall_Wind::
+	lockall
+	setflag FLAG_CALL_WIND
+	call Nexus_Ring
+	call Friend_FaceHappy
+	msgbox NexusCall_Wind_0, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox NexusCall_Wind_1, MSGBOX_DEFAULT
+	msgbox NexusCall_Wind_2, MSGBOX_DEFAULT
+	setvar VAR_WIND_STATE, 1
+	setflag FLAG_MISSION_WIND_ACTIVE
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Wind_0:
+	.string "{PLAYER}! Do you hear that? That is the\n"
+	.string "WIND! I am holding on to a fence!$"
+
+NexusCall_Wind_1:
+	.string "I am in the highlands, east of MERIDIAN\n"
+	.string "CITY. The storm is over and the road is\l"
+	.string "open again.\p"
+	.string "There is a town up here, on top of the\n"
+	.string "rocks! And a GYM with wings!$"
+
+NexusCall_Wind_2:
+	.string "Last one there buys the noodles. I have\n"
+	.string "a head start, and I am not sorry!$"
+

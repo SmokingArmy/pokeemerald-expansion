@@ -34,6 +34,7 @@ extern const u8 NexusCall_Blue[];
 extern const u8 NexusCall_Sky[];
 extern const u8 NexusCall_Silver[];
 extern const u8 NexusCall_Ring[];
+extern const u8 NexusCall_Wind[];
 
 static EWRAM_DATA u16 sSteps = 0;
 static EWRAM_DATA bool8 sCalled = FALSE;
@@ -86,6 +87,11 @@ static bool32 Ready_Blue(void)
         && gMapHeader.regionMapSectionId != MAPSEC_SKYBREAK && gMapHeader.regionMapSectionId != MAPSEC_VERDANT_EXPANSE;
 }
 
+static bool32 Ready_Wind(void)
+{
+    return VarGet(VAR_RING_STATE) == 12 && VarGet(VAR_WIND_STATE) == 0 && gMapHeader.regionMapSectionId != MAPSEC_LITTLEROOT_TOWN;
+}
+
 static bool32 Ready_Ring(void)
 {
     return VarGet(VAR_SILVER_STATE) == 8 && VarGet(VAR_RING_STATE) == 0 && gMapHeader.regionMapSectionId != MAPSEC_NEBULANE_BASE;
@@ -104,6 +110,7 @@ static bool32 Ready_Sky(void)
 
 static const struct NexusCall sNexusCalls[] =
 {
+    {FLAG_CALL_WIND,           Ready_Wind,     NexusCall_Wind},
     {FLAG_CALL_RING,           Ready_Ring,     NexusCall_Ring},
     {FLAG_CALL_SILVER,         Ready_Silver,   NexusCall_Silver},
     {FLAG_CALL_SKY,            Ready_Sky,      NexusCall_Sky},

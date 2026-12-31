@@ -781,6 +781,50 @@ const struct Tileset gTileset_MirrorStationB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Windward =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Windward,
+    .palettes = gTilesetPalettes_Windward,
+    .metatiles = gMetatiles_Windward,
+    .metatileAttributes = gMetatileAttributes_Windward,
+    .callback = InitTilesetAnim_Windward,
+};
+
+const struct Tileset gTileset_WindwardB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WindwardB,
+    .palettes = gTilesetPalettes_WindwardB,
+    .metatiles = gMetatiles_WindwardB,
+    .metatileAttributes = gMetatileAttributes_WindwardB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Aerie =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Aerie,
+    .palettes = gTilesetPalettes_Aerie,
+    .metatiles = gMetatiles_Aerie,
+    .metatileAttributes = gMetatileAttributes_Aerie,
+    .callback = InitTilesetAnim_Aerie,
+};
+
+const struct Tileset gTileset_AerieB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AerieB,
+    .palettes = gTilesetPalettes_AerieB,
+    .metatiles = gMetatiles_AerieB,
+    .metatileAttributes = gMetatileAttributes_AerieB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

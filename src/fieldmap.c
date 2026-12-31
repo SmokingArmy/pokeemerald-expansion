@@ -1,5 +1,6 @@
 #include "global.h"
 #include "mirror_world.h"
+#include "windward.h"
 #include "sky_world.h"
 #include "silver_world.h"
 #include "battle_pyramid.h"
@@ -62,6 +63,8 @@ static inline u16 GetBorderBlockAt(int x, int y)
         return GetSkyBorderBlock(x, y);
     if (InMirrorWorld())
         return GetMirrorBorderBlock(x, y);
+    if (InHighlands())
+        return GetValleyBorderBlock(x, y);
     if (mapLayout->isFrlg)
     {
         s32 xprime;

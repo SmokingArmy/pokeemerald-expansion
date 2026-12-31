@@ -243,4 +243,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Bring your friend's father home."),
         .reward = COMPOUND_STRING("Everybody at one table"),
     },
+    {
+        .id = 27, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_WIND_ACTIVE, .completedFlag = FLAG_MISSION_WIND_DONE,
+        .giver = COMPOUND_STRING("Your friend"), .place = COMPOUND_STRING("EAST OF MERIDIAN CITY"),
+        .title = COMPOUND_STRING("WHERE THE WIND LIVES"),
+        .description = COMPOUND_STRING("A town on top of the rocks."),
+        .objective = COMPOUND_STRING("Cross the highlands to AERIE."),
+        .reward = COMPOUND_STRING("A view of everything"),
+    },
 };

@@ -1272,6 +1272,46 @@ void InitTilesetAnim_MirrorStation(void)
 }
 // end of the mirror world
 
+// The valley: it lies far below the highlands, so it passes by at half the speed of the ground
+extern const u32 gTilesetTiles_Windward[];
+extern const u32 gTilesetTiles_Aerie[];
+
+static void AnimateValley(const u32 *tiles)
+{
+    u32 x = ((s16)gTotalCameraPixelOffsetX >> 1) & (SKY_WIDTH * 8 - 1);
+    u32 y = ((s16)gTotalCameraPixelOffsetY >> 1) & (SKY_HEIGHT * 8 - 1);
+    u32 seen = 1 + x + y * 256;
+
+    if (seen == sMirrorSeen)
+        return;
+    sMirrorSeen = seen;
+    ShiftMirror(tiles + SKY_FIRST_TILE * 8, sSkyTiles, x, y);
+    AppendTilesetAnimToBuffer((const u16 *)sSkyTiles, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(SKY_FIRST_TILE)), sizeof(sSkyTiles));
+}
+
+static void TilesetAnim_Windward(u16 timer)
+{
+    AnimateValley(gTilesetTiles_Windward);
+}
+
+static void TilesetAnim_Aerie(u16 timer)
+{
+    AnimateValley(gTilesetTiles_Aerie);
+}
+
+void InitTilesetAnim_Windward(void)
+{
+    InitTilesetAnim_MirrorPlain();
+    sPrimaryTilesetAnimCallback = TilesetAnim_Windward;
+}
+
+void InitTilesetAnim_Aerie(void)
+{
+    InitTilesetAnim_MirrorPlain();
+    sPrimaryTilesetAnimCallback = TilesetAnim_Aerie;
+}
+// end of the valley
+
 void InitTilesetAnim_General(void)
 {
     sPrimaryTilesetAnimCounter = 0;
