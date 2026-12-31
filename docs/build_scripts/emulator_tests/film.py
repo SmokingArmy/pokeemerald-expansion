@@ -1,29 +1,9 @@
+import sys,os,ctypes,subprocess;sys.path.insert(0,'/home/claude/emu');os.chdir('/home/claude/emu')
 from bot import *
-import subprocess,sys,random
-class AV(C.Structure):_fields_=[('g',C.c_uint*4),('ar',C.c_float),('fps',C.c_double),('sr',C.c_double)]
-class Film(Bot):
-    def __init__(s,rom,sav=None):
-        super().__init__(rom,sav);a=AV();s.h.retro_get_system_av_info(C.byref(a));s.sr=a.sr;s.fps=a.fps;s.on=False;s.n=0;s.marks=[]
-        s.af=open('f.pcm','wb')
-        s.cb[3]=AB(lambda d,n:(s.af.write(C.string_at(d,n*4)) if s.on else 0,n)[1]);s.h.retro_set_audio_sample_batch(s.cb[3])
-        s.v=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','240x160','-r',str(s.fps/2),'-i','-','-c:v','libx264','-preset','ultrafast','-qp','0','f.mkv'],stdin=subprocess.PIPE)
-    def step(s,n=1,keys=()):
-        s.mask=sum(1<<KEYS[k] for k in keys)
-        for _ in range(n):
-            s.h.retro_run();s.frames+=1
-            if s.on:
-                s.n+=1
-                if s.n%2==0:s.v.stdin.write(s.img().tobytes())
-        s.mask=0
-    def mark(s,t):s.marks.append((round(s.n/s.fps,1),t));print(s.marks[-1],s.map if s.frames>400 else '',flush=True)
-    def cb2(s):return s.u32(SYM['gMain']+4)&~1
-    def say(s,n=80,wait=105,key='A'):
-        for _ in range(n):
-            for _ in range(wait//5):
-                s.step(5)
-                if s.ow and not s.lock:
-                    s.step(12)
-                    if s.ow and not s.lock:return True
-            s.tap(key,4,6)
-        return False
-    def close(s):s.v.stdin.close();s.v.wait();s.af.close()
+import numpy as np
+b=Bot('/tmp/release.gba');af=open('/tmp/op.raw','wb');on=[0];T=type(b.cb[3]);cbk=T(lambda d,n:(af.write(ctypes.string_at(d,n*4)) if on[0] else 0,n)[1]);b.keep=cbk;b.h.retro_set_audio_sample_batch(cbk)
+P=subprocess.Popen('ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 240x160 -r 60 -i - -vf scale=960:640:flags=neighbor -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p /tmp/op.mp4'.split(),stdin=subprocess.PIPE)
+b.step(780);on[0]=1;N=1760
+for i in range(N):b.step(1);P.stdin.write(np.array(b.img()).tobytes())
+P.stdin.close();P.wait();af.close();r=round(os.path.getsize('/tmp/op.raw')/4/N*60)
+subprocess.run(f"ffmpeg -loglevel error -y -i /tmp/op.mp4 -f s16le -ar {r} -ac 2 -i /tmp/op.raw -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart /mnt/user-data/outputs/multiverse_opening.mp4",shell=True)

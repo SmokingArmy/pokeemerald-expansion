@@ -430,6 +430,7 @@ SLake_Rope::
 	msgbox SLake_Rope_1, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SLake_RopeNo
 	closemessage
+	fadeoutbgm 1
 	playse SE_M_THUNDERBOLT2
 	special PortalFlash
 	setvar VAR_0x8004, 20

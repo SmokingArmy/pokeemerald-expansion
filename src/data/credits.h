@@ -467,9 +467,9 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
     [PAGE_MV_5] = {
         &sCreditsEntry_Res4,
         &sCreditsEntry_Res5,
-        _,
         &sCreditsEntry_Res6,
         &sCreditsEntry_Res7,
+        _,
     },
     [PAGE_MV_6] = {
         _,

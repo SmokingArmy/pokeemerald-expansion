@@ -1,4 +1,4 @@
-// The film that plays before the title screen: the worlds, the starters, Luminex and the ship.
+// The film that plays before the title screen: the worlds, the starters, the ship, and Luminex becoming Omnexion.
 // Every shot ends on a frame of one clock that starts with the music, so the cuts stay on the beat
 // however long a shot takes to load. Any key skips to the title screen.
 #include "global.h"
@@ -34,13 +34,19 @@
 
 #define BAR 119 // frames in a bar of music
 #define NO_TAG 0xFFFF
+#define EVOLVES 74 // frame of the finale at which the light breaks
+#define WORLD(n) (BAR * 2 + (BAR * 13 / 4) * (n) / 6) // home, and then six worlds in three bars and a beat
 
 enum
 {
     SHOT_GALAXY,
     SHOT_HOME,
-    SHOT_CITY,
-    SHOT_BASE,
+    SHOT_NEON,
+    SHOT_THALASSA,
+    SHOT_SKYBREAK,
+    SHOT_NORTHVEIL,
+    SHOT_CROWNREACH,
+    SHOT_BLUE,
     SHOT_CORRUPTED,
     SHOT_FIRE,
     SHOT_WATER,
@@ -72,12 +78,24 @@ struct Shot
 static const u32 sHome_Gfx[] = INCBIN_U32("graphics/multiverse_opening/home_tiles.bin");
 static const u16 sHome_Map[] = INCBIN_U16("graphics/multiverse_opening/home_map.bin");
 static const u16 sHome_Pal[] = INCGFX_U16("graphics/multiverse_opening/home.pal", ".gbapal");
-static const u32 sCity_Gfx[] = INCBIN_U32("graphics/multiverse_opening/city_tiles.bin");
-static const u16 sCity_Map[] = INCBIN_U16("graphics/multiverse_opening/city_map.bin");
-static const u16 sCity_Pal[] = INCGFX_U16("graphics/multiverse_opening/city.pal", ".gbapal");
-static const u32 sBase_Gfx[] = INCBIN_U32("graphics/multiverse_opening/base_tiles.bin");
-static const u16 sBase_Map[] = INCBIN_U16("graphics/multiverse_opening/base_map.bin");
-static const u16 sBase_Pal[] = INCGFX_U16("graphics/multiverse_opening/base.pal", ".gbapal");
+static const u32 sNeon_Gfx[] = INCBIN_U32("graphics/multiverse_opening/neon_tiles.bin");
+static const u16 sNeon_Map[] = INCBIN_U16("graphics/multiverse_opening/neon_map.bin");
+static const u16 sNeon_Pal[] = INCGFX_U16("graphics/multiverse_opening/neon.pal", ".gbapal");
+static const u32 sThalassa_Gfx[] = INCBIN_U32("graphics/multiverse_opening/thalassa_tiles.bin");
+static const u16 sThalassa_Map[] = INCBIN_U16("graphics/multiverse_opening/thalassa_map.bin");
+static const u16 sThalassa_Pal[] = INCGFX_U16("graphics/multiverse_opening/thalassa.pal", ".gbapal");
+static const u32 sSkybreak_Gfx[] = INCBIN_U32("graphics/multiverse_opening/skybreak_tiles.bin");
+static const u16 sSkybreak_Map[] = INCBIN_U16("graphics/multiverse_opening/skybreak_map.bin");
+static const u16 sSkybreak_Pal[] = INCGFX_U16("graphics/multiverse_opening/skybreak.pal", ".gbapal");
+static const u32 sNorthveil_Gfx[] = INCBIN_U32("graphics/multiverse_opening/northveil_tiles.bin");
+static const u16 sNorthveil_Map[] = INCBIN_U16("graphics/multiverse_opening/northveil_map.bin");
+static const u16 sNorthveil_Pal[] = INCGFX_U16("graphics/multiverse_opening/northveil.pal", ".gbapal");
+static const u32 sCrownreach_Gfx[] = INCBIN_U32("graphics/multiverse_opening/crownreach_tiles.bin");
+static const u16 sCrownreach_Map[] = INCBIN_U16("graphics/multiverse_opening/crownreach_map.bin");
+static const u16 sCrownreach_Pal[] = INCGFX_U16("graphics/multiverse_opening/crownreach.pal", ".gbapal");
+static const u32 sBlue_Gfx[] = INCBIN_U32("graphics/multiverse_opening/blue_tiles.bin");
+static const u16 sBlue_Map[] = INCBIN_U16("graphics/multiverse_opening/blue_map.bin");
+static const u16 sBlue_Pal[] = INCGFX_U16("graphics/multiverse_opening/blue.pal", ".gbapal");
 static const u32 sCorrupted_Gfx[] = INCBIN_U32("graphics/multiverse_opening/corrupted_tiles.bin");
 static const u16 sCorrupted_Map[] = INCBIN_U16("graphics/multiverse_opening/corrupted_map.bin");
 static const u16 sCorrupted_Pal[] = INCGFX_U16("graphics/multiverse_opening/corrupted.pal", ".gbapal");
@@ -102,32 +120,70 @@ static const struct Shot sShots[SHOT_COUNT] =
         .palette = gShipSpace_Pal,
         .paletteSize = SHIP_SPACE_PAL_SIZE,
         .caption = COMPOUND_STRING("Countless worlds, side by side."),
-        .end = BAR * 2,
-        .dx = 1, .dy = 1,
+        .end = BAR * 5 / 4,
+        .dx = 2, .dy = 1,
         .cinema = TRUE,
     },
     [SHOT_HOME] =
     {
         PICTURE(sHome),
         .caption = COMPOUND_STRING("One of them is home."),
-        .end = BAR * 3,
+        .end = WORLD(0),
         .y = 150, .dy = -16,
         .screenSize = 2,
         .cinema = TRUE,
     },
-    [SHOT_CITY] =
+    [SHOT_NEON] =
     {
-        PICTURE(sCity),
-        .end = BAR * 4,
-        .dx = 18,
+        PICTURE(sNeon),
+        .caption = COMPOUND_STRING("NEON CITY"),
+        .end = WORLD(1),
+        .y = 150, .dy = -24,
+        .screenSize = 2,
+        .cinema = TRUE,
+    },
+    [SHOT_THALASSA] =
+    {
+        PICTURE(sThalassa),
+        .caption = COMPOUND_STRING("THALASSA"),
+        .end = WORLD(2),
+        .x = 8, .dx = 24,
         .screenSize = 1,
         .cinema = TRUE,
     },
-    [SHOT_BASE] =
+    [SHOT_SKYBREAK] =
     {
-        PICTURE(sBase),
-        .end = BAR * 5,
-        .y = 138, .dy = -14,
+        PICTURE(sSkybreak),
+        .caption = COMPOUND_STRING("SKYBREAK ISLES"),
+        .end = WORLD(3),
+        .y = 156, .dy = -30,
+        .screenSize = 2,
+        .cinema = TRUE,
+    },
+    [SHOT_NORTHVEIL] =
+    {
+        PICTURE(sNorthveil),
+        .caption = COMPOUND_STRING("NORTHVEIL"),
+        .end = WORLD(4),
+        .x = 136, .dx = -24,
+        .screenSize = 1,
+        .cinema = TRUE,
+    },
+    [SHOT_CROWNREACH] =
+    {
+        PICTURE(sCrownreach),
+        .caption = COMPOUND_STRING("CROWNREACH"),
+        .end = WORLD(5),
+        .y = 150, .dy = -24,
+        .screenSize = 2,
+        .cinema = TRUE,
+    },
+    [SHOT_BLUE] =
+    {
+        PICTURE(sBlue),
+        .caption = COMPOUND_STRING("And one you may remember."),
+        .end = WORLD(6),
+        .y = 60, .dy = -12,
         .screenSize = 2,
         .cinema = TRUE,
     },
@@ -143,7 +199,7 @@ static const struct Shot sShots[SHOT_COUNT] =
     [SHOT_FIRE]   = {LINES(sLinesFire_Pal),   .species = SPECIES_CINDRITE, .end = BAR * 6 + 54},
     [SHOT_WATER]  = {LINES(sLinesWater_Pal),  .species = SPECIES_DEWLUNE,  .end = BAR * 6 + 108},
     [SHOT_GRASS]  = {LINES(sLinesGrass_Pal),  .species = SPECIES_ASTROBUD, .end = BAR * 6 + 162},
-    [SHOT_COSMIC] = {LINES(sLinesCosmic_Pal), .species = SPECIES_LUMINEX,  .end = BAR * 8},
+    [SHOT_COSMIC] = {LINES(sLinesCosmic_Pal), .species = SPECIES_NEXSPARK, .end = BAR * 8},
     [SHOT_SHIP]   = {.end = BAR * 11 - 12},
     [SHOT_FINALE] =
     {
@@ -266,6 +322,22 @@ static u8 AddWalker(u16 graphicsId, s16 x, s16 y, u32 anim)
     return spriteId;
 }
 
+// Somebody who walks through a world of four greens has four greens as well
+static void PaintFourGreens(u32 paletteNum)
+{
+    static const u16 sGreens[] = {RGB(3, 6, 8), RGB(6, 13, 10), RGB(17, 24, 14), RGB(28, 31, 26)};
+    u16 colors[16];
+
+    for (u32 i = 0; i < ARRAY_COUNT(colors); i++)
+    {
+        u16 color = gPlttBufferUnfaded[OBJ_PLTT_ID(paletteNum) + i];
+        u32 light = GET_R(color) * 3 + GET_G(color) * 5 + GET_B(color) * 2; // of 310
+
+        colors[i] = sGreens[light < 80 ? 0 : light < 135 ? 1 : light < 210 ? 2 : 3];
+    }
+    LoadPalette(colors, OBJ_PLTT_ID(paletteNum), sizeof(colors));
+}
+
 static u16 AddMon(u32 species, s16 x, s16 y, u32 palette)
 {
     u16 spriteId = CreateMonPicSprite(species, FALSE, 0, TRUE, x, y, palette, NO_TAG);
@@ -287,6 +359,43 @@ static void SetZoom(u16 spriteId, s32 percent)
     SetOamMatrix(gSprites[spriteId].oam.matrixNum, scale, 0, 0, scale);
 }
 
+static const u32 sFlake_Gfx[] = {0x00000000, 0x00000000, 0x00011000, 0x00111100, 0x00111100, 0x00011000, 0x00000000, 0x00000000};
+static const u16 sFlake_Pal[] = {RGB_BLACK, RGB_WHITE};
+static const struct SpriteSheet sFlakeSheet = {sFlake_Gfx, sizeof(sFlake_Gfx), 0x5A0};
+static const struct SpritePalette sFlakePalette = {sFlake_Pal, 0x5A0};
+static const struct OamData sFlakeOam = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 1};
+
+static void SpriteCB_Flake(struct Sprite *sprite)
+{
+    sprite->data[0]++;
+    sprite->x2 = Sin((sprite->data[0] * 3 + sprite->data[1]) & 0xFF, 5) + sprite->data[0] / 2;
+    sprite->y2 = (sprite->data[2] + sprite->data[0] * sprite->data[3] / 8) % 144;
+}
+
+static const struct SpriteTemplate sFlakeTemplate =
+{
+    .tileTag = 0x5A0,
+    .paletteTag = 0x5A0,
+    .oam = &sFlakeOam,
+    .callback = SpriteCB_Flake,
+};
+
+static void StartSnow(void)
+{
+    LoadSpriteSheet(&sFlakeSheet);
+    LoadSpritePalette(&sFlakePalette);
+    for (u32 i = 0; i < 28; i++)
+    {
+        u32 spriteId = CreateSprite(&sFlakeTemplate, (i * 53) % 250 - 20, 12, 0);
+
+        if (spriteId == MAX_SPRITES)
+            return;
+        gSprites[spriteId].data[1] = i * 37;
+        gSprites[spriteId].data[2] = (i * 61) % 144;
+        gSprites[spriteId].data[3] = 6 + i % 5;
+    }
+}
+
 static void InitActors(void)
 {
     const struct Shot *shot = &sShots[sFilm.shot];
@@ -297,8 +406,25 @@ static void InitActors(void)
     case SHOT_HOME:
         AddWalker(OBJ_EVENT_GFX_BRENDAN_NORMAL, 120, 92, ANIM_STD_GO_NORTH);
         break;
-    case SHOT_CITY:
-        sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_MAY_ACRO_BIKE, -20, 72, ANIM_STD_GO_EAST);
+    case SHOT_NEON:
+        sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_MAY_ACRO_BIKE, 120, 150, ANIM_STD_GO_NORTH);
+        break;
+    case SHOT_THALASSA:
+        sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_SPECIES(MANTINE), 260, 52, ANIM_STD_GO_WEST);
+        break;
+    case SHOT_SKYBREAK:
+        sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_JET_PACK_MALE, 62, 150, ANIM_STD_GO_NORTH);
+        break;
+    case SHOT_NORTHVEIL:
+        sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_MAY_NORMAL, 190, 118, ANIM_STD_GO_FAST_WEST);
+        StartSnow();
+        break;
+    case SHOT_CROWNREACH:
+        sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_BRENDAN_NORMAL, 120, 100, ANIM_STD_GO_FAST_NORTH);
+        break;
+    case SHOT_BLUE:
+        sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_BRENDAN_NORMAL, 136, 128, ANIM_STD_GO_NORTH);
+        PaintFourGreens(gSprites[sFilm.sprites[0]].oam.paletteNum);
         break;
     case SHOT_CORRUPTED:
         sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_BRENDAN_NORMAL, 0, 74, ANIM_STD_GO_FAST_WEST);
@@ -306,7 +432,7 @@ static void InitActors(void)
     case SHOT_FINALE:
         sFilm.monSprite2 = AddMon(SPECIES_LUMINEX, 120, 76, 14);
         sFilm.monSprite = AddMon(shot->species, 120, 76, 15);
-        gSprites[sFilm.monSprite2].invisible = TRUE;
+        gSprites[sFilm.monSprite].invisible = TRUE;
         break;
     default:
         if (shot->lines)
@@ -321,9 +447,20 @@ static void UpdateActors(void)
 
     switch (sFilm.shot)
     {
-    case SHOT_CITY:
+    case SHOT_NEON:
+    case SHOT_SKYBREAK:
         // Overtakes the camera
-        gSprites[sFilm.sprites[0]].x = 20 + timer * 3 / 2;
+        gSprites[sFilm.sprites[0]].y = 150 - timer * 3 / 2;
+        break;
+    case SHOT_THALASSA:
+        gSprites[sFilm.sprites[0]].x = 250 - timer * 5 / 2;
+        gSprites[sFilm.sprites[0]].y2 = Sin((timer * 6) & 0xFF, 4);
+        break;
+    case SHOT_NORTHVEIL:
+        gSprites[sFilm.sprites[0]].x = 186 - timer / 2;
+        break;
+    case SHOT_BLUE:
+        gSprites[sFilm.sprites[0]].y = 128 - timer / 4;
         break;
     case SHOT_CORRUPTED:
         gSprites[sFilm.sprites[0]].x = 206 - timer / 2;
@@ -348,28 +485,39 @@ static void UpdateActors(void)
     }
     case SHOT_FINALE:
     {
-        // Omnexion glows white, and Luminex stands there when the light goes
+        // Luminex glows white, and when the light goes Omnexion stands there
         s32 glow = 0;
 
-        if (timer < 70)
+        if (timer < EVOLVES)
         {
-            glow = max(0, timer - 28) * 16 / 42;
-            SetZoom(sFilm.monSprite, 100 + timer / 2);
+            glow = max(0, timer - 26) * 16 / (EVOLVES - 28);
+            glow = min(glow, 16);
+            SetZoom(sFilm.monSprite2, 110 + timer / 3);
+            // The light beats faster and faster
+            if (timer > 34)
+                gSprites[sFilm.monSprite2].x2 = timer & 2 ? 1 : -1;
         }
         else
         {
-            glow = max(0, 16 - (timer - 70) / 2);
-            SetZoom(sFilm.monSprite2, 135 + min((timer - 70) / 2, 60));
+            s32 since = timer - EVOLVES;
+
+            glow = max(0, 16 - since / 2);
+            // Bursts out, and settles
+            SetZoom(sFilm.monSprite, since < 6 ? 150 + since * 8 : max(180, 198 - (since - 6) * 2));
+            if (since > 24)
+                gSprites[sFilm.monSprite].y2 = Sin(((since - 24) * 2) & 0xFF, 3);
         }
-        gSprites[sFilm.monSprite].invisible = timer >= 70;
-        gSprites[sFilm.monSprite2].invisible = timer < 70;
-        if (!gPaletteFade.active)
+        gSprites[sFilm.monSprite2].invisible = timer >= EVOLVES;
+        gSprites[sFilm.monSprite].invisible = timer < EVOLVES;
+        if (timer == EVOLVES)
+            BeginNormalPaletteFade(0x0000FFFF, 0, 16, 0, RGB_WHITE); // the whole sky flashes
+        if (!gPaletteFade.active || (timer >= EVOLVES && glow != 0))
         {
             BlendPalette(OBJ_PLTT_ID(15), 16, glow, RGB_WHITE);
             BlendPalette(OBJ_PLTT_ID(14), 16, glow, RGB_WHITE);
         }
-        if (timer == 74)
-            PlayCry_Normal(SPECIES_LUMINEX, 0);
+        if (timer == EVOLVES + 4)
+            PlayCry_Normal(SPECIES_OMNEXION, 0);
         break;
     }
     }
@@ -450,9 +598,8 @@ static void CB2_LoadShot(void)
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
-        // The copy queue never runs a request over 40 KB
-        for (u32 done = 0; done < shot->tilesSize; done += 0x6000)
-            LoadBgTiles(1, shot->tiles + done / 4, min(shot->tilesSize - done, 0x6000), done / (shot->lines ? TILE_SIZE_4BPP : TILE_SIZE_8BPP));
+        // The screen is off, so everything can go in at once: the cuts stay short
+        DmaCopyLarge32(3, shot->tiles, (void *)VRAM, shot->tilesSize, 0x1000);
         CpuCopy16(shot->map, sFilm.tilemaps[1], shot->mapSize);
         CopyBgTilemapBufferToVram(1);
         LoadPalette(shot->palette, BG_PLTT_ID(shot->lines ? 0 : 1), shot->paletteSize);
@@ -485,7 +632,7 @@ static void CB2_LoadShot(void)
             sFilm.start = gMain.vblankCounter1;
         }
         BlendPalettes(PALETTES_ALL, 16, cover);
-        BeginNormalPaletteFade(PALETTES_ALL, sFilm.shot == SHOT_GALAXY ? 2 : shot->lines ? -4 : -2, 16, 0, cover);
+        BeginNormalPaletteFade(PALETTES_ALL, sFilm.shot == SHOT_GALAXY ? 2 : -4, 16, 0, cover);
         if (shot->cinema)
         {
             SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(0, DISPLAY_WIDTH));
