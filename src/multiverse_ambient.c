@@ -17,6 +17,7 @@
 #include "script.h"
 #include "sky_gym.h"
 #include "frostline.h"
+#include "summit.h"
 #include "windward.h"
 #include "constants/event_object_movement.h"
 #include "silver_world.h"
@@ -26,6 +27,7 @@
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
+#include "task.h"
 #include "trig.h"
 #include "constants/layouts.h"
 #include "constants/songs.h"
@@ -98,6 +100,8 @@ static const u16 sTalonflame_Pal[] = INCGFX_U16("graphics/field_effects/pics/amb
 static const u16 sFletchinder_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/fletchinder.pal", ".gbapal");
 static const u16 sEmber_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/ember.pal", ".gbapal");
 static const u32 sLeaf_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/leaf.png", ".4bpp");
+#define TAG_PETAL 0x5350
+static const u16 sPetal_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/petal.pal", ".gbapal");
 static const u16 sLeaf_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/leaf.pal", ".gbapal");
 static const u16 sSpace_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/space.pal", ".gbapal");
 static const u16 sPidgey_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/pidgey.pal", ".gbapal");
@@ -893,7 +897,8 @@ static void SpriteCB_Leaf(struct Sprite *sprite)
     if (t % 10 == 0)
         sprite->data[3] = (sprite->data[3] + 1) & 3;
     sprite->oam.tileNum = sprite->sBase + sprite->data[4] * 4 + sprite->data[3];
-    if (t > 260 || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_OLDALE_TOWN) || ScreenY(sprite) > DISPLAY_HEIGHT + 8 || ScreenY(sprite) < -40 || ScreenX(sprite) < -16 || ScreenX(sprite) > DISPLAY_WIDTH + 40)
+    sprite->invisible = ArePlayerFieldControlsLocked() && ScreenY(sprite) > 100; // not over the text
+    if (t > 260 || (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_OLDALE_TOWN) && gMapHeader.mapLayoutId != LAYOUT_CROWNREACH) || ScreenY(sprite) > DISPLAY_HEIGHT + 8 || ScreenY(sprite) < -40 || ScreenX(sprite) < -16 || ScreenX(sprite) > DISPLAY_WIDTH + 40)
         DestroySprite(sprite);
 }
 
@@ -905,7 +910,10 @@ static void UpdateLeaves(void)
 
     if (sAmbientClock % 24 != 0 || CountSprites(SpriteCB_Leaf) >= 7 || !HasRoom(2, 0))
         return;
-    palette = LoadPal(sLeaf_Pal, TAG_LEAF);
+    if (gMapHeader.mapLayoutId == LAYOUT_CROWNREACH) // cherry petals
+        palette = LoadPal(sPetal_Pal, TAG_PETAL);
+    else
+        palette = LoadPal(sLeaf_Pal, TAG_LEAF);
     if (palette == 0xFF || !LoadGfx(sLeaf_Gfx, sizeof(sLeaf_Gfx), TAG_LEAF))
         return;
     sprite = CreateAmbientSprite(&sOamLeaf, TAG_LEAF, palette, SpriteCB_Leaf, 10 + Random() % (DISPLAY_WIDTH + 30), Random() % 90 - 10, 1);
@@ -2005,6 +2013,255 @@ static void UpdateFrostland(void)
         CreateAmbientSprite(&sOam_UnderIce, TAG_ICE_RING, palette, SpriteCB_IceRing, screenX, screenY, 201);
 }
 
+// ---- Summit Road: stones that roll down the stairs
+
+#define TAG_GOLEM_BALL 0x534D
+#define TAG_BELL       0x534E
+
+static const u32 sGolemBall_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/golem_ball.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sGolemBall_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/golem_ball.pal", ".gbapal");
+static const u32 sBell_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/bell.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sBell_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/bell.pal", ".gbapal");
+static const struct OamData sOam_Rolling = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 2};
+
+extern const u8 Summit_EventScript_Hit[];
+
+static EWRAM_DATA u16 sRollTimer = 0;
+static EWRAM_DATA u8 sBellSwing = 0;    // how far the bell swings, in pixels
+static EWRAM_DATA u16 sBellPhase = 0;
+
+// data[0]: flight, data[1]: how far it has rolled
+static void SpriteCB_GolemBall(struct Sprite *sprite)
+{
+    struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+    s32 dx, dy;
+
+    sprite->y += 2 + (sAmbientClock & 1);
+    sprite->data[1] += 5;
+    sprite->oam.tileNum = sprite->sBase + (sprite->data[1] / 24) % 4 * 16;
+    sprite->y2 = -((sprite->data[1] / 10) % 3 == 0); // it rattles over the steps
+    dx = sprite->x - player->x;
+    dy = sprite->y - player->y;
+    sprite->subpriority = dy > 0 ? 1 : 160;
+    if (!ArePlayerFieldControlsLocked() && GetStairs(gSaveBlock1Ptr->pos.y) == sprite->data[0]
+     && gSaveBlock1Ptr->pos.x >= 21 && gSaveBlock1Ptr->pos.x <= 26 && abs(dx) < 17 && abs(dy) < 14)
+    {
+        ScriptContext_SetupScript(Summit_EventScript_Hit);
+        DestroySprite(sprite);
+        return;
+    }
+    if (sprite->data[1] / 2 > (s32)(GetStairsEnd(sprite->data[0]) - GetStairsStart(sprite->data[0])) * 16 - 6)
+        DestroySprite(sprite);
+}
+
+static void UpdateRollingStones(void)
+{
+    s32 stairs = GetStairs(gSaveBlock1Ptr->pos.y - 1), x, y;
+    u32 palette;
+    struct Sprite *sprite;
+
+    if (stairs < 0)
+        stairs = GetStairs(gSaveBlock1Ptr->pos.y + 1);
+    if (stairs < 0 || ArePlayerFieldControlsLocked())
+        return;
+    if (sRollTimer != 0)
+    {
+        sRollTimer--;
+        return;
+    }
+    sRollTimer = 46 + Random() % 34;
+    palette = LoadPal(sGolemBall_Pal, TAG_GOLEM_BALL);
+    if (palette == 0xFF || CountSprites(SpriteCB_GolemBall) >= 5 || !HasRoom(2, 0) || !LoadGfx(sGolemBall_Gfx, sizeof(sGolemBall_Gfx), TAG_GOLEM_BALL))
+        return;
+    GetMapSpot((22 + Random() % 3 * 2) * 16, GetStairsStart(stairs) * 16 + 4, &x, &y, 0);
+    sprite = CreateAmbientSprite(&sOam_Rolling, TAG_GOLEM_BALL, palette, SpriteCB_GolemBall, x, y, 160);
+    if (sprite != NULL)
+        sprite->data[0] = stairs;
+}
+
+// ---- the bell of Crownreach
+
+static s32 GetBellOffset(void)
+{
+    return Sin(sBellPhase & 0xFF, sBellSwing);
+}
+
+static void SpriteCB_Bell(struct Sprite *sprite)
+{
+    s32 x, y, off = GetBellOffset();
+
+    GetMapSpot(256, 547, &x, &y, 0);
+    sprite->x = x - gSpriteCoordOffsetX;
+    sprite->y = y - gSpriteCoordOffsetY + 14;
+    off = off * 11 / 20;
+    sprite->x2 = off;
+    sprite->y2 = -(off * off) / 24;
+    sprite->invisible = y < -30 || y > DISPLAY_HEIGHT + 20;
+    if (x < -60 || x > DISPLAY_WIDTH + 60 || y < -60 || y > DISPLAY_HEIGHT + 60)
+        DestroySprite(sprite);
+}
+
+static void UpdateBell(void)
+{
+    s32 x, y;
+    u32 palette;
+
+    sBellPhase += 4;
+    if (sBellSwing > 3 && sAmbientClock % 40 == 0 && !ArePlayerFieldControlsLocked())
+        sBellSwing--;
+    if (sBellSwing < 2)
+        sBellSwing = 2;
+    if (sAmbientClock % 8 != 3 || CountSprites(SpriteCB_Bell) != 0 || !GetMapSpot(256, 547, &x, &y, 40) || !HasRoom(2, 0))
+        return;
+    palette = LoadPal(sBell_Pal, TAG_BELL);
+    if (palette != 0xFF && LoadGfx(sBell_Gfx, sizeof(sBell_Gfx), TAG_BELL))
+        CreateAmbientSprite(&sOam_Rolling, TAG_BELL, palette, SpriteCB_Bell, x, y, 140);
+}
+
+#define tGood data[0]
+#define tWait data[1]
+
+// Pull the rope each time the bell is far out on the left. Five good pulls and the whole valley hears it.
+static void Task_BellGame(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (tWait != 0)
+        tWait--;
+    if (JOY_NEW(B_BUTTON))
+    {
+        gSpecialVar_Result = FALSE;
+    }
+    else if (JOY_NEW(A_BUTTON) && tWait == 0)
+    {
+        tWait = 20;
+        if (GetBellOffset() * 3 <= -(s32)sBellSwing * 2)
+        {
+            tGood++;
+            sBellSwing += 2;
+            PlaySE(SE_M_HEAL_BELL);
+        }
+        else
+        {
+            PlaySE(SE_FAILURE);
+            if (tGood > 0)
+                tGood--;
+            sBellSwing = max(10, sBellSwing - 2);
+        }
+        if (tGood < 5)
+            return;
+        gSpecialVar_Result = TRUE;
+    }
+    else
+    {
+        return;
+    }
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+// special, then waitstate
+void StartBellGame(void)
+{
+    sBellSwing = 10;
+    CreateTask(Task_BellGame, 80);
+}
+
+#undef tGood
+#undef tWait
+
+// ---- the window of HQ turns into somebody else's screen
+
+#define TAG_WALL_SCREEN 0x534F
+
+static const u32 sWallScreen_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/wall_screen.png", ".4bpp");
+static const u16 sWallScreen_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/wall_screen.pal", ".gbapal");
+static const struct OamData sOam_WallBig = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 2};
+static const struct OamData sOam_WallSmall = {.shape = SPRITE_SHAPE(32x64), .size = SPRITE_SIZE(32x64), .priority = 2};
+
+static void SpriteCB_WallScreen(struct Sprite *sprite)
+{
+}
+
+// data[0]: 0 only static, 1 he appears, 2 he goes; data[1]: frames
+static void Task_WallScreen(u8 taskId)
+{
+    static const u8 sNoise[] = {1, 2, 3, 4, 10, 2};
+    s16 *data = gTasks[taskId].data;
+    u32 slot = IndexOfSpritePaletteTag(TAG_WALL_SCREEN), t = ++data[1];
+    u16 *pal, *pal2;
+
+    if (slot == 0xFF)
+    {
+        DestroyTask(taskId);
+        return;
+    }
+    if (t % 3 != 0)
+        return;
+    pal = &gPlttBufferFaded[OBJ_PLTT_ID(slot)];
+    pal2 = &gPlttBufferUnfaded[OBJ_PLTT_ID(slot)];
+    for (u32 i = 0; i < ARRAY_COUNT(sNoise); i++)
+        pal[sNoise[i]] = pal2[sNoise[i]] = sWallScreen_Pal[sNoise[(i + t / 3) % 5]];
+    for (u32 i = 5; i < 10; i++)
+    {
+        bool32 there = data[0] == 1 ? (t >= 60 || Random() % 60 < t) && Random() % 90 != 0 : data[0] == 2 && Random() % 50 > t;
+
+        pal[i] = pal2[i] = there ? sWallScreen_Pal[i] : sWallScreen_Pal[sNoise[(t / 3 + i) % 5]];
+    }
+}
+
+// special: VAR_0x8004 = 0 static on the window, 1 the man appears, 2 he goes, 3 the window is a window again
+void SetWallScreen(void)
+{
+    u32 mode = gSpecialVar_0x8004, palette, i;
+    s32 x, y;
+
+    if (mode == 0)
+    {
+        if (!LoadGfx(sWallScreen_Gfx, sizeof(sWallScreen_Gfx), TAG_WALL_SCREEN) || (palette = LoadPal(sWallScreen_Pal, TAG_WALL_SCREEN)) == 0xFF)
+            return;
+        GetMapSpot(136, 10, &x, &y, 0);
+        for (i = 0; i < 3; i++)
+        {
+            struct Sprite *sprite = CreateAmbientSprite(i == 2 ? &sOam_WallSmall : &sOam_WallBig, TAG_WALL_SCREEN, palette, SpriteCB_WallScreen, x + (i == 2 ? 144 : 32 + i * 64), y + 32, 220);
+
+            if (sprite != NULL)
+                sprite->oam.tileNum += i * 64;
+        }
+        i = CreateTask(Task_WallScreen, 82);
+        return;
+    }
+    i = FindTaskIdByFunc(Task_WallScreen);
+    if (mode < 3)
+    {
+        if (i != TASK_NONE)
+        {
+            gTasks[i].data[0] = mode;
+            gTasks[i].data[1] = 0;
+        }
+        return;
+    }
+    if (i != TASK_NONE)
+        DestroyTask(i);
+    for (i = 0; i < MAX_SPRITES; i++)
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_WallScreen)
+            DestroySprite(&gSprites[i]);
+    FreeSpriteTilesByTag(TAG_WALL_SCREEN);
+    FreeSpritePaletteByTag(TAG_WALL_SCREEN);
+}
+
+static void UpdateSummitland(void)
+{
+    sAmbientClockLong++;
+    if (gMapHeader.mapLayoutId == LAYOUT_SUMMIT_ROAD)
+        UpdateRollingStones();
+    else
+    {
+        UpdateBell();
+        UpdateLeaves();
+    }
+}
+
 static void UpdateHighlands(void)
 {
     u32 palette = LoadPal(sTurbine_Pal, TAG_BLADE);
@@ -2059,6 +2316,8 @@ void UpdateMapAmbience(void)
         UpdateMirror();
     if (InFrostland())
         UpdateFrostland();
+    else if (InSummitland())
+        UpdateSummitland();
     else if (InHighlands())
         UpdateHighlands();
     if (sAmbientClock % 16 == 9)

@@ -83,7 +83,8 @@
     "gMapGroup_Silver",
     "gMapGroup_Mirror",
     "gMapGroup_Highlands",
-    "gMapGroup_Frost"
+    "gMapGroup_Frost",
+    "gMapGroup_Crown"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1307,5 +1308,15 @@
     "Northveil_Cabin",
     "Northveil_House",
     "Northveil_Station"
+  ],
+  "gMapGroup_Crown": [
+    "SummitRoad",
+    "Crownreach",
+    "Crownreach_PokemonCenter",
+    "Crownreach_PokemonCenter_2F",
+    "Crownreach_Mart",
+    "Crownreach_TeaHouse",
+    "Crownreach_House",
+    "Crownreach_Pagoda"
   ]
 }

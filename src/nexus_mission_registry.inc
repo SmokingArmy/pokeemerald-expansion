@@ -270,4 +270,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Follow the light in NORTHVEIL."),
         .reward = COMPOUND_STRING("An answer, or a bigger question"),
     },
+    {
+        .id = 30, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_CROWN_ACTIVE, .completedFlag = FLAG_MISSION_CROWN_DONE,
+        .giver = COMPOUND_STRING("The PROFESSOR"), .place = COMPOUND_STRING("WEST OF NORTHVEIL"),
+        .title = COMPOUND_STRING("A THOUSAND STEPS"),
+        .description = COMPOUND_STRING("The last GYM is far up there."),
+        .objective = COMPOUND_STRING("Climb SUMMIT ROAD to CROWNREACH."),
+        .reward = COMPOUND_STRING("The last badge is close"),
+    },
 };

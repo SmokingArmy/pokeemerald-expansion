@@ -851,12 +851,12 @@
     {
       "id": "LAYOUT_PACIFIDLOG_TOWN_HOUSE2",
       "name": "PacifidlogTown_House2_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 10,
+      "height": 9,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/PacifidlogTown_House2/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/PacifidlogTown_House2/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -3381,12 +3381,12 @@
     {
       "id": "LAYOUT_SOOTOPOLIS_CITY_HOUSE2",
       "name": "SootopolisCity_House2_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 8,
+      "height": 7,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/SootopolisCity_House2/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/SootopolisCity_House2/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -3590,12 +3590,12 @@
     {
       "id": "LAYOUT_MOSSDEEP_CITY_STEVENS_HOUSE",
       "name": "MossdeepCity_StevensHouse_Layout",
-      "width": 1,
-      "height": 1,
+      "width": 11,
+      "height": 8,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/MossdeepCity_StevensHouse/border.bin",
-      "blockdata_filepath": "data/layouts/Stub/map.bin",
+      "blockdata_filepath": "data/layouts/MossdeepCity_StevensHouse/map.bin",
       "layout_version": "emerald"
     },
     {
@@ -10186,6 +10186,28 @@
       "secondary_tileset": "gTileset_NorthveilB",
       "border_filepath": "data/layouts/Northveil/border.bin",
       "blockdata_filepath": "data/layouts/Northveil/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SUMMIT_ROAD",
+      "name": "SummitRoad_Layout",
+      "width": 48,
+      "height": 90,
+      "primary_tileset": "gTileset_SummitRoad",
+      "secondary_tileset": "gTileset_SummitRoadB",
+      "border_filepath": "data/layouts/SummitRoad/border.bin",
+      "blockdata_filepath": "data/layouts/SummitRoad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CROWNREACH",
+      "name": "Crownreach_Layout",
+      "width": 76,
+      "height": 64,
+      "primary_tileset": "gTileset_Crownreach",
+      "secondary_tileset": "gTileset_CrownreachB",
+      "border_filepath": "data/layouts/Crownreach/border.bin",
+      "blockdata_filepath": "data/layouts/Crownreach/map.bin",
       "layout_version": "emerald"
     }
   ]

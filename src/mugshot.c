@@ -50,6 +50,9 @@ static const u32 sOldMan_Neutral[] = INCGFX_U32("graphics/mugshots/old_man.png",
 static const u16 sOldMan_Pal[] = INCGFX_U16("graphics/mugshots/old_man.pal", ".gbapal");
 static const u32 sMystery_Neutral[] = INCGFX_U32("graphics/mugshots/mystery.png", ".4bpp");
 static const u32 sMystery_Glitch[] = INCGFX_U32("graphics/mugshots/mystery_glitch.png", ".4bpp");
+static const u32 sStranger_Neutral[] = INCGFX_U32("graphics/mugshots/stranger.png", ".4bpp");
+static const u32 sStranger_Glitch[] = INCGFX_U32("graphics/mugshots/stranger_glitch.png", ".4bpp");
+static const u16 sStranger_Pal[] = INCGFX_U16("graphics/mugshots/stranger.pal", ".gbapal");
 static const u16 sMystery_Pal[] = INCGFX_U16("graphics/mugshots/mystery.pal", ".gbapal");
 static const u32 sFrame_Gfx[] = INCGFX_U32("graphics/mugshots/frame.png", ".4bpp");
 static const u16 sFrame_Pal[] = INCGFX_U16("graphics/mugshots/frame.pal", ".gbapal");
@@ -114,6 +117,11 @@ static const struct Mugshot sMugshots[MUGSHOT_COUNT] =
         .images = {[MUGSHOT_NEUTRAL] = sMystery_Neutral, [MUGSHOT_SURPRISED] = sMystery_Glitch},
         .palette = sMystery_Pal,
     },
+    [MUGSHOT_STRANGER] =
+    {
+        .images = {[MUGSHOT_NEUTRAL] = sStranger_Neutral, [MUGSHOT_SURPRISED] = sStranger_Glitch},
+        .palette = sStranger_Pal,
+    },
 };
 
 static const struct OamData sOam_Mugshot = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64)};
@@ -143,7 +151,7 @@ static EWRAM_DATA bool8 sFieldMugshotShown = FALSE;
 static void SpriteCB_Mugshot(struct Sprite *sprite)
 {
     // The mystery caller's picture breaks up now and then
-    if (sprite->sWho == MUGSHOT_MYSTERY)
+    if (sprite->sWho == MUGSHOT_MYSTERY || sprite->sWho == MUGSHOT_STRANGER)
     {
         u32 t = ++sprite->sTimer % 96;
 

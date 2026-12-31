@@ -913,6 +913,50 @@ const struct Tileset gTileset_NorthveilB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_SummitRoad =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SummitRoad,
+    .palettes = gTilesetPalettes_SummitRoad,
+    .metatiles = gMetatiles_SummitRoad,
+    .metatileAttributes = gMetatileAttributes_SummitRoad,
+    .callback = InitTilesetAnim_SummitRoad,
+};
+
+const struct Tileset gTileset_SummitRoadB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SummitRoadB,
+    .palettes = gTilesetPalettes_SummitRoadB,
+    .metatiles = gMetatiles_SummitRoadB,
+    .metatileAttributes = gMetatileAttributes_SummitRoadB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Crownreach =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Crownreach,
+    .palettes = gTilesetPalettes_Crownreach,
+    .metatiles = gMetatiles_Crownreach,
+    .metatileAttributes = gMetatileAttributes_Crownreach,
+    .callback = InitTilesetAnim_Crownreach,
+};
+
+const struct Tileset gTileset_CrownreachB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CrownreachB,
+    .palettes = gTilesetPalettes_CrownreachB,
+    .metatiles = gMetatiles_CrownreachB,
+    .metatileAttributes = gMetatileAttributes_CrownreachB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

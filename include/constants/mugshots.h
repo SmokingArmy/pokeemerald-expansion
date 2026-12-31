@@ -10,7 +10,8 @@
 #define MUGSHOT_MOM                 5
 #define MUGSHOT_OLD_MAN             6
 #define MUGSHOT_MYSTERY             7 // "???": the voice before the hidden lab
-#define MUGSHOT_COUNT               8
+#define MUGSHOT_STRANGER            8 // the man with the hat, from the dream
+#define MUGSHOT_COUNT               9
 
 #define MUGSHOT_NEUTRAL     0
 #define MUGSHOT_HAPPY       1

@@ -171,6 +171,14 @@ const u16 gMetatiles_Northveil[] = INCBIN_U16("data/tilesets/primary/northveil/m
 const u16 gMetatileAttributes_Northveil[] = INCBIN_U16("data/tilesets/primary/northveil/metatile_attributes.bin");
 const u16 gMetatiles_NorthveilB[] = INCBIN_U16("data/tilesets/secondary/northveil_b/metatiles.bin");
 const u16 gMetatileAttributes_NorthveilB[] = INCBIN_U16("data/tilesets/secondary/northveil_b/metatile_attributes.bin");
+const u16 gMetatiles_SummitRoad[] = INCBIN_U16("data/tilesets/primary/summit_road/metatiles.bin");
+const u16 gMetatileAttributes_SummitRoad[] = INCBIN_U16("data/tilesets/primary/summit_road/metatile_attributes.bin");
+const u16 gMetatiles_SummitRoadB[] = INCBIN_U16("data/tilesets/secondary/summit_road_b/metatiles.bin");
+const u16 gMetatileAttributes_SummitRoadB[] = INCBIN_U16("data/tilesets/secondary/summit_road_b/metatile_attributes.bin");
+const u16 gMetatiles_Crownreach[] = INCBIN_U16("data/tilesets/primary/crownreach/metatiles.bin");
+const u16 gMetatileAttributes_Crownreach[] = INCBIN_U16("data/tilesets/primary/crownreach/metatile_attributes.bin");
+const u16 gMetatiles_CrownreachB[] = INCBIN_U16("data/tilesets/secondary/crownreach_b/metatiles.bin");
+const u16 gMetatileAttributes_CrownreachB[] = INCBIN_U16("data/tilesets/secondary/crownreach_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

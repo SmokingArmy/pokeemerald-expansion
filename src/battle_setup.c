@@ -1,6 +1,7 @@
 #include "global.h"
 #include "mirror_world.h"
 #include "frostline.h"
+#include "summit.h"
 #include "windward.h"
 #include "sky_world.h"
 #include "data.h"
@@ -805,6 +806,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_SKY_GYM;
     if (InFrostland())
         return BATTLE_ENVIRONMENT_FROSTLINE;
+    if (InSummitland())
+        return BATTLE_ENVIRONMENT_SUMMIT;
     if (InHighlands())
         return BATTLE_ENVIRONMENT_HIGHLANDS;
     if (gMapHeader.mapLayoutId == LAYOUT_DRESCO_CITY_GYM)

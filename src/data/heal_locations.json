@@ -469,6 +469,16 @@
       "respawn_npc": "LOCALID_NORTHVEIL_NURSE",
       "respawn_x": 7,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_CROWNREACH",
+      "map": "MAP_CROWNREACH",
+      "x": 24,
+      "y": 37,
+      "respawn_map": "MAP_CROWNREACH_POKEMON_CENTER",
+      "respawn_npc": "LOCALID_CROWNREACH_NURSE",
+      "respawn_x": 7,
+      "respawn_y": 4
     }
   ]
 }

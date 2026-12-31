@@ -255,3 +255,28 @@ North_Sign_0:
 	.string "NORTHVEIL\n"
 	.string "“Where the snow comes to rest.”$"
 
+North_West::
+	lockall
+	goto_if_lt VAR_FROST_STATE, 7, North_WestShut
+	playse SE_EXIT
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_SUMMIT_ROAD, 24, 85
+	waitstate
+	releaseall
+	end
+North_WestShut:
+	msgbox North_WestShut_0, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, North_StepEast
+	waitmovement 0
+	releaseall
+	end
+North_StepEast:
+	walk_right
+	step_end
+
+North_WestShut_0:
+	.string "The rest of the bridge is one long\n"
+	.string "icicle. Nobody gets across here until\l"
+	.string "it is warmer.$"
+

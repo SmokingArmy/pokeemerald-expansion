@@ -37,6 +37,8 @@ void InitTilesetAnim_MirrorPlain(void);
 void InitTilesetAnim_MirrorStation(void);
 void InitTilesetAnim_Windward(void);
 void InitTilesetAnim_Aerie(void);
+void InitTilesetAnim_SummitRoad(void);
+void InitTilesetAnim_Crownreach(void);
 void InitTilesetAnim_FrostlinePass(void);
 void InitTilesetAnim_Northveil(void);
 void InitTilesetAnim_AeriePeak(void);

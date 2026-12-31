@@ -660,3 +660,5 @@ gSpecials::
 	def_special StarGym_Draw
 	def_special StarGym_Turn
 	def_special Thalassa_IsClamOpen
+	def_special StartBellGame
+	def_special SetWallScreen

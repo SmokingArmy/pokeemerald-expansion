@@ -187,9 +187,9 @@
     {
       "id": "MAPSEC_ROUTE_108",
       "name": "ROUTE 108",
-      "x": 6,
-      "y": 14,
-      "width": 2,
+      "x": 15,
+      "y": 3,
+      "width": 6,
       "height": 1
     },
     {
@@ -1762,6 +1762,14 @@
       "y": 2,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_CROWNREACH",
+      "name": "CROWNREACH",
+      "x": 14,
+      "y": 3,
+      "width": 1,
+      "height": 2
     }
   ]
 }

@@ -6,6 +6,8 @@ NebulaneBase_HQ_MapScripts::
 
 NebulaneHQ_OnFrame:
 	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
+	map_script_2 VAR_FROST_STATE, 5, CrownHQ_Call
+	map_script_2 VAR_FROST_STATE, 6, CrownHQ_Scene
 	map_script_2 VAR_KANTO_STATE, 5, KantoHQ_Back
 	map_script_2 VAR_RING_STATE, 4, RingHQ_Dialling
 	map_script_2 VAR_RING_STATE, 10, RingHQ_Back
@@ -640,6 +642,8 @@ KantoHQ_Dial:
 KantoHQ_OnTransition:
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
+	call_if_eq VAR_FROST_STATE, 5, CrownHQ_ShowAll
+	call_if_eq VAR_FROST_STATE, 6, CrownHQ_ShowAll
 	call_if_eq VAR_RING_STATE, 3, RingHQ_ShowFriend
 	call_if_eq VAR_RING_STATE, 4, RingHQ_ShowFriend
 	call_if_eq VAR_RING_STATE, 4, KantoHQ_AtTheRing
@@ -1438,4 +1442,217 @@ RingHQ_20:
 	.string "PROFESSOR: You know, I have opened a\n"
 	.string "great many doors in my life.\p"
 	.string "I think that was the best one.$"
+
+CrownHQ_ShowAll:
+	call RingHQ_ShowAll
+	setobjectxyperm 1, 14, 7
+	setobjectxyperm LOCALID_HQ_DAD, 15, 7
+	setobjectxyperm LOCALID_HQ_FRIEND, 12, 7
+	setobjectxyperm LOCALID_HQ_DOG, 16, 7
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype LOCALID_HQ_DAD, MOVEMENT_TYPE_FACE_LEFT
+	setobjectmovementtype LOCALID_HQ_FRIEND, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
+@ He calls you over from wherever you came in
+CrownHQ_Call:
+	lockall
+	delay 16
+	mugshot MUGSHOT_PROFESSOR
+	msgbox CrownHQ_0, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_FROST_STATE, 6
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_NEBULANE_BASE_HQ, 13, 7
+	waitstate
+	releaseall
+	end
+
+CrownHQ_Scene:
+	lockall
+	hidefollower
+	setvar VAR_FROST_STATE, 7
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	delay 20
+	msgbox CrownHQ_1, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox CrownHQ_2, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox CrownHQ_3, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadeoutbgm 1
+	playse SE_PC_OFF
+	setvar VAR_0x8004, 0
+	special SetWallScreen
+	special PortalFlash
+	playse SE_M_THUNDER_WAVE
+	playbgm MUS_SEALED_CHAMBER, FALSE
+	delay 20
+	applymovement LOCALID_PLAYER, CrownHQ_LookUp
+	applymovement 1, CrownHQ_LookUp
+	applymovement LOCALID_HQ_DAD, CrownHQ_LookUp
+	applymovement LOCALID_HQ_FRIEND, CrownHQ_LookUp
+	applymovement 2, CrownHQ_LookUp
+	applymovement 3, CrownHQ_LookUp
+	waitmovement 0
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, CrownHQ_CameraUp
+	waitmovement LOCALID_CAMERA
+	delay 50
+	setvar VAR_0x8004, 1
+	special SetWallScreen
+	playse SE_M_ICY_WIND
+	delay 100
+	msgbox CrownHQ_4, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox CrownHQ_5, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox CrownHQ_6, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox CrownHQ_7, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox CrownHQ_8, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_ANGRY
+	msgbox CrownHQ_9, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox CrownHQ_10, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, 2
+	special SetWallScreen
+	playse SE_M_THUNDER_WAVE
+	delay 60
+	setvar VAR_0x8004, 3
+	special SetWallScreen
+	playse SE_PC_OFF
+	delay 50
+	applymovement LOCALID_CAMERA, CrownHQ_CameraDown
+	waitmovement LOCALID_CAMERA
+	special RemoveCameraObject
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	applymovement 1, Common_Movement_FaceLeft
+	applymovement LOCALID_HQ_DAD, Common_Movement_FaceLeft
+	applymovement LOCALID_HQ_FRIEND, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox CrownHQ_11, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox CrownHQ_12, MSGBOX_DEFAULT
+	msgbox CrownHQ_13, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox CrownHQ_14, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox CrownHQ_15, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox CrownHQ_16, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox CrownHQ_17, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setflag FLAG_MISSION_CROWN_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 30
+	playse SE_PIN
+	fadedefaultbgm
+	releaseall
+	end
+CrownHQ_LookUp:
+	face_up
+	step_end
+CrownHQ_CameraUp:
+	walk_up
+	walk_up
+	step_end
+CrownHQ_CameraDown:
+	walk_down
+	walk_down
+	step_end
+
+CrownHQ_0:
+	.string "{PLAYER}! Good. Up here, quick. We are\n"
+	.string "all looking at the same thing.$"
+
+CrownHQ_1:
+	.string "DAD: Seven stations out of step, all at\n"
+	.string "the same minute. That is no storm.\p"
+	.string "DAD: Somebody knocked. On every door at\n"
+	.string "once, to see which one is loose.$"
+
+CrownHQ_2:
+	.string "I know this work. There was one man who\n"
+	.string "calculated like that. The best I ever\l"
+	.string "met.\p"
+	.string "He built the first gate with me. Then\n"
+	.string "he wanted one without a lock.$"
+
+CrownHQ_3:
+	.string "And the voice under the ice was HIM?\n"
+	.string "Then where is he n…$"
+
+CrownHQ_4:
+	.string "???: Good evening. Do not get up.$"
+
+CrownHQ_5:
+	.string "…The hat. The eyes. I know him! He was\n"
+	.string "in my dream!$"
+
+CrownHQ_6:
+	.string "???: Do you know what a gate really is,\n"
+	.string "child? A limit. A machine that decides\l"
+	.string "where you may go.\p"
+	.string "???: I took orders for years. From\n"
+	.string "people who were afraid of what lies\l"
+	.string "behind their little garden fence.$"
+
+CrownHQ_7:
+	.string "The limits are there because worlds\n"
+	.string "have to SURVIVE the crossing! You\l"
+	.string "cannot simply kick them open!$"
+
+CrownHQ_8:
+	.string "???: Then I will take a way that needs\n"
+	.string "no machine. One with four legs.\p"
+	.string "???: It is still growing, is it not?\n"
+	.string "I am patient. I have been patient for\l"
+	.string "a very long time.$"
+
+CrownHQ_9:
+	.string "You will not touch it!$"
+
+CrownHQ_10:
+	.string "???: No. It will come to me by itself.\n"
+	.string "They always follow the light.$"
+
+CrownHQ_11:
+	.string "DAD: He is gone. I had two of three\n"
+	.string "numbers. Four more seconds, and I would\l"
+	.string "have known where he sits!$"
+
+CrownHQ_12:
+	.string "He knows that. He always could count.$"
+
+CrownHQ_13:
+	.string "Listen, {PLAYER}. He cannot come in as\n"
+	.string "long as every gate is locked. So we\l"
+	.string "lock them. Tonight. All of them.$"
+
+CrownHQ_14:
+	.string "DAD: I know where they are. It is my\n"
+	.string "handwriting on half of the doors.$"
+
+CrownHQ_15:
+	.string "And you do what you set out to do. One\n"
+	.string "badge is missing. Be strong when it\l"
+	.string "counts, both of you.\p"
+	.string "The heat is coming back to NORTHVEIL.\n"
+	.string "The ice on the west bridge has gone.\l"
+	.string "Behind it, SUMMIT ROAD goes up to\l"
+	.string "CROWNREACH.$"
+
+CrownHQ_16:
+	.string "Then I will see you up there! And\n"
+	.string "{PLAYER}? No going easy on me.$"
+
+CrownHQ_17:
+	.string "Never.$"
 
