@@ -1045,6 +1045,50 @@ const struct Tileset gTileset_StillControlB =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_ChampionHalls =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ChampionHalls,
+    .palettes = gTilesetPalettes_ChampionHalls,
+    .metatiles = gMetatiles_ChampionHalls,
+    .metatileAttributes = gMetatileAttributes_ChampionHalls,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ChampionHallsB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChampionHallsB,
+    .palettes = gTilesetPalettes_ChampionHallsB,
+    .metatiles = gMetatiles_ChampionHallsB,
+    .metatileAttributes = gMetatileAttributes_ChampionHallsB,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_LeagueSquare =
+{
+    .isCompressed = FALSE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_LeagueSquare,
+    .palettes = gTilesetPalettes_LeagueSquare,
+    .metatiles = gMetatiles_LeagueSquare,
+    .metatileAttributes = gMetatileAttributes_LeagueSquare,
+    .callback = InitTilesetAnim_LeagueSquare,
+};
+
+const struct Tileset gTileset_LeagueSquareB =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LeagueSquareB,
+    .palettes = gTilesetPalettes_LeagueSquareB,
+    .metatiles = gMetatiles_LeagueSquareB,
+    .metatileAttributes = gMetatileAttributes_LeagueSquareB,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_EvermereOutdoors =
 {
     .isCompressed = FALSE,

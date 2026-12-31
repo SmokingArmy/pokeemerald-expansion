@@ -11,7 +11,7 @@
 bool32 InHighlands(void)
 {
     return gMapHeader.mapLayoutId == LAYOUT_WINDWARD || gMapHeader.mapLayoutId == LAYOUT_AERIE
-        || gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK || gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM || InFrostland() || InSummitland() || gMapHeader.mapLayoutId == LAYOUT_STILLWORLD;
+        || gMapHeader.mapLayoutId == LAYOUT_AERIE_PEAK || gMapHeader.mapLayoutId == LAYOUT_AERIE_GYM || InFrostland() || InSummitland() || gMapHeader.mapLayoutId == LAYOUT_STILLWORLD || gMapHeader.mapLayoutId == LAYOUT_LEAGUE_SQUARE;
 }
 
 // The valley goes on past the end of the map, and it has to fit
@@ -29,6 +29,8 @@ u16 GetValleyBorderBlock(s32 x, s32 y)
         border = sValleyBorder_SummitRoad;
     else if (gMapHeader.mapLayoutId == LAYOUT_CROWN_GYM)
         border = sValleyBorder_CrownGym;
+    else if (gMapHeader.mapLayoutId == LAYOUT_LEAGUE_SQUARE)
+        border = sValleyBorder_League;
     else if (gMapHeader.mapLayoutId == LAYOUT_STILLWORLD)
         border = sValleyBorder_Stillworld;
     else if (gMapHeader.mapLayoutId == LAYOUT_CROWNREACH)

@@ -302,3 +302,82 @@ Crown_Statue_0:
 	.string "A dragon of stone. Its nose shines. A\n"
 	.string "lot of people must have touched it.$"
 
+Crown_Dragonite::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
+	msgbox Crown_Dragonite_0, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Crown_Keeper::
+	lock
+	faceplayer
+	goto_if_unset FLAG_BADGE08_GET, Crown_KeeperNoBadges
+	goto_if_lt VAR_CROWN_STATE, 18, Crown_KeeperStorm
+	msgbox Crown_Keeper_2, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Crown_KeeperNo
+	msgbox Crown_Keeper_3, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_DRAGONITE, CRY_MODE_NORMAL
+	waitmoncry
+	playse SE_M_FLY
+	setflag FLAG_MISSION_LEAGUE_ACTIVE
+	goto_if_ge VAR_LEAGUE_STATE, 1, Crown_KeeperSquare
+	setvar VAR_TORCH, 0
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_CHAMPION_HALLS, 22, 59
+	waitstate
+	release
+	end
+Crown_KeeperSquare:
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_LEAGUE_SQUARE, 26, 41
+	waitstate
+	release
+	end
+Crown_KeeperNoBadges:
+	msgbox Crown_Keeper_0, MSGBOX_DEFAULT
+	release
+	end
+Crown_KeeperStorm:
+	msgbox Crown_Keeper_1, MSGBOX_DEFAULT
+	release
+	end
+Crown_KeeperNo:
+	msgbox Crown_Keeper_4, MSGBOX_DEFAULT
+	release
+	end
+
+Crown_Dragonite_0:
+	.string "DRAGONITE puts a wing over you to see\n"
+	.string "how heavy you are. Not very.$"
+
+Crown_Keeper_0:
+	.string "DRAGONITE and I fly people over to the\n"
+	.string "LEAGUE. The old road fell into the sea\l"
+	.string "of clouds in my grandfather’s time.\p"
+	.string "Eight badges and you may climb on.\n"
+	.string "Those are the rules, and it can count.$"
+
+Crown_Keeper_1:
+	.string "Eight badges! But we are not flying\n"
+	.string "today. Look at the sky: it flickers.\p"
+	.string "DRAGONITE has never been wrong about\n"
+	.string "the weather. Something is not right up\l"
+	.string "there. Come back when it is.$"
+
+Crown_Keeper_2:
+	.string "Clear sky, good wind, eight badges. I\n"
+	.string "have waited a long time to say this:\p"
+	.string "Shall we fly you to the LEAGUE?$"
+
+Crown_Keeper_3:
+	.string "Hold on to the horns. NOT the ears.$"
+
+Crown_Keeper_4:
+	.string "Take your time. It has been standing\n"
+	.string "there for a thousand years.$"
+

@@ -6,6 +6,7 @@
 #include "field_player_avatar.h"
 #include "field_weather.h"
 #include "fieldmap.h"
+#include "scanline_effect.h"
 #include "metatile_behavior.h"
 #include "multiverse_ambient.h"
 #include "overworld.h"
@@ -900,7 +901,7 @@ static void SpriteCB_Leaf(struct Sprite *sprite)
         sprite->data[3] = (sprite->data[3] + 1) & 3;
     sprite->oam.tileNum = sprite->sBase + sprite->data[4] * 4 + sprite->data[3];
     sprite->invisible = ArePlayerFieldControlsLocked() && ScreenY(sprite) > 100; // not over the text
-    if (t > 260 || (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_OLDALE_TOWN) && gMapHeader.mapLayoutId != LAYOUT_CROWNREACH) || ScreenY(sprite) > DISPLAY_HEIGHT + 8 || ScreenY(sprite) < -40 || ScreenX(sprite) < -16 || ScreenX(sprite) > DISPLAY_WIDTH + 40)
+    if (t > 260 || (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_OLDALE_TOWN) && gMapHeader.mapLayoutId != LAYOUT_CROWNREACH && gMapHeader.mapLayoutId != LAYOUT_LEAGUE_SQUARE) || ScreenY(sprite) > DISPLAY_HEIGHT + 8 || ScreenY(sprite) < -40 || ScreenX(sprite) < -16 || ScreenX(sprite) > DISPLAY_WIDTH + 40)
         DestroySprite(sprite);
 }
 
@@ -2472,6 +2473,201 @@ static void UpdateStillworld(void)
     }
 }
 
+// ---- Victory Road: it is dark, and the torch burns down with every step. The square of the LEAGUE: the great flame
+
+#define TAG_TORCH_FLAME 0x5358
+#define TAG_GREAT_FLAME 0x5359
+#define TAG_FIREWORK    0x535A
+#define TORCH_FULL      44
+
+static const u32 sTorchFlame_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/torch_flame.png", ".4bpp");
+static const u32 sGreatFlame_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/great_flame.png", ".4bpp");
+static const u16 sTorchFlame_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/torch_flame.pal", ".gbapal");
+static const u32 sFirework_Gfx[] = INCGFX_U32("graphics/field_effects/pics/ambient/firework.png", ".4bpp", "-mwidth 1 -mheight 1");
+static const u16 sFirework_Pal[] = INCGFX_U16("graphics/field_effects/pics/ambient/firework.pal", ".gbapal");
+
+#include "data/torch.h"
+
+static EWRAM_DATA u16 sTorchSpot = 0; // the last square the player stood on
+
+static u32 GetTorchLight(void)
+{
+    u32 left = VarGet(VAR_TORCH);
+
+    return left == 0 ? 7 : left <= 6 ? 6 : left <= 12 ? 5 : left <= 20 ? 4 : left <= 28 ? 3 : left <= 36 ? 2 : 1;
+}
+
+// callnative, when the map is entered
+void Torch_Enter(void)
+{
+    sTorchSpot = 0xFFFF;
+    SetFlashLevel(GetTorchLight());
+}
+
+// callnative
+void Torch_Fill(void)
+{
+    VarSet(VAR_TORCH, TORCH_FULL);
+}
+
+// callnative. VAR_RESULT: how many bowls burn
+void Torch_CountBowls(void)
+{
+    gSpecialVar_Result = 0;
+    for (u32 i = 0; i < ARRAY_COUNT(sBowls); i++)
+        gSpecialVar_Result += FlagGet(FLAG_VICTORY_BOWL_1 + i) != 0;
+}
+
+// callnative: the bowls that burn get their fire on the map
+void Torch_DrawBowls(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sBowls); i++)
+    {
+        u16 *block = &gBackupMapLayout.map[(sBowls[i][1] + MAP_OFFSET) * gBackupMapLayout.width + sBowls[i][0] + MAP_OFFSET];
+
+        if (!FlagGet(FLAG_VICTORY_BOWL_1 + i))
+            continue;
+        block[0] = BOWL_BURNS;
+        block[-gBackupMapLayout.width] = BOWL_BURNS_TOP;
+    }
+}
+
+// data[0]: 0 on a bowl, 1 in the player's hand
+static void SpriteCB_TorchFlame(struct Sprite *sprite)
+{
+    sprite->oam.tileNum = sprite->sBase + ((sAmbientClock / 7 + sprite->data[1]) & 3) * 4;
+    if (sprite->data[0])
+    {
+        struct Sprite *player = &gSprites[gPlayerAvatar.spriteId];
+        u32 facing = GetPlayerFacingDirection();
+
+        sprite->x = player->x + player->x2 + (facing == DIR_WEST ? -7 : facing == DIR_NORTH ? 9 : facing == DIR_EAST ? 7 : -9);
+        sprite->y = player->y + player->y2 - 7;
+        sprite->subpriority = facing == DIR_NORTH ? player->subpriority + 1 : 0;
+        sprite->invisible = VarGet(VAR_TORCH) == 0 || (VarGet(VAR_TORCH) <= 6 && sAmbientClock % 16 < 5) || player->invisible;
+    }
+    else if (ScreenX(sprite) < -24 || ScreenX(sprite) > DISPLAY_WIDTH + 24 || ScreenY(sprite) < -24 || ScreenY(sprite) > DISPLAY_HEIGHT + 24)
+    {
+        DestroySprite(sprite);
+    }
+}
+
+static void UpdateTorch(void)
+{
+    static const struct OamData sOam16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 2};
+    u32 i, k, palette, spot = gSaveBlock1Ptr->pos.x | gSaveBlock1Ptr->pos.y << 8, left = VarGet(VAR_TORCH);
+    struct Sprite *sprite;
+    s32 x, y;
+
+    if (spot != sTorchSpot)
+    {
+        if (sTorchSpot != 0xFFFF && left != 0)
+        {
+            VarSet(VAR_TORCH, left - 1);
+            if (left == 7)
+                PlaySE(SE_M_EMBER);
+            if (left == 1)
+                PlaySE(SE_M_SAND_ATTACK);
+        }
+        sTorchSpot = spot;
+    }
+    if (GetFlashLevel() != GetTorchLight())
+    {
+        SetFlashLevel(GetTorchLight());
+        CpuFill32(0, gScanlineEffectRegBuffers, sizeof(gScanlineEffectRegBuffers)); // the edge of the bigger circle
+        WriteFlashScanlineEffectBuffer(GetTorchLight());
+    }
+    if (sAmbientClock % 8 != 3 || !LoadGfx(sTorchFlame_Gfx, sizeof(sTorchFlame_Gfx), TAG_TORCH_FLAME) || !HasRoom(3, 0))
+        return;
+    palette = LoadPal(sTorchFlame_Pal, TAG_TORCH_FLAME);
+    if (palette == 0xFF)
+        return;
+    for (i = 0; i <= ARRAY_COUNT(sBowls) + 1; i++) // the bowls, the eternal flame, the torch
+    {
+        bool32 shown = FALSE, hand = i == ARRAY_COUNT(sBowls) + 1;
+
+        if (i < ARRAY_COUNT(sBowls) && !FlagGet(FLAG_VICTORY_BOWL_1 + i))
+            continue;
+        for (k = 0; k < MAX_SPRITES; k++)
+            shown |= gSprites[k].inUse && gSprites[k].callback == SpriteCB_TorchFlame && gSprites[k].data[2] == i;
+        if (shown)
+            continue;
+        if (hand)
+            GetMapSpot(0, 0, &x, &y, 0);
+        else if (!GetMapSpot((i < ARRAY_COUNT(sBowls) ? sBowls[i][0] : ETERNAL_FLAME_X) * 16 + 8, (i < ARRAY_COUNT(sBowls) ? sBowls[i][1] : ETERNAL_FLAME_Y) * 16 - 19, &x, &y, 20))
+            continue;
+        sprite = CreateAmbientSprite(&sOam16, TAG_TORCH_FLAME, palette, SpriteCB_TorchFlame, x, y, 1);
+        if (sprite == NULL)
+            return;
+        sprite->data[0] = hand;
+        sprite->data[1] = i;
+        sprite->data[2] = i;
+        if (hand)
+            sprite->coordOffsetEnabled = gSprites[gPlayerAvatar.spriteId].coordOffsetEnabled;
+    }
+}
+
+#define GREAT_BOWL_X 392
+#define GREAT_BOWL_Y 390
+
+static void SpriteCB_GreatFlame(struct Sprite *sprite)
+{
+    sprite->oam.tileNum = sprite->sBase + (sAmbientClock / 6 & 3) * 64;
+    if (ScreenX(sprite) < -60 || ScreenX(sprite) > DISPLAY_WIDTH + 60 || ScreenY(sprite) < -60 || ScreenY(sprite) > DISPLAY_HEIGHT + 60)
+        DestroySprite(sprite);
+}
+
+// data[0]: frames, data[1]: which way, data[2]: how fast
+static void SpriteCB_Firework(struct Sprite *sprite)
+{
+    s32 t = ++sprite->data[0], far = sprite->data[2] * (64 - (64 - min(t, 64)) * (64 - min(t, 64)) / 64) / 32;
+
+    sprite->x2 = Cos(sprite->data[1], far);
+    sprite->y2 = Sin(sprite->data[1], far) + t * t / 160;
+    sprite->invisible = (t > 34 && t % 4 < 2) || (ArePlayerFieldControlsLocked() && ScreenY(sprite) > 100);
+    if (t > 54)
+        DestroySprite(sprite);
+}
+
+static void UpdateLeagueSquare(void)
+{
+    static const struct OamData sOam64 = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1};
+    static const struct OamData sOam8 = {.shape = SPRITE_SHAPE(8x8), .size = SPRITE_SIZE(8x8), .priority = 0};
+    struct Sprite *sprite;
+    u32 palette, i, colour;
+    s32 x, y;
+
+    LoadPal(sTorchFlame_Pal, TAG_TORCH_FLAME); // before the crowd takes all the colours
+    LoadPal(sFirework_Pal, TAG_FIREWORK);
+    UpdateLeaves();
+    if (VarGet(VAR_LEAGUE_STATE) < 2)
+        return;
+    if (sAmbientClock % 8 == 3 && CountSprites(SpriteCB_GreatFlame) == 0 && GetMapSpot(GREAT_BOWL_X, GREAT_BOWL_Y, &x, &y, 40) && LoadGfx(sGreatFlame_Gfx, sizeof(sGreatFlame_Gfx), TAG_GREAT_FLAME))
+    {
+        palette = LoadPal(sTorchFlame_Pal, TAG_TORCH_FLAME);
+        if (palette != 0xFF)
+            CreateAmbientSprite(&sOam64, TAG_GREAT_FLAME, palette, SpriteCB_GreatFlame, x, y, 2);
+    }
+    if (sAmbientClock % 96 == 40 && HasRoom(12, 0) && LoadGfx(sFirework_Gfx, sizeof(sFirework_Gfx), TAG_FIREWORK))
+    {
+        palette = LoadPal(sFirework_Pal, TAG_FIREWORK);
+        if (palette == 0xFF)
+            return;
+        x = 30 + Random() % (DISPLAY_WIDTH - 60);
+        y = 16 + Random() % 30;
+        colour = Random() % 3;
+        for (i = 0; i < 12; i++)
+        {
+            sprite = CreateAmbientSprite(&sOam8, TAG_FIREWORK, palette, SpriteCB_Firework, x, y, 0);
+            if (sprite == NULL)
+                return;
+            sprite->oam.tileNum += (colour + i % 2) % 3;
+            sprite->data[1] = i * 256 / 12;
+            sprite->data[2] = i % 2 ? 15 : 9;
+        }
+    }
+}
+
 static void UpdateHighlands(void)
 {
     u32 palette = LoadPal(sTurbine_Pal, TAG_BLADE);
@@ -2532,6 +2728,10 @@ void UpdateMapAmbience(void)
         UpdateMirror();
     if (InFrostland())
         UpdateFrostland();
+    else if (gMapHeader.mapLayoutId == LAYOUT_CHAMPION_HALLS)
+        UpdateTorch();
+    else if (gMapHeader.mapLayoutId == LAYOUT_LEAGUE_SQUARE)
+        UpdateLeagueSquare();
     else if (gMapHeader.mapLayoutId == LAYOUT_STILLWORLD)
         UpdateStillworld();
     else if (InSummitland())
@@ -2569,6 +2769,8 @@ void UpdateMapAmbience(void)
     case MAPSEC_NEBULANE_BASE:
     case MAPSEC_CORRUPTED_WORLD:
         UpdateSpace();
+        return;
+    case MAPSEC_VICTORY_ROAD:
         return;
     case MAPSEC_STILLWORLD: // nothing flies here until the planet turns again
         if (VarGet(VAR_CROWN_STATE) < 15)

@@ -1024,6 +1024,32 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_Stillworld,
         .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
     },
+    [BATTLE_ENVIRONMENT_LEAGUE_SQUARE] =
+    {
+        .name = _("LeagueSquare"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(LeagueSquare),
+        .background = ENVIRONMENT_BACKGROUND(LeagueSquare),
+        .palette = gBattleEnvironmentPalette_LeagueSquare,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
+    [BATTLE_ENVIRONMENT_CHAMPION_HALLS] =
+    {
+        .name = _("ChampionHalls"),
+        .naturePower = MOVE_POWER_GEM,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_ROCK,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(ChampionHalls),
+        .background = ENVIRONMENT_BACKGROUND(ChampionHalls),
+        .palette = gBattleEnvironmentPalette_ChampionHalls,
+        .battleIntroSlide = BUILDING_BATTLE_INTRO_SLIDE,
+    },
     [BATTLE_ENVIRONMENT_STILL_CONTROL] =
     {
         .name = _("StillControl"),

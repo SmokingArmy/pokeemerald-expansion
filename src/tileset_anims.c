@@ -1275,6 +1275,7 @@ void InitTilesetAnim_MirrorStation(void)
 // The valley: it lies far below the highlands, so it passes by at half the speed of the ground
 extern const u32 gTilesetTiles_Windward[];
 extern const u32 gTilesetTiles_Aerie[];
+extern const u32 gTilesetTiles_LeagueSquare[];
 extern const u32 gTilesetTiles_Stillworld[];
 extern const u32 gTilesetTiles_CrownGym[];
 extern const u32 gTilesetTiles_SummitRoad[];
@@ -1409,6 +1410,19 @@ void InitTilesetAnim_Stillworld(void)
 {
     InitTilesetAnim_MirrorPlain();
     sPrimaryTilesetAnimCallback = TilesetAnim_Stillworld;
+}
+
+static void TilesetAnim_LeagueSquare(u16 timer)
+{
+    if (timer % 16 == 0) // the clouds are in no hurry
+        sValleyDrift++;
+    AnimateValley(gTilesetTiles_LeagueSquare);
+}
+
+void InitTilesetAnim_LeagueSquare(void)
+{
+    InitTilesetAnim_MirrorPlain();
+    sPrimaryTilesetAnimCallback = TilesetAnim_LeagueSquare;
 }
 // end of the valley
 

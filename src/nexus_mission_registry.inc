@@ -315,4 +315,13 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Go home to EVERMERE."),
         .reward = COMPOUND_STRING("MOM"),
     },
+    {
+        .id = 35, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_LEAGUE_ACTIVE, .completedFlag = FLAG_MISSION_LEAGUE_DONE,
+        .giver = COMPOUND_STRING("MOM"), .place = COMPOUND_STRING("CROWNREACH"),
+        .title = COMPOUND_STRING("THE LAST ROAD"),
+        .description = COMPOUND_STRING("Eight badges, one more road."),
+        .objective = COMPOUND_STRING("Ask the man with DRAGONITE."),
+        .reward = COMPOUND_STRING("Everything"),
+    },
 };

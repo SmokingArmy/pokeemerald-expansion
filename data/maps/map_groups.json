@@ -85,7 +85,8 @@
     "gMapGroup_Highlands",
     "gMapGroup_Frost",
     "gMapGroup_Crown",
-    "gMapGroup_Still"
+    "gMapGroup_Still",
+    "gMapGroup_League"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1327,5 +1328,9 @@
     "Stillworld_Office",
     "StillHouse",
     "StillControl"
+  ],
+  "gMapGroup_League": [
+    "ChampionHalls",
+    "LeagueSquare"
   ]
 }

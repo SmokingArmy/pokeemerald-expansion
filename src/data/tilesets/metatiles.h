@@ -195,6 +195,14 @@ const u16 gMetatiles_StillControl[] = INCBIN_U16("data/tilesets/primary/still_co
 const u16 gMetatileAttributes_StillControl[] = INCBIN_U16("data/tilesets/primary/still_control/metatile_attributes.bin");
 const u16 gMetatiles_StillControlB[] = INCBIN_U16("data/tilesets/secondary/still_control_b/metatiles.bin");
 const u16 gMetatileAttributes_StillControlB[] = INCBIN_U16("data/tilesets/secondary/still_control_b/metatile_attributes.bin");
+const u16 gMetatiles_ChampionHalls[] = INCBIN_U16("data/tilesets/primary/champion_halls/metatiles.bin");
+const u16 gMetatileAttributes_ChampionHalls[] = INCBIN_U16("data/tilesets/primary/champion_halls/metatile_attributes.bin");
+const u16 gMetatiles_ChampionHallsB[] = INCBIN_U16("data/tilesets/secondary/champion_halls_b/metatiles.bin");
+const u16 gMetatileAttributes_ChampionHallsB[] = INCBIN_U16("data/tilesets/secondary/champion_halls_b/metatile_attributes.bin");
+const u16 gMetatiles_LeagueSquare[] = INCBIN_U16("data/tilesets/primary/league_square/metatiles.bin");
+const u16 gMetatileAttributes_LeagueSquare[] = INCBIN_U16("data/tilesets/primary/league_square/metatile_attributes.bin");
+const u16 gMetatiles_LeagueSquareB[] = INCBIN_U16("data/tilesets/secondary/league_square_b/metatiles.bin");
+const u16 gMetatileAttributes_LeagueSquareB[] = INCBIN_U16("data/tilesets/secondary/league_square_b/metatile_attributes.bin");
 const u16 gMetatiles_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatiles.bin");
 const u16 gMetatileAttributes_EvermereOutdoors[] = INCBIN_U16("data/tilesets/primary/evermere_outdoors/metatile_attributes.bin");
 

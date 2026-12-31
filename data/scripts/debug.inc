@@ -901,8 +901,8 @@ Debug_EventScript_GoNeonCity::
 
 @ Story jump: a team, the badges, and straight to the chapter
 Debug_StoryJump::
-	dynmultichoice 0, 0, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Debug_Jump_T0, Debug_Jump_T1, Debug_Jump_T2, Debug_Jump_T3, Debug_Jump_T4, Debug_Jump_T5
-	goto_if_eq VAR_RESULT, 5, Debug_JumpNo
+	dynmultichoice 0, 0, FALSE, 7, 0, DYN_MULTICHOICE_CB_NONE, Debug_Jump_T0, Debug_Jump_T1, Debug_Jump_T2, Debug_Jump_T3, Debug_Jump_T4, Debug_Jump_T6, Debug_Jump_T5
+	goto_if_eq VAR_RESULT, 6, Debug_JumpNo
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Debug_JumpNo
 	copyvar VAR_TEMP_3, VAR_RESULT
 	callnative Debug_StoryTeam
@@ -933,6 +933,7 @@ Debug_StoryJump::
 	goto_if_eq VAR_TEMP_3, 2, Debug_Jump2
 	goto_if_eq VAR_TEMP_3, 3, Debug_Jump3
 	goto_if_eq VAR_TEMP_3, 4, Debug_Jump4
+	goto_if_eq VAR_TEMP_3, 5, Debug_Jump5
 Debug_JumpNo:
 	releaseall
 	end
@@ -984,4 +985,20 @@ Debug_Jump_T4:
 	.string "The room in the dream$"
 Debug_Jump_T5:
 	.string "Cancel$"
-
+Debug_Jump5:
+	setvar VAR_CROWN_STATE, 18
+	setvar VAR_LEAGUE_STATE, 0
+	setvar VAR_TORCH, 0
+	clearflag FLAG_VICTORY_BOWL_1
+	clearflag FLAG_VICTORY_BOWL_2
+	clearflag FLAG_VICTORY_BOWL_3
+	clearflag FLAG_VICTORY_BOWL_4
+	clearflag FLAG_VICTORY_BOWL_5
+	clearflag FLAG_VICTORY_BOWL_6
+	clearflag FLAG_VICTORY_BOWL_7
+	warp MAP_CHAMPION_HALLS, 22, 59
+	waitstate
+	releaseall
+	end
+Debug_Jump_T6:
+	.string "Victory Road$"

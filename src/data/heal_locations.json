@@ -489,6 +489,16 @@
       "respawn_npc": "LOCALID_STILL_IDA",
       "respawn_x": 4,
       "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_VICTORY_ROAD",
+      "map": "MAP_CHAMPION_HALLS",
+      "x": 22,
+      "y": 28,
+      "respawn_map": "MAP_CHAMPION_HALLS",
+      "respawn_npc": "LOCALID_VIC_HEALER",
+      "respawn_x": 21,
+      "respawn_y": 28
     }
   ]
 }

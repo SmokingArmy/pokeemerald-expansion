@@ -808,6 +808,10 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_FROSTLINE;
     if (gMapHeader.mapLayoutId == LAYOUT_CROWN_GYM)
         return BATTLE_ENVIRONMENT_DRAGON_GYM;
+    if (gMapHeader.mapLayoutId == LAYOUT_CHAMPION_HALLS)
+        return BATTLE_ENVIRONMENT_CHAMPION_HALLS;
+    if (gMapHeader.mapLayoutId == LAYOUT_LEAGUE_SQUARE)
+        return BATTLE_ENVIRONMENT_LEAGUE_SQUARE;
     if (gMapHeader.mapLayoutId == LAYOUT_STILLWORLD)
         return BATTLE_ENVIRONMENT_STILLWORLD;
     if (gMapHeader.mapLayoutId == LAYOUT_STILL_HOUSE)

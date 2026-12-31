@@ -834,6 +834,8 @@ HomeMom_Scene:
 	closemessage
 	setvar VAR_CROWN_STATE, 18
 	setflag FLAG_MISSION_HOME_DONE
+	setflag FLAG_MISSION_LEAGUE_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 35
 	playfanfare MUS_OBTAIN_ITEM
 	message HomeMom_4
 	waitmessage

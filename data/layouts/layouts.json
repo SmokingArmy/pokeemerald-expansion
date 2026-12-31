@@ -10253,6 +10253,28 @@
       "border_filepath": "data/layouts/StillControl/border.bin",
       "blockdata_filepath": "data/layouts/StillControl/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CHAMPION_HALLS",
+      "name": "ChampionHalls_Layout",
+      "width": 44,
+      "height": 64,
+      "primary_tileset": "gTileset_ChampionHalls",
+      "secondary_tileset": "gTileset_ChampionHallsB",
+      "border_filepath": "data/layouts/ChampionHalls/border.bin",
+      "blockdata_filepath": "data/layouts/ChampionHalls/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LEAGUE_SQUARE",
+      "name": "LeagueSquare_Layout",
+      "width": 48,
+      "height": 46,
+      "primary_tileset": "gTileset_LeagueSquare",
+      "secondary_tileset": "gTileset_LeagueSquareB",
+      "border_filepath": "data/layouts/LeagueSquare/border.bin",
+      "blockdata_filepath": "data/layouts/LeagueSquare/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -140,8 +140,8 @@
 #define VAR_ROUTE121_STATE                               0x4074
 #define VAR_ROUTE122_STATE                               0x4075 // Unused Var
 #define VAR_ROUTE123_STATE                               0x4076 // Unused Var
-#define VAR_ROUTE124_STATE                               0x4077 // Unused Var
-#define VAR_ROUTE125_STATE                               0x4078 // Unused Var
+#define VAR_LEAGUE_STATE                                 0x4077 // 0 not there yet, 1 beat the friend on the square, 2 lit the great bowl, 3.. in the palace
+#define VAR_TORCH                                        0x4078 // steps until the torch is out (Victory Road)
 #define VAR_HOUSE_PIECES                                 0x4079 // how many pieces of the black house have gone home (4: all)
 #define VAR_STILL_SEEN                                   0x407A // how often a searchlight of Stillworld has caught the player
 #define VAR_ROUTE128_STATE                               0x407B

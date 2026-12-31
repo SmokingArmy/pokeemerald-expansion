@@ -38678,6 +38678,144 @@
               }
             ]
           }
+        },
+        {
+          "map": "MAP_CHAMPION_HALLS",
+          "base_label": "gChampionHalls",
+          "land_mons": {
+            "encounter_rate": 8,
+            "mons": [
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_GOLBAT"
+              },
+              {
+                "min_level": 59,
+                "max_level": 61,
+                "species": "SPECIES_BOLDORE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_GOLURK"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_BRONZONG"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_MEDICHAM"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_LAMPENT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SABLEYE"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_CROBAT"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_RIFTCAIRN"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_GIGALITH"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_CHANDELURE"
+              },
+              {
+                "min_level": 62,
+                "max_level": 64,
+                "species": "SPECIES_GABITE"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_LEAGUE_SQUARE",
+          "base_label": "gLeagueSquare",
+          "land_mons": {
+            "encounter_rate": 14,
+            "mons": [
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_PIDGEOT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_SAWSBUCK_AUTUMN"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_NINETALES"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_BRELOOM"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_ROSERADE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_NOCTOWL"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_PERSIAN"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_ARCANINE"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_VOLBEAT"
+              },
+              {
+                "min_level": 60,
+                "max_level": 62,
+                "species": "SPECIES_ILLUMISE"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_TOGETIC"
+              },
+              {
+                "min_level": 61,
+                "max_level": 63,
+                "species": "SPECIES_DRAGONAIR"
+              }
+            ]
+          }
         }
       ]
     },

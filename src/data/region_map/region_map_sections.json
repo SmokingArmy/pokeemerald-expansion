@@ -1774,6 +1774,10 @@
     {
       "id": "MAPSEC_STILLWORLD",
       "name": "STILLWORLD"
+    },
+    {
+      "id": "MAPSEC_LEAGUE",
+      "name": "THE LEAGUE"
     }
   ]
 }

@@ -37,6 +37,7 @@ void InitTilesetAnim_MirrorPlain(void);
 void InitTilesetAnim_MirrorStation(void);
 void InitTilesetAnim_Windward(void);
 void InitTilesetAnim_Aerie(void);
+void InitTilesetAnim_LeagueSquare(void);
 void InitTilesetAnim_Stillworld(void);
 void InitTilesetAnim_CrownGym(void);
 void InitTilesetAnim_SummitRoad(void);
