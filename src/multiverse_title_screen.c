@@ -33,6 +33,9 @@ static const u16 sBackground[TITLE_W * TITLE_H] = INCBIN_U16("graphics/title_scr
 static const u16 sObjPalette[32] = INCBIN_U16("graphics/title_screen_multiverse/obj_palette.gbapal");
 static const u16 sObjTiles[7568] = INCBIN_U16("graphics/title_screen_multiverse/obj_tiles.4bpp");
 
+#define CREDIT_X 71 // the name at the bottom, centred
+#define CREDIT_Y 144
+
 struct ObjAttr { u16 attr0, attr1, attr2, filler; };
 EWRAM_DATA static struct ObjAttr sOam[128] = {0}; // not IWRAM: that is also the stack
 static volatile u16 sFrame;
@@ -115,7 +118,8 @@ void MultiverseTitleScreen_Update(void)
             s16 y = -8 + (((u32)frame * speed / 4 + seed + event * 71) % period);
             s16 x = 13 + lane * 30 + ((seed >> 6) % 7) - 3;
             u16 tile = 512 + Hash(seed + 41) % 25;
-            if (y >= TITLE_H || y < -7)
+            if (y >= TITLE_H || y < -7
+             || (y > CREDIT_Y - 8 && x > CREDIT_X - 8 && x < TITLE_W - CREDIT_X)) // never in front of the name
                 sOam[index].attr0 = ATTR0_HIDE;
             else
                 PutObj(index, x, y, tile, FALSE);
