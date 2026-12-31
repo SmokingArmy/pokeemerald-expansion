@@ -58,6 +58,7 @@
 #define SLIPSTREAM   0x300
 #define BOOST_TIME   70
 #define MAX_CELLS    3
+#define DEMO_START   16900 // two pads in a row, and then a long bend
 
 #define RIVALS       3
 #define SLOTS        9
@@ -112,6 +113,9 @@ struct HoverRace
     u8 nextObject;
     u8 nextLap;
     bool8 newBest;
+    bool8 demo;       // part of the opening: rides itself, any key ends it
+    bool8 demoSkip;
+    u32 demoEnd;
     u8 shownPlace;
     u16 timer;
     u16 raceTime;     // frames
@@ -814,6 +818,35 @@ static bool32 InSlipstream(void)
     return FALSE;
 }
 
+// The opening's rider: onto the pads and the cells, around the barriers and the others
+static s32 DemoSteering(void)
+{
+    s32 x = sRace->x >> 8;
+    s32 aim = 0, nearest = 420;
+
+    for (u32 i = 0; i < SLOTS; i++)
+    {
+        const struct Slot *slot = &sRace->slots[i];
+        s32 ahead = slot->distance - (sRace->distance >> 8);
+
+        if (!slot->used || slot->taken || ahead < 10 || ahead >= nearest || slot->kind == KIND_BANNER)
+            continue;
+        if (slot->kind != KIND_BARRIER)
+            aim = slot->lane, nearest = ahead;
+        else if (abs(slot->lane - x) < 40)
+            aim = slot->lane > 0 ? slot->lane - 50 : slot->lane + 50, nearest = ahead;
+    }
+    for (u32 i = 0; i < RIVALS; i++)
+    {
+        s32 ahead = (sRace->rivals[i].distance - sRace->distance) >> 8;
+        s32 lane = sRace->rivals[i].x >> 8;
+
+        if (ahead > 0 && ahead < 150 && ahead < nearest && abs(lane - x) < 34)
+            aim = lane > 0 ? lane - 46 : lane + 46, nearest = ahead;
+    }
+    return Clamp((aim - x) * 0x30 - sRace->vx, -0x340, 0x340);
+}
+
 static void UpdatePlayer(void)
 {
     struct Sprite *sprite = &gSprites[sRace->riderSprites[0]];
@@ -824,7 +857,7 @@ static void UpdatePlayer(void)
 
     if (sRace->state == STATE_RACING)
     {
-        if (JOY_HELD(A_BUTTON))
+        if (JOY_HELD(A_BUTTON) || sRace->demo)
             top = TOP_SPEED;
         if (top != 0 && InSlipstream())
         {
@@ -833,13 +866,15 @@ static void UpdatePlayer(void)
             if (sRace->timer % 8 == 0)
                 SpawnSparks(sprite->x, sprite->y + 20, 1);
         }
-        if (JOY_NEW(B_BUTTON | R_BUTTON) && sRace->cells != 0 && sRace->boost == 0)
+        if ((JOY_NEW(B_BUTTON | R_BUTTON) || (sRace->demo && sRace->timer == 256 + 58)) && sRace->cells != 0 && sRace->boost == 0)
         {
             sRace->cells--;
             DrawCells();
             StartBoost();
         }
-        if (JOY_HELD(DPAD_LEFT))
+        if (sRace->demo)
+            steer = DemoSteering();
+        else if (JOY_HELD(DPAD_LEFT))
             steer = -0x340;
         else if (JOY_HELD(DPAD_RIGHT))
             steer = 0x340;
@@ -1004,6 +1039,16 @@ static void CB2_RunRace(void)
             DrawPlace();
             FadeOutBGM(3);
         }
+        else if (sRace->demo)
+        {
+            if (sRace->demoSkip || JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON))
+                gSpecialVar_Result = TRUE;
+            if (gSpecialVar_Result || gMain.vblankCounter1 >= sRace->demoEnd)
+            {
+                sRace->state = STATE_LEAVING;
+                BeginNormalPaletteFade(PALETTES_ALL, -8, 0, 16, RGB_WHITE);
+            }
+        }
         else if (JOY_NEW(START_BUTTON))
         {
             gSpecialVar_Result = 0; // gave up
@@ -1014,6 +1059,8 @@ static void CB2_RunRace(void)
     }
     else if (sRace->state != STATE_COUNTDOWN)
     {
+        if (sRace->demo && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON))
+            gSpecialVar_Result = TRUE;
         UpdatePlayer();
         if (sRace->state == STATE_FINISHED && sRace->timer == 256 + 50)
         {
@@ -1040,12 +1087,36 @@ static void CB2_RunRace(void)
     UpdatePaletteFade();
 }
 
+// In the middle of a race, just behind the others
+static void InitDemo(void)
+{
+    static const s16 sAhead[RIVALS] = {250, 170, 80};
+
+    sRace->state = STATE_RACING;
+    sRace->timer = 256;
+    sRace->raceTime = 2280;
+    sRace->distance = DEMO_START << 8;
+    sRace->speed = TOP_SPEED;
+    while (sObjects[sRace->nextObject].distance < DEMO_START + 40)
+        sRace->nextObject++;
+    for (u32 i = 0; i < RIVALS; i++)
+    {
+        sRace->rivals[i].distance += (DEMO_START + sAhead[i]) * 256 - sRace->rivals[i].distance;
+        sRace->rivals[i].speed = TOP_SPEED;
+        sRace->rivals[i].think = 200;
+    }
+}
+
 static void InitRace(void)
 {
     static const s8 sGridLanes[RIVALS] = {-52, 52, -8};
+    u32 gender = sRace->demo ? FEMALE : gSaveBlock2Ptr->playerGender;
 
-    LoadSpriteSheet(&sSheet_Player[gSaveBlock2Ptr->playerGender]);
-    LoadSpritePalette(&(struct SpritePalette){RecolorPlayerPalette(sPalette_Player[gSaveBlock2Ptr->playerGender].data, gSaveBlock2Ptr->playerGender), TAG_RIDER});
+    LoadSpriteSheet(&sSheet_Player[gender]);
+    if (sRace->demo)
+        LoadSpritePalette(&(struct SpritePalette){sPalette_Player[gender].data, TAG_RIDER});
+    else
+        LoadSpritePalette(&(struct SpritePalette){RecolorPlayerPalette(sPalette_Player[gender].data, gender), TAG_RIDER});
     LoadSpriteSheets(sSheets);
     LoadSpritePalettes(sPalettes);
     for (u32 i = 0; i < MATRIX_COUNT; i++)
@@ -1073,16 +1144,24 @@ static void InitRace(void)
     }
     sRace->place = 4;
     sRace->cells = 1;
+    if (sRace->demo)
+        InitDemo();
     DrawDigits();
     DrawPlace();
     DrawCells();
     PutWindowTilemap(WIN_PLACE);
     PutWindowTilemap(WIN_CELLS);
-    DrawControls();
+    if (!sRace->demo)
+        DrawControls();
 }
 
 static void CB2_LoadRace(void)
 {
+    u16 cover = sRace->demo ? RGB_WHITE : RGB_BLACK;
+
+    if (JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON))
+        sRace->demoSkip = TRUE; // only the opening looks at this
+
     switch (gMain.state)
     {
     case 0:
@@ -1095,7 +1174,8 @@ static void CB2_LoadRace(void)
         ResetTasks();
         ResetSpriteData();
         FreeAllSpritePalettes();
-        CpuFill16(RGB_BLACK, (void *)PLTT, PLTT_SIZE);
+        FillPalette(cover, 0, PLTT_SIZE);
+        CpuFill16(cover, (void *)PLTT, PLTT_SIZE);
         gMain.state++;
         break;
     case 1:
@@ -1141,14 +1221,15 @@ static void CB2_LoadRace(void)
 
             if (IsDma3ManagerBusyWithBgCopy())
                 break;
-            BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+            BlendPalettes(PALETTES_ALL, 16, cover);
+            BeginNormalPaletteFade(PALETTES_ALL, sRace->demo ? -4 : 0, 16, 0, cover);
             ScanlineEffect_Clear();
             BendTrack();
             gScanlineEffect.srcBuffer ^= 1;
             BendTrack();
             ScanlineEffect_SetParams(params);
-            PlayBGM(MUS_CYCLING);
+            if (!sRace->demo)
+                PlayBGM(MUS_CYCLING);
             ShowBg(0);
             ShowBg(1);
             ShowBg(2);
@@ -1172,6 +1253,17 @@ void StartHoverRace(MainCallback exitCallback, u32 raceClass)
     sRace->raceClass = min(raceClass, RACE_CLASS_NEON);
     gMain.state = 0;
     SetMainCallback2(CB2_LoadRace);
+}
+
+// For the opening: some seconds out of a race, until vblankCounter1 reaches endFrame. VAR_RESULT is TRUE if a key cut it short.
+void StartHoverRaceDemo(MainCallback exitCallback, u32 endFrame)
+{
+    gSpecialVar_Result = FALSE;
+    StartHoverRace(exitCallback, RACE_CLASS_ROOKIE);
+    if (sRace == NULL)
+        return;
+    sRace->demo = TRUE;
+    sRace->demoEnd = endFrame;
 }
 
 static void Task_StartFromField(u8 taskId)

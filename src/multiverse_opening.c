@@ -1,11 +1,14 @@
-// The film that plays before the title screen: the worlds, the starters, the ship, and Luminex becoming Omnexion.
+// The film that plays before the title screen: the worlds, the starters, battles, the hover race, the ship, and something in the dark.
 // Every shot ends on a frame of one clock that starts with the music, so the cuts stay on the beat
 // however long a shot takes to load. Any key skips to the title screen.
 #include "global.h"
+#include "battle_anim.h"
 #include "bg.h"
+#include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "gpu_regs.h"
+#include "hover_race.h"
 #include "m4a.h"
 #include "main.h"
 #include "malloc.h"
@@ -26,6 +29,7 @@
 #include "trainer_pokemon_sprites.h"
 #include "trig.h"
 #include "window.h"
+#include "constants/battle_anim.h"
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
 #include "constants/rgb.h"
@@ -34,8 +38,23 @@
 
 #define BAR 119 // frames in a bar of music
 #define NO_TAG 0xFFFF
-#define EVOLVES 74 // frame of the finale at which the light breaks
-#define WORLD(n) (BAR * 2 + (BAR * 13 / 4) * (n) / 6) // home, and then six worlds in three bars and a beat
+#define WORLD(n) (BAR * 7 / 4 + (BAR * 11 / 4) * (n) / 6) // home, and then six worlds
+#define STARTER(n) (BAR * 21 / 4 + BAR * 5 * (n) / 12)
+#define FIGHT(n) (BAR * 13 / 2 + BAR * 2 * (n) / 3)
+
+// A battle, frame by frame
+#define STREAM_STARTS 9
+#define FLIGHT 12
+#define FIRST_HIT (STREAM_STARTS + FLIGHT)
+#define STREAM_ENDS 38
+#define KNOCKED_OUT 46
+#define HP_COLORS (BG_PLTT_ID(1) + 160) // two for every two pixels of the foe's bar: see op_battle.py
+#define HP_STEPS 24
+
+// The finale
+#define HUNTED 72
+#define LOCKED 104
+#define ESCAPES 134
 
 enum
 {
@@ -51,10 +70,28 @@ enum
     SHOT_FIRE,
     SHOT_WATER,
     SHOT_GRASS,
-    SHOT_COSMIC,
+    SHOT_BATTLE_FIRE,
+    SHOT_BATTLE_WATER,
+    SHOT_BATTLE_GRASS,
+    SHOT_RACE,
     SHOT_SHIP,
     SHOT_FINALE,
     SHOT_COUNT,
+};
+
+struct Battle
+{
+    const u8 *text;
+    u16 mon;
+    u16 foe;
+    u16 foeY;
+    u16 tag;        // what flies
+    u16 hitTag;     // and what it does
+    u16 sound;
+    u8 size;        // of what flies, in tiles squared
+    u8 frames;
+    u8 hitFrames;
+    u8 sway;
 };
 
 struct Shot
@@ -68,6 +105,7 @@ struct Shot
     const u8 *caption;
     u16 end;        // on the film's clock
     u16 species;
+    const struct Battle *battle;
     s16 x, y;       // where the camera starts
     s8 dx, dy;      // camera speed, 1/16 pixels a frame
     u8 screenSize;
@@ -99,15 +137,52 @@ static const u16 sBlue_Pal[] = INCGFX_U16("graphics/multiverse_opening/blue.pal"
 static const u32 sCorrupted_Gfx[] = INCBIN_U32("graphics/multiverse_opening/corrupted_tiles.bin");
 static const u16 sCorrupted_Map[] = INCBIN_U16("graphics/multiverse_opening/corrupted_map.bin");
 static const u16 sCorrupted_Pal[] = INCGFX_U16("graphics/multiverse_opening/corrupted.pal", ".gbapal");
+static const u32 sBattleIce_Gfx[] = INCBIN_U32("graphics/multiverse_opening/battle_ice_tiles.bin");
+static const u16 sBattleIce_Map[] = INCBIN_U16("graphics/multiverse_opening/battle_ice_map.bin");
+static const u16 sBattleIce_Pal[] = INCGFX_U16("graphics/multiverse_opening/battle_ice.pal", ".gbapal");
+static const u32 sBattleLava_Gfx[] = INCBIN_U32("graphics/multiverse_opening/battle_fire_tiles.bin");
+static const u16 sBattleLava_Map[] = INCBIN_U16("graphics/multiverse_opening/battle_fire_map.bin");
+static const u16 sBattleLava_Pal[] = INCGFX_U16("graphics/multiverse_opening/battle_fire.pal", ".gbapal");
+static const u32 sBattleSea_Gfx[] = INCBIN_U32("graphics/multiverse_opening/battle_water_tiles.bin");
+static const u16 sBattleSea_Map[] = INCBIN_U16("graphics/multiverse_opening/battle_water_map.bin");
+static const u16 sBattleSea_Pal[] = INCGFX_U16("graphics/multiverse_opening/battle_water.pal", ".gbapal");
 static const u32 sLines_Gfx[] = INCBIN_U32("graphics/multiverse_opening/lines_tiles.bin");
 static const u16 sLines_Map[] = INCBIN_U16("graphics/multiverse_opening/lines_map.bin");
 static const u16 sLinesFire_Pal[] = INCGFX_U16("graphics/multiverse_opening/lines_fire.pal", ".gbapal");
 static const u16 sLinesWater_Pal[] = INCGFX_U16("graphics/multiverse_opening/lines_water.pal", ".gbapal");
 static const u16 sLinesGrass_Pal[] = INCGFX_U16("graphics/multiverse_opening/lines_grass.pal", ".gbapal");
-static const u16 sLinesCosmic_Pal[] = INCGFX_U16("graphics/multiverse_opening/lines_cosmic.pal", ".gbapal");
+static const u32 sShadow_Gfx[] = INCGFX_U32("graphics/multiverse_opening/shadow.png", ".4bpp");
+static const u32 sTarget_Gfx[] = INCGFX_U32("graphics/ship_flight/target.png", ".4bpp");
 
 #define PICTURE(name) .tiles = name##_Gfx, .tilesSize = sizeof(name##_Gfx), .map = name##_Map, .mapSize = sizeof(name##_Map), .palette = name##_Pal, .paletteSize = sizeof(name##_Pal)
 #define LINES(pal) .tiles = sLines_Gfx, .tilesSize = sizeof(sLines_Gfx), .map = sLines_Map, .mapSize = sizeof(sLines_Map), .palette = pal, .paletteSize = PLTT_SIZE_4BPP, .lines = TRUE, .dx = 127
+
+static const struct Battle sBattleFire =
+{
+    .text = COMPOUND_STRING("Obsidinova used Flamethrower!"),
+    .mon = SPECIES_OBSIDINOVA, .foe = SPECIES_ABOMASNOW, .foeY = 40,
+    .tag = ANIM_TAG_SMALL_EMBER, .size = 4, .frames = 5, .sway = 5,
+    .hitTag = ANIM_TAG_EXPLOSION, .hitFrames = 4,
+    .sound = SE_M_FLAMETHROWER,
+};
+
+static const struct Battle sBattleWater =
+{
+    .text = COMPOUND_STRING("Abyslune used Hydro Pump!"),
+    .mon = SPECIES_ABYSLUNE, .foe = SPECIES_VOLCARONA, .foeY = 38,
+    .tag = ANIM_TAG_HYDRO_PUMP, .size = 2, .frames = 4, .sway = 9,
+    .hitTag = ANIM_TAG_WATER_IMPACT, .hitFrames = 1,
+    .sound = SE_M_HYDRO_PUMP,
+};
+
+static const struct Battle sBattleGrass =
+{
+    .text = COMPOUND_STRING("Verdastra used Leaf Storm!"),
+    .mon = SPECIES_VERDASTRA, .foe = SPECIES_BLASTOISE, .foeY = 44,
+    .tag = ANIM_TAG_LEAF, .size = 2, .frames = 9, .sway = 16,
+    .hitTag = ANIM_TAG_IMPACT, .hitFrames = 1,
+    .sound = SE_M_RAZOR_WIND,
+};
 
 static const struct Shot sShots[SHOT_COUNT] =
 {
@@ -120,7 +195,7 @@ static const struct Shot sShots[SHOT_COUNT] =
         .palette = gShipSpace_Pal,
         .paletteSize = SHIP_SPACE_PAL_SIZE,
         .caption = COMPOUND_STRING("Countless worlds, side by side."),
-        .end = BAR * 5 / 4,
+        .end = BAR,
         .dx = 2, .dy = 1,
         .cinema = TRUE,
     },
@@ -191,16 +266,19 @@ static const struct Shot sShots[SHOT_COUNT] =
     {
         PICTURE(sCorrupted),
         .caption = COMPOUND_STRING("Now something is tearing through."),
-        .end = BAR * 6,
+        .end = STARTER(0),
         .x = 128, .dx = -16,
         .screenSize = 1,
         .cinema = TRUE,
     },
-    [SHOT_FIRE]   = {LINES(sLinesFire_Pal),   .species = SPECIES_CINDRITE, .end = BAR * 6 + 54},
-    [SHOT_WATER]  = {LINES(sLinesWater_Pal),  .species = SPECIES_DEWLUNE,  .end = BAR * 6 + 108},
-    [SHOT_GRASS]  = {LINES(sLinesGrass_Pal),  .species = SPECIES_ASTROBUD, .end = BAR * 6 + 162},
-    [SHOT_COSMIC] = {LINES(sLinesCosmic_Pal), .species = SPECIES_NEXSPARK, .end = BAR * 8},
-    [SHOT_SHIP]   = {.end = BAR * 11 - 12},
+    [SHOT_FIRE]  = {LINES(sLinesFire_Pal),  .species = SPECIES_CINDRITE, .end = STARTER(1)},
+    [SHOT_WATER] = {LINES(sLinesWater_Pal), .species = SPECIES_DEWLUNE,  .end = STARTER(2)},
+    [SHOT_GRASS] = {LINES(sLinesGrass_Pal), .species = SPECIES_ASTROBUD, .end = FIGHT(0)},
+    [SHOT_BATTLE_FIRE]  = {PICTURE(sBattleIce),   .battle = &sBattleFire,  .end = FIGHT(1)},
+    [SHOT_BATTLE_WATER] = {PICTURE(sBattleLava),  .battle = &sBattleWater, .end = FIGHT(2)},
+    [SHOT_BATTLE_GRASS] = {PICTURE(sBattleSea), .battle = &sBattleGrass, .end = FIGHT(3)},
+    [SHOT_RACE] = {.end = BAR * 39 / 4},
+    [SHOT_SHIP] = {.end = BAR * 45 / 4},
     [SHOT_FINALE] =
     {
         .tiles = gShipSpace_Gfx,
@@ -209,9 +287,12 @@ static const struct Shot sShots[SHOT_COUNT] =
         .mapSize = 0x800,
         .palette = gShipSpace_Pal,
         .paletteSize = SHIP_SPACE_PAL_SIZE,
+        .caption = COMPOUND_STRING("It has been hiding for a long time."),
         .species = SPECIES_OMNEXION,
         .end = BAR * 13 - 20,
         .x = 8, .y = 8,
+        .dx = 1,
+        .cinema = TRUE,
     },
 };
 
@@ -237,6 +318,7 @@ static const struct BgTemplate sBgTemplates[] =
 static const struct WindowTemplate sWindowTemplates[] =
 {
     {.bg = 0, .tilemapLeft = 0, .tilemapTop = 18, .width = 30, .height = 2, .paletteNum = 0, .baseBlock = 1},
+    {.bg = 0, .tilemapLeft = 2, .tilemapTop = 15, .width = 25, .height = 4, .paletteNum = 0, .baseBlock = 61},
     DUMMY_WIN_TEMPLATE,
 };
 
@@ -271,6 +353,8 @@ static void FreeShot(void)
     TRY_FREE_AND_SET_NULL(sFilm.tilemaps[1]);
     SetGpuReg(REG_OFFSET_WIN0H, 0);
     SetGpuReg(REG_OFFSET_WIN0V, 0);
+    SetGpuReg(REG_OFFSET_WIN1H, 0);
+    SetGpuReg(REG_OFFSET_WIN1V, 0);
     SetGpuReg(REG_OFFSET_WININ, 0);
     SetGpuReg(REG_OFFSET_WINOUT, 0);
 }
@@ -280,7 +364,10 @@ static void EndFilm(void)
     SetMainCallback2(CB2_InitTitleScreen);
 }
 
-static void CB2_AfterShip(void)
+static void StartShot(u32 shot);
+
+// The race and the ship fly on their own; VAR_RESULT says whether a key cut them short
+static void CB2_AfterDemo(void)
 {
     if (gSpecialVar_Result)
     {
@@ -288,9 +375,25 @@ static void CB2_AfterShip(void)
         EndFilm();
         return;
     }
-    sFilm.shot = SHOT_FINALE;
-    gMain.state = 0;
-    SetMainCallback2(CB2_LoadShot);
+    StartShot(sFilm.shot + 1);
+}
+
+static void StartShot(u32 shot)
+{
+    sFilm.shot = shot;
+    if (shot == SHOT_RACE)
+    {
+        StartHoverRaceDemo(CB2_AfterDemo, sFilm.start + sShots[shot].end);
+    }
+    else if (shot == SHOT_SHIP)
+    {
+        StartShipDemo(CB2_AfterDemo, sFilm.start + sShots[shot].end);
+    }
+    else
+    {
+        gMain.state = 0;
+        SetMainCallback2(CB2_LoadShot);
+    }
 }
 
 static void NextShot(void)
@@ -301,14 +404,7 @@ static void NextShot(void)
         EndFilm();
         return;
     }
-    sFilm.shot++;
-    if (sFilm.shot == SHOT_SHIP)
-    {
-        StartShipDemo(CB2_AfterShip, sFilm.start + sShots[SHOT_SHIP].end);
-        return;
-    }
-    gMain.state = 0;
-    SetMainCallback2(CB2_LoadShot);
+    StartShot(sFilm.shot + 1);
 }
 
 // ---- the actors ----
@@ -336,6 +432,19 @@ static void PaintFourGreens(u32 paletteNum)
         colors[i] = sGreens[light < 80 ? 0 : light < 135 ? 1 : light < 210 ? 2 : 3];
     }
     LoadPalette(colors, OBJ_PLTT_ID(paletteNum), sizeof(colors));
+}
+
+static void PrintLine(u32 window, const u8 *text, u32 x)
+{
+    FillWindowPixelBuffer(window, PIXEL_FILL(0));
+    AddTextPrinterParameterized4(window, FONT_NORMAL, x, 0, 0, 0, sTextColor, TEXT_SKIP_DRAW, text);
+    PutWindowTilemap(window);
+    CopyWindowToVram(window, COPYWIN_FULL);
+}
+
+static void PrintCaption(const u8 *text)
+{
+    PrintLine(0, text, GetStringCenterAlignXOffset(FONT_NORMAL, text, 240));
 }
 
 static u16 AddMon(u32 species, s16 x, s16 y, u32 palette)
@@ -396,6 +505,235 @@ static void StartSnow(void)
     }
 }
 
+// ---- battles ----
+
+static const struct OamData sOam_16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
+static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
+
+static u32 AddEffect(u16 tag, const struct OamData *oam, s16 x, s16 y, SpriteCallback callback)
+{
+    struct SpriteTemplate template =
+    {
+        .tileTag = tag,
+        .paletteTag = tag,
+        .oam = oam,
+        .callback = callback,
+    };
+
+    return CreateSprite(&template, x, y, 0);
+}
+
+// Out of the starter's mouth and across the field
+static void SpriteCB_Stream(struct Sprite *sprite)
+{
+    const struct Battle *battle = sShots[sFilm.shot].battle;
+    s32 t = sprite->data[0]++;
+
+    if (t >= FLIGHT)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->x = 92 + 84 * t / FLIGHT;
+    sprite->y = 78 - 34 * t / FLIGHT + Sin((sprite->data[1] + t * 14) & 0xFF, battle->sway) * min(t, 6) / 6;
+    sprite->oam.tileNum = sprite->sheetTileStart + ((t + sprite->data[1] / 16) * battle->frames / FLIGHT) % battle->frames * battle->size * battle->size;
+}
+
+static void SpriteCB_Hit(struct Sprite *sprite)
+{
+    const struct Battle *battle = sShots[sFilm.shot].battle;
+    s32 t = sprite->data[0]++;
+
+    if (t >= 10)
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    sprite->oam.tileNum = sprite->sheetTileStart + t * battle->hitFrames / 10 * 16;
+    sprite->invisible = battle->hitFrames == 1 && t > 5 && (t & 1);
+}
+
+static void InitBattle(const struct Battle *battle)
+{
+    LoadCompressedSpriteSheetUsingHeap(&gBattleAnimTable[battle->tag - ANIM_SPRITES_START].pic);
+    LoadSpritePalette(&gBattleAnimTable[battle->tag - ANIM_SPRITES_START].palette);
+    LoadCompressedSpriteSheetUsingHeap(&gBattleAnimTable[battle->hitTag - ANIM_SPRITES_START].pic);
+    LoadSpritePalette(&gBattleAnimTable[battle->hitTag - ANIM_SPRITES_START].palette);
+    sFilm.monSprite = CreateMonPicSprite(battle->mon, FALSE, 0, FALSE, 72, 80, 15, NO_TAG);
+    sFilm.monSprite2 = CreateMonPicSprite(battle->foe, FALSE, 0, TRUE, 176, battle->foeY, 14, NO_TAG);
+    gSprites[sFilm.monSprite].callback = gSprites[sFilm.monSprite2].callback = SpriteCallbackDummy;
+    gSprites[sFilm.monSprite].oam.priority = gSprites[sFilm.monSprite2].oam.priority = 1;
+    gSprites[sFilm.monSprite].subpriority = 5;
+    gSprites[sFilm.monSprite2].subpriority = 6;
+}
+
+static void DrawFoeHP(s32 left)
+{
+    u16 colors[HP_STEPS * 2];
+    u16 dark = RGB(11, 26, 16), light = RGB(14, 31, 21);
+
+    if (left <= HP_STEPS / 5)
+        dark = RGB(26, 8, 8), light = RGB(31, 13, 11);
+    else if (left <= HP_STEPS / 2)
+        dark = RGB(25, 20, 5), light = RGB(31, 28, 9);
+    for (s32 i = 0; i < HP_STEPS; i++)
+    {
+        colors[i * 2] = i < left ? dark : RGB(1, 4, 7);
+        colors[i * 2 + 1] = i < left ? light : RGB(1, 4, 7);
+    }
+    LoadPalette(colors, HP_COLORS, sizeof(colors));
+}
+
+static void UpdateBattle(const struct Battle *battle, s32 timer)
+{
+    struct Sprite *mon = &gSprites[sFilm.monSprite];
+    struct Sprite *foe = &gSprites[sFilm.monSprite2];
+
+    if (timer == 2)
+        PlayCry_Normal(battle->mon, 0);
+    // Leans into it
+    mon->x2 = timer < 4 ? 0 : timer < 10 ? (timer - 4) * 2 : timer < STREAM_ENDS ? 12 - (timer & 2) / 2 : max(0, 12 - (timer - STREAM_ENDS));
+    mon->y2 = -mon->x2 / 3;
+    if (timer >= STREAM_STARTS && timer < STREAM_ENDS && timer % 2 == 0)
+    {
+        u32 spriteId = AddEffect(battle->tag, battle->size == 4 ? &sOam_32x32 : &sOam_16x16, 92, 78, SpriteCB_Stream);
+
+        if (spriteId != MAX_SPRITES)
+            gSprites[spriteId].data[1] = (timer * 37) & 0xFF;
+        if (timer == STREAM_STARTS)
+            PlaySE(battle->sound);
+    }
+    if (timer < FIRST_HIT || sFilm.leaving)
+        return;
+    if (timer < KNOCKED_OUT && (timer - FIRST_HIT) % 6 == 0)
+    {
+        static const s8 sPlaces[][2] = {{0, 4}, {-16, -10}, {14, 8}, {-10, 14}, {12, -14}};
+        u32 i = (timer - FIRST_HIT) / 6 % ARRAY_COUNT(sPlaces);
+        u32 spriteId = AddEffect(battle->hitTag, &sOam_32x32, 176 + sPlaces[i][0], battle->foeY + 6 + sPlaces[i][1], SpriteCB_Hit);
+
+        if (spriteId != MAX_SPRITES)
+            gSprites[spriteId].subpriority = 0;
+    }
+    if (timer == FIRST_HIT)
+        PlaySE(SE_SUPER_EFFECTIVE);
+    if (timer == FIRST_HIT + 11)
+        PrintLine(1, COMPOUND_STRING("It's super effective!"), 0);
+    if (timer <= KNOCKED_OUT)
+        DrawFoeHP(HP_STEPS - HP_STEPS * (timer - FIRST_HIT) / (KNOCKED_OUT - FIRST_HIT));
+    foe->x2 = timer < KNOCKED_OUT ? (timer & 2 ? 3 : -3) : 0;
+    if (timer < KNOCKED_OUT)
+    {
+        BlendPalette(OBJ_PLTT_ID(14), 16, timer & 4 ? 9 : 0, RGB_WHITE);
+    }
+    else
+    {
+        // Down it goes
+        foe->y2 = (timer - KNOCKED_OUT) * (timer - KNOCKED_OUT) / 5;
+        BlendPalette(OBJ_PLTT_ID(14), 16, min(16, timer - KNOCKED_OUT), RGB_WHITE);
+    }
+}
+
+// ---- the last shot: a shape in the dark ----
+
+static const struct SpriteSheet sShadowSheet = {sShadow_Gfx, sizeof(sShadow_Gfx), 0x5A2};
+static const struct OamData sOam_Shadow = {.affineMode = ST_OAM_AFFINE_DOUBLE, .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1};
+static const struct SpriteSheet sTargetSheet = {sTarget_Gfx, sizeof(sTarget_Gfx), 0x5A1};
+static const u16 sTarget_Pal[16] = {[3] = RGB(31, 6, 8), [8] = RGB(17, 2, 7)};
+static const struct SpritePalette sTargetPalette = {sTarget_Pal, 0x5A1};
+
+// Nobody is to see what it is yet: black, a rim of light, an eye, and the stones it wears
+static void PaintShadow(s32 rim, s32 eye, s32 stones)
+{
+    u16 colors[5] =
+    {
+        [1] = RGB(0, 0, 2),
+        [2] = RGB(1 + rim * 11 / 16, rim * 6 / 16, 2 + rim * 19 / 16),
+        [3] = RGB(eye * 31 / 16, eye * 27 / 16, 2 + eye * 29 / 16),
+        [4] = RGB(stones * 25 / 16, stones * 8 / 16, 2 + stones * 24 / 16),
+    };
+
+    LoadPalette(colors, OBJ_PLTT_ID(gSprites[sFilm.monSprite].oam.paletteNum), sizeof(colors));
+}
+
+static void InitFinale(void)
+{
+    static const struct SpritePalette sShadowPalette = {sTarget_Pal, 0x5A2};
+    struct Sprite *shadow;
+
+    LoadSpriteSheet(&sShadowSheet);
+    LoadSpritePalette(&sShadowPalette);
+    sFilm.monSprite = AddEffect(0x5A2, &sOam_Shadow, 120, 76, SpriteCallbackDummy);
+    shadow = &gSprites[sFilm.monSprite];
+    shadow->oam.matrixNum = AllocOamMatrix();
+    CalcCenterToCornerVec(shadow, shadow->oam.shape, shadow->oam.size, ST_OAM_AFFINE_DOUBLE);
+    PaintShadow(0, 0, 0);
+    LoadSpriteSheet(&sTargetSheet);
+    LoadSpritePalette(&sTargetPalette);
+    for (u32 i = 0; i < 4; i++)
+    {
+        sFilm.sprites[i] = AddEffect(0x5A1, &sOam_32x32, 0, 0, SpriteCallbackDummy);
+        gSprites[sFilm.sprites[i]].oam.matrixNum = ((i & 1) << 3) | ((i >> 1) << 4);
+        gSprites[sFilm.sprites[i]].hFlip = i & 1;
+        gSprites[sFilm.sprites[i]].vFlip = i >> 1;
+        gSprites[sFilm.sprites[i]].invisible = TRUE;
+    }
+}
+
+static s32 Clamp16(s32 value)
+{
+    return max(0, min(16, value));
+}
+
+static void UpdateFinale(s32 timer)
+{
+    struct Sprite *mon = &gSprites[sFilm.monSprite];
+
+    if (timer < ESCAPES)
+    {
+        // First the eye opens, then the stones begin to beat
+        s32 eye = Clamp16(timer - 24);
+        s32 stones = Clamp16((timer - 40) / 2) * (11 + Sin((timer * 6) & 0xFF, 5)) / 16;
+
+        SetZoom(sFilm.monSprite, 156 + timer / 5);
+        mon->y2 = Sin((timer * 2) & 0xFF, 3);
+        if (!sFilm.leaving && timer % 2 == 0)
+            PaintShadow(Clamp16(timer / 2), eye, stones);
+    }
+    else if (timer < ESCAPES + 12)
+    {
+        // Too late: it is light, and it is gone
+        s32 thin = timer - ESCAPES;
+
+        BlendPalette(OBJ_PLTT_ID(mon->oam.paletteNum), 16, min(16, thin * 3), RGB_WHITE);
+        SetOamMatrix(mon->oam.matrixNum, 25600 / max(4, 190 - thin * 17), 0, 0, 25600 / (190 + thin * 12));
+    }
+    else
+    {
+        mon->invisible = TRUE;
+    }
+    if (timer == 26)
+        PlayCry_Normal(sShots[SHOT_FINALE].species, 0);
+    if (timer == HUNTED)
+        PrintCaption(COMPOUND_STRING("And now it is being hunted."));
+    if (timer == ESCAPES)
+        PlaySE(SE_M_LEER);
+    if (timer >= HUNTED + 6)
+    {
+        s32 reach = timer < LOCKED ? 52 + (LOCKED - timer) * (LOCKED - timer) / 8 : 52;
+
+        if (timer == LOCKED)
+            PlaySE(SE_M_LOCK_ON);
+        for (u32 i = 0; i < 4; i++)
+        {
+            struct Sprite *corner = &gSprites[sFilm.sprites[i]];
+
+            corner->x = 120 + (i & 1 ? reach : -reach);
+            corner->y = 78 + (i >> 1 ? reach - 4 : 4 - reach);
+            corner->invisible = corner->x < -16 || corner->x > 256 || corner->y < -16 || corner->y > 176 || (timer >= LOCKED && timer < LOCKED + 24 && timer & 4);
+        }
+    }
+}
+
 static void InitActors(void)
 {
     const struct Shot *shot = &sShots[sFilm.shot];
@@ -430,11 +768,11 @@ static void InitActors(void)
         sFilm.sprites[0] = AddWalker(OBJ_EVENT_GFX_BRENDAN_NORMAL, 0, 74, ANIM_STD_GO_FAST_WEST);
         break;
     case SHOT_FINALE:
-        sFilm.monSprite2 = AddMon(SPECIES_LUMINEX, 120, 76, 14);
-        sFilm.monSprite = AddMon(shot->species, 120, 76, 15);
-        gSprites[sFilm.monSprite].invisible = TRUE;
+        InitFinale();
         break;
     default:
+        if (shot->battle != NULL)
+            InitBattle(shot->battle);
         if (shot->lines)
             sFilm.monSprite = AddMon(shot->species, -60, 80, 15);
         break;
@@ -471,11 +809,10 @@ static void UpdateActors(void)
     case SHOT_FIRE:
     case SHOT_WATER:
     case SHOT_GRASS:
-    case SHOT_COSMIC:
     {
         // In fast from the side, hang, and drift on
         s32 x = timer < 8 ? 120 - (8 - timer) * (8 - timer) * 3 : 120 + (timer - 8) / 4;
-        bool32 mirrored = sFilm.shot == SHOT_WATER || sFilm.shot == SHOT_COSMIC;
+        bool32 mirrored = sFilm.shot == SHOT_WATER;
 
         gSprites[sFilm.monSprite].x = mirrored ? 240 - x : x;
         SetZoom(sFilm.monSprite, 170 + min(timer, 30));
@@ -483,43 +820,14 @@ static void UpdateActors(void)
             PlayCry_Normal(sShots[sFilm.shot].species, 0);
         break;
     }
-    case SHOT_FINALE:
-    {
-        // Luminex glows white, and when the light goes Omnexion stands there
-        s32 glow = 0;
-
-        if (timer < EVOLVES)
-        {
-            glow = max(0, timer - 26) * 16 / (EVOLVES - 28);
-            glow = min(glow, 16);
-            SetZoom(sFilm.monSprite2, 110 + timer / 3);
-            // The light beats faster and faster
-            if (timer > 34)
-                gSprites[sFilm.monSprite2].x2 = timer & 2 ? 1 : -1;
-        }
-        else
-        {
-            s32 since = timer - EVOLVES;
-
-            glow = max(0, 16 - since / 2);
-            // Bursts out, and settles
-            SetZoom(sFilm.monSprite, since < 6 ? 150 + since * 8 : max(180, 198 - (since - 6) * 2));
-            if (since > 24)
-                gSprites[sFilm.monSprite].y2 = Sin(((since - 24) * 2) & 0xFF, 3);
-        }
-        gSprites[sFilm.monSprite2].invisible = timer >= EVOLVES;
-        gSprites[sFilm.monSprite].invisible = timer < EVOLVES;
-        if (timer == EVOLVES)
-            BeginNormalPaletteFade(0x0000FFFF, 0, 16, 0, RGB_WHITE); // the whole sky flashes
-        if (!gPaletteFade.active || (timer >= EVOLVES && glow != 0))
-        {
-            BlendPalette(OBJ_PLTT_ID(15), 16, glow, RGB_WHITE);
-            BlendPalette(OBJ_PLTT_ID(14), 16, glow, RGB_WHITE);
-        }
-        if (timer == EVOLVES + 4)
-            PlayCry_Normal(SPECIES_OMNEXION, 0);
+    case SHOT_BATTLE_FIRE:
+    case SHOT_BATTLE_WATER:
+    case SHOT_BATTLE_GRASS:
+        UpdateBattle(sShots[sFilm.shot].battle, timer);
         break;
-    }
+    case SHOT_FINALE:
+        UpdateFinale(timer);
+        break;
     }
 }
 
@@ -611,12 +919,9 @@ static void CB2_LoadShot(void)
         if (!shot->lines)
             LoadPalette(sText_Pal, BG_PLTT_ID(0), sizeof(sText_Pal));
         if (shot->caption != NULL)
-        {
-            FillWindowPixelBuffer(0, PIXEL_FILL(0));
-            AddTextPrinterParameterized4(0, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, shot->caption, 240), 0, 0, 0, sTextColor, TEXT_SKIP_DRAW, shot->caption);
-            PutWindowTilemap(0);
-            CopyWindowToVram(0, COPYWIN_FULL);
-        }
+            PrintCaption(shot->caption);
+        else if (shot->battle != NULL)
+            PrintLine(1, shot->battle->text, 0);
         sFilm.timer = 0;
         sFilm.leaving = FALSE;
         InitActors();
@@ -641,8 +946,19 @@ static void CB2_LoadShot(void)
             SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_CLR);
             SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON);
         }
+        if (shot->battle != NULL)
+        {
+            // Nobody stands in front of the starter's own box, or of the message
+            SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(134, 232));
+            SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(74, 112));
+            SetGpuReg(REG_OFFSET_WIN1H, WIN_RANGE(0, DISPLAY_WIDTH));
+            SetGpuReg(REG_OFFSET_WIN1V, WIN_RANGE(0, 112));
+            SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG1 | WININ_WIN0_CLR | WININ_WIN1_BG0 | WININ_WIN1_BG1 | WININ_WIN1_OBJ | WININ_WIN1_CLR);
+            SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_CLR);
+            SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON | DISPCNT_WIN1_ON);
+        }
         ShowBg(1);
-        if (shot->caption != NULL)
+        if (shot->caption != NULL || shot->battle != NULL)
             ShowBg(0);
         AnimateSprites();
         BuildOamBuffer();

@@ -816,7 +816,7 @@ static void UpdatePictureScene(void)
         PlaySE(SE_SHIP);
     if (sFlight->timer == 108 && !sFlight->demo)
         PlaySE(SE_M_HYPER_BEAM);
-    if (sFlight->timer >= 138 || (!sFlight->demo && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON)))
+    if (sFlight->timer >= 138 || (sFlight->demo && sFlight->timer >= 132) || (!sFlight->demo && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON)))
         sFlight->leaving = TRUE;
 }
 
@@ -892,6 +892,12 @@ static void InitWarpScene(void)
         sFlight->distance = 520 << 8;
         sFlight->y = 150 << 8;
         sFlight->speed = 0x500;
+        sFlight->nextSpawn = 560;
+        for (u32 i = 0; i < ARCADE_BOLTS; i++)
+        {
+            sFlight->boltSprites[i] = AddSprite(TAG_BOLT, TAG_SHIP, &sOam_16x16, 0, 0, 3);
+            gSprites[sFlight->boltSprites[i]].invisible = TRUE;
+        }
     }
 }
 
@@ -1008,6 +1014,8 @@ static void RemoveArcadeObject(u32 i)
     sFlight->courseSprites[i] = SPRITE_NONE;
 }
 
+static const s8 sDemoLanes[] = {-24, 18, -6, 26, -20, 8, -16, 22, 0, -22};
+
 static void SpawnArcadeObject(s32 distance, s32 offset, u32 kind)
 {
     for (u32 slot = 0; slot < COURSE_SPRITES; slot++)
@@ -1030,14 +1038,59 @@ static void SpawnArcadeObject(s32 distance, s32 offset, u32 kind)
     }
 }
 
+// The next rock in front of the opening's pilot
+static struct Sprite *DemoTarget(void)
+{
+    struct Sprite *target = NULL;
+
+    for (u32 i = 0; i < COURSE_SPRITES; i++)
+    {
+        struct Sprite *sprite;
+
+        if (sFlight->courseSprites[i] == SPRITE_NONE)
+            continue;
+        sprite = &gSprites[sFlight->courseSprites[i]];
+        if (sprite->y < (sFlight->y >> 8) - 34 && (target == NULL || sprite->y > target->y))
+            target = sprite;
+    }
+    return target;
+}
+
+static bool32 DemoAims(void)
+{
+    struct Sprite *target = DemoTarget();
+
+    return target != NULL && target->y > 4 && abs(target->x - (sFlight->x >> 8)) < 13;
+}
+
+static s32 DemoSteering(void)
+{
+    struct Sprite *target = DemoTarget();
+    s32 aim = target != NULL ? target->x : TunnelCentre((sFlight->distance >> 8) + DISPLAY_HEIGHT - (sFlight->y >> 8) + 40);
+
+    aim -= (sFlight->x >> 8) + (sFlight->vx >> 6);
+    return abs(aim) < 5 ? 0 : Clamp(aim * 0x40, -0x480, 0x480);
+}
+
 static void UpdateArcade(void)
 {
     s32 distance = sFlight->distance >> 8;
     s32 shipX = sFlight->x >> 8;
     s32 shipY = sFlight->y >> 8;
 
+    if (sFlight->demo)
+    {
+        // The opening: one rock after the other
+        while (distance + 190 > sFlight->nextSpawn)
+        {
+            u32 i = sFlight->score++;
+
+            SpawnArcadeObject(sFlight->nextSpawn, sDemoLanes[i % ARRAY_COUNT(sDemoLanes)], i % 2 ? COURSE_ROCK_A : COURSE_ROCK_B);
+            sFlight->nextSpawn += 72;
+        }
+    }
     // A wave every so often, closer together the further you get
-    if (distance + 190 > sFlight->nextSpawn)
+    else if (distance + 190 > sFlight->nextSpawn)
     {
         s32 at = sFlight->nextSpawn;
         s32 lane = (s32)(Random() % 101) - 50;
@@ -1059,7 +1112,7 @@ static void UpdateArcade(void)
     // Fire
     if (sFlight->fireDelay)
         sFlight->fireDelay--;
-    if (JOY_HELD(A_BUTTON) && sFlight->fireDelay == 0 && !sFlight->gameOver)
+    if ((sFlight->demo ? DemoAims() : JOY_HELD(A_BUTTON)) && sFlight->fireDelay == 0 && !sFlight->gameOver)
     {
         for (u32 i = 0; i < ARCADE_BOLTS; i++)
         {
@@ -1070,8 +1123,9 @@ static void UpdateArcade(void)
             bolt->invisible = FALSE;
             bolt->x = shipX;
             bolt->y = shipY - 34;
-            sFlight->fireDelay = 14;
-            PlaySE(SE_M_LOCK_ON);
+            sFlight->fireDelay = sFlight->demo ? 6 : 14;
+            if (!sFlight->demo)
+                PlaySE(SE_M_LOCK_ON);
             break;
         }
     }
@@ -1081,7 +1135,7 @@ static void UpdateArcade(void)
 
         if (bolt->invisible)
             continue;
-        bolt->y -= 6;
+        bolt->y -= sFlight->demo ? 10 : 6;
         if (bolt->y < 8)
             bolt->invisible = TRUE;
     }
@@ -1126,11 +1180,12 @@ static void UpdateArcade(void)
                     PlaySE(SE_M_ROCK_THROW);
                     SpawnSparks(sprite->x, sprite->y, 7);
                     RemoveArcadeObject(i);
-                    AddScore(50);
+                    if (!sFlight->demo)
+                        AddScore(50);
                     break;
                 }
             }
-            if (sFlight->courseSprites[i] != SPRITE_NONE && !sFlight->invulnerable && dx + dy < 34 && dx < 26 && dy < 24)
+            if (sFlight->courseSprites[i] != SPRITE_NONE && !sFlight->invulnerable && !sFlight->demo && dx + dy < 34 && dx < 26 && dy < 24)
             {
                 HitSomething(sprite->x < shipX ? 0x180 : -0x180);
                 sFlight->shields--;
@@ -1140,6 +1195,8 @@ static void UpdateArcade(void)
             }
         }
     }
+    if (sFlight->demo)
+        return;
     if (!sFlight->gameOver && sFlight->timer % 30 == 0)
         AddScore(sFlight->boosting ? 4 : 2);
     if (!sFlight->scoreDrawn && sFlight->timer % 4 == 0)
@@ -1224,33 +1281,6 @@ static void UpdateCourse(void)
     }
 }
 
-// The opening's pilot: line up with the next orb
-static s32 DemoSteering(void)
-{
-    s32 aim = TunnelCentre((sFlight->distance >> 8) + DISPLAY_HEIGHT - (sFlight->y >> 8) + 40);
-    s32 best = -40;
-
-    for (u32 i = 0; i < COURSE_SPRITES; i++)
-    {
-        struct Sprite *sprite;
-
-        if (sFlight->courseSprites[i] == SPRITE_NONE || sCourse[sFlight->courseIds[i]].kind != COURSE_ORB)
-            continue;
-        sprite = &gSprites[sFlight->courseSprites[i]];
-        if (sprite->y < (sFlight->y >> 8) && sprite->y > best)
-        {
-            best = sprite->y;
-            aim = sprite->x;
-        }
-    }
-    aim -= (sFlight->x >> 8) + (sFlight->vx >> 6);
-    if (aim > 4)
-        return 0x2A0;
-    if (aim < -4)
-        return -0x2A0;
-    return 0;
-}
-
 // Hands off the D-pad, the ship follows the tunnel by itself
 static s32 AutoPilot(void)
 {
@@ -1304,7 +1334,7 @@ static void UpdateWarpScene(void)
             targetY = -0x1C0;
         else if (JOY_HELD(DPAD_DOWN))
             targetY = 0x1C0;
-        if (sFlight->timer < 50)
+        if (sFlight->timer < (sFlight->demo ? 26 : 50))
             targetY = -0x1C0; // flies itself in from below
         if (sFlight->timer >= 50 && targetX == 0 && !sFlight->demo && !sFlight->arcade)
             targetX = AutoPilot();
@@ -1351,7 +1381,7 @@ static void UpdateWarpScene(void)
         ScheduleBgCopyTilemapToVram(0);
         sFlight->hintShown = FALSE;
     }
-    if (sFlight->arcade)
+    if (sFlight->arcade || sFlight->demo)
         UpdateArcade();
     else
         UpdateCourse();
@@ -1866,7 +1896,7 @@ static void CB2_LoadScene(void)
         gMain.state++;
         break;
     case 2:
-        sFlight->timer = 0;
+        sFlight->timer = sFlight->demo && sFlight->scene == SCENE_LEAVE ? 86 : 0; // the opening has no time to wait
         sFlight->leaving = FALSE;
         sFlight->landing = FALSE;
         sFlight->boosting = FALSE;

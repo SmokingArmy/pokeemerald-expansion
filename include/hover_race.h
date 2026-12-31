@@ -9,6 +9,7 @@
 #define RACE_CLASS_NEON   2
 
 void StartHoverRace(MainCallback exitCallback, u32 raceClass);
+void StartHoverRaceDemo(MainCallback exitCallback, u32 endFrame);
 void Script_HoverRace(void);
 
 #endif // GUARD_HOVER_RACE_H
