@@ -6,6 +6,7 @@
 #include "battle_util.h"
 #include "bg.h"
 #include "decompress.h"
+#include "difficulty.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_screen_effect.h"
@@ -159,6 +160,8 @@ struct LiveArena
     u8 flashSprites[FLASHES];
     u8 flashTimers[FLASHES];
     u16 tilemaps[2][0x400];
+    s16 usualHit;   // what a good hit of this POKéMON takes off: sets how much the others can take
+    s16 walkSpeed;
 };
 
 static EWRAM_DATA struct LiveArena *sArena = NULL;
@@ -666,8 +669,33 @@ static u32 TypeModifier(u32 moveType, u32 species) // 16 is normal
 
     if (second != first)
         modifier = uq4_12_multiply(modifier, GetTypeModifier(moveType, second));
-    // Nobody is safe from anything here, but it does make a difference
-    return Clamp(modifier >> 8, 5, 40);
+    // Types make a difference, but no matchup is over in one hit
+    modifier >>= 8;
+    return modifier >= 64 ? 28 : modifier > 16 ? 24 : modifier == 16 ? 16 : modifier >= 8 ? 11 : 7;
+}
+
+// ---- who can do what: from the stats a species really has, 16 is average ----
+
+static s32 Toughness(u32 species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+
+    return Clamp((info->baseHP + info->baseDefense + info->baseSpDefense) * 16 / 225, 10, 24);
+}
+
+static s32 Strength(u32 species)
+{
+    return Clamp(max(gSpeciesInfo[species].baseAttack, gSpeciesInfo[species].baseSpAttack) * 16 / 90, 10, 22);
+}
+
+static s32 Quickness(u32 species)
+{
+    return Clamp(gSpeciesInfo[species].baseSpeed * 16 / 80, 9, 24);
+}
+
+static s32 ForDifficulty(s32 value)
+{
+    return PlayDifficulty() == PLAY_EASY ? value * 3 / 4 : PlayDifficulty() == PLAY_HARD ? value * 5 / 4 : value;
 }
 
 static void AddScore(u32 points)
@@ -690,8 +718,8 @@ static void HurtFoe(u32 i, s32 power, u32 moveType, s32 fromX, s32 fromY)
     foe->vy = dy * push / distance;
     Flash(foe->x >> 8, (foe->y >> 8) - 12);
     PlaySE(modifier > 16 ? SE_SUPER_EFFECTIVE : modifier < 16 ? SE_NOT_EFFECTIVE : SE_EFFECTIVE);
-    // A hit breaks what it was about to do, unless it is the big one
-    if (!foe->boss && (foe->state == FOE_WINDS_UP || foe->state == FOE_DASHES))
+    // Only a heavy hit breaks what it was about to do, and never what the big one does
+    if (!foe->boss && power * (s32)modifier / 16 * 5 >= foe->maxHp * 2 && (foe->state == FOE_WINDS_UP || foe->state == FOE_DASHES))
     {
         foe->state = FOE_MOVES;
         foe->wait = foe->slowness;
@@ -944,7 +972,7 @@ static void UpdateUs(void)
     {
         s32 dx = JOY_HELD(DPAD_LEFT) ? -1 : JOY_HELD(DPAD_RIGHT) ? 1 : 0;
         s32 dy = JOY_HELD(DPAD_UP) ? -1 : JOY_HELD(DPAD_DOWN) ? 1 : 0;
-        s32 speed = dx != 0 && dy != 0 ? 0x130 : 0x1A0;
+        s32 speed = dx != 0 && dy != 0 ? sArena->walkSpeed * 3 / 4 : sArena->walkSpeed;
 
         us->x += dx * speed;
         us->y += dy * speed;
@@ -981,7 +1009,7 @@ static void FoeAttacks(struct Fighter *foe, s32 dx, s32 dy, s32 distance)
 {
     struct Fighter *us = &sArena->fighters[0];
     u32 type = gSpeciesInfo[foe->species].types[0];
-    s32 power = 10 + sArena->wave;
+    s32 power = ForDifficulty((9 + sArena->wave) * Strength(foe->species) / 16);
 
     foe->state = FOE_MOVES;
     foe->wait = foe->slowness;
@@ -1013,7 +1041,7 @@ static void UpdateFoe(u32 i)
     struct Fighter *us = &sArena->fighters[0];
     s32 dx = (us->x - foe->x) >> 8, dy = (us->y - foe->y) >> 8;
     s32 distance = max(1, Distance(dx, dy));
-    s32 speed = min(0x90 + sArena->wave * 8, 0x120);
+    s32 speed = min(0x90 + sArena->wave * 8, 0x118) * (32 + Quickness(foe->species)) / 48;
 
     if (foe->hurt != 0)
         foe->hurt--;
@@ -1063,10 +1091,10 @@ static void UpdateFoe(u32 i)
         if (foe->wait > 0)
             foe->wait--;
         distance = max(1, Distance(dx, dy));
-        if (foe->wait == 0 && (foe->kind != KIND_CHASER || foe->boss) && (foe->kind == KIND_SHOOTER || foe->boss || distance < 80) && us->hp > 0)
+        if (foe->wait == 0 && (foe->kind != KIND_CHASER || foe->boss) && (foe->kind == KIND_SHOOTER || foe->boss || distance < 100) && us->hp > 0)
         {
             foe->state = FOE_WINDS_UP;
-            foe->timer = foe->boss ? 34 : 28;
+            foe->timer = foe->boss ? 34 : 38 - Quickness(foe->species) * 2 / 3; // the fast ones give less warning
             foe->moving = FALSE;
             foe->facing = FacingFrom(dx, dy);
         }
@@ -1106,7 +1134,7 @@ static void UpdateFoe(u32 i)
         s32 reach = foe->boss ? 20 : 13;
 
         if (foe->hurt == 0 && abs(dx) < reach && abs(dy) < reach)
-            HurtUs(foe, (foe->state == FOE_DASHES ? 14 : 8) + sArena->wave, gSpeciesInfo[foe->species].types[0], foe->x, foe->y);
+            HurtUs(foe, ForDifficulty(((foe->state == FOE_DASHES ? 12 : 7) + sArena->wave) * Strength(foe->species) / 16), gSpeciesInfo[foe->species].types[0], foe->x, foe->y);
     }
 }
 
@@ -1128,9 +1156,11 @@ static void AddFoe(void)
         foe->species = sArena->foes[kind].species;
         foe->kind = sArena->foes[kind].kind;
         foe->fx = MAX_MON_MOVES + kind;
-        foe->maxHp = foe->hp = (70 + sArena->wave * 12) * (boss ? 5 : 1);
-        foe->slowness = boss ? 70 : 90 + Random() % 60;
-        foe->wait = 30 + Random() % 50;
+        // An average one takes three good hits in the first waves and five much later, whoever
+        // fights: frail ones fall sooner, and heavy ones stand longer
+        foe->maxHp = foe->hp = ForDifficulty(sArena->usualHit * (33 + min(sArena->wave, 20) * 4 / 5) / 10 * Toughness(foe->species) / 16 * (boss ? 5 : 1));
+        foe->slowness = boss ? 64 : 104 - Quickness(foe->species) * 2 + Random() % 40;
+        foe->wait = Random() % 20; // strikes soon after it comes in
         // Somewhere away from the player
         for (u32 tries = 0; tries < 8; tries++)
         {
@@ -1195,7 +1225,7 @@ static void NextWave(void)
         sArena->foeCount = 2;
         sArena->foes[0] = sFoes[first];
         sArena->foes[1] = sFoes[second];
-        sArena->toCome = min(2 + sArena->wave, 10);
+        sArena->toCome = min(3 + sArena->wave / 2, 8);
     }
     for (u32 i = 0; i < sArena->foeCount; i++)
         LoadFx(MAX_MON_MOVES + i, gSpeciesInfo[sArena->foes[i].species].types[0]);
@@ -1332,6 +1362,7 @@ static void InitSlots(struct Pokemon *mon)
     s32 level = GetMonData(mon, MON_DATA_LEVEL);
     s32 usual = 5 + level * 17 / 10;
     u32 species = sArena->fighters[0].species;
+    s32 best = 0, second = 0;
 
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
@@ -1348,7 +1379,8 @@ static void InitSlots(struct Pokemon *mon)
         power = GetMovePower(move);
         power = power <= 1 ? 60 : Clamp(power, 30, 150);
         stat = GetMonData(mon, GetMoveCategory(move) == DAMAGE_CATEGORY_PHYSICAL ? MON_DATA_ATK : MON_DATA_SPATK);
-        slot->power = power * Clamp(stat * 16 / usual, 11, 24) / 32;
+        // Small moves are quick, big ones are slow: both are worth using
+        slot->power = (40 + power * 3 / 5) * Clamp(stat * 16 / usual, 10, 24) / 64;
         if (slot->type == gSpeciesInfo[species].types[0] || slot->type == gSpeciesInfo[species].types[1])
             slot->power = slot->power * 3 / 2;
         if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
@@ -1371,10 +1403,21 @@ static void InitSlots(struct Pokemon *mon)
             slot->action = ACT_SHOT;
             slot->fullWait = 16 + power / 3;
         }
+        slot->fullWait = slot->fullWait * 48 / (32 + Quickness(species));
+        if (slot->action != ACT_SHIELD)
+        {
+            if (slot->power > best)
+                second = best, best = slot->power;
+            else if (slot->power > second)
+                second = slot->power;
+        }
         slot->fx = i;
         if (slot->action == ACT_SHOT || slot->action == ACT_BURST)
             LoadFx(i, slot->type);
     }
+    // Halfway between this POKéMON and an average one: a strong one still feels strong,
+    // a weak one can still win, and nobody walks through
+    sArena->usualHit = (36 + (best + (second != 0 ? second : best)) / 2) / 2;
 }
 
 static void InitArena(void)
@@ -1396,7 +1439,8 @@ static void InitArena(void)
     us->state = FOE_MOVES;
     us->x = 120 << 8;
     us->y = 92 << 8;
-    us->maxHp = us->hp = Clamp(bulk * 100 / (20 + level * 11 / 2), 80, 140);
+    us->maxHp = us->hp = Clamp(bulk * 100 / (20 + level * 11 / 2), 75, 150);
+    sArena->walkSpeed = 0x150 + Quickness(us->species) * 5;
     graphicsId = us->species + OBJ_EVENT_MON;
     if (IsMonShiny(mon))
         graphicsId += OBJ_EVENT_MON_SHINY;
