@@ -6,6 +6,9 @@ NebulaneBase_HQ_MapScripts::
 
 NebulaneHQ_OnFrame:
 	map_script_2 VAR_NEBULANE_HQ_STATE, 0, NebulaneHQ_Briefing
+	map_script_2 VAR_CROWN_STATE, 2, LightHQ_NoCall
+	map_script_2 VAR_CROWN_STATE, 3, LightHQ_Call
+	map_script_2 VAR_CROWN_STATE, 4, LightHQ_Scene
 	map_script_2 VAR_FROST_STATE, 5, CrownHQ_Call
 	map_script_2 VAR_FROST_STATE, 6, CrownHQ_Scene
 	map_script_2 VAR_KANTO_STATE, 5, KantoHQ_Back
@@ -132,6 +135,7 @@ NebulaneHQ_LookDown:
 NebulaneHQ_Professor::
 	lock
 	faceplayer
+	goto_if_ge VAR_CROWN_STATE, 5, LightHQ_Professor
 	goto_if_eq VAR_NEBULANE_HQ_STATE, 2, NebulaneHQ_GiveAgain
 	call_if_ge VAR_THALASSA_STATE, 4, KantoHQ_Check
 	mugshot MUGSHOT_PROFESSOR
@@ -233,6 +237,7 @@ NebulaneHQ_GiveAgain:
 
 NebulaneHQ_Portal::
 	lockall
+	goto_if_ge VAR_CROWN_STATE, 5, LightHQ_Ring
 	msgbox NebulaneHQ_TextPortal, MSGBOX_DEFAULT
 NebulaneHQ_End:
 	releaseall
@@ -642,6 +647,9 @@ KantoHQ_Dial:
 KantoHQ_OnTransition:
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
+	setflag FLAG_TEMP_15
+	call_if_ge VAR_CROWN_STATE, 2, LightHQ_ShowAll
 	call_if_eq VAR_FROST_STATE, 5, CrownHQ_ShowAll
 	call_if_eq VAR_FROST_STATE, 6, CrownHQ_ShowAll
 	call_if_eq VAR_RING_STATE, 3, RingHQ_ShowFriend
@@ -1154,6 +1162,7 @@ RingHQ_Wait:
 RingHQ_Friend::
 	lock
 	faceplayer
+	goto_if_ge VAR_CROWN_STATE, 5, LightHQ_Friend
 	call Friend_FaceSet
 	msgbox RingHQ_1, MSGBOX_DEFAULT
 	hidemugshot
@@ -1655,4 +1664,422 @@ CrownHQ_16:
 
 CrownHQ_17:
 	.string "Never.$"
+
+LightHQ_ShowAll:
+	call RingHQ_ShowAll
+	setobjectxyperm 1, 19, 8
+	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectxyperm LOCALID_HQ_DAD, 23, 8
+	setobjectmovementtype LOCALID_HQ_DAD, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxyperm LOCALID_HQ_FRIEND, 22, 9
+	setobjectmovementtype LOCALID_HQ_FRIEND, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxyperm LOCALID_HQ_DOG, 24, 7
+	return
+
+LightHQ_NoCall:                       @ came before the phone rang
+	setflag FLAG_CALL_CROWN
+	setflag FLAG_MISSION_LIGHT_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 32
+	goto LightHQ_Call
+
+LightHQ_Call:
+	lockall
+	delay 16
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_HAPPY
+	msgbox LightHQ_0, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	setvar VAR_CROWN_STATE, 4
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_NEBULANE_BASE_HQ, 21, 9
+	waitstate
+	releaseall
+	end
+
+LightHQ_Scene:
+	lockall
+	hidefollower
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	delay 20
+	mugshot MUGSHOT_PROFESSOR
+	msgbox LightHQ_1, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox LightHQ_2, MSGBOX_DEFAULT
+	call Friend_FaceHappy
+	msgbox LightHQ_3, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox LightHQ_4, MSGBOX_DEFAULT
+	callnative Luminex_Find
+	call_if_eq VAR_RESULT, 0, LightHQ_FromLab
+	hidemugshot
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, CrownHQ_CameraUp
+	waitmovement LOCALID_CAMERA
+	delay 10
+	callnative Luminex_Find
+	playse SE_BALL_OPEN
+	call_if_le VAR_RESULT, 1, LightHQ_Grow
+	call_if_eq VAR_RESULT, 2, LightHQ_ShowLuminex
+	delay 30
+	mugshot MUGSHOT_PROFESSOR
+	msgbox LightHQ_7, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	playmoncry SPECIES_LUMINEX, CRY_MODE_NORMAL
+	applymovement LOCALID_HQ_LUMINEX, LightHQ_Hop
+	waitmovement 0
+	waitmoncry
+	delay 20
+	fadeoutbgm 1
+	delay 30
+	msgbox LightHQ_8, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	playse SE_PC_OFF
+	special PortalFlash
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	playse SE_WARP_IN
+	playbgm MUS_SEALED_CHAMBER, FALSE
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	applymovement 1, Common_Movement_ExclamationMark
+	applymovement LOCALID_HQ_DAD, Common_Movement_ExclamationMark
+	applymovement LOCALID_HQ_FRIEND, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 40
+	msgbox LightHQ_9, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, LOCALID_HQ_LUMINEX
+	special Luminex_FieldOn
+	playse SE_M_CHARGE
+	delay 50
+	playmoncry SPECIES_LUMINEX, CRY_MODE_ENCOUNTER
+	waitmoncry
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SURPRISED
+	msgbox LightHQ_10, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	applymovement LOCALID_HQ_LUMINEX, LightHQ_Pulled
+	delay 40
+	applymovement LOCALID_PLAYER, LightHQ_Run
+	waitmovement 0
+	special RemoveCameraObject
+	playse SE_WARP_OUT
+	special PortalFlash
+	special Luminex_FieldOff
+	setflag FLAG_TEMP_15
+	removeobject LOCALID_HQ_LUMINEX
+	delay 10
+	special RiftClose
+	playse SE_PC_OFF
+	delay 90
+	mugshot MUGSHOT_PLAYER, MUGSHOT_SAD
+	msgbox LightHQ_11, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	delay 50
+	callnative Luminex_Take
+	setvar VAR_CROWN_STATE, 5
+	setflag FLAG_MISSION_LIGHT_DONE
+	setflag FLAG_MISSION_DARK_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 33
+	copyvar VAR_0x8007, VAR_RESULT
+	applymovement 1, LightHQ_ProfUp
+	waitmovement 0
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox LightHQ_12, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox LightHQ_13, MSGBOX_DEFAULT
+	call Friend_FaceSad
+	msgbox LightHQ_14, MSGBOX_DEFAULT
+	hidemugshot
+	msgbox LightHQ_15, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PROFESSOR
+	msgbox LightHQ_16, MSGBOX_DEFAULT
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox LightHQ_17, MSGBOX_DEFAULT
+	call Friend_FaceSet
+	msgbox LightHQ_18, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	call_if_eq VAR_0x8007, 0, LightHQ_Dog
+	playse SE_CLICK
+	delay 24
+	playse SE_CLICK
+	delay 24
+	playse SE_NOTE_C
+	delay 20
+	playse SE_NOTE_G
+	delay 20
+	special PortalFlash
+	setvar VAR_0x8004, 21
+	setvar VAR_0x8005, 4
+	setvar VAR_0x8006, 8
+	special RiftOpen
+	playse SE_WARP_IN
+	delay 60
+	msgbox LightHQ_19, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	mugshot MUGSHOT_PROFESSOR
+	msgbox LightHQ_20, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadedefaultbgm
+	releaseall
+	end
+LightHQ_FromLab:
+	msgbox LightHQ_5, MSGBOX_DEFAULT
+	return
+LightHQ_ShowLuminex:
+	clearflag FLAG_TEMP_15
+	addobject LOCALID_HQ_LUMINEX
+	return
+LightHQ_Grow:
+	clearflag FLAG_TEMP_14
+	addobject LOCALID_HQ_NEXSPARK
+	delay 40
+	playmoncry SPECIES_NEXSPARK, CRY_MODE_NORMAL
+	applymovement LOCALID_HQ_NEXSPARK, LightHQ_Hop
+	waitmovement 0
+	waitmoncry
+	mugshot MUGSHOT_PROFESSOR, MUGSHOT_SURPRISED
+	msgbox LightHQ_6, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	playse SE_M_CHARGE
+	fadescreen FADE_TO_WHITE
+	setflag FLAG_TEMP_14
+	removeobject LOCALID_HQ_NEXSPARK
+	clearflag FLAG_TEMP_15
+	addobject LOCALID_HQ_LUMINEX
+	delay 20
+	fadescreen FADE_FROM_WHITE
+	playfanfare MUS_EVOLVED
+	message LightHQ_6b
+	waitmessage
+	waitfanfare
+	closemessage
+	setvar VAR_RESULT, 9
+	return
+LightHQ_Dog:
+	msgbox LightHQ_21, MSGBOX_DEFAULT
+	givemon SPECIES_STOUTLAND, 56
+	msgbox LightHQ_22, MSGBOX_DEFAULT
+	closemessage
+	return
+LightHQ_Hop:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+LightHQ_Pulled:
+	lock_facing_direction
+	delay_16
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	unlock_facing_direction
+	step_end
+LightHQ_Run:
+	walk_fast_up
+	walk_fast_up
+	walk_in_place_fast_up
+	walk_in_place_fast_up
+	step_end
+LightHQ_ProfUp:
+	walk_right
+	face_up
+	step_end
+
+LightHQ_Ring:
+	msgbox LightHQ_23, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LightHQ_RingNo
+	closemessage
+	playse SE_WARP_OUT
+	fadescreen FADE_TO_WHITE
+	warpsilent MAP_CORRUPTED_WORLD, 14, 61
+	waitstate
+	releaseall
+	end
+LightHQ_RingNo:
+	closemessage
+	applymovement LOCALID_PLAYER, LightHQ_StepDown
+	waitmovement 0
+	releaseall
+	end
+LightHQ_StepDown:
+	walk_down
+	step_end
+
+LightHQ_Professor:
+	mugshot MUGSHOT_PROFESSOR
+	msgbox LightHQ_20, MSGBOX_DEFAULT
+	hidemugshot
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+LightHQ_Friend:
+	call Friend_FaceSet
+	msgbox LightHQ_24, MSGBOX_DEFAULT
+	hidemugshot
+	release
+	end
+
+LightHQ_Dad::
+	lock
+	faceplayer
+	goto_if_ge VAR_CROWN_STATE, 7, LightHQ_DadKey
+	msgbox LightHQ_25, MSGBOX_DEFAULT
+	release
+	end
+LightHQ_DadKey:
+	msgbox LightHQ_26, MSGBOX_DEFAULT
+	release
+	end
+
+LightHQ_0:
+	.string "There is our champion! Almost. Come up\n"
+	.string "to the ring, everybody is here.$"
+
+LightHQ_1:
+	.string "Twenty-two gates, {PLAYER}. Every single\n"
+	.string "one is locked. Nobody comes in, and\l"
+	.string "nobody goes out.$"
+
+LightHQ_2:
+	.string "DAD: I turned the last key myself. If a\n"
+	.string "door is on our list, it is shut.$"
+
+LightHQ_3:
+	.string "See? He can stand in front of his\n"
+	.string "screen and shout. We are safe!$"
+
+LightHQ_4:
+	.string "There is only one thing left. That\n"
+	.string "little star of yours gets brighter\l"
+	.string "every day. I would like to have a look.\p"
+	.string "Not to measure it. To know how we can\n"
+	.string "look after it. Would you let it out for\l"
+	.string "a moment?$"
+
+LightHQ_5:
+	.string "Ah, wait. The NEXSPARK from the rift is\n"
+	.string "still here with me, of course! It has\l"
+	.string "been waiting for you all this time.$"
+
+LightHQ_6:
+	.string "Oh! It is trembling. {PLAYER}, step back\n"
+	.string "a little. I think… I think it is time!$"
+
+LightHQ_6b:
+	.string "NEXSPARK has grown into LUMINEX!$"
+
+LightHQ_7:
+	.string "Look at that. LUMINEX. The light that\n"
+	.string "knows the way.\p"
+	.string "You know, it could live anywhere. In\n"
+	.string "any world. And it walks behind you.$"
+
+LightHQ_8:
+	.string "NEXUS: GATE OPEN.\n"
+	.string "NEXUS: NOT ON ANY LIST.$"
+
+LightHQ_9:
+	.string "???: Every gate on your list. Very\n"
+	.string "tidy. This one is not on your list.\p"
+	.string "???: Do not be afraid, little light. I\n"
+	.string "have built you a very big window.$"
+
+LightHQ_10:
+	.string "No! LUMINEX! Get away from it!$"
+
+LightHQ_11:
+	.string "LUMINEX…$"
+
+LightHQ_12:
+	.string "It went past every lock. As if they\n"
+	.string "were not there. I… I cannot open it\l"
+	.string "again from here.$"
+
+LightHQ_13:
+	.string "DAD: Wait. Wait. There is a trail. Very\n"
+	.string "thin. It does not go through any gate.\p"
+	.string "DAD: It goes through the old corridor.\n"
+	.string "The one we gave up. The CORRUPTED\l"
+	.string "WORLD.$"
+
+LightHQ_14:
+	.string "You said nobody could walk there. You\n"
+	.string "said it falls apart when you look at\l"
+	.string "it.$"
+
+LightHQ_15:
+	.string "DAD: I said it is dangerous. I walked\n"
+	.string "there once. It was not so dangerous\l"
+	.string "that I am not standing here.$"
+
+LightHQ_16:
+	.string "{PLAYER}. I cannot ask this of you. The\n"
+	.string "LEAGUE is waiting. You have earned\l"
+	.string "every single step up to it.$"
+
+LightHQ_17:
+	.string "The LEAGUE can wait. LUMINEX cannot.$"
+
+LightHQ_18:
+	.string "I knew you would say that. Go. I stay\n"
+	.string "here with DAD, and we hold this door\l"
+	.string "open. With our feet, if we have to!$"
+
+LightHQ_19:
+	.string "DAD: There. It is not pretty, but it\n"
+	.string "holds. Let us see to your team first.$"
+
+LightHQ_20:
+	.string "Save before you go in, and take what\n"
+	.string "you need. The ring stays open. You can\l"
+	.string "come back whenever you like.\p"
+	.string "And {PLAYER}? Bring it home.$"
+
+LightHQ_21:
+	.string "DAD: You have nobody with you? Then\n"
+	.string "take this one. He is a good boy, and he\l"
+	.string "hates it when somebody is in trouble.$"
+
+LightHQ_22:
+	.string "STOUTLAND joined your team!$"
+
+LightHQ_23:
+	.string "The ring roars like a storm behind a\n"
+	.string "door. Step into the CORRUPTED WORLD?$"
+
+LightHQ_24:
+	.string "We are holding it! My arm fell asleep,\n"
+	.string "but we are holding it!$"
+
+LightHQ_25:
+	.string "DAD: Follow the light bridges. Blue or\n"
+	.string "pink, never both. And do not look down.\l"
+	.string "There is no down.$"
+
+LightHQ_26:
+	.string "DAD: That gate wants a signature. I am\n"
+	.string "cutting a key for it. It is the hardest\l"
+	.string "one I have ever made. Give me time.$"
 

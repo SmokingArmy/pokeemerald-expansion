@@ -13,6 +13,7 @@
 #include "task.h"
 #include "trig.h"
 #include "constants/event_objects.h"
+#include "constants/layouts.h"
 #include "constants/songs.h"
 #include "constants/vars.h"
 
@@ -97,8 +98,7 @@ static struct Sprite *GetRift(void)
     return NULL;
 }
 
-// VAR_0x8004, VAR_0x8005: tile of the map; VAR_0x8006: pixels further to the right
-void RiftOpen(void)
+static void OpenRift(s32 mapX, s32 mapY, s32 right)
 {
     struct SpritePalette palette = {sRift_Pal, TAG_RIFT};
     struct SpriteTemplate template =
@@ -111,18 +111,44 @@ void RiftOpen(void)
         .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCB_Rift,
     };
-    s16 x = gSpecialVar_0x8004 + MAP_OFFSET, y = gSpecialVar_0x8005 + MAP_OFFSET;
+    s16 x = mapX + MAP_OFFSET, y = mapY + MAP_OFFSET;
+    struct Sprite *rift = GetRift();
     u32 spriteId;
 
+    if (rift != NULL && !rift->sClosing)
+        return; // it is open already
     if (LoadSpritePalette(&palette) == 0xFF)
         return;
-    SetSpritePosToOffsetMapCoords(&x, &y, 8 + gSpecialVar_0x8006, 8);
+    SetSpritePosToOffsetMapCoords(&x, &y, 8 + right, 8);
     spriteId = CreateSprite(&template, x, y, 0xFE);
     if (spriteId == MAX_SPRITES)
         return;
     gSprites[spriteId].coordOffsetEnabled = TRUE;
     gSprites[spriteId].sScale = 8;
     SpriteCB_Rift(&gSprites[spriteId]);
+}
+
+// VAR_0x8004, VAR_0x8005: tile of the map; VAR_0x8006: pixels further to the right
+void RiftOpen(void)
+{
+    OpenRift(gSpecialVar_0x8004, gSpecialVar_0x8005, gSpecialVar_0x8006);
+}
+
+// For rifts that belong to a place: looks after them from time to time
+void Rift_KeepOpen(s32 mapX, s32 mapY, s32 right)
+{
+    s32 dx = gSaveBlock1Ptr->pos.x - mapX, dy = gSaveBlock1Ptr->pos.y - mapY;
+    struct Sprite *rift = GetRift();
+
+    if (abs(dx) > 11 || abs(dy) > 9)
+    {
+        if (rift != NULL)
+            DestroySpriteAndFreeResources(rift);
+    }
+    else if (rift == NULL && (gMapHeader.mapLayoutId == LAYOUT_CORRUPTED_WORLD || !ArePlayerFieldControlsLocked()))
+    {
+        OpenRift(mapX, mapY, right);
+    }
 }
 
 void RiftClose(void)

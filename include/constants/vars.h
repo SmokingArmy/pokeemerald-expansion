@@ -145,7 +145,7 @@
 #define VAR_ROUTE126_STATE                               0x4079 // Unused Var
 #define VAR_ROUTE127_STATE                               0x407A // Unused Var
 #define VAR_ROUTE128_STATE                               0x407B
-#define VAR_CROWN_STATE                                  0x407C // Chapter 8: 0 not yet, 1 fought the friend before the gate of Crownreach, 2 beat the LEADER
+#define VAR_CROWN_STATE                                  0x407C // Chapter 8: 0 not yet, 1 fought the friend before the gate of Crownreach, 2 beat the LEADER, 3 was called to HQ, 4 in front of the ring, 5 LUMINEX is gone, 6 came to the Corrupted World, 7 found the gate shut
 #define VAR_FROST_CRACKS                                 0x407D // where the snowballs fell into the three cracks
 #define VAR_FROST_STATE                                  0x407E // Chapter 7: 0 not yet, 1 the PROFESSOR has called, 2 been to Northveil, 3 and 4 followed the light, 5 saw the ring under the ice, 6 in front of the window at HQ, 7 saw the man on it
 #define VAR_WIND_STATE                                   0x407F // Chapter 7: 0 not yet, 1 the friend has called, 2 the turbines run, 3 been to Aerie Town, 4 met the friend at the harp, 5 beat the LEADER, 6 met the friend outside the GYM

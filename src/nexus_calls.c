@@ -34,6 +34,7 @@ extern const u8 NexusCall_Blue[];
 extern const u8 NexusCall_Sky[];
 extern const u8 NexusCall_Silver[];
 extern const u8 NexusCall_Ring[];
+extern const u8 NexusCall_Crown[];
 extern const u8 NexusCall_Frost[];
 extern const u8 NexusCall_Wind[];
 
@@ -98,6 +99,11 @@ static bool32 Ready_Frost(void)
     return VarGet(VAR_WIND_STATE) >= 6 && VarGet(VAR_FROST_STATE) == 0 && gMapHeader.mapType != MAP_TYPE_INDOOR;
 }
 
+static bool32 Ready_Crown(void)
+{
+    return VarGet(VAR_CROWN_STATE) == 2 && gMapHeader.mapType != MAP_TYPE_INDOOR;
+}
+
 static bool32 Ready_Ring(void)
 {
     return VarGet(VAR_SILVER_STATE) == 8 && VarGet(VAR_RING_STATE) == 0 && gMapHeader.regionMapSectionId != MAPSEC_NEBULANE_BASE;
@@ -116,6 +122,7 @@ static bool32 Ready_Sky(void)
 
 static const struct NexusCall sNexusCalls[] =
 {
+    {FLAG_CALL_CROWN,          Ready_Crown,    NexusCall_Crown},
     {FLAG_CALL_FROST,          Ready_Frost,    NexusCall_Frost},
     {FLAG_CALL_WIND,           Ready_Wind,     NexusCall_Wind},
     {FLAG_CALL_RING,           Ready_Ring,     NexusCall_Ring},

@@ -382,3 +382,29 @@ NexusCall_Frost_2:
 	.string "on a scarf. That is not science. That\l"
 	.string "is just good advice.$"
 
+NexusCall_Crown::
+	lockall
+	setflag FLAG_CALL_CROWN
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox NexusCall_Crown_0, MSGBOX_DEFAULT
+	msgbox NexusCall_Crown_1, MSGBOX_DEFAULT
+	setvar VAR_CROWN_STATE, 3
+	setflag FLAG_MISSION_LIGHT_ACTIVE
+	setvar VAR_NEXUS_TRACKED_MISSION, 32
+	playse SE_PIN
+	call Nexus_HangUp
+	releaseall
+	end
+
+NexusCall_Crown_0:
+	.string "EIGHT badges, {PLAYER}! I told everybody\n"
+	.string "in the canteen. Twice. They clapped the\l"
+	.string "second time, too.$"
+
+NexusCall_Crown_1:
+	.string "Come and see me at HQ when you have a\n"
+	.string "minute. The last gate is locked, and I\l"
+	.string "want to make sure of one more thing.\p"
+	.string "And bring your little star along.$"
+

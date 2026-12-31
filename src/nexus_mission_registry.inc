@@ -288,4 +288,22 @@ static const struct NexusMission sNexusMissions[] = {
         .objective = COMPOUND_STRING("Win the badge of CROWNREACH."),
         .reward = COMPOUND_STRING("The way to the LEAGUE"),
     },
+    {
+        .id = 32, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_LIGHT_ACTIVE, .completedFlag = FLAG_MISSION_LIGHT_DONE,
+        .giver = COMPOUND_STRING("The PROFESSOR"), .place = COMPOUND_STRING("NEBULANE BASE"),
+        .title = COMPOUND_STRING("THE LAST LOCK"),
+        .description = COMPOUND_STRING("Every gate is locked. Almost."),
+        .objective = COMPOUND_STRING("Meet the PROFESSOR at HQ."),
+        .reward = COMPOUND_STRING("A good feeling"),
+    },
+    {
+        .id = 33, .category = NX_MISSION_STORY,
+        .acceptedFlag = FLAG_MISSION_DARK_ACTIVE, .completedFlag = FLAG_MISSION_DARK_DONE,
+        .giver = COMPOUND_STRING("You"), .place = COMPOUND_STRING("NEBULANE BASE"),
+        .title = COMPOUND_STRING("FOLLOW THE LIGHT"),
+        .description = COMPOUND_STRING("LUMINEX was taken. Not for long."),
+        .objective = COMPOUND_STRING("Go through the ring at HQ."),
+        .reward = COMPOUND_STRING("LUMINEX"),
+    },
 };

@@ -1,5 +1,6 @@
 CorruptedWorld_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, CorruptedWorld_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, CorruptedWorld_OnFrame
 	.byte 0
 
 CorruptedWorld_OnLoad:
@@ -41,6 +42,7 @@ CorruptedWorld_GateSign::
 @ The villain's planet is behind this gate. It opens later in the story.
 CorruptedWorld_Gate::
 	lockall
+	goto_if_eq VAR_CROWN_STATE, 6, CorruptedWorld_GateCall
 	msgbox CorruptedWorld_TextGate, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, CorruptedWorld_StepBack
@@ -280,4 +282,84 @@ CorruptedWorld_PinkOn:
 	setmetatile 56, 57, 1009, FALSE
 	setmetatile 57, 57, 1009, FALSE
 	return
+
+CorruptedWorld_OnFrame:
+	map_script_2 VAR_CROWN_STATE, 5, CorruptedWorld_Arrive
+	.2byte 0
+
+CorruptedWorld_Arrive:
+	lockall
+	setvar VAR_CROWN_STATE, 6
+	delay 50
+	call Nexus_Ring
+	mugshot MUGSHOT_PROFESSOR_HOLOGRAM
+	msgbox CorruptedWorld_Arrive_0, MSGBOX_DEFAULT
+	msgbox CorruptedWorld_Arrive_1, MSGBOX_DEFAULT
+	call Nexus_HangUp
+	mugshot MUGSHOT_PLAYER, MUGSHOT_DETERMINED
+	msgbox CorruptedWorld_Arrive_2, MSGBOX_DEFAULT
+	hidemugshot
+	releaseall
+	end
+
+CorruptedWorld_GateCall:
+	msgbox CorruptedWorld_TextGate, MSGBOX_DEFAULT
+	call Nexus_Ring
+	msgbox CorruptedWorld_Gate_0, MSGBOX_DEFAULT
+	msgbox CorruptedWorld_Gate_1, MSGBOX_DEFAULT
+	setvar VAR_CROWN_STATE, 7
+	call Nexus_HangUp
+	applymovement LOCALID_PLAYER, CorruptedWorld_StepBack
+	waitmovement LOCALID_PLAYER
+	releaseall
+	end
+
+@ The way back to HQ
+CorruptedWorld_Home::
+	lockall
+	msgbox CorruptedWorld_Home_0, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CorruptedWorld_HomeNo
+	closemessage
+	playse SE_WARP_OUT
+	fadescreen FADE_TO_WHITE
+	warpsilent MAP_NEBULANE_BASE_HQ, 21, 9
+	waitstate
+	releaseall
+	end
+CorruptedWorld_HomeNo:
+	closemessage
+	applymovement LOCALID_PLAYER, CorruptedWorld_StepRight
+	waitmovement LOCALID_PLAYER
+	releaseall
+	end
+CorruptedWorld_StepRight:
+	walk_right
+	step_end
+
+CorruptedWorld_Arrive_0:
+	.string "{PLAYER}? Can you h… me? Good. The\n"
+	.string "bridges sh… one power line. Use the\l"
+	.string "consoles. Blue or pink, never both.$"
+
+CorruptedWorld_Arrive_1:
+	.string "I keep the way back open for as long as\n"
+	.string "I can. Follow the li…$"
+
+CorruptedWorld_Arrive_2:
+	.string "Hold on, LUMINEX. I am coming.$"
+
+CorruptedWorld_Gate_0:
+	.string "DAD: You found it! I can see it on my\n"
+	.string "screen. That gate is his, no doubt. It\l"
+	.string "only opens for HIS signature.$"
+
+CorruptedWorld_Gate_1:
+	.string "DAD: But I know his handwriting. Give\n"
+	.string "me some time, and I will cut you a key.\p"
+	.string "DAD: Come back to HQ and rest. I will\n"
+	.string "call you when it is ready.$"
+
+CorruptedWorld_Home_0:
+	.string "The ring that leads back to HQ. Go\n"
+	.string "through?$"
 

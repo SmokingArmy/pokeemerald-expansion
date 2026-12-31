@@ -663,3 +663,5 @@ gSpecials::
 	def_special StartBellGame
 	def_special SetWallScreen
 	def_special DragonGym_Call
+	def_special Luminex_FieldOn
+	def_special Luminex_FieldOff

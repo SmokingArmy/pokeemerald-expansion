@@ -18,6 +18,7 @@
 #include "sky_gym.h"
 #include "frostline.h"
 #include "summit.h"
+void Rift_KeepOpen(s32 mapX, s32 mapY, s32 right);
 #include "windward.h"
 #include "constants/event_object_movement.h"
 #include "silver_world.h"
@@ -2350,6 +2351,10 @@ void UpdateMapAmbience(void)
     sAmbientClock++;
     if (sAmbientClock % 16 == 5)
         UpdateQuestSigns();
+    if (sAmbientClock % 8 == 3 && gMapHeader.mapLayoutId == LAYOUT_CORRUPTED_WORLD)
+        Rift_KeepOpen(11, 60, 0);
+    if (sAmbientClock % 8 == 3 && gMapHeader.mapLayoutId == LAYOUT_NEBULANE_BASE_HQ && VarGet(VAR_CROWN_STATE) >= 5)
+        Rift_KeepOpen(21, 4, 8);
     if (gMapHeader.mapLayoutId == LAYOUT_SILVER_LAKE)
         UpdateLakeVillage();
     if (InMirrorWorld())

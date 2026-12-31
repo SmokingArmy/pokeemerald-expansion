@@ -87,6 +87,33 @@
       "var": "VAR_TEMP_7",
       "var_value": "0",
       "script": "CorruptedWorld_Gate"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 60,
+      "elevation": 0,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "CorruptedWorld_Home"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 61,
+      "elevation": 0,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "CorruptedWorld_Home"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 62,
+      "elevation": 0,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "CorruptedWorld_Home"
     }
   ],
   "bg_events": [
