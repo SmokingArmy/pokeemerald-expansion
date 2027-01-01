@@ -47,6 +47,7 @@
 #define TAG_NUMBERS  0x5604
 #define TAG_SIGNS    0x5605
 #define TAG_SPARK    0x5606
+#define TAG_BOSS     0x5607
 
 // Colours of the ring picture that the game turns: 4 x 6 lights on the edge, 8 rows of the scoreboard
 #define LIGHT_EDGE   112
@@ -106,6 +107,7 @@ struct Fighter
     u8 hurt;        // frames in which nothing else can hurt it
     u8 fx;
     bool8 boss;
+    u8 pictures;    // the big one: pictures of its battle sprite that fit, 0 if it is the small one made bigger
     bool8 moving;
     u8 slowness;    // how long until it attacks again, a little different for everybody
     u8 sprite;
@@ -220,6 +222,7 @@ struct LiveArena
 };
 
 static EWRAM_DATA struct LiveArena *sArena = NULL;
+static EWRAM_DATA u8 sRiftLosses = 0; // in a row
 
 static const u32 sRing_Gfx[] = INCBIN_U32("graphics/live_arena/ring_tiles.bin");
 static const u16 sRing_Map[] = INCBIN_U16("graphics/live_arena/ring_map.bin");
@@ -272,6 +275,7 @@ static const struct SpriteSheet sSheets[] =
 };
 static const struct SpritePalette sPropsPalette = {sProps_Pal, TAG_PROPS};
 
+static const struct OamData sOam_64x64 = {.shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64), .priority = 1};
 static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 1};
 static const struct OamData sOam_16x16 = {.shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16), .priority = 1};
 static const struct OamData sOam_32x8 = {.shape = SPRITE_SHAPE(32x8), .size = SPRITE_SIZE(32x8), .priority = 1};
@@ -492,16 +496,17 @@ struct RiftFight
     u16 boss;
     struct Foe foes[2];
     u8 heat;
+    u8 level;       // of the big one
 };
 
 static const struct RiftFight sRifts[RIFT_COUNT] =
 {
-    [RIFT_VERDANT] = {sRiftVerdant_Gfx, sRiftVerdant_Map, sRiftVerdant_Pal, sizeof(sRiftVerdant_Pal), SPECIES_STARCURL, {{SPECIES_SHROOMISH, KIND_SHOOTER}, {SPECIES_SEEDOT, KIND_CHASER}}, 2},
-    [RIFT_RIVER] = {sRiftRiver_Gfx, sRiftRiver_Map, sRiftRiver_Pal, sizeof(sRiftRiver_Pal), SPECIES_NEBCLAW, {{SPECIES_SCYTHER, KIND_DASHER}, {SPECIES_SURSKIT, KIND_SHOOTER}}, 3},
-    [RIFT_CRYSTAL] = {sRiftCrystal_Gfx, sRiftCrystal_Map, sRiftCrystal_Pal, sizeof(sRiftCrystal_Pal), SPECIES_RIFTCAIRN, {{SPECIES_GRAVELER, KIND_GUARD}, {SPECIES_SABLEYE, KIND_SHOOTER}}, 4},
-    [RIFT_THALASSA] = {sRiftThalassa_Gfx, sRiftThalassa_Map, sRiftThalassa_Pal, sizeof(sRiftThalassa_Pal), SPECIES_ASTRORAY, {{SPECIES_CARVANHA, KIND_DASHER}, {SPECIES_STARMIE, KIND_SHOOTER}}, 4},
-    [RIFT_SKY] = {sRiftSky_Gfx, sRiftSky_Map, sRiftSky_Pal, sizeof(sRiftSky_Pal), SPECIES_NOVAWREN, {{SPECIES_SWABLU, KIND_SHOOTER}, {SPECIES_SKARMORY, KIND_DASHER}}, 5},
-    [RIFT_FROST] = {sRiftFrost_Gfx, sRiftFrost_Map, sRiftFrost_Pal, sizeof(sRiftFrost_Pal), SPECIES_VOIDLOP, {{SPECIES_SNORUNT, KIND_SHOOTER}, {SPECIES_SNEASEL, KIND_DASHER}}, 5},
+    [RIFT_VERDANT] = {sRiftVerdant_Gfx, sRiftVerdant_Map, sRiftVerdant_Pal, sizeof(sRiftVerdant_Pal), SPECIES_STARCURL, {{SPECIES_SHROOMISH, KIND_SHOOTER}, {SPECIES_SEEDOT, KIND_CHASER}}, 2, 18},
+    [RIFT_RIVER] = {sRiftRiver_Gfx, sRiftRiver_Map, sRiftRiver_Pal, sizeof(sRiftRiver_Pal), SPECIES_NEBCLAW, {{SPECIES_SCYTHER, KIND_DASHER}, {SPECIES_SURSKIT, KIND_SHOOTER}}, 3, 23},
+    [RIFT_CRYSTAL] = {sRiftCrystal_Gfx, sRiftCrystal_Map, sRiftCrystal_Pal, sizeof(sRiftCrystal_Pal), SPECIES_RIFTCAIRN, {{SPECIES_GRAVELER, KIND_GUARD}, {SPECIES_SABLEYE, KIND_SHOOTER}}, 4, 31},
+    [RIFT_THALASSA] = {sRiftThalassa_Gfx, sRiftThalassa_Map, sRiftThalassa_Pal, sizeof(sRiftThalassa_Pal), SPECIES_ASTRORAY, {{SPECIES_CARVANHA, KIND_DASHER}, {SPECIES_STARMIE, KIND_SHOOTER}}, 3, 40},
+    [RIFT_SKY] = {sRiftSky_Gfx, sRiftSky_Map, sRiftSky_Pal, sizeof(sRiftSky_Pal), SPECIES_NOVAWREN, {{SPECIES_SWABLU, KIND_SHOOTER}, {SPECIES_SKARMORY, KIND_DASHER}}, 6, 46},
+    [RIFT_FROST] = {sRiftFrost_Gfx, sRiftFrost_Map, sRiftFrost_Pal, sizeof(sRiftFrost_Pal), SPECIES_VOIDLOP, {{SPECIES_SNORUNT, KIND_SHOOTER}, {SPECIES_SNEASEL, KIND_DASHER}}, 6, 53},
 };
 
 // Eight ways, 1/64
@@ -1039,15 +1044,42 @@ static void DrawResult(void)
 
 // ---- fighters ----
 
+// The big one is drawn as in a battle: nothing is stretched, so its lines stay as fine as they were drawn
+static bool32 AddBossPicture(struct Fighter *fighter)
+{
+    u8 *pictures = Alloc(MON_PIC_SIZE * MAX_MON_PIC_FRAMES);
+    struct SpritePalette palette = {GetMonSpritePalFromSpeciesAndPersonality(fighter->species, FALSE, 0), TAG_BOSS};
+
+    if (pictures == NULL)
+        return FALSE;
+    LoadSpecialPokePic(pictures, fighter->species, 0, TRUE);
+    for (fighter->pictures = MAX_MON_PIC_FRAMES; fighter->pictures != 0; fighter->pictures--)
+    {
+        struct SpriteSheet sheet = {pictures, fighter->pictures * MON_PIC_SIZE, TAG_BOSS};
+
+        LoadSpriteSheet(&sheet);
+        if (GetSpriteTileStartByTag(TAG_BOSS) != TAG_NONE)
+            break;
+    }
+    Free(pictures);
+    if (fighter->pictures == 0)
+        return FALSE;
+    LoadSpritePalette(&palette);
+    fighter->sprite = AddSprite(TAG_BOSS, TAG_BOSS, &sOam_64x64);
+    return TRUE;
+}
+
 static void AddFighterSprites(struct Fighter *fighter, u32 graphicsId)
 {
     struct Sprite *sprite;
+    bool32 picture = fighter->boss && AddBossPicture(fighter);
 
-    fighter->sprite = CreateObjectGraphicsSprite(graphicsId, SpriteCallbackDummy, 0, -64, 0);
+    if (!picture)
+        fighter->sprite = CreateObjectGraphicsSprite(graphicsId, SpriteCallbackDummy, 0, -64, 0);
     sprite = &gSprites[fighter->sprite];
     sprite->oam.priority = 1;
     sprite->invisible = TRUE;
-    if (fighter->boss)
+    if (fighter->boss && !picture)
     {
         sprite->subspriteTables = NULL;
         sprite->subspriteMode = SUBSPRITES_OFF;
@@ -1070,12 +1102,17 @@ static void RemoveFighter(struct Fighter *fighter)
 {
     struct Sprite *sprite = &gSprites[fighter->sprite];
 
-    if (fighter->boss)
+    if (fighter->boss && fighter->pictures == 0)
     {
         FreeOamMatrix(sprite->oam.matrixNum);
         sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
     }
     DestroySprite(sprite);
+    if (fighter->pictures != 0)
+    {
+        FreeSpriteTilesByTag(TAG_BOSS);
+        FreeSpritePaletteByTag(TAG_BOSS);
+    }
     DestroySprite(&gSprites[fighter->shadow]);
     DestroySprite(&gSprites[fighter->sign]);
     if (fighter->bar != MAX_SPRITES)
@@ -1094,7 +1131,7 @@ static void PoseFighter(struct Fighter *fighter)
     bool32 blink = fighter->hurt != 0 && (fighter->hurt & 2);
     u32 anim = fighter->facing - DIR_SOUTH + (fighter->moving ? ANIM_STD_GO_SOUTH : ANIM_STD_FACE_SOUTH);
 
-    if (sprite->animNum != anim)
+    if (fighter->pictures == 0 && sprite->animNum != anim)
         StartSpriteAnim(sprite, anim);
     sprite->x = x;
     sprite->y = y + 2 - height / 2;
@@ -1106,7 +1143,17 @@ static void PoseFighter(struct Fighter *fighter)
             sprite->y -= gSineTable[sArena->dodge * 128 / sArena->dodgeTime] * 26 / 256;
         blink = kind == DODGE_BLINK || (kind == DODGE_ZIP && (sArena->dodge & 1));
     }
-    if (fighter->boss)
+    if (fighter->pictures != 0)
+    {
+        u32 picture = fighter->pictures > 1 && (fighter->state == FOE_WINDS_UP || fighter->state == FOE_DASHES || (sArena->timer & 16)) ? MON_PIC_SIZE / TILE_SIZE_4BPP : 0;
+
+        // Battle sprites look to the left
+        sprite->oam.matrixNum = sArena->fighters[0].x > fighter->x ? ST_OAM_HFLIP : 0;
+        sprite->oam.tileNum = sprite->sheetTileStart + picture;
+        sprite->y = y + 6 - height / 2 + gSpeciesInfo[fighter->species].frontPicYOffset;
+        height = 36; // the sign and the bar
+    }
+    else if (fighter->boss)
     {
         s32 scale = 160; // bigger than life
 
@@ -1162,7 +1209,9 @@ static u32 TypeModifier(u32 moveType, u32 species) // 16 is normal
         modifier = uq4_12_multiply(modifier, GetTypeModifier(moveType, second));
     // Types make a difference, but no matchup is over in one hit
     modifier >>= 8;
-    return modifier >= 64 ? 28 : modifier > 16 ? 24 : modifier == 16 ? 16 : modifier >= 8 ? 11 : 7;
+    modifier = modifier >= 64 ? 28 : modifier > 16 ? 24 : modifier == 16 ? 16 : modifier >= 8 ? 11 : 7;
+    // Nobody knows beforehand what comes out of a rift, so there it counts for half
+    return sArena->mode == LIVE_ARENA_RIFT ? (modifier + 16) / 2 : modifier;
 }
 
 // ---- who can do what: from the stats a species really has, 16 is average ----
@@ -1997,6 +2046,9 @@ static s32 FoePower(const struct Fighter *foe, s32 power)
     power = ForDifficulty(power * Strength(foe->species) / 16);
     if (foe->ailment == AIL_BURN || foe->ailment == AIL_WEAK)
         power = power * 2 / 3;
+    // A rift gets calmer with each try
+    if (sArena->mode == LIVE_ARENA_RIFT)
+        power = power * (13 - sRiftLosses * 2) / 16;
     return max(1, power);
 }
 
@@ -2419,6 +2471,8 @@ static void CloseArena(void)
     MainCallback exitCallback = sArena->exitCallback;
 
     gSpecialVar_Result = sArena->mode == LIVE_ARENA_RIFT ? sArena->won : sArena->score;
+    if (sArena->mode == LIVE_ARENA_RIFT)
+        sRiftLosses = sArena->won ? 0 : min(sRiftLosses + 1, 3);
     SetVBlankCallback(NULL);
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -2605,7 +2659,9 @@ static void InitArena(void)
     us->state = FOE_MOVES;
     us->x = 120 << 8;
     us->y = 92 << 8;
-    us->maxHp = us->hp = Clamp(bulk * 100 / (20 + level * 11 / 2), 75, 150);
+    us->maxHp = us->hp = Clamp(bulk * 100 / (20 + level * 11 / 2), sArena->mode == LIVE_ARENA_RIFT ? 100 : 75, 150);
+    if (sArena->mode == LIVE_ARENA_RIFT) // training pays off
+        us->maxHp = us->hp = us->maxHp + Clamp((level - sRifts[sArena->rift].level) * 3, -30, 45);
     sArena->body = gSpeciesInfo[us->species].types[0] < NUMBER_OF_MON_TYPES ? gSpeciesInfo[us->species].types[0] : TYPE_NORMAL;
     sArena->walkSpeed = (0x150 + Quickness(us->species) * 5) * sBodies[sArena->body].walk / 100;
     LoadFx(FX_BODY, sArena->body);
