@@ -192,6 +192,8 @@ struct LiveArena
     s16 usualHit;   // what a good hit of this POKéMON takes off: sets how much the others can take
     s16 walkSpeed;
     u8 mode;
+    u8 rift;
+    bool8 won;
     bool8 bossCame;
     u8 pausedState;
     u8 buffered;    // a button pressed a little too early, 1 to 4
@@ -459,6 +461,49 @@ static const struct Foe sFoes[] =
 enum { BOOST_POWER = 1, BOOST_BODY = 2, BOOST_SPEED = 4 };
 static const u16 sBosses[] = {SPECIES_ARCANINE, SPECIES_TYRANITAR, SPECIES_METAGROSS, SPECIES_SALAMENCE, SPECIES_GARCHOMP};
 
+// Rifts out in the world: a few short fights without turns, on the ground they happen on. docs/build_scripts/riftbg.py
+static const u32 sRiftVerdant_Gfx[] = INCGFX_U32("graphics/live_arena/rift_verdant_tiles.bin", ".smol");
+static const u16 sRiftVerdant_Map[] = INCBIN_U16("graphics/live_arena/rift_verdant_map.bin");
+static const u16 sRiftVerdant_Pal[] = INCBIN_U16("graphics/live_arena/rift_verdant_pal.bin");
+static const u32 sRiftRiver_Gfx[] = INCGFX_U32("graphics/live_arena/rift_river_tiles.bin", ".smol");
+static const u16 sRiftRiver_Map[] = INCBIN_U16("graphics/live_arena/rift_river_map.bin");
+static const u16 sRiftRiver_Pal[] = INCBIN_U16("graphics/live_arena/rift_river_pal.bin");
+static const u32 sRiftCrystal_Gfx[] = INCGFX_U32("graphics/live_arena/rift_crystal_tiles.bin", ".smol");
+static const u16 sRiftCrystal_Map[] = INCBIN_U16("graphics/live_arena/rift_crystal_map.bin");
+static const u16 sRiftCrystal_Pal[] = INCBIN_U16("graphics/live_arena/rift_crystal_pal.bin");
+static const u32 sRiftThalassa_Gfx[] = INCGFX_U32("graphics/live_arena/rift_thalassa_tiles.bin", ".smol");
+static const u16 sRiftThalassa_Map[] = INCBIN_U16("graphics/live_arena/rift_thalassa_map.bin");
+static const u16 sRiftThalassa_Pal[] = INCBIN_U16("graphics/live_arena/rift_thalassa_pal.bin");
+static const u32 sRiftSky_Gfx[] = INCGFX_U32("graphics/live_arena/rift_sky_tiles.bin", ".smol");
+static const u16 sRiftSky_Map[] = INCBIN_U16("graphics/live_arena/rift_sky_map.bin");
+static const u16 sRiftSky_Pal[] = INCBIN_U16("graphics/live_arena/rift_sky_pal.bin");
+static const u32 sRiftFrost_Gfx[] = INCGFX_U32("graphics/live_arena/rift_frost_tiles.bin", ".smol");
+static const u16 sRiftFrost_Map[] = INCBIN_U16("graphics/live_arena/rift_frost_map.bin");
+static const u16 sRiftFrost_Pal[] = INCBIN_U16("graphics/live_arena/rift_frost_pal.bin");
+
+#define RIFT_WAVES 2
+
+struct RiftFight
+{
+    const u32 *tiles;
+    const u16 *map;
+    const u16 *palette;
+    u16 paletteSize;
+    u16 boss;
+    struct Foe foes[2];
+    u8 heat;
+};
+
+static const struct RiftFight sRifts[RIFT_COUNT] =
+{
+    [RIFT_VERDANT] = {sRiftVerdant_Gfx, sRiftVerdant_Map, sRiftVerdant_Pal, sizeof(sRiftVerdant_Pal), SPECIES_STARCURL, {{SPECIES_SHROOMISH, KIND_SHOOTER}, {SPECIES_SEEDOT, KIND_CHASER}}, 2},
+    [RIFT_RIVER] = {sRiftRiver_Gfx, sRiftRiver_Map, sRiftRiver_Pal, sizeof(sRiftRiver_Pal), SPECIES_NEBCLAW, {{SPECIES_SCYTHER, KIND_DASHER}, {SPECIES_SURSKIT, KIND_SHOOTER}}, 3},
+    [RIFT_CRYSTAL] = {sRiftCrystal_Gfx, sRiftCrystal_Map, sRiftCrystal_Pal, sizeof(sRiftCrystal_Pal), SPECIES_RIFTCAIRN, {{SPECIES_GRAVELER, KIND_GUARD}, {SPECIES_SABLEYE, KIND_SHOOTER}}, 4},
+    [RIFT_THALASSA] = {sRiftThalassa_Gfx, sRiftThalassa_Map, sRiftThalassa_Pal, sizeof(sRiftThalassa_Pal), SPECIES_ASTRORAY, {{SPECIES_CARVANHA, KIND_DASHER}, {SPECIES_STARMIE, KIND_SHOOTER}}, 4},
+    [RIFT_SKY] = {sRiftSky_Gfx, sRiftSky_Map, sRiftSky_Pal, sizeof(sRiftSky_Pal), SPECIES_NOVAWREN, {{SPECIES_SWABLU, KIND_SHOOTER}, {SPECIES_SKARMORY, KIND_DASHER}}, 5},
+    [RIFT_FROST] = {sRiftFrost_Gfx, sRiftFrost_Map, sRiftFrost_Pal, sizeof(sRiftFrost_Pal), SPECIES_VOIDLOP, {{SPECIES_SNORUNT, KIND_SHOOTER}, {SPECIES_SNEASEL, KIND_DASHER}}, 5},
+};
+
 // Eight ways, 1/64
 static const s8 sEightWays[8][2] = {{0, 64}, {45, 45}, {64, 0}, {45, -45}, {0, -64}, {-45, -45}, {-64, 0}, {-45, 45}};
 static const s8 sFourWays[][2] = {[DIR_NONE] = {0, 1}, [DIR_SOUTH] = {0, 1}, [DIR_NORTH] = {0, -1}, [DIR_WEST] = {-1, 0}, [DIR_EAST] = {1, 0}};
@@ -684,7 +729,7 @@ static void UpdateHall(void)
 {
     u32 cheer = sArena->state == STATE_CLEARED || sArena->combo >= 4 ? 10 : sArena->combo >= 2 ? 18 : 32;
 
-    if (!gPaletteFade.active)
+    if (sArena->mode != LIVE_ARENA_RIFT && !gPaletteFade.active)
     {
         if (sArena->timer % 5 == 0)
         {
@@ -701,7 +746,7 @@ static void UpdateHall(void)
                 SetLight(LIGHT_BOARD + i, i <= level ? sRing_Pal[LIGHT_BOARD + i - 16] : RGB(2, 3, 6));
         }
     }
-    if (sArena->timer % cheer == 0)
+    if (sArena->mode != LIVE_ARENA_RIFT && sArena->timer % cheer == 0)
     {
         sArena->crowdPose ^= 1;
         CpuCopy16(&sRing_Map[(1 + (sArena->crowdPose ? CROWD_OTHER : 0)) * 32], &sArena->tilemaps[1][1 * 32], 4 * 32 * sizeof(u16));
@@ -760,7 +805,7 @@ static void DrawTop(void)
     else
     {
         ConvertIntToDecimalStringN(gStringVar1, sArena->wave, STR_CONV_MODE_LEFT_ALIGN, 2);
-        StringExpandPlaceholders(gStringVar4, sArena->mode == LIVE_ARENA_TRAINING ? COMPOUND_STRING("TRAINING") : sArena->mode == LIVE_ARENA_BOSSES ? COMPOUND_STRING("BOSS {STR_VAR_1}") : COMPOUND_STRING("WAVE {STR_VAR_1}"));
+        StringExpandPlaceholders(gStringVar4, sArena->mode == LIVE_ARENA_RIFT ? COMPOUND_STRING("RIFT") : sArena->mode == LIVE_ARENA_TRAINING ? COMPOUND_STRING("TRAINING") : sArena->mode == LIVE_ARENA_BOSSES ? COMPOUND_STRING("BOSS {STR_VAR_1}") : COMPOUND_STRING("WAVE {STR_VAR_1}"));
         Print(WIN_TOP, FONT_NARROW, 134, 1, sTextColor_Bright, gStringVar4);
     }
     ConvertIntToDecimalStringN(gStringVar1, sArena->score, STR_CONV_MODE_LEADING_ZEROS, 5);
@@ -881,7 +926,7 @@ static void HideBig(void)
 
 static bool32 IsBossWave(void)
 {
-    return sArena->mode == LIVE_ARENA_BOSSES || (sArena->mode == LIVE_ARENA_SURVIVAL && sArena->wave % BOSS_EVERY == 0);
+    return sArena->mode == LIVE_ARENA_BOSSES || (sArena->mode == LIVE_ARENA_RIFT && sArena->wave == RIFT_WAVES) || (sArena->mode == LIVE_ARENA_SURVIVAL && sArena->wave % BOSS_EVERY == 0);
 }
 
 static u32 RecordVar(void)
@@ -895,14 +940,15 @@ static void DrawAnnouncement(void)
 {
     DrawPanel(WIN_BIG);
     ConvertIntToDecimalStringN(gStringVar1, sArena->wave, STR_CONV_MODE_LEFT_ALIGN, 2);
-    StringExpandPlaceholders(gStringVar4, sArena->mode == LIVE_ARENA_TIME ? COMPOUND_STRING("TIME ATTACK")
+    StringExpandPlaceholders(gStringVar4, sArena->mode == LIVE_ARENA_RIFT ? COMPOUND_STRING("RIFT BATTLE")
+                                        : sArena->mode == LIVE_ARENA_TIME ? COMPOUND_STRING("TIME ATTACK")
                                         : sArena->mode == LIVE_ARENA_TRAINING ? COMPOUND_STRING("TRAINING")
                                         : sArena->mode == LIVE_ARENA_BOSSES ? COMPOUND_STRING("BOSS {STR_VAR_1}") : COMPOUND_STRING("WAVE {STR_VAR_1}"));
     PrintCentered(6, sTextColor_Bright, gStringVar4);
     if (IsBossWave())
     {
         StringCopy(gStringVar1, GetSpeciesName(sArena->foes[0].species));
-        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("{STR_VAR_1} enters the ring!"));
+        StringExpandPlaceholders(gStringVar4, sArena->mode == LIVE_ARENA_RIFT ? COMPOUND_STRING("{STR_VAR_1} appears!") : COMPOUND_STRING("{STR_VAR_1} enters the ring!"));
         PrintCentered(28, sTextColor_Gold, gStringVar4);
     }
     else if (sArena->mode == LIVE_ARENA_TIME)
@@ -934,10 +980,10 @@ static void DrawPause(void)
     DrawPanel(WIN_BIG);
     PrintCentered(6, sTextColor_Bright, COMPOUND_STRING("PAUSED"));
     PrintCentered(24, sTextColor_White, COMPOUND_STRING("START: back to the fight"));
-    PrintCentered(36, sTextColor_White, COMPOUND_STRING("SELECT: leave the ring"));
+    PrintCentered(36, sTextColor_White, sArena->mode == LIVE_ARENA_RIFT ? COMPOUND_STRING("SELECT: leave the rift") : COMPOUND_STRING("SELECT: leave the ring"));
     ConvertIntToDecimalStringN(gStringVar1, VarGet(RecordVar()), STR_CONV_MODE_LEFT_ALIGN, 5);
     StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Best score {STR_VAR_1}"));
-    if (sArena->mode != LIVE_ARENA_TRAINING)
+    if (sArena->mode < LIVE_ARENA_TRAINING)
         PrintCentered(48, sTextColor_Gold, gStringVar4);
     ShowBig();
 }
@@ -961,6 +1007,17 @@ static void DrawResult(void)
     u32 seconds = sArena->played / 60;
 
     DrawPanel(WIN_BIG);
+    if (sArena->mode == LIVE_ARENA_RIFT)
+    {
+        PrintCentered(10, sTextColor_Bright, sArena->won ? COMPOUND_STRING("THE RIFT IS CALM!") : COMPOUND_STRING("It was too fast!"));
+        PrintBoth(28, sTextColor_Gold, COMPOUND_STRING("Beaten {STR_VAR_1}   Best combo x{STR_VAR_2}"), sArena->beaten, sArena->bestCombo);
+        ConvertIntToDecimalStringN(gStringVar1, seconds / 60, STR_CONV_MODE_LEFT_ALIGN, 2);
+        ConvertIntToDecimalStringN(gStringVar2, seconds % 60, STR_CONV_MODE_LEADING_ZEROS, 2);
+        StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Time {STR_VAR_1}:{STR_VAR_2}"));
+        PrintCentered(42, sTextColor_White, gStringVar4);
+        ShowBig();
+        return;
+    }
     if (sArena->mode == LIVE_ARENA_TRAINING)
         PrintCentered(3, sTextColor_Bright, COMPOUND_STRING("Good training!"));
     else if (sArena->newBest)
@@ -1130,6 +1187,8 @@ static s32 Quickness(u32 species)
 // How far on the fight is. The boss rush starts where it hurts.
 static s32 Heat(void)
 {
+    if (sArena->mode == LIVE_ARENA_RIFT)
+        return sRifts[sArena->rift].heat + sArena->wave;
     return sArena->mode == LIVE_ARENA_BOSSES ? 3 + sArena->wave * 2 : sArena->wave;
 }
 
@@ -1330,7 +1389,7 @@ static void EndRun(void)
 {
     struct Fighter *us = &sArena->fighters[0];
 
-    if (sArena->mode != LIVE_ARENA_TRAINING)
+    if (sArena->mode < LIVE_ARENA_TRAINING)
     {
         sArena->newBest = sArena->score > VarGet(RecordVar());
         if (sArena->newBest)
@@ -2137,7 +2196,7 @@ static void AddFoe(void)
         foe->fx = MAX_MON_MOVES + kind;
         // An average one takes three good hits in the first waves and six much later, whoever
         // fights: frail ones fall sooner, and heavy ones stand longer. A big one is worth eight.
-        foe->maxHp = foe->hp = ForDifficulty(sArena->usualHit * (31 + min(Heat(), 30) * 3 / 2) / 10 * Toughness(foe->species) / 16 * (boss ? 8 : 1));
+        foe->maxHp = foe->hp = ForDifficulty(sArena->usualHit * (31 + min(Heat(), 30) * 3 / 2) / 10 * Toughness(foe->species) / 16 * (boss ? (sArena->mode == LIVE_ARENA_RIFT ? 5 : 8) : 1));
         foe->slowness = boss ? 48 : max(104 - Quickness(foe->species) * 2 - sArena->wave * 3, 30) + Random() % 40;
         foe->wait = Random() % 20; // strikes soon after it comes in
         // Somewhere away from the player
@@ -2185,7 +2244,23 @@ static void NextWave(void)
 {
     FreeFoePictures();
     sArena->wave++;
-    if (IsBossWave())
+    if (sArena->mode == LIVE_ARENA_RIFT)
+    {
+        const struct RiftFight *rift = &sRifts[sArena->rift];
+
+        sArena->foeCount = 2;
+        sArena->foes[0] = rift->foes[0];
+        sArena->foes[1] = rift->foes[1];
+        sArena->toCome = 3;
+        if (IsBossWave())
+        {
+            sArena->foes[0].species = rift->boss;
+            sArena->foes[0].kind = KIND_DASHER;
+            sArena->bossCame = FALSE;
+            sArena->toCome = 2;
+        }
+    }
+    else if (IsBossWave())
     {
         sArena->foes[0].species = sBosses[(sArena->mode == LIVE_ARENA_BOSSES ? sArena->wave - 1 : sArena->wave / BOSS_EVERY - 1) % ARRAY_COUNT(sBosses)];
         sArena->foes[0].kind = KIND_DASHER;
@@ -2282,6 +2357,15 @@ static void UpdateWave(void)
             sArena->timer = 0;
             AddScore(100 * sArena->wave);
             us->hp = min(us->maxHp, us->hp + us->maxHp / (sArena->mode == LIVE_ARENA_BOSSES ? 3 : 4));
+            if (sArena->mode == LIVE_ARENA_RIFT)
+            {
+                if (IsBossWave())
+                {
+                    sArena->won = TRUE;
+                    EndRun();
+                }
+                break;
+            }
             PlaySE(SE_APPLAUSE);
             if (sArena->mode == LIVE_ARENA_SURVIVAL || sArena->mode == LIVE_ARENA_BOSSES)
             {
@@ -2293,7 +2377,7 @@ static void UpdateWave(void)
         }
         break;
     case STATE_CLEARED:
-        if (sArena->timer >= (sArena->mode == LIVE_ARENA_TIME || sArena->mode == LIVE_ARENA_TRAINING ? 20 : 80))
+        if (sArena->timer >= (sArena->mode == LIVE_ARENA_TIME || sArena->mode == LIVE_ARENA_TRAINING || sArena->mode == LIVE_ARENA_RIFT ? 20 : 80))
         {
             for (u32 i = 0; i < SHOTS; i++)
             {
@@ -2310,7 +2394,7 @@ static void UpdateWave(void)
             if (us->hp == 0)
                 gSprites[us->sprite].invisible = TRUE;
             DrawResult();
-            PlayFanfare(sArena->newBest ? MUS_OBTAIN_ITEM : MUS_LEVEL_UP);
+            PlayFanfare(sArena->newBest || sArena->won ? MUS_OBTAIN_ITEM : MUS_LEVEL_UP);
         }
         if (sArena->timer > 90 && JOY_NEW(A_BUTTON | B_BUTTON | START_BUTTON))
         {
@@ -2334,7 +2418,7 @@ static void CloseArena(void)
 {
     MainCallback exitCallback = sArena->exitCallback;
 
-    gSpecialVar_Result = sArena->score;
+    gSpecialVar_Result = sArena->mode == LIVE_ARENA_RIFT ? sArena->won : sArena->score;
     SetVBlankCallback(NULL);
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -2573,9 +2657,20 @@ static void CB2_LoadArena(void)
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 0);
-        LoadBgTiles(1, sRing_Gfx, sizeof(sRing_Gfx), 0);
-        CpuCopy16(sRing_Map, sArena->tilemaps[1], sizeof(sRing_Map));
-        LoadPalette(sRing_Pal, BG_PLTT_ID(1), sizeof(sRing_Pal));
+        if (sArena->mode == LIVE_ARENA_RIFT)
+        {
+            const struct RiftFight *rift = &sRifts[sArena->rift];
+
+            DecompressDataWithHeaderVram(rift->tiles, (void *)BG_CHAR_ADDR(0));
+            CpuCopy16(rift->map, sArena->tilemaps[1], sizeof(sRiftVerdant_Map));
+            LoadPalette(rift->palette, BG_PLTT_ID(1), rift->paletteSize);
+        }
+        else
+        {
+            LoadBgTiles(1, sRing_Gfx, sizeof(sRing_Gfx), 0);
+            CpuCopy16(sRing_Map, sArena->tilemaps[1], sizeof(sRing_Map));
+            LoadPalette(sRing_Pal, BG_PLTT_ID(1), sizeof(sRing_Pal));
+        }
         LoadPalette(sPanel_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         CopyBgTilemapBufferToVram(1);
         gMain.state++;
@@ -2611,7 +2706,8 @@ void StartLiveArena(MainCallback exitCallback, u32 partySlot, u32 mode)
     }
     sArena->exitCallback = exitCallback;
     sArena->partySlot = min(partySlot, PARTY_SIZE - 1);
-    sArena->mode = min(mode, LIVE_ARENA_TRAINING);
+    sArena->mode = min(mode, LIVE_ARENA_RIFT);
+    sArena->rift = min(gSpecialVar_0x8006, RIFT_COUNT - 1);
     gMain.state = 0;
     SetMainCallback2(CB2_LoadArena);
 }
@@ -2628,6 +2724,7 @@ static void Task_StartFromField(u8 taskId)
 
 // callnative Script_LiveArena, then waitstate. VAR_0x8004 is the party slot, VAR_0x8005 the mode.
 // VAR_RESULT comes back holding the score; the best is kept in VAR_LIVE_ARENA_BEST.
+// A rift (mode LIVE_ARENA_RIFT, VAR_0x8006 is where) is short, keeps no score, and VAR_RESULT is TRUE if it was won.
 void Script_LiveArena(void)
 {
     LockPlayerFieldControls();

@@ -701,8 +701,8 @@
 #define FLAG_ORCHARD_THANKS  0x286 // Chapter 3
 #define FLAG_MISSION_ROOTS_ACTIVE  0x287 // Chapter 3
 #define FLAG_MISSION_ROOTS_DONE  0x288 // Chapter 3
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
+#define FLAG_RIFT_BATTLE_VERDANT                           0x289 // Wild rift battle won, its POKéMON is gone (data/scripts/rift_battles.inc)
+#define FLAG_RIFT_BATTLE_RIVER                             0x28A // Wild rift battle won, its POKéMON is gone (data/scripts/rift_battles.inc)
 #define FLAG_MISSION_LUNCH_ACTIVE  0x28B // Dresco lunch run
 #define FLAG_MISSION_LUNCH_DONE  0x28C // Dresco lunch run
 #define FLAG_LUNCH_1  0x28D // Dresco lunch run
@@ -776,7 +776,7 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
 
-#define FLAG_UNUSED_0x2D9                                           0x2D9 // Unused Flag
+#define FLAG_RIFT_BATTLE_CRYSTAL                           0x2D9 // Wild rift battle won, its POKéMON is gone (data/scripts/rift_battles.inc)
 
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB
@@ -1178,7 +1178,7 @@
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL                 0x465 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR                  0x466 // Unused Flag, leftover from the Ruby Magma hideout
 #define FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL                   0x467 // Unused Flag, leftover from the Ruby Magma hideout
-#define FLAG_UNUSED_0x468                                           0x468 // Unused Flag
+#define FLAG_RIFT_BATTLE_THALASSA                          0x468 // Wild rift battle won, its POKéMON is gone (data/scripts/rift_battles.inc)
 #define FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL                             0x469
 #define FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE                            0x46A
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE                 0x46B
@@ -1186,16 +1186,16 @@
 #define FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08                       0x46D // Unused Flag, leftover from R/S. HM08 is given to the player directly in Emerald
 #define FLAG_ITEM_ROUTE_119_NUGGET                                  0x46E
 #define FLAG_ITEM_ROUTE_104_POTION                                  0x46F
-#define FLAG_UNUSED_0x470                                           0x470 // Unused Flag
+#define FLAG_RIFT_BATTLE_SKY                               0x470 // Wild rift battle won, its POKéMON is gone (data/scripts/rift_battles.inc)
 #define FLAG_ITEM_ROUTE_103_PP_UP                                   0x471
-#define FLAG_UNUSED_0x472                                           0x472 // Unused Flag
+#define FLAG_RIFT_BATTLE_FROST                             0x472 // Wild rift battle won, its POKéMON is gone (data/scripts/rift_battles.inc)
 #define FLAG_ITEM_ROUTE_108_STAR_PIECE                              0x473
 #define FLAG_ITEM_ROUTE_109_POTION                                  0x474
 #define FLAG_ITEM_ROUTE_110_ELIXIR                                  0x475
 #define FLAG_ITEM_ROUTE_111_ELIXIR                                  0x476
 #define FLAG_ITEM_ROUTE_113_HYPER_POTION                            0x477
 #define FLAG_ITEM_ROUTE_115_HEAL_POWDER                             0x478
-#define FLAG_UNUSED_0x479                                           0x479 // Unused Flag
+#define FLAG_RIFT_BATTLE_SEEN                              0x479 // Rift battles explained
 #define FLAG_ITEM_ROUTE_116_POTION                                  0x47A
 #define FLAG_ITEM_ROUTE_119_ELIXIR_2                                0x47B
 #define FLAG_ITEM_ROUTE_120_REVIVE                                  0x47C

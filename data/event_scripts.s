@@ -1739,6 +1739,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 
 	.include "data/scripts/omnexion.inc"
+	.include "data/scripts/rift_battles.inc"
 
 	.include "data/maps/EvermereStarterGrove/scripts.inc"
 	.include "data/maps/EvermereLakeside/scripts.inc"
