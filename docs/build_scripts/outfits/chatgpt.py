@@ -52,5 +52,8 @@ for (n,g),(f,k,p) in list(b.items()):
         if n=='casual' and g=='male':  # light on the jacket where the other outfits have it
             fr=np.array(b0['frost',g][1][j+1]);o[(a==7)&(fr==8)&(Y>36)]=1+np.abs(q[1:]-(108,140,156)).sum(1).argmin()
         out.append(o)
+    from scipy.optimize import linear_sum_assignment as L      # the game's own colour order (the trainer card relies on it)
+    c=np.abs(p[1:,None].astype(int)-q[None,1:].astype(int)).sum(2);ro,co=L(c);to=np.zeros(16,int);to[co+1]=ro+1
+    nq=q.copy();nq[to[1:]]=q[1:];F=to[F];out=[to[v] for v in out];q=nq;print(n,g,'moved colours not identical:',int((np.abs(q[1:]-p[1:]).sum(1)>0).sum()))
     b[n,g]=(F,out,q);h='boy' if g=='male' else 'girl';mug[n,h]=facemug(*rd(n,g,'Mugshot'),h,n)
 pickle.dump(b,open('/home/claude/w/outfits/battle.pkl','wb'));pickle.dump(mug,open('/home/claude/w/outfits/mug.pkl','wb'))

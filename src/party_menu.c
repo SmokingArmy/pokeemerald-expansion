@@ -3012,7 +3012,8 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     {
         for (j = 0; j != FIELD_MOVES_COUNT; j++)
         {
-            if (!FieldMove_IsVisible(j))
+            // No flying between towns: the map it opens is not part of this world, and it would skip parts of the story
+            if (!FieldMove_IsVisible(j) || j == FIELD_MOVE_FLY)
                 continue;
 
             if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
