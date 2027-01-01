@@ -154,9 +154,17 @@ fail:
 }
 bool32 NexusDialogue_Begin(bool32 named)
 {
-    NexusDialogue_End();
-    if (!CanClaim() || !AllocateChunks(named)) return FALSE;
-    for (u32 i = 0; i < 16; i++) sOldTextPal[i] = gPlttBufferUnfaded[BG_PLTT_ID(DLG_WINDOW_PALETTE_NUM) + i];
+    bool32 wasActive = sActive;
+    // One box after another keeps its text colours: going back to the old ones in between would flash on a slow frame
+    ReleaseBlend();
+    FreeChunks();
+    if (!CanClaim() || !AllocateChunks(named))
+    {
+        NexusDialogue_End();
+        return FALSE;
+    }
+    if (!wasActive)
+        for (u32 i = 0; i < 16; i++) sOldTextPal[i] = gPlttBufferUnfaded[BG_PLTT_ID(DLG_WINDOW_PALETTE_NUM) + i];
     sActive = TRUE; sNamed = named;
     if (InPortalStorm())
     {
