@@ -34,7 +34,7 @@ for g,gg in(('male','Male'),('female','Female')):
             if g=='male':png(helm,hp[g],M+'nexus_cape.png');H.append(f'static const u32 sMug_NexusCape[] = INCGFX_U32("{M}nexus_cape.png", ".4bpp");\n')
             MT.append((E[n],g,f'{{sMug_NexusCape, sMugPal_{N[n]}{gg}, 0}}'))
         else:
-            a,p=mug[n,'boy' if g=='male' else 'girl'];d=np.where(a!=face,a,0)
+            a,p=mug[n,'boy' if g=='male' else 'girl'];d=np.where((a!=face)|((a==5)&(np.arange(64)[:,None]>=40)&(g=='female')),a,0)
             assert not d[:40].any(),(n,g);png(d[40:],p,M+f'{L[n]}_{g}.png');pal(p,M+f'{L[n]}_{g}.pal')
             H.append(f'static const u32 sMug_{N[n]}{gg}[] = INCGFX_U32("{M}{L[n]}_{g}.png", ".4bpp");\n');MT.append((E[n],g,f'{{sMug_{N[n]}{gg}, sMugPal_{N[n]}{gg}, 5}}'))
         H.append(f'static const u16 sMugPal_{N[n]}{gg}[] = INCGFX_U16("{M}{L[n]}_{g}.pal", ".gbapal");\n')
